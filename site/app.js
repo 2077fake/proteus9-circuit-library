@@ -124,16 +124,15 @@
         <article class="circuit-card" data-id="${escapeHtml(item.id)}">
           <div class="card-thumb" data-open="${escapeHtml(item.id)}">
             <img src="${escapeHtml(item.cover)}" alt="${escapeHtml(item.title)}" loading="lazy" />
-            <div class="thumb-badges">
-              <span class="badge badge-cat">${escapeHtml(categoryName(item.category))}</span>
-              <span class="badge ${item.hasFirmware ? "badge-fw" : "badge-hw"}">
-                ${item.hasFirmware ? "含汇编固件" : "纯硬件免代码"}
-              </span>
-            </div>
           </div>
           <div class="card-body">
             <div class="card-meta-row">
-              <span>${escapeHtml(item.id)}</span>
+              <div class="card-pills">
+                <span class="badge badge-cat">${escapeHtml(categoryName(item.category))}</span>
+                <span class="badge ${item.hasFirmware ? "badge-fw" : "badge-hw"}">
+                  ${item.hasFirmware ? "含汇编固件" : "纯硬件免代码"}
+                </span>
+              </div>
               <span class="diff-pill">${escapeHtml(item.difficulty)}</span>
             </div>
             <h3 class="card-title" data-open="${escapeHtml(item.id)}">${escapeHtml(item.title)}</h3>
@@ -356,7 +355,7 @@
   });
 
   // Boot
-  fetch("data/circuits.json")
+  fetch("data/circuits.json?v=7bd2825d")
     .then((res) => {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.json();

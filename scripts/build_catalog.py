@@ -15,8 +15,10 @@ It automatically:
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 import zipfile
@@ -192,8 +194,9 @@ def build_catalog() -> dict:
                 raise FileNotFoundError(f"{cid}: missing image {src_img}")
             dst_img = img_out_dir / img_item["file"]
             frame_circuit_preview(src_img, dst_img)
+            img_hash = hashlib.sha256(dst_img.read_bytes()).hexdigest()[:8]
             images_meta.append({
-                "src": f"assets/circuits/{cid}/{img_item['file']}",
+                "src": f"assets/circuits/{cid}/{img_item['file']}?v={img_hash}",
                 "label": img_item["label"],
             })
         if not images_meta:
@@ -264,7 +267,36 @@ def build_catalog() -> dict:
         "circuits": entries,
     }
     DATA_PATH.write_text(json.dumps(catalog, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Built catalog: {len(entries)} circuits -> {DATA_PATH}")
+
+    # Stamp content hashes onto styles.css, app.js, and circuits.json URLs so
+    # GitHub Pages CDN and browsers always pick up the newest build immediately.
+    data_hash = hashlib.sha256(DATA_PATH.read_bytes()).hexdigest()[:8]
+    css_hash = hashlib.sha256((SITE_DIR / "styles.css").read_bytes()).hexdigest()[:8]
+    app_path = SITE_DIR / "app.js"
+    app_text = app_path.read_text(encoding="utf-8")
+    app_text = re.sub(
+        r'fetch\("data/circuits\.json(?:\?v=[0-9a-f]+)?"\)',
+        f'fetch("data/circuits.json?v={data_hash}")',
+        app_text,
+    )
+    app_path.write_text(app_text, encoding="utf-8")
+    js_hash = hashlib.sha256(app_path.read_bytes()).hexdigest()[:8]
+
+    index_path = SITE_DIR / "index.html"
+    index_text = index_path.read_text(encoding="utf-8")
+    index_text = re.sub(
+        r'href="styles\.css(?:\?v=[0-9a-f]+)?"',
+        f'href="styles.css?v={css_hash}"',
+        index_text,
+    )
+    index_text = re.sub(
+        r'src="app\.js(?:\?v=[0-9a-f]+)?"',
+        f'src="app.js?v={js_hash}"',
+        index_text,
+    )
+    index_path.write_text(index_text, encoding="utf-8")
+
+    print(f"Built catalog: {len(entries)} circuits -> {DATA_PATH} (v={data_hash})")
     return catalog
 
 

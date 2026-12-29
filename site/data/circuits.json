@@ -74,19 +74,19 @@
       "usageNote": "纯硬件电路，双击 ne555_astable.pdsprj 后点击 Play 即可观看红绿 LED 交替闪烁。",
       "images": [
         {
-          "src": "assets/circuits/ana-01-ne555-astable/01-原理图.png",
+          "src": "assets/circuits/ana-01-ne555-astable/01-原理图.png?v=8edd718b",
           "label": "原理图总览"
         },
         {
-          "src": "assets/circuits/ana-01-ne555-astable/02-仿真运行-阶段1.png",
+          "src": "assets/circuits/ana-01-ne555-astable/02-仿真运行-阶段1.png?v=6c0171a0",
           "label": "振荡相位 1（输出状态 A）"
         },
         {
-          "src": "assets/circuits/ana-01-ne555-astable/03-仿真运行-阶段2.png",
+          "src": "assets/circuits/ana-01-ne555-astable/03-仿真运行-阶段2.png?v=6c0171a0",
           "label": "振荡相位 2（输出状态 B）"
         }
       ],
-      "cover": "assets/circuits/ana-01-ne555-astable/03-仿真运行-阶段2.png",
+      "cover": "assets/circuits/ana-01-ne555-astable/03-仿真运行-阶段2.png?v=6c0171a0",
       "pdsprjFile": "ne555_astable.pdsprj",
       "pdsprjUrl": "downloads/ana-01-ne555-astable.pdsprj",
       "pdsprjSize": "14.8 KB",
@@ -127,15 +127,15 @@
       "usageNote": "纯硬件模拟电路，直接运行即可在两块 DC 电压表上读取输入输出电压对比。",
       "images": [
         {
-          "src": "assets/circuits/ana-02-opamp-inverting/01-原理图.png",
+          "src": "assets/circuits/ana-02-opamp-inverting/01-原理图.png?v=474bc276",
           "label": "原理图总览"
         },
         {
-          "src": "assets/circuits/ana-02-opamp-inverting/02-仿真读数.png",
+          "src": "assets/circuits/ana-02-opamp-inverting/02-仿真读数.png?v=514ead00",
           "label": "实时仿真电压表读数（+2.00V → -6.00V）"
         }
       ],
-      "cover": "assets/circuits/ana-02-opamp-inverting/02-仿真读数.png",
+      "cover": "assets/circuits/ana-02-opamp-inverting/02-仿真读数.png?v=514ead00",
       "pdsprjFile": "opamp_inverting.pdsprj",
       "pdsprjUrl": "downloads/ana-02-opamp-inverting.pdsprj",
       "pdsprjSize": "13.6 KB",
@@ -175,11 +175,11 @@
       "usageNote": "纯硬件电路，直接运行仿真后点击 A/B 逻辑电平开关即可切换输入。",
       "images": [
         {
-          "src": "assets/circuits/dig-01-nand-to-xor/图1-6_与非门组成异或门.png",
+          "src": "assets/circuits/dig-01-nand-to-xor/图1-6_与非门组成异或门.png?v=0888da68",
           "label": "74LS00 四与非门构建异或门仿真"
         }
       ],
-      "cover": "assets/circuits/dig-01-nand-to-xor/图1-6_与非门组成异或门.png",
+      "cover": "assets/circuits/dig-01-nand-to-xor/图1-6_与非门组成异或门.png?v=0888da68",
       "pdsprjFile": "nand_to_xor_74ls00.pdsprj",
       "pdsprjUrl": "downloads/dig-01-nand-to-xor.pdsprj",
       "pdsprjSize": "13.1 KB",
@@ -220,11 +220,11 @@
       "usageNote": "纯硬件电路，直接点击运行后切换 C、B、A 三个输入位观察 Z 输出。",
       "images": [
         {
-          "src": "assets/circuits/dig-02-decoder-74ls138/图2-2_74LS138实现函数Z.png",
+          "src": "assets/circuits/dig-02-decoder-74ls138/图2-2_74LS138实现函数Z.png?v=51622156",
           "label": "74LS138 + 74LS20 实现逻辑函数 Z"
         }
       ],
-      "cover": "assets/circuits/dig-02-decoder-74ls138/图2-2_74LS138实现函数Z.png",
+      "cover": "assets/circuits/dig-02-decoder-74ls138/图2-2_74LS138实现函数Z.png?v=51622156",
       "pdsprjFile": "decoder_74ls138_func_z.pdsprj",
       "pdsprjUrl": "downloads/dig-02-decoder-74ls138.pdsprj",
       "pdsprjSize": "13.5 KB",
@@ -265,15 +265,15 @@
       "usageNote": "纯硬件电路，直接点击 Play 运行即可观看 00~59 自动递增循环。",
       "images": [
         {
-          "src": "assets/circuits/dig-03-counter-mod60/图3-5_六十进制计数器_总图_00.png",
+          "src": "assets/circuits/dig-03-counter-mod60/图3-5_六十进制计数器_总图_00.png?v=8408b175",
           "label": "初态归零 00"
         },
         {
-          "src": "assets/circuits/dig-03-counter-mod60/图3-5_六十进制计数器_总图_59.png",
+          "src": "assets/circuits/dig-03-counter-mod60/图3-5_六十进制计数器_总图_59.png?v=20ff0894",
           "label": "计数至 59 后下一脉冲自动回零"
         }
       ],
-      "cover": "assets/circuits/dig-03-counter-mod60/图3-5_六十进制计数器_总图_59.png",
+      "cover": "assets/circuits/dig-03-counter-mod60/图3-5_六十进制计数器_总图_59.png?v=20ff0894",
       "pdsprjFile": "counter_mod60_74ls90.pdsprj",
       "pdsprjUrl": "downloads/dig-03-counter-mod60.pdsprj",
       "pdsprjSize": "15.9 KB",
@@ -316,19 +316,19 @@
       "usageNote": "纯硬件电路，运行后先将 S 置 0 清零，再置 1 允许抢答，点击 K1~K4 测试封锁效果。",
       "images": [
         {
-          "src": "assets/circuits/dig-04-quiz-buzzer/图4-1_智力竞赛抢答器_总图.png",
+          "src": "assets/circuits/dig-04-quiz-buzzer/图4-1_智力竞赛抢答器_总图.png?v=7c52fff7",
           "label": "抢答器总图"
         },
         {
-          "src": "assets/circuits/dig-04-quiz-buzzer/图4-1_K2抢答_LED2亮.png",
+          "src": "assets/circuits/dig-04-quiz-buzzer/图4-1_K2抢答_LED2亮.png?v=93036dd9",
           "label": "2 号选手率先抢答：LED2 锁存点亮"
         },
         {
-          "src": "assets/circuits/dig-04-quiz-buzzer/图4-1_再按K1被封锁.png",
+          "src": "assets/circuits/dig-04-quiz-buzzer/图4-1_再按K1被封锁.png?v=1788506b",
           "label": "1 号再按被门控逻辑封锁"
         }
       ],
-      "cover": "assets/circuits/dig-04-quiz-buzzer/图4-1_智力竞赛抢答器_总图.png",
+      "cover": "assets/circuits/dig-04-quiz-buzzer/图4-1_智力竞赛抢答器_总图.png?v=7c52fff7",
       "pdsprjFile": "quiz_buzzer_74ls175.pdsprj",
       "pdsprjUrl": "downloads/dig-04-quiz-buzzer.pdsprj",
       "pdsprjSize": "15.8 KB",
@@ -370,15 +370,15 @@
       "usageNote": "纯硬件交互电路，运行后点击 SW1 / SW2 开关箭头可切换正转、反转与制动。",
       "images": [
         {
-          "src": "assets/circuits/ifc-01-l293d-dc-motor/01-原理图.png",
+          "src": "assets/circuits/ifc-01-l293d-dc-motor/01-原理图.png?v=76f5b4ad",
           "label": "原理图总览"
         },
         {
-          "src": "assets/circuits/ifc-01-l293d-dc-motor/02-正转驱动.png",
+          "src": "assets/circuits/ifc-01-l293d-dc-motor/02-正转驱动.png?v=aa3b12e3",
           "label": "L293D H 桥正向驱动 12V 直流电机旋转"
         }
       ],
-      "cover": "assets/circuits/ifc-01-l293d-dc-motor/02-正转驱动.png",
+      "cover": "assets/circuits/ifc-01-l293d-dc-motor/02-正转驱动.png?v=aa3b12e3",
       "pdsprjFile": "l293d_dc_motor.pdsprj",
       "pdsprjUrl": "downloads/ifc-01-l293d-dc-motor.pdsprj",
       "pdsprjSize": "14.2 KB",
@@ -423,19 +423,19 @@
       "usageNote": "打开 traffic_light.pdsprj 后，双击 U1 将 Program File 指向压缩包内的 traffic.hex 即可运行。",
       "images": [
         {
-          "src": "assets/circuits/mcu-01-traffic-light/01-原理图.png",
+          "src": "assets/circuits/mcu-01-traffic-light/01-原理图.png?v=1a726b6e",
           "label": "原理图总览"
         },
         {
-          "src": "assets/circuits/mcu-01-traffic-light/02-东西绿南北红.png",
+          "src": "assets/circuits/mcu-01-traffic-light/02-东西绿南北红.png?v=ba1fc445",
           "label": "东西绿/南北红（倒计时运行）"
         },
         {
-          "src": "assets/circuits/mcu-01-traffic-light/03-东西红南北绿.png",
+          "src": "assets/circuits/mcu-01-traffic-light/03-东西红南北绿.png?v=de11411d",
           "label": "相位切换：东西红/南北绿"
         }
       ],
-      "cover": "assets/circuits/mcu-01-traffic-light/03-东西红南北绿.png",
+      "cover": "assets/circuits/mcu-01-traffic-light/03-东西红南北绿.png?v=de11411d",
       "pdsprjFile": "traffic_light.pdsprj",
       "pdsprjUrl": "downloads/mcu-01-traffic-light.pdsprj",
       "pdsprjSize": "19.9 KB",
@@ -477,19 +477,19 @@
       "usageNote": "打开 lcd1602_display.pdsprj 后，将 U1 的 Program File 指向压缩包内的 lcd1602.hex。",
       "images": [
         {
-          "src": "assets/circuits/mcu-02-lcd1602/01-原理图.png",
+          "src": "assets/circuits/mcu-02-lcd1602/01-原理图.png?v=e439daca",
           "label": "原理图总览"
         },
         {
-          "src": "assets/circuits/mcu-02-lcd1602/02-LCD第一页显示.png",
+          "src": "assets/circuits/mcu-02-lcd1602/02-LCD第一页显示.png?v=16bab061",
           "label": "上电显示第 1 页字符"
         },
         {
-          "src": "assets/circuits/mcu-02-lcd1602/03-LCD按键翻页.png",
+          "src": "assets/circuits/mcu-02-lcd1602/03-LCD按键翻页.png?v=53aaaec4",
           "label": "按下 K1 切换第 2 页"
         }
       ],
-      "cover": "assets/circuits/mcu-02-lcd1602/03-LCD按键翻页.png",
+      "cover": "assets/circuits/mcu-02-lcd1602/03-LCD按键翻页.png?v=53aaaec4",
       "pdsprjFile": "lcd1602_display.pdsprj",
       "pdsprjUrl": "downloads/mcu-02-lcd1602.pdsprj",
       "pdsprjSize": "17.9 KB",
@@ -531,19 +531,19 @@
       "usageNote": "打开 shift4094_leds.pdsprj 后，将 U1 的 Program File 指向 shift4094.hex。",
       "images": [
         {
-          "src": "assets/circuits/mcu-03-shift4094/01-原理图.png",
+          "src": "assets/circuits/mcu-03-shift4094/01-原理图.png?v=9fd9a12f",
           "label": "原理图总览"
         },
         {
-          "src": "assets/circuits/mcu-03-shift4094/02-移位花样阶段1.png",
+          "src": "assets/circuits/mcu-03-shift4094/02-移位花样阶段1.png?v=63ecd69e",
           "label": "双向对撞花样（0x81）"
         },
         {
-          "src": "assets/circuits/mcu-03-shift4094/03-移位花样阶段2.png",
+          "src": "assets/circuits/mcu-03-shift4094/03-移位花样阶段2.png?v=e64f151f",
           "label": "单灯移位流水花样"
         }
       ],
-      "cover": "assets/circuits/mcu-03-shift4094/03-移位花样阶段2.png",
+      "cover": "assets/circuits/mcu-03-shift4094/03-移位花样阶段2.png?v=e64f151f",
       "pdsprjFile": "shift4094_leds.pdsprj",
       "pdsprjUrl": "downloads/mcu-03-shift4094.pdsprj",
       "pdsprjSize": "19.1 KB",
@@ -585,19 +585,19 @@
       "usageNote": "打开 stepper_motor.pdsprj 后，将 U1 的 Program File 指向 stepper.hex。",
       "images": [
         {
-          "src": "assets/circuits/mcu-04-stepper-motor/01-原理图.png",
+          "src": "assets/circuits/mcu-04-stepper-motor/01-原理图.png?v=1cf8c595",
           "label": "原理图总览"
         },
         {
-          "src": "assets/circuits/mcu-04-stepper-motor/02-顺时针步进初始.png",
+          "src": "assets/circuits/mcu-04-stepper-motor/02-顺时针步进初始.png?v=60af3eb1",
           "label": "四相八拍步进运行中"
         },
         {
-          "src": "assets/circuits/mcu-04-stepper-motor/03-顺时针持续转动.png",
+          "src": "assets/circuits/mcu-04-stepper-motor/03-顺时针持续转动.png?v=6925f969",
           "label": "持续转动与相序 LED 同步"
         }
       ],
-      "cover": "assets/circuits/mcu-04-stepper-motor/03-顺时针持续转动.png",
+      "cover": "assets/circuits/mcu-04-stepper-motor/03-顺时针持续转动.png?v=6925f969",
       "pdsprjFile": "stepper_motor.pdsprj",
       "pdsprjUrl": "downloads/mcu-04-stepper-motor.pdsprj",
       "pdsprjSize": "20.0 KB",
@@ -639,19 +639,19 @@
       "usageNote": "打开 uart_terminal.pdsprj 后，将 U1 的 Program File 指向 exp08.hex，运行后在 Virtual Terminal 窗口键入 1 / 0 / ?。",
       "images": [
         {
-          "src": "assets/circuits/mcu-05-uart-terminal/01-原理图.png",
+          "src": "assets/circuits/mcu-05-uart-terminal/01-原理图.png?v=e09d0206",
           "label": "原理图总览"
         },
         {
-          "src": "assets/circuits/mcu-05-uart-terminal/02-上电自检.png",
+          "src": "assets/circuits/mcu-05-uart-terminal/02-上电自检.png?v=426342d9",
           "label": "虚拟终端上电自检输出"
         },
         {
-          "src": "assets/circuits/mcu-05-uart-terminal/03-命令1点亮LED.png",
+          "src": "assets/circuits/mcu-05-uart-terminal/03-命令1点亮LED.png?v=c82d4f52",
           "label": "串口发送指令 '1' 控制 LED"
         }
       ],
-      "cover": "assets/circuits/mcu-05-uart-terminal/01-原理图.png",
+      "cover": "assets/circuits/mcu-05-uart-terminal/01-原理图.png?v=e09d0206",
       "pdsprjFile": "uart_terminal.pdsprj",
       "pdsprjUrl": "downloads/mcu-05-uart-terminal.pdsprj",
       "pdsprjSize": "16.9 KB",
@@ -692,19 +692,19 @@
       "usageNote": "打开 digital_clock.pdsprj 后，将 U1 的 Program File 指向 exp09.hex 即可仿真运行。",
       "images": [
         {
-          "src": "assets/circuits/mcu-06-digital-clock/01-原理图.png",
+          "src": "assets/circuits/mcu-06-digital-clock/01-原理图.png?v=7c40834c",
           "label": "原理图总览"
         },
         {
-          "src": "assets/circuits/mcu-06-digital-clock/02-上电显示.png",
+          "src": "assets/circuits/mcu-06-digital-clock/02-上电显示.png?v=c4c15d64",
           "label": "上电显示 12.00.02 走时"
         },
         {
-          "src": "assets/circuits/mcu-06-digital-clock/08-确认后走时.png",
+          "src": "assets/circuits/mcu-06-digital-clock/08-确认后走时.png?v=d3779230",
           "label": "调时完成并正常进位走时"
         }
       ],
-      "cover": "assets/circuits/mcu-06-digital-clock/01-原理图.png",
+      "cover": "assets/circuits/mcu-06-digital-clock/01-原理图.png?v=7c40834c",
       "pdsprjFile": "digital_clock.pdsprj",
       "pdsprjUrl": "downloads/mcu-06-digital-clock.pdsprj",
       "pdsprjSize": "19.2 KB",
@@ -747,15 +747,15 @@
       "usageNote": "纯硬件电源电路，运行后直接查看 VIN 与 VOUT 电压表及电源指示灯。",
       "images": [
         {
-          "src": "assets/circuits/pwr-01-7805-regulator/01-原理图.png",
+          "src": "assets/circuits/pwr-01-7805-regulator/01-原理图.png?v=e0cf326d",
           "label": "原理图总览"
         },
         {
-          "src": "assets/circuits/pwr-01-7805-regulator/02-稳压输出5V.png",
+          "src": "assets/circuits/pwr-01-7805-regulator/02-稳压输出5V.png?v=b1364e9d",
           "label": "仿真稳压输出 +5.00V 与电源灯点亮"
         }
       ],
-      "cover": "assets/circuits/pwr-01-7805-regulator/02-稳压输出5V.png",
+      "cover": "assets/circuits/pwr-01-7805-regulator/02-稳压输出5V.png?v=b1364e9d",
       "pdsprjFile": "regulator_7805.pdsprj",
       "pdsprjUrl": "downloads/pwr-01-7805-regulator.pdsprj",
       "pdsprjSize": "14.7 KB",
