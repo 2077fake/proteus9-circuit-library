@@ -175,16 +175,20 @@
       "usageNote": "纯硬件电路，直接运行仿真后点击 A/B 逻辑电平开关即可切换输入。",
       "images": [
         {
-          "src": "assets/circuits/dig-01-nand-to-xor/图1-6_与非门组成异或门.png?v=0888da68",
-          "label": "74LS00 四与非门构建异或门仿真"
+          "src": "assets/circuits/dig-01-nand-to-xor/01-原理图.png?v=66c3184b",
+          "label": "原理图总览（四与非门菱形正交布线）"
+        },
+        {
+          "src": "assets/circuits/dig-01-nand-to-xor/02-异或门仿真(A=1,B=0→Y=1).png?v=57465333",
+          "label": "实时逻辑仿真（A=1, B=0 → Y=1）"
         }
       ],
-      "cover": "assets/circuits/dig-01-nand-to-xor/图1-6_与非门组成异或门.png?v=0888da68",
+      "cover": "assets/circuits/dig-01-nand-to-xor/02-异或门仿真(A=1,B=0→Y=1).png?v=57465333",
       "pdsprjFile": "nand_to_xor_74ls00.pdsprj",
       "pdsprjUrl": "downloads/dig-01-nand-to-xor.pdsprj",
       "pdsprjSize": "13.1 KB",
       "zipUrl": "downloads/dig-01-nand-to-xor.zip",
-      "zipSize": "38.9 KB",
+      "zipSize": "293.1 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -220,16 +224,20 @@
       "usageNote": "纯硬件电路，直接点击运行后切换 C、B、A 三个输入位观察 Z 输出。",
       "images": [
         {
-          "src": "assets/circuits/dig-02-decoder-74ls138/图2-2_74LS138实现函数Z.png?v=51622156",
-          "label": "74LS138 + 74LS20 实现逻辑函数 Z"
+          "src": "assets/circuits/dig-02-decoder-74ls138/01-原理图.png?v=95fdc27a",
+          "label": "原理图总览（90° 正交总线布线）"
+        },
+        {
+          "src": "assets/circuits/dig-02-decoder-74ls138/02-译码函数Z仿真(m1→Z=1).png?v=29e3daee",
+          "label": "实时逻辑仿真（C=0,B=0,A=1 → m1 有效, Z=1）"
         }
       ],
-      "cover": "assets/circuits/dig-02-decoder-74ls138/图2-2_74LS138实现函数Z.png?v=51622156",
+      "cover": "assets/circuits/dig-02-decoder-74ls138/02-译码函数Z仿真(m1→Z=1).png?v=29e3daee",
       "pdsprjFile": "decoder_74ls138_func_z.pdsprj",
       "pdsprjUrl": "downloads/dig-02-decoder-74ls138.pdsprj",
-      "pdsprjSize": "13.5 KB",
+      "pdsprjSize": "13.6 KB",
       "zipUrl": "downloads/dig-02-decoder-74ls138.zip",
-      "zipSize": "46.3 KB",
+      "zipSize": "308.7 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -265,20 +273,24 @@
       "usageNote": "纯硬件电路，直接点击 Play 运行即可观看 00~59 自动递增循环。",
       "images": [
         {
-          "src": "assets/circuits/dig-03-counter-mod60/图3-5_六十进制计数器_总图_00.png?v=8408b175",
-          "label": "初态归零 00"
+          "src": "assets/circuits/dig-03-counter-mod60/01-原理图.png?v=db4f5a15",
+          "label": "原理图总览（十位模6 + 个位模10 级联）"
         },
         {
-          "src": "assets/circuits/dig-03-counter-mod60/图3-5_六十进制计数器_总图_59.png?v=20ff0894",
-          "label": "计数至 59 后下一脉冲自动回零"
+          "src": "assets/circuits/dig-03-counter-mod60/02-六十进制计数中-阶段1.png?v=857b1d86",
+          "label": "5Hz 时钟驱动计数中（阶段 1）"
+        },
+        {
+          "src": "assets/circuits/dig-03-counter-mod60/03-六十进制计数中-阶段2.png?v=36849d84",
+          "label": "十位自动进位持续计数（阶段 2）"
         }
       ],
-      "cover": "assets/circuits/dig-03-counter-mod60/图3-5_六十进制计数器_总图_59.png?v=20ff0894",
+      "cover": "assets/circuits/dig-03-counter-mod60/03-六十进制计数中-阶段2.png?v=36849d84",
       "pdsprjFile": "counter_mod60_74ls90.pdsprj",
       "pdsprjUrl": "downloads/dig-03-counter-mod60.pdsprj",
-      "pdsprjSize": "15.9 KB",
+      "pdsprjSize": "14.0 KB",
       "zipUrl": "downloads/dig-03-counter-mod60.zip",
-      "zipSize": "50.6 KB",
+      "zipSize": "436.4 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null

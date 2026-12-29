@@ -36,6 +36,7 @@ if str(ENGINE_ROOT) not in sys.path:
 
 from pds9_automatic_api.canvas import detect_frame
 from pds9_automatic_api.errors import UiBlocked
+from pds9_automatic_api.project import ProjectContainer, Schematic
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CIRCUITS_DIR = REPO_ROOT / "circuits"
@@ -183,6 +184,22 @@ def build_catalog() -> dict:
         if not pdsprj_files:
             raise FileNotFoundError(f"{cid}: no .pdsprj file found in {folder}")
         pdsprj = pdsprj_files[0]
+
+        # Quality gate: refuse any circuit that still contains diagonal wires
+        dsn_schematic = Schematic(ProjectContainer(pdsprj).members["ROOT.DSN"])
+        diagonal_wires = [
+            w.points
+            for w in dsn_schematic.wires()
+            if any(
+                abs(a[0] - b[0]) > 1 and abs(a[1] - b[1]) > 1
+                for a, b in zip(w.points, w.points[1:])
+            )
+        ]
+        if diagonal_wires:
+            raise ValueError(
+                f"{cid}: found {len(diagonal_wires)} diagonal wire(s) in {pdsprj.name}; "
+                "every schematic wire must be 90-degree orthogonal"
+            )
 
         # Build cleanly framed circuit-only preview images (strips Proteus UI chrome)
         img_out_dir = ASSETS_DIR / cid
