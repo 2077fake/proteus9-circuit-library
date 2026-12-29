@@ -196,6 +196,7 @@ def seed_all() -> None:
                 "components": ["AT89C51", "VIRTUAL TERMINAL (9600bps)", "LED-RED", "330Ω", "11.0592MHz CRYSTAL"],
                 "tags": ["AT89C51", "UART", "串口通信", "虚拟终端", "9600bps"],
                 "usageNote": "打开 uart_terminal.pdsprj 后，将 U1 的 Program File 指向 exp08.hex，运行后在 Virtual Terminal 窗口键入 1 / 0 / ?。",
+                "coverIndex": 0,
             },
         },
         {
@@ -225,6 +226,7 @@ def seed_all() -> None:
                 "components": ["AT89C51", "7SEG-MPX6-CA", "BUTTON ×4 (选择/加/减/确认)", "11.0592MHz CRYSTAL"],
                 "tags": ["AT89C51", "数字时钟", "六位数码管", "定时器中断", "动态扫描"],
                 "usageNote": "打开 digital_clock.pdsprj 后，将 U1 的 Program File 指向 exp09.hex 即可仿真运行。",
+                "coverIndex": 0,
             },
         },
     ]
@@ -341,6 +343,7 @@ def seed_all() -> None:
                 "components": ["74LS175", "74LS20", "74LS00", "74LS04", "LED ×4", "交互按键开关"],
                 "tags": ["74LS175", "抢答器", "D触发器", "门控封锁", "数电综合"],
                 "usageNote": "纯硬件电路，运行后先将 S 置 0 清零，再置 1 允许抢答，点击 K1~K4 测试封锁效果。",
+                "coverIndex": 0,
             },
         },
     ]

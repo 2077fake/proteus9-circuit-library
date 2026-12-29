@@ -16,10 +16,24 @@ It automatically:
 from __future__ import annotations
 
 import json
+import os
 import shutil
+import sys
 import zipfile
 from datetime import date
 from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageFilter
+
+ENGINE_ROOT = Path(
+    os.environ.get("ATELIER51_ROOT", r"F:\相关项目\数字IC设计\keil-proteus-8051-lab")
+)
+if str(ENGINE_ROOT) not in sys.path:
+    sys.path.insert(0, str(ENGINE_ROOT))
+
+from pds9_automatic_api.canvas import detect_frame
+from pds9_automatic_api.errors import UiBlocked
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CIRCUITS_DIR = REPO_ROOT / "circuits"
@@ -27,6 +41,80 @@ SITE_DIR = REPO_ROOT / "site"
 ASSETS_DIR = SITE_DIR / "assets" / "circuits"
 DOWNLOADS_DIR = SITE_DIR / "downloads"
 DATA_PATH = SITE_DIR / "data" / "circuits.json"
+
+TARGET_ASPECT = 16.0 / 10.0
+MIN_OUT_WIDTH = 1280
+
+
+def _frame_to_aspect(
+    content: Image.Image,
+    bg_rgb: tuple[int, int, int],
+    *,
+    pad_ratio: float = 0.14,
+    aspect: float = TARGET_ASPECT,
+    min_width: int = MIN_OUT_WIDTH,
+) -> Image.Image:
+    """Place *content* centered on a clean canvas of *bg_rgb* with balanced padding and exact aspect."""
+    w, h = content.size
+    pad = max(24, int(round(max(w, h) * pad_ratio)))
+    box_w = w + 2 * pad
+    box_h = h + 2 * pad
+    if box_w / box_h < aspect:
+        box_w = int(round(box_h * aspect))
+    else:
+        box_h = int(round(box_w / aspect))
+
+    canvas = Image.new("RGB", (box_w, box_h), bg_rgb)
+    canvas.paste(content, ((box_w - w) // 2, (box_h - h) // 2))
+
+    if box_w < min_width:
+        scale = min_width / box_w
+        new_size = (min_width, int(round(box_h * scale)))
+        canvas = canvas.resize(new_size, Image.Resampling.LANCZOS)
+        canvas = canvas.filter(ImageFilter.UnsharpMask(radius=0.8, percent=70, threshold=3))
+    return canvas
+
+
+def frame_circuit_preview(src: Path, dst: Path) -> None:
+    """Strip Proteus UI chrome and frame only the circuit schematic cleanly at 16:10."""
+    with Image.open(src) as raw:
+        img = raw.convert("RGB")
+
+    # Only run page-frame stripping on full Proteus window captures; smaller
+    # images are already cropped close-ups and must not have internal wire loops
+    # mistaken for a page border.
+    is_full_window = img.width >= 1600 and img.height >= 900
+    try:
+        if not is_full_window:
+            raise UiBlocked("already cropped")
+        left, top, right, bottom = detect_frame(img)
+        inset = 8
+        sheet = img.crop((left + inset, top + inset, right - inset, bottom - inset))
+        arr = np.asarray(sheet, dtype=np.int16)
+        bg = np.median(arr.reshape(-1, 3), axis=0)
+        bg_rgb = tuple(int(round(c)) for c in bg)
+        mask = np.abs(arr - bg).max(axis=2) > 16
+        ys, xs = np.where(mask)
+        if len(xs) > 0:
+            tight = sheet.crop((int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1))
+            framed = _frame_to_aspect(tight, bg_rgb, pad_ratio=0.14)
+        else:
+            framed = sheet
+    except UiBlocked:
+        # Already a close-up crop (e.g., Virtual Terminal, cropped digital gate, 7-seg strip):
+        # keep every pixel intact and pad cleanly to 16:10 using the image's own corner background.
+        arr = np.asarray(img, dtype=np.int16)
+        corners = np.vstack([
+            arr[:8, :8].reshape(-1, 3),
+            arr[:8, -8:].reshape(-1, 3),
+            arr[-8:, :8].reshape(-1, 3),
+            arr[-8:, -8:].reshape(-1, 3),
+        ])
+        bg_rgb = tuple(int(round(c)) for c in np.median(corners, axis=0))
+        framed = _frame_to_aspect(img, bg_rgb, pad_ratio=0.08)
+
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    framed.save(dst, optimize=True)
 
 CATEGORIES = [
     {"id": "all", "name": "全部电路", "icon": "grid", "desc": "浏览全部已验证的 Proteus 9.1 仿真电路"},
@@ -94,7 +182,7 @@ def build_catalog() -> dict:
             raise FileNotFoundError(f"{cid}: no .pdsprj file found in {folder}")
         pdsprj = pdsprj_files[0]
 
-        # Copy preview images
+        # Build cleanly framed circuit-only preview images (strips Proteus UI chrome)
         img_out_dir = ASSETS_DIR / cid
         img_out_dir.mkdir(parents=True, exist_ok=True)
         images_meta: list[dict] = []
@@ -103,7 +191,7 @@ def build_catalog() -> dict:
             if not src_img.is_file():
                 raise FileNotFoundError(f"{cid}: missing image {src_img}")
             dst_img = img_out_dir / img_item["file"]
-            shutil.copy2(src_img, dst_img)
+            frame_circuit_preview(src_img, dst_img)
             images_meta.append({
                 "src": f"assets/circuits/{cid}/{img_item['file']}",
                 "label": img_item["label"],
@@ -140,6 +228,7 @@ def build_catalog() -> dict:
                 rel = item.relative_to(folder).as_posix()
                 zf.write(item, f"{cid}/{rel}")
 
+        cover_idx = meta.get("coverIndex", len(images_meta) - 1)
         entries.append({
             "id": cid,
             "title": meta["title"],
@@ -155,7 +244,7 @@ def build_catalog() -> dict:
             "tags": meta.get("tags", []),
             "usageNote": meta.get("usageNote", ""),
             "images": images_meta,
-            "cover": images_meta[-1]["src"],
+            "cover": images_meta[cover_idx]["src"],
             "pdsprjFile": pdsprj.name,
             "pdsprjUrl": f"downloads/{cid}.pdsprj",
             "pdsprjSize": _human_size(pdsprj.stat().st_size),

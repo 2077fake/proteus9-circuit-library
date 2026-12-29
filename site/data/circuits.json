@@ -328,7 +328,7 @@
           "label": "1 号再按被门控逻辑封锁"
         }
       ],
-      "cover": "assets/circuits/dig-04-quiz-buzzer/图4-1_再按K1被封锁.png",
+      "cover": "assets/circuits/dig-04-quiz-buzzer/图4-1_智力竞赛抢答器_总图.png",
       "pdsprjFile": "quiz_buzzer_74ls175.pdsprj",
       "pdsprjUrl": "downloads/dig-04-quiz-buzzer.pdsprj",
       "pdsprjSize": "15.8 KB",
@@ -651,7 +651,7 @@
           "label": "串口发送指令 '1' 控制 LED"
         }
       ],
-      "cover": "assets/circuits/mcu-05-uart-terminal/03-命令1点亮LED.png",
+      "cover": "assets/circuits/mcu-05-uart-terminal/01-原理图.png",
       "pdsprjFile": "uart_terminal.pdsprj",
       "pdsprjUrl": "downloads/mcu-05-uart-terminal.pdsprj",
       "pdsprjSize": "16.9 KB",
@@ -704,7 +704,7 @@
           "label": "调时完成并正常进位走时"
         }
       ],
-      "cover": "assets/circuits/mcu-06-digital-clock/08-确认后走时.png",
+      "cover": "assets/circuits/mcu-06-digital-clock/01-原理图.png",
       "pdsprjFile": "digital_clock.pdsprj",
       "pdsprjUrl": "downloads/mcu-06-digital-clock.pdsprj",
       "pdsprjSize": "19.2 KB",

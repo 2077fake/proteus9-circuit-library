@@ -27,6 +27,7 @@
     "9600bps"
   ],
   "usageNote": "打开 uart_terminal.pdsprj 后，将 U1 的 Program File 指向 exp08.hex，运行后在 Virtual Terminal 窗口键入 1 / 0 / ?。",
+  "coverIndex": 0,
   "images": [
     {
       "file": "01-原理图.png",

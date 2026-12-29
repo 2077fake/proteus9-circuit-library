@@ -26,6 +26,7 @@
     "动态扫描"
   ],
   "usageNote": "打开 digital_clock.pdsprj 后，将 U1 的 Program File 指向 exp09.hex 即可仿真运行。",
+  "coverIndex": 0,
   "images": [
     {
       "file": "01-原理图.png",
