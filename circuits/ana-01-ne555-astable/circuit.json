@@ -1,0 +1,44 @@
+{
+  "id": "ana-01-ne555-astable",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-29",
+  "title": "NE555 多谐振荡器双色 LED 交替闪烁",
+  "subtitle": "经典 555 无稳态振荡电路（R1=10k / R2=47k / C1=10µF，f≈1.38 Hz）",
+  "category": "analog-555",
+  "difficulty": "入门",
+  "summary": "最经典的 NE555 无稳态多谐振荡器：输出端 Q（Pin 3）以约 1.38 Hz 周期输出方波，互补驱动上拉红灯 D1 与下拉绿灯 D2 交替闪烁，直观演示充放电周期公式 f ≈ 1.44 / ((R1 + 2R2)C1)。",
+  "highlights": [
+    "纯硬件模拟/数字混合电路，开箱运行即可看到红绿双灯交替闪烁",
+    "标准 5 脚 CV 端 10 nF 抗干扰退耦电容规范接法",
+    "更改 R1/R2/C1 参数即可实时观察振荡频率与占空比变化"
+  ],
+  "components": [
+    "NE555",
+    "RESISTOR 10k / 47k / 330Ω ×2",
+    "CAPACITOR 10µF / 10nF",
+    "LED-RED",
+    "LED-GREEN"
+  ],
+  "tags": [
+    "NE555",
+    "多谐振荡器",
+    "双色闪烁",
+    "模拟电路",
+    "定时器"
+  ],
+  "usageNote": "纯硬件电路，双击 ne555_astable.pdsprj 后点击 Play 即可观看红绿 LED 交替闪烁。",
+  "images": [
+    {
+      "file": "01-原理图.png",
+      "label": "原理图总览"
+    },
+    {
+      "file": "02-仿真运行-阶段1.png",
+      "label": "振荡相位 1（输出状态 A）"
+    },
+    {
+      "file": "03-仿真运行-阶段2.png",
+      "label": "振荡相位 2（输出状态 B）"
+    }
+  ]
+}

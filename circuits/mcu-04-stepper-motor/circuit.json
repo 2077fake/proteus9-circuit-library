@@ -1,0 +1,44 @@
+{
+  "id": "mcu-04-stepper-motor",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-29",
+  "title": "四相八拍步进电机驱动电路",
+  "subtitle": "AT89C51 + ULN2003A 达林顿阵列 + MOTOR-STEPPER + 相序灯",
+  "category": "mcu-8051",
+  "difficulty": "进阶",
+  "summary": "使用 AT89C51 输出四相八拍（半步）励磁脉冲，经 ULN2003A 达林顿管功率放大后驱动四相步进电机平滑转动；P1 口同步挂载 4 路相序状态 LED，P3.2 按键支持实时正反转切换。",
+  "highlights": [
+    "四相八拍励磁表（01H→03H→02H→06H→04H→0CH→08H→09H），步距角减半更平稳",
+    "ULN2003A 内置续流二极管，直接隔离单片机与感性电机绕组",
+    "Proteus 实时显示转子指针与旋转角度度数，配合 4 色相序灯直观可读"
+  ],
+  "components": [
+    "AT89C51",
+    "ULN2003A",
+    "MOTOR-STEPPER (5V/45°)",
+    "LED-RED/YELLOW/GREEN/BLUE",
+    "BUTTON (K1)"
+  ],
+  "tags": [
+    "AT89C51",
+    "步进电机",
+    "ULN2003A",
+    "四相八拍",
+    "电机驱动"
+  ],
+  "usageNote": "打开 stepper_motor.pdsprj 后，将 U1 的 Program File 指向 stepper.hex。",
+  "images": [
+    {
+      "file": "01-原理图.png",
+      "label": "原理图总览"
+    },
+    {
+      "file": "02-顺时针步进初始.png",
+      "label": "四相八拍步进运行中"
+    },
+    {
+      "file": "03-顺时针持续转动.png",
+      "label": "持续转动与相序 LED 同步"
+    }
+  ]
+}

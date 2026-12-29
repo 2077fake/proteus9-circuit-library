@@ -1,0 +1,44 @@
+{
+  "id": "mcu-02-lcd1602",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-29",
+  "title": "LCD1602 字符液晶双页显示",
+  "subtitle": "AT89C51 + LM016L 16×2 字符液晶 + 上拉排阻 + 翻页按键",
+  "category": "mcu-8051",
+  "difficulty": "中级",
+  "summary": "演示 8051 单片机通过 P0 口（配 RESPACK-8 10k 上拉排阻）8 位并行总线驱动经典 HD44780 控制器 LM016L 16×2 字符液晶，完成初始化、双行字符串写入与 K1 按键实时翻页。",
+  "highlights": [
+    "完整遵循 8051 P0 开漏口外接上拉排阻的规范硬件设计",
+    "包含标准 HD44780 8 位初始化与命令/数据写时序汇编代码",
+    "仿真运行时点击 K1 按键即可在两页液晶内容间即时切换"
+  ],
+  "components": [
+    "AT89C51",
+    "LM016L (16×2 LCD)",
+    "RESPACK-8",
+    "BUTTON (K1)",
+    "11.0592MHz CRYSTAL"
+  ],
+  "tags": [
+    "AT89C51",
+    "LCD1602",
+    "LM016L",
+    "字符液晶",
+    "HD44780"
+  ],
+  "usageNote": "打开 lcd1602_display.pdsprj 后，将 U1 的 Program File 指向压缩包内的 lcd1602.hex。",
+  "images": [
+    {
+      "file": "01-原理图.png",
+      "label": "原理图总览"
+    },
+    {
+      "file": "02-LCD第一页显示.png",
+      "label": "上电显示第 1 页字符"
+    },
+    {
+      "file": "03-LCD按键翻页.png",
+      "label": "按下 K1 切换第 2 页"
+    }
+  ]
+}

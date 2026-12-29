@@ -1,0 +1,47 @@
+{
+  "id": "mcu-01-traffic-light",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-29",
+  "title": "十字路口智能交通灯控制器",
+  "subtitle": "AT89C51 + 双向红黄绿 LED + 两位数码管倒计时 + INT0 应急",
+  "category": "mcu-8051",
+  "difficulty": "进阶",
+  "summary": "采用 AT89C51 定时器 Timer0 方式 1 产生 50 ms 精准中断节拍，实现东西/南北四相位交通灯自动切换、两位共阳数码管实时倒计时动态扫描，以及 P3.2 (INT0) 一键切换双红应急模式。",
+  "highlights": [
+    "6 路红黄绿 LED 与 AT89C51 P1 口采用 90° 正交无交叉总线连接",
+    "7SEG-MPX2-CA 两位数码管动态扫描倒计时，清晰无鬼影",
+    "支持运行中点击 K1 按钮实时切换全红应急状态与正常通行"
+  ],
+  "components": [
+    "AT89C51",
+    "7SEG-MPX2-CA",
+    "LED-RED ×2",
+    "LED-YELLOW ×2",
+    "LED-GREEN ×2",
+    "BUTTON (K1)",
+    "11.0592MHz CRYSTAL",
+    "330Ω ×6 / 1kΩ / 10µF"
+  ],
+  "tags": [
+    "AT89C51",
+    "交通灯",
+    "数码管",
+    "定时器中断",
+    "红绿灯"
+  ],
+  "usageNote": "打开 traffic_light.pdsprj 后，双击 U1 将 Program File 指向压缩包内的 traffic.hex 即可运行。",
+  "images": [
+    {
+      "file": "01-原理图.png",
+      "label": "原理图总览"
+    },
+    {
+      "file": "02-东西绿南北红.png",
+      "label": "东西绿/南北红（倒计时运行）"
+    },
+    {
+      "file": "03-东西红南北绿.png",
+      "label": "相位切换：东西红/南北绿"
+    }
+  ]
+}

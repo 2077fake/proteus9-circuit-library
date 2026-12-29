@@ -1,0 +1,40 @@
+{
+  "id": "ifc-01-l293d-dc-motor",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-29",
+  "title": "L293D H 桥直流电机正反转与制动驱动",
+  "subtitle": "L293D 集成双 H 桥 + 12V 直流电机 + 逻辑/功率双电源 + 交互换向开关",
+  "category": "motor-interface",
+  "difficulty": "中级",
+  "summary": "采用 L293D 集成 H 桥功率驱动芯片（5V 逻辑供电 VSS + 12V 电机供电 VS），通过两只交互式单刀双掷开关 SW1/SW2 控制 IN1/IN2 电平组合，一键实现 12V 直流电机的正转、反转与能耗制动。",
+  "highlights": [
+    "分离 5V 逻辑供电与 12V 电机功率供电，可直接无缝对接单片机 PWM/IO 口",
+    "开关默认设置为 IN1=H, IN2=L，点击运行即刻正转；拨动开关实时反转或刹车",
+    "纯硬件交互免代码，快速验证 H 桥真值表与电机转向关系"
+  ],
+  "components": [
+    "L293D (H 桥驱动)",
+    "MOTOR-DC (12V)",
+    "SW-SPDT ×2",
+    "CELL 12V",
+    "VCC (5V)"
+  ],
+  "tags": [
+    "L293D",
+    "H桥",
+    "直流电机",
+    "正反转",
+    "电机驱动"
+  ],
+  "usageNote": "纯硬件交互电路，运行后点击 SW1 / SW2 开关箭头可切换正转、反转与制动。",
+  "images": [
+    {
+      "file": "01-原理图.png",
+      "label": "原理图总览"
+    },
+    {
+      "file": "02-正转驱动.png",
+      "label": "L293D H 桥正向驱动 12V 直流电机旋转"
+    }
+  ]
+}

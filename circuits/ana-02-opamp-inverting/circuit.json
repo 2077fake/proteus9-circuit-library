@@ -1,0 +1,39 @@
+{
+  "id": "ana-02-opamp-inverting",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-29",
+  "title": "LM741 运算放大器反相比例放大电路",
+  "subtitle": "双电源 ±12V 供电，Rin=10k / Rf=30k（Av = -3.0，双 DC 电压表实时读数）",
+  "category": "analog-555",
+  "difficulty": "入门",
+  "summary": "经典 LM741 集成运放反相比例放大电路：输入电压 Vin = +2.00 V 经 10 kΩ 输入电阻送入反相端，30 kΩ 反馈电阻构成深度负反馈，实现精确增益 Av = -Rf/Rin = -3.0，输出 Vout = -6.00 V。",
+  "highlights": [
+    "双路 DC 电压表（VIN / VOUT）直接在图纸上实时显示 +2.00 V 与 -6.00 V",
+    "采用标准 ±12 V 双电源供电与 10 kΩ 负载电阻，真实体现运放虚短虚断特性",
+    "修改反馈电阻 R2 阻值即可快速验证不同反相放大倍数"
+  ],
+  "components": [
+    "LM741 (NATOA SPICE)",
+    "RESISTOR 10k ×2 / 30k",
+    "CELL 2V / ±12V",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "LM741",
+    "运算放大器",
+    "反相放大",
+    "模拟电路",
+    "负反馈"
+  ],
+  "usageNote": "纯硬件模拟电路，直接运行即可在两块 DC 电压表上读取输入输出电压对比。",
+  "images": [
+    {
+      "file": "01-原理图.png",
+      "label": "原理图总览"
+    },
+    {
+      "file": "02-仿真读数.png",
+      "label": "实时仿真电压表读数（+2.00V → -6.00V）"
+    }
+  ]
+}

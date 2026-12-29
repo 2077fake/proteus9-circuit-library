@@ -1,0 +1,43 @@
+{
+  "id": "mcu-06-digital-clock",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-29",
+  "title": "六位数码管多功能数字时钟",
+  "subtitle": "AT89C51 + 7SEG-MPX6-CA + 四键调时 + 秒点闪烁",
+  "category": "mcu-8051",
+  "difficulty": "综合",
+  "summary": "完整的 24 小时制数字电子时钟：Timer0 定时中断计时与 0.5 s 秒点闪烁，6 位共阳数码管动态扫描显示 HH.MM.SS，配备选择/加/减/确认四按键实现选中位闪烁调时与边界回绕。",
+  "highlights": [
+    "6 位共阳数码管无交叉并行扇出布线，画面清爽易读",
+    "支持时/分/秒独立选中闪烁编辑与 00↔59 回绕",
+    "第 2 位小数点常亮分隔时分，第 4 位小数点 1 Hz 闪烁指示秒拍"
+  ],
+  "components": [
+    "AT89C51",
+    "7SEG-MPX6-CA",
+    "BUTTON ×4 (选择/加/减/确认)",
+    "11.0592MHz CRYSTAL"
+  ],
+  "tags": [
+    "AT89C51",
+    "数字时钟",
+    "六位数码管",
+    "定时器中断",
+    "动态扫描"
+  ],
+  "usageNote": "打开 digital_clock.pdsprj 后，将 U1 的 Program File 指向 exp09.hex 即可仿真运行。",
+  "images": [
+    {
+      "file": "01-原理图.png",
+      "label": "原理图总览"
+    },
+    {
+      "file": "02-上电显示.png",
+      "label": "上电显示 12.00.02 走时"
+    },
+    {
+      "file": "08-确认后走时.png",
+      "label": "调时完成并正常进位走时"
+    }
+  ]
+}

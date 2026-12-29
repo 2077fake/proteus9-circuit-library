@@ -1,0 +1,769 @@
+{
+  "siteTitle": "Proteus 9.1 Circuit Library",
+  "siteSubtitle": "开箱即用的 Proteus 9.1 实机仿真电路库",
+  "generatedAt": "2026-12-29",
+  "totalCircuits": 14,
+  "categories": [
+    {
+      "id": "all",
+      "name": "全部电路",
+      "icon": "grid",
+      "desc": "浏览全部已验证的 Proteus 9.1 仿真电路"
+    },
+    {
+      "id": "mcu-8051",
+      "name": "51 单片机应用",
+      "icon": "cpu",
+      "desc": "AT89C51 汇编固件与外设联合仿真"
+    },
+    {
+      "id": "digital-logic",
+      "name": "数字逻辑 IC",
+      "icon": "gate",
+      "desc": "74LS 系列门电路、译码器、计数器与时序系统"
+    },
+    {
+      "id": "analog-555",
+      "name": "模拟与定时电路",
+      "icon": "wave",
+      "desc": "NE555 振荡器、运放放大器与经典模拟电路"
+    },
+    {
+      "id": "power-supply",
+      "name": "电源与稳压",
+      "icon": "bolt",
+      "desc": "三端线性稳压、滤波与电源指示电路"
+    },
+    {
+      "id": "motor-interface",
+      "name": "电机与驱动接口",
+      "icon": "motor",
+      "desc": "L293D H 桥与大电流机电驱动电路"
+    }
+  ],
+  "circuits": [
+    {
+      "id": "ana-01-ne555-astable",
+      "title": "NE555 多谐振荡器双色 LED 交替闪烁",
+      "subtitle": "经典 555 无稳态振荡电路（R1=10k / R2=47k / C1=10µF，f≈1.38 Hz）",
+      "category": "analog-555",
+      "difficulty": "入门",
+      "hasFirmware": false,
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-29",
+      "summary": "最经典的 NE555 无稳态多谐振荡器：输出端 Q（Pin 3）以约 1.38 Hz 周期输出方波，互补驱动上拉红灯 D1 与下拉绿灯 D2 交替闪烁，直观演示充放电周期公式 f ≈ 1.44 / ((R1 + 2R2)C1)。",
+      "highlights": [
+        "纯硬件模拟/数字混合电路，开箱运行即可看到红绿双灯交替闪烁",
+        "标准 5 脚 CV 端 10 nF 抗干扰退耦电容规范接法",
+        "更改 R1/R2/C1 参数即可实时观察振荡频率与占空比变化"
+      ],
+      "components": [
+        "NE555",
+        "RESISTOR 10k / 47k / 330Ω ×2",
+        "CAPACITOR 10µF / 10nF",
+        "LED-RED",
+        "LED-GREEN"
+      ],
+      "tags": [
+        "NE555",
+        "多谐振荡器",
+        "双色闪烁",
+        "模拟电路",
+        "定时器"
+      ],
+      "usageNote": "纯硬件电路，双击 ne555_astable.pdsprj 后点击 Play 即可观看红绿 LED 交替闪烁。",
+      "images": [
+        {
+          "src": "assets/circuits/ana-01-ne555-astable/01-原理图.png",
+          "label": "原理图总览"
+        },
+        {
+          "src": "assets/circuits/ana-01-ne555-astable/02-仿真运行-阶段1.png",
+          "label": "振荡相位 1（输出状态 A）"
+        },
+        {
+          "src": "assets/circuits/ana-01-ne555-astable/03-仿真运行-阶段2.png",
+          "label": "振荡相位 2（输出状态 B）"
+        }
+      ],
+      "cover": "assets/circuits/ana-01-ne555-astable/03-仿真运行-阶段2.png",
+      "pdsprjFile": "ne555_astable.pdsprj",
+      "pdsprjUrl": "downloads/ana-01-ne555-astable.pdsprj",
+      "pdsprjSize": "14.8 KB",
+      "zipUrl": "downloads/ana-01-ne555-astable.zip",
+      "zipSize": "458.0 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "ana-02-opamp-inverting",
+      "title": "LM741 运算放大器反相比例放大电路",
+      "subtitle": "双电源 ±12V 供电，Rin=10k / Rf=30k（Av = -3.0，双 DC 电压表实时读数）",
+      "category": "analog-555",
+      "difficulty": "入门",
+      "hasFirmware": false,
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-29",
+      "summary": "经典 LM741 集成运放反相比例放大电路：输入电压 Vin = +2.00 V 经 10 kΩ 输入电阻送入反相端，30 kΩ 反馈电阻构成深度负反馈，实现精确增益 Av = -Rf/Rin = -3.0，输出 Vout = -6.00 V。",
+      "highlights": [
+        "双路 DC 电压表（VIN / VOUT）直接在图纸上实时显示 +2.00 V 与 -6.00 V",
+        "采用标准 ±12 V 双电源供电与 10 kΩ 负载电阻，真实体现运放虚短虚断特性",
+        "修改反馈电阻 R2 阻值即可快速验证不同反相放大倍数"
+      ],
+      "components": [
+        "LM741 (NATOA SPICE)",
+        "RESISTOR 10k ×2 / 30k",
+        "CELL 2V / ±12V",
+        "DC VOLTMETER ×2"
+      ],
+      "tags": [
+        "LM741",
+        "运算放大器",
+        "反相放大",
+        "模拟电路",
+        "负反馈"
+      ],
+      "usageNote": "纯硬件模拟电路，直接运行即可在两块 DC 电压表上读取输入输出电压对比。",
+      "images": [
+        {
+          "src": "assets/circuits/ana-02-opamp-inverting/01-原理图.png",
+          "label": "原理图总览"
+        },
+        {
+          "src": "assets/circuits/ana-02-opamp-inverting/02-仿真读数.png",
+          "label": "实时仿真电压表读数（+2.00V → -6.00V）"
+        }
+      ],
+      "cover": "assets/circuits/ana-02-opamp-inverting/02-仿真读数.png",
+      "pdsprjFile": "opamp_inverting.pdsprj",
+      "pdsprjUrl": "downloads/ana-02-opamp-inverting.pdsprj",
+      "pdsprjSize": "13.6 KB",
+      "zipUrl": "downloads/ana-02-opamp-inverting.zip",
+      "zipSize": "295.6 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "dig-01-nand-to-xor",
+      "title": "74LS00 四与非门构建异或门",
+      "subtitle": "纯硬件 TTL 数字逻辑变换 + LOGICSTATE 开关 + LOGICPROBE 探针",
+      "category": "digital-logic",
+      "difficulty": "入门",
+      "hasFirmware": false,
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-29",
+      "summary": "利用单颗 74LS00 芯片内部的 4 个二输入与非门，通过摩根定律等价变换实现标准异或门 Y = A ⊕ B，配备交互式逻辑开关与电平探针，点击即可验证全部真值表。",
+      "highlights": [
+        "纯硬件免代码，双击打开即玩",
+        "交互式 LOGICSTATE 输入开关，直观验证 00/01/10/11 四组状态",
+        "经典数电教材必考电路：仅用 4 个 NAND 门实现 XOR"
+      ],
+      "components": [
+        "74LS00 (四2输入与非门)",
+        "LOGICSTATE ×2",
+        "LOGICPROBE"
+      ],
+      "tags": [
+        "74LS00",
+        "与非门",
+        "异或门",
+        "数字逻辑",
+        "TTL"
+      ],
+      "usageNote": "纯硬件电路，直接运行仿真后点击 A/B 逻辑电平开关即可切换输入。",
+      "images": [
+        {
+          "src": "assets/circuits/dig-01-nand-to-xor/图1-6_与非门组成异或门.png",
+          "label": "74LS00 四与非门构建异或门仿真"
+        }
+      ],
+      "cover": "assets/circuits/dig-01-nand-to-xor/图1-6_与非门组成异或门.png",
+      "pdsprjFile": "nand_to_xor_74ls00.pdsprj",
+      "pdsprjUrl": "downloads/dig-01-nand-to-xor.pdsprj",
+      "pdsprjSize": "13.1 KB",
+      "zipUrl": "downloads/dig-01-nand-to-xor.zip",
+      "zipSize": "38.9 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "dig-02-decoder-74ls138",
+      "title": "74LS138 译码器实现组合逻辑函数",
+      "subtitle": "3-8 线译码器 74LS138 + 四输入与非门 74LS20 实现 Z=Σm(1,4,6,7)",
+      "category": "digital-logic",
+      "difficulty": "入门",
+      "hasFirmware": false,
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-29",
+      "summary": "采用中规模集成 3-8 译码器 74LS138 配合四输入与非门 74LS20 实现任意三变量最小项之和逻辑函数 Z = Σm(1, 4, 6, 7)，直观演示中规模 MSI 组合逻辑综合方法。",
+      "highlights": [
+        "覆盖全部 8 组最小项真值验证（m1/m4/m6/m7 输出高电平）",
+        "展示 74LS138 使能端 E1/E2/E3 正确接法与低有效输出汇聚技巧",
+        "纯硬件免代码，适合数字电路课程课堂演示与作业参考"
+      ],
+      "components": [
+        "74LS138 (3-8 译码器)",
+        "74LS20 (四输入与非门)",
+        "LOGICSTATE ×3",
+        "LOGICPROBE"
+      ],
+      "tags": [
+        "74LS138",
+        "74LS20",
+        "译码器",
+        "组合逻辑",
+        "最小项"
+      ],
+      "usageNote": "纯硬件电路，直接点击运行后切换 C、B、A 三个输入位观察 Z 输出。",
+      "images": [
+        {
+          "src": "assets/circuits/dig-02-decoder-74ls138/图2-2_74LS138实现函数Z.png",
+          "label": "74LS138 + 74LS20 实现逻辑函数 Z"
+        }
+      ],
+      "cover": "assets/circuits/dig-02-decoder-74ls138/图2-2_74LS138实现函数Z.png",
+      "pdsprjFile": "decoder_74ls138_func_z.pdsprj",
+      "pdsprjUrl": "downloads/dig-02-decoder-74ls138.pdsprj",
+      "pdsprjSize": "13.5 KB",
+      "zipUrl": "downloads/dig-02-decoder-74ls138.zip",
+      "zipSize": "46.3 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "dig-03-counter-mod60",
+      "title": "双片 74LS90 级联六十进制计数器",
+      "subtitle": "十进制 + 六进制反馈清零级联 + 双 BCD 七段数码管显示（00~59）",
+      "category": "digital-logic",
+      "difficulty": "中级",
+      "hasFirmware": false,
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-29",
+      "summary": "两片 74LS90 异步计数器级联构成 00~59 六十进制计数器：个位接成 8421 BCD 十进制，个位 Q3 下降沿作为十位时钟脉冲，十位通过反馈清零接成 8421 六进制，并由 BCD 数码管实时显示。",
+      "highlights": [
+        "经典电子表秒/分 60 进制计数核心模块，完整验证 00→59→00 循环",
+        "无需单片机编程，纯硬件级联 + BCD 译码直显",
+        "可作为数字钟、秒表、频率计等大型仿真项目的子电路模块"
+      ],
+      "components": [
+        "74LS90 ×2",
+        "7SEG-BCD ×2",
+        "DCLOCK 时钟脉冲源",
+        "LOGICPROBE"
+      ],
+      "tags": [
+        "74LS90",
+        "六十进制",
+        "计数器",
+        "BCD数码管",
+        "时序逻辑"
+      ],
+      "usageNote": "纯硬件电路，直接点击 Play 运行即可观看 00~59 自动递增循环。",
+      "images": [
+        {
+          "src": "assets/circuits/dig-03-counter-mod60/图3-5_六十进制计数器_总图_00.png",
+          "label": "初态归零 00"
+        },
+        {
+          "src": "assets/circuits/dig-03-counter-mod60/图3-5_六十进制计数器_总图_59.png",
+          "label": "计数至 59 后下一脉冲自动回零"
+        }
+      ],
+      "cover": "assets/circuits/dig-03-counter-mod60/图3-5_六十进制计数器_总图_59.png",
+      "pdsprjFile": "counter_mod60_74ls90.pdsprj",
+      "pdsprjUrl": "downloads/dig-03-counter-mod60.pdsprj",
+      "pdsprjSize": "15.9 KB",
+      "zipUrl": "downloads/dig-03-counter-mod60.zip",
+      "zipSize": "50.6 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "dig-04-quiz-buzzer",
+      "title": "四路智力竞赛抢答器（带优先封锁）",
+      "subtitle": "74LS175 四 D 触发器 + 门控封锁逻辑 + 主持人一键清零",
+      "category": "digital-logic",
+      "difficulty": "综合",
+      "hasFirmware": false,
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-29",
+      "summary": "以 74LS175 四 D 触发器为核心锁存单元，配 74LS20 与非门反馈封锁时钟通道：主持人置 S=1 后首位按下按钮的选手对应 LED 点亮并立刻封锁其余三路按键，直到主持人置 S=0 清零开启下一轮。",
+      "highlights": [
+        "真实复现第一抢答锁存、后续按键封锁与主持人清零全流程",
+        "包含清晰门控反馈回路，适合课程设计与综合数电实验",
+        "纯硬件交互仿真，直接点击 K1~K4 与 S 开关即可体验多轮抢答"
+      ],
+      "components": [
+        "74LS175",
+        "74LS20",
+        "74LS00",
+        "74LS04",
+        "LED ×4",
+        "交互按键开关"
+      ],
+      "tags": [
+        "74LS175",
+        "抢答器",
+        "D触发器",
+        "门控封锁",
+        "数电综合"
+      ],
+      "usageNote": "纯硬件电路，运行后先将 S 置 0 清零，再置 1 允许抢答，点击 K1~K4 测试封锁效果。",
+      "images": [
+        {
+          "src": "assets/circuits/dig-04-quiz-buzzer/图4-1_智力竞赛抢答器_总图.png",
+          "label": "抢答器总图"
+        },
+        {
+          "src": "assets/circuits/dig-04-quiz-buzzer/图4-1_K2抢答_LED2亮.png",
+          "label": "2 号选手率先抢答：LED2 锁存点亮"
+        },
+        {
+          "src": "assets/circuits/dig-04-quiz-buzzer/图4-1_再按K1被封锁.png",
+          "label": "1 号再按被门控逻辑封锁"
+        }
+      ],
+      "cover": "assets/circuits/dig-04-quiz-buzzer/图4-1_再按K1被封锁.png",
+      "pdsprjFile": "quiz_buzzer_74ls175.pdsprj",
+      "pdsprjUrl": "downloads/dig-04-quiz-buzzer.pdsprj",
+      "pdsprjSize": "15.8 KB",
+      "zipUrl": "downloads/dig-04-quiz-buzzer.zip",
+      "zipSize": "93.7 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "ifc-01-l293d-dc-motor",
+      "title": "L293D H 桥直流电机正反转与制动驱动",
+      "subtitle": "L293D 集成双 H 桥 + 12V 直流电机 + 逻辑/功率双电源 + 交互换向开关",
+      "category": "motor-interface",
+      "difficulty": "中级",
+      "hasFirmware": false,
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-29",
+      "summary": "采用 L293D 集成 H 桥功率驱动芯片（5V 逻辑供电 VSS + 12V 电机供电 VS），通过两只交互式单刀双掷开关 SW1/SW2 控制 IN1/IN2 电平组合，一键实现 12V 直流电机的正转、反转与能耗制动。",
+      "highlights": [
+        "分离 5V 逻辑供电与 12V 电机功率供电，可直接无缝对接单片机 PWM/IO 口",
+        "开关默认设置为 IN1=H, IN2=L，点击运行即刻正转；拨动开关实时反转或刹车",
+        "纯硬件交互免代码，快速验证 H 桥真值表与电机转向关系"
+      ],
+      "components": [
+        "L293D (H 桥驱动)",
+        "MOTOR-DC (12V)",
+        "SW-SPDT ×2",
+        "CELL 12V",
+        "VCC (5V)"
+      ],
+      "tags": [
+        "L293D",
+        "H桥",
+        "直流电机",
+        "正反转",
+        "电机驱动"
+      ],
+      "usageNote": "纯硬件交互电路，运行后点击 SW1 / SW2 开关箭头可切换正转、反转与制动。",
+      "images": [
+        {
+          "src": "assets/circuits/ifc-01-l293d-dc-motor/01-原理图.png",
+          "label": "原理图总览"
+        },
+        {
+          "src": "assets/circuits/ifc-01-l293d-dc-motor/02-正转驱动.png",
+          "label": "L293D H 桥正向驱动 12V 直流电机旋转"
+        }
+      ],
+      "cover": "assets/circuits/ifc-01-l293d-dc-motor/02-正转驱动.png",
+      "pdsprjFile": "l293d_dc_motor.pdsprj",
+      "pdsprjUrl": "downloads/ifc-01-l293d-dc-motor.pdsprj",
+      "pdsprjSize": "14.2 KB",
+      "zipUrl": "downloads/ifc-01-l293d-dc-motor.zip",
+      "zipSize": "313.9 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "mcu-01-traffic-light",
+      "title": "十字路口智能交通灯控制器",
+      "subtitle": "AT89C51 + 双向红黄绿 LED + 两位数码管倒计时 + INT0 应急",
+      "category": "mcu-8051",
+      "difficulty": "进阶",
+      "hasFirmware": true,
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-29",
+      "summary": "采用 AT89C51 定时器 Timer0 方式 1 产生 50 ms 精准中断节拍，实现东西/南北四相位交通灯自动切换、两位共阳数码管实时倒计时动态扫描，以及 P3.2 (INT0) 一键切换双红应急模式。",
+      "highlights": [
+        "6 路红黄绿 LED 与 AT89C51 P1 口采用 90° 正交无交叉总线连接",
+        "7SEG-MPX2-CA 两位数码管动态扫描倒计时，清晰无鬼影",
+        "支持运行中点击 K1 按钮实时切换全红应急状态与正常通行"
+      ],
+      "components": [
+        "AT89C51",
+        "7SEG-MPX2-CA",
+        "LED-RED ×2",
+        "LED-YELLOW ×2",
+        "LED-GREEN ×2",
+        "BUTTON (K1)",
+        "11.0592MHz CRYSTAL",
+        "330Ω ×6 / 1kΩ / 10µF"
+      ],
+      "tags": [
+        "AT89C51",
+        "交通灯",
+        "数码管",
+        "定时器中断",
+        "红绿灯"
+      ],
+      "usageNote": "打开 traffic_light.pdsprj 后，双击 U1 将 Program File 指向压缩包内的 traffic.hex 即可运行。",
+      "images": [
+        {
+          "src": "assets/circuits/mcu-01-traffic-light/01-原理图.png",
+          "label": "原理图总览"
+        },
+        {
+          "src": "assets/circuits/mcu-01-traffic-light/02-东西绿南北红.png",
+          "label": "东西绿/南北红（倒计时运行）"
+        },
+        {
+          "src": "assets/circuits/mcu-01-traffic-light/03-东西红南北绿.png",
+          "label": "相位切换：东西红/南北绿"
+        }
+      ],
+      "cover": "assets/circuits/mcu-01-traffic-light/03-东西红南北绿.png",
+      "pdsprjFile": "traffic_light.pdsprj",
+      "pdsprjUrl": "downloads/mcu-01-traffic-light.pdsprj",
+      "pdsprjSize": "19.9 KB",
+      "zipUrl": "downloads/mcu-01-traffic-light.zip",
+      "zipSize": "691.8 KB",
+      "hexFile": "traffic.hex",
+      "sourceFile": "TRAFFIC.A51",
+      "sourceCode": ";==============================================================================\n; 实例 01：十字路口交通灯控制器（AT89C51 + 双向红黄绿 LED + 两位数码管倒计时）\n;   P0.0~P0.7 : 7SEG-MPX2-CA 共阳数码管段码（低电平点亮）\n;   P2.0~P2.1 : 两位公共端位选（高电平选通：P2.0=十位，P2.1=个位）\n;   P1.0~P1.2 : 东西方向 红/黄/绿 LED（低电平点亮）\n;   P1.3~P1.5 : 南北方向 红/黄/绿 LED（低电平点亮）\n;   P3.2(INT0): 紧急全红切换按键（低电平有效）\n; 晶振：11.0592 MHz，Timer0 方式 1 定时 50 ms，20 次 = 1 s\n;==============================================================================\n        TICK    EQU 30H         ; 50 ms 计数器\n        STATE   EQU 31H         ; 0=东西绿 1=东西黄 2=南北绿 3=南北黄\n        SEC     EQU 32H         ; 当前阶段剩余秒数\n        EMERG   EQU 33H         ; 0=正常 1=紧急全红\n\n        ORG     0000H\n        LJMP    MAIN\n        ORG     000BH\n        LJMP    T0_ISR\n\n        ORG     0100H\nMAIN:\n        MOV     SP, #60H\n        MOV     TICK, #0\n        MOV     STATE, #0\n        MOV     SEC, #5\n        MOV     EMERG, #0\n        ACALL   APPLY_LIGHTS\n\n        ; Timer0 方式 1，50 ms @ 11.0592 MHz -> 65536 - 46080 = 4C00H\n        MOV     TMOD, #01H\n        MOV     TH0, #4CH\n        MOV     TL0, #00H\n        SETB    ET0\n        SETB    EA\n        SETB    TR0\n\nLOOP:\n        ACALL   CHECK_KEY\n        ACALL   SCAN_DISP\n        SJMP    LOOP\n\n;------------------------------------------------------------------------------\n; 检测紧急全红按键 P3.2（低电平触发，切换正常/全红模式）\n;------------------------------------------------------------------------------\nCHECK_KEY:\n        JB      P3.2, CK_RET\n        ACALL   DELAY_2MS\n        JB      P3.2, CK_RET\n        MOV     A, EMERG\n        XRL     A, #01H\n        MOV     EMERG, A\n        ACALL   APPLY_LIGHTS\nCK_WAIT:\n        ACALL   SCAN_DISP\n        JNB     P3.2, CK_WAIT\nCK_RET:\n        RET\n\n;------------------------------------------------------------------------------\n; 根据 STATE / EMERG 更新 P1 口六只交通灯\n;------------------------------------------------------------------------------\nAPPLY_LIGHTS:\n        MOV     A, EMERG\n        JZ      AL_NORMAL\n        MOV     P1, #0F6H       ; P1.0=0(EW_R), P1.3=0(NS_R) 双红\n        RET\nAL_NORMAL:\n        MOV     A, STATE\n        MOV     DPTR, #LIGHT_TAB\n        MOVC    A, @A+DPTR\n        MOV     P1, A\n        RET\n\n;------------------------------------------------------------------------------\n; 两位数码管动态扫描显示 SEC（紧急模式下显示 00）\n;------------------------------------------------------------------------------\nSCAN_DISP:\n        MOV     A, EMERG\n        JZ      SD_VAL\n        CLR     A\n        SJMP    SD_SPLIT\nSD_VAL:\n        MOV     A, SEC\nSD_SPLIT:\n        MOV     B, #10\n        DIV     AB              ; A=十位, B=个位\n        MOV     R2, A           ; 暂存十位\n        MOV     R3, B           ; 暂存个位\n\n        ; 显示十位（P2.0=1）\n        MOV     P2, #00H\n        MOV     A, R2\n        MOV     DPTR, #SEG_TAB\n        MOVC    A, @A+DPTR\n        MOV     P0, A\n        MOV     P2, #01H\n        ACALL   DELAY_2MS\n\n        ; 显示个位（P2.1=1）\n        MOV     P2, #00H\n        MOV     A, R3\n        MOV     DPTR, #SEG_TAB\n        MOVC    A, @A+DPTR\n        MOV     P0, A\n        MOV     P2, #02H\n        ACALL   DELAY_2MS\n        MOV     P2, #00H\n        RET\n\n;------------------------------------------------------------------------------\n; Timer0 中断：50 ms 节拍，每 1 秒递减倒计时并推进状态机\n;------------------------------------------------------------------------------\nT0_ISR:\n        PUSH    ACC\n        PUSH    PSW\n        MOV     TH0, #4CH\n        MOV     TL0, #00H\n        MOV     A, EMERG\n        JNZ     T0_EXIT\n        INC     TICK\n        MOV     A, TICK\n        CJNE    A, #20, T0_EXIT\n        MOV     TICK, #0\n        DEC     SEC\n        MOV     A, SEC\n        JNZ     T0_EXIT\n        ; 进入下一阶段（0->1->2->3->0）\n        INC     STATE\n        MOV     A, STATE\n        ANL     A, #03H\n        MOV     STATE, A\n        MOV     DPTR, #TIME_TAB\n        MOVC    A, @A+DPTR\n        MOV     SEC, A\n        ACALL   APPLY_LIGHTS\nT0_EXIT:\n        POP     PSW\n        POP     ACC\n        RETI\n\nDELAY_2MS:\n        MOV     R6, #4\nD2_1:   MOV     R7, #230\nD2_2:   DJNZ    R7, D2_2\n        DJNZ    R6, D2_1\n        RET\n\n; 共阳数码管段码 0~9（低电平亮）\nSEG_TAB:\n        DB      0C0H, 0F9H, 0A4H, 0B0H, 99H\n        DB      92H,  82H,  0F8H, 80H,  90H\n\n; 四阶段灯色：EW绿NS红(0F3H)、EW黄NS红(0F5H)、EW红NS绿(0DEH)、EW红NS黄(0EEH)\nLIGHT_TAB:\n        DB      0F3H, 0F5H, 0DEH, 0EEH\n\n; 四阶段持续秒数：5s / 2s / 5s / 2s\nTIME_TAB:\n        DB      5, 2, 5, 2\n\n        END\n"
+    },
+    {
+      "id": "mcu-02-lcd1602",
+      "title": "LCD1602 字符液晶双页显示",
+      "subtitle": "AT89C51 + LM016L 16×2 字符液晶 + 上拉排阻 + 翻页按键",
+      "category": "mcu-8051",
+      "difficulty": "中级",
+      "hasFirmware": true,
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-29",
+      "summary": "演示 8051 单片机通过 P0 口（配 RESPACK-8 10k 上拉排阻）8 位并行总线驱动经典 HD44780 控制器 LM016L 16×2 字符液晶，完成初始化、双行字符串写入与 K1 按键实时翻页。",
+      "highlights": [
+        "完整遵循 8051 P0 开漏口外接上拉排阻的规范硬件设计",
+        "包含标准 HD44780 8 位初始化与命令/数据写时序汇编代码",
+        "仿真运行时点击 K1 按键即可在两页液晶内容间即时切换"
+      ],
+      "components": [
+        "AT89C51",
+        "LM016L (16×2 LCD)",
+        "RESPACK-8",
+        "BUTTON (K1)",
+        "11.0592MHz CRYSTAL"
+      ],
+      "tags": [
+        "AT89C51",
+        "LCD1602",
+        "LM016L",
+        "字符液晶",
+        "HD44780"
+      ],
+      "usageNote": "打开 lcd1602_display.pdsprj 后，将 U1 的 Program File 指向压缩包内的 lcd1602.hex。",
+      "images": [
+        {
+          "src": "assets/circuits/mcu-02-lcd1602/01-原理图.png",
+          "label": "原理图总览"
+        },
+        {
+          "src": "assets/circuits/mcu-02-lcd1602/02-LCD第一页显示.png",
+          "label": "上电显示第 1 页字符"
+        },
+        {
+          "src": "assets/circuits/mcu-02-lcd1602/03-LCD按键翻页.png",
+          "label": "按下 K1 切换第 2 页"
+        }
+      ],
+      "cover": "assets/circuits/mcu-02-lcd1602/03-LCD按键翻页.png",
+      "pdsprjFile": "lcd1602_display.pdsprj",
+      "pdsprjUrl": "downloads/mcu-02-lcd1602.pdsprj",
+      "pdsprjSize": "17.9 KB",
+      "zipUrl": "downloads/mcu-02-lcd1602.zip",
+      "zipSize": "666.5 KB",
+      "hexFile": "lcd1602.hex",
+      "sourceFile": "LCD1602.A51",
+      "sourceCode": ";==============================================================================\n; 实例 02：LCD1602 字符液晶显示与双页切换（AT89C51 + LM016L）\n;   P0.0~P0.7 : LM016L 8 位数据总线 D0~D7（配 10k 排阻上拉）\n;   P2.0      : RS（0=指令，1=数据）\n;   P2.1      : RW（固定拉低，写模式）\n;   P2.2      : E （高脉冲锁存）\n;   P3.2      : 翻页按键 K1（低电平触发，切换第 1 页 / 第 2 页）\n;==============================================================================\n        RS      BIT P2.0\n        RW      BIT P2.1\n        EN      BIT P2.2\n        PG_IDX  EQU 30H\n\n        ORG     0000H\n        LJMP    MAIN\n\n        ORG     0100H\nMAIN:\n        MOV     SP, #60H\n        MOV     PG_IDX, #0\n        CLR     RW\n        CLR     EN\n        ACALL   DELAY_20MS\n        ACALL   LCD_INIT\n        ACALL   SHOW_PAGE\n\nLOOP:\n        JB      P3.2, LOOP\n        ACALL   DELAY_20MS\n        JB      P3.2, LOOP\n        MOV     A, PG_IDX\n        XRL     A, #01H\n        MOV     PG_IDX, A\n        ACALL   SHOW_PAGE\nWAIT_UP:\n        JNB     P3.2, WAIT_UP\n        ACALL   DELAY_20MS\n        SJMP    LOOP\n\n;------------------------------------------------------------------------------\n; HD44780 初始化：8 位总线、2 行、5x7 点阵、开显示无光标、清屏\n;------------------------------------------------------------------------------\nLCD_INIT:\n        MOV     A, #38H\n        ACALL   LCD_CMD\n        MOV     A, #0CH\n        ACALL   LCD_CMD\n        MOV     A, #06H\n        ACALL   LCD_CMD\n        MOV     A, #01H\n        ACALL   LCD_CMD\n        ACALL   DELAY_20MS\n        RET\n\nSHOW_PAGE:\n        MOV     A, PG_IDX\n        JNZ     SHOW_P2\n        MOV     A, #80H\n        ACALL   LCD_CMD\n        MOV     DPTR, #STR_P1_L1\n        ACALL   LCD_STR\n        MOV     A, #0C0H\n        ACALL   LCD_CMD\n        MOV     DPTR, #STR_P1_L2\n        ACALL   LCD_STR\n        RET\nSHOW_P2:\n        MOV     A, #80H\n        ACALL   LCD_CMD\n        MOV     DPTR, #STR_P2_L1\n        ACALL   LCD_STR\n        MOV     A, #0C0H\n        ACALL   LCD_CMD\n        MOV     DPTR, #STR_P2_L2\n        ACALL   LCD_STR\n        RET\n\nLCD_CMD:\n        CLR     RS\n        CLR     RW\n        MOV     P0, A\n        SETB    EN\n        ACALL   DELAY_1MS\n        CLR     EN\n        ACALL   DELAY_1MS\n        RET\n\nLCD_DATA:\n        SETB    RS\n        CLR     RW\n        MOV     P0, A\n        SETB    EN\n        ACALL   DELAY_1MS\n        CLR     EN\n        ACALL   DELAY_1MS\n        RET\n\nLCD_STR:\n        CLR     A\n        MOVC    A, @A+DPTR\n        JZ      STR_END\n        ACALL   LCD_DATA\n        INC     DPTR\n        SJMP    LCD_STR\nSTR_END:\n        RET\n\nDELAY_1MS:\n        MOV     R7, #230\nD1_L:   DJNZ    R7, D1_L\n        RET\n\nDELAY_20MS:\n        MOV     R6, #40\nD20_1:  MOV     R7, #230\nD20_2:  DJNZ    R7, D20_2\n        DJNZ    R6, D20_1\n        RET\n\nSTR_P1_L1: DB   'ATELIER 51 LAB  ', 0\nSTR_P1_L2: DB   'AT89C51 LCD1602 ', 0\nSTR_P2_L1: DB   'PROTEUS 9.1 SIM ', 0\nSTR_P2_L2: DB   'PAGE 2: READY!  ', 0\n\n        END\n"
+    },
+    {
+      "id": "mcu-03-shift4094",
+      "title": "CD4094 三线串转并扩展 8 路多色 LED",
+      "subtitle": "AT89C51 + CMOS 4094 移位锁存器 + 8 路红黄绿蓝 LED",
+      "category": "mcu-8051",
+      "difficulty": "中级",
+      "hasFirmware": true,
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-29",
+      "summary": "仅占用单片机 P2.0~P2.2（D、CLK、STB）三根 I/O 口线，通过 CMOS 4094 8 位串入并出锁存寄存器扩展出 8 路独立并行输出，驱动红黄绿蓝 8 路 LED 演示交替闪烁、双向对撞与单灯流水。",
+      "highlights": [
+        "经典 I/O 口扩展范式：3 根控制线扩展 8 路带锁存并行输出",
+        "软件模拟同步串行移位 + STB 锁存输出，零闪烁毛刺",
+        "实测通过 Proteus 9.1 CMOS 4094+5V 时序仿真模型"
+      ],
+      "components": [
+        "AT89C51",
+        "4094 (CD4094)",
+        "LED-RED/YELLOW/GREEN/BLUE ×2",
+        "330Ω ×8",
+        "11.0592MHz CRYSTAL"
+      ],
+      "tags": [
+        "AT89C51",
+        "CD4094",
+        "串转并",
+        "IO扩展",
+        "流水灯"
+      ],
+      "usageNote": "打开 shift4094_leds.pdsprj 后，将 U1 的 Program File 指向 shift4094.hex。",
+      "images": [
+        {
+          "src": "assets/circuits/mcu-03-shift4094/01-原理图.png",
+          "label": "原理图总览"
+        },
+        {
+          "src": "assets/circuits/mcu-03-shift4094/02-移位花样阶段1.png",
+          "label": "双向对撞花样（0x81）"
+        },
+        {
+          "src": "assets/circuits/mcu-03-shift4094/03-移位花样阶段2.png",
+          "label": "单灯移位流水花样"
+        }
+      ],
+      "cover": "assets/circuits/mcu-03-shift4094/03-移位花样阶段2.png",
+      "pdsprjFile": "shift4094_leds.pdsprj",
+      "pdsprjUrl": "downloads/mcu-03-shift4094.pdsprj",
+      "pdsprjSize": "19.1 KB",
+      "zipUrl": "downloads/mcu-03-shift4094.zip",
+      "zipSize": "713.6 KB",
+      "hexFile": "shift4094.hex",
+      "sourceFile": "SHIFT4094.A51",
+      "sourceCode": ";==============================================================================\n; 实例 03：CD4094 三线串入并出锁存扩展 8 路多色 LED（AT89C51 + CD4094）\n;   P2.0 : D   （串行数据输入，高位先行）\n;   P2.1 : CLK （移位寄存器时钟，上升沿移位）\n;   P2.2 : STB （锁存选通端，高脉冲将移位寄存器内容锁存至 Q0~Q7）\n;   CD4094 OE 接高电平，Q0~Q7 经 330 Ohm 电阻驱动 8 只多色 LED（高电平点亮）\n;==============================================================================\n        SER_D   BIT P2.0\n        SHCP    BIT P2.1\n        STCP    BIT P2.2\n\n        ORG     0000H\n        LJMP    MAIN\n\n        ORG     0100H\nMAIN:\n        MOV     SP, #60H\n        CLR     SER_D\n        CLR     SHCP\n        CLR     STCP\n\nNEXT_CYCLE:\n        MOV     DPTR, #PATTERNS\n        MOV     R5, #PAT_LEN\nPAT_LOOP:\n        CLR     A\n        MOVC    A, @A+DPTR\n        ACALL   SHIFT_4094\n        ACALL   DELAY_200MS\n        INC     DPTR\n        DJNZ    R5, PAT_LOOP\n        SJMP    NEXT_CYCLE\n\n;------------------------------------------------------------------------------\n; 将累加器 A 的 8 位串行移入 CD4094 并锁存输出（MSB 先出 -> bit7 到 Q7）\n;------------------------------------------------------------------------------\nSHIFT_4094:\n        MOV     R4, #8\nS4094_B:\n        RLC     A\n        MOV     SER_D, C\n        CLR     SHCP\n        NOP\n        SETB    SHCP\n        NOP\n        CLR     SHCP\n        DJNZ    R4, S4094_B\n        SETB    STCP\n        NOP\n        NOP\n        CLR     STCP\n        RET\n\nDELAY_200MS:\n        MOV     R3, #4\nD200_0: MOV     R6, #100\nD200_1: MOV     R7, #230\nD200_2: DJNZ    R7, D200_2\n        DJNZ    R6, D200_1\n        DJNZ    R3, D200_0\n        RET\n\n; 花样序列：交替闪烁 -> 双向对撞 -> 单灯流水\nPATTERNS:\n        DB      0AAH, 55H, 0F0H, 0FH\n        DB      81H, 42H, 24H, 18H, 24H, 42H, 81H\n        DB      01H, 02H, 04H, 08H, 10H, 20H, 40H, 80H\nPAT_LEN EQU     $ - PATTERNS\n\n        END\n"
+    },
+    {
+      "id": "mcu-04-stepper-motor",
+      "title": "四相八拍步进电机驱动电路",
+      "subtitle": "AT89C51 + ULN2003A 达林顿阵列 + MOTOR-STEPPER + 相序灯",
+      "category": "mcu-8051",
+      "difficulty": "进阶",
+      "hasFirmware": true,
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-29",
+      "summary": "使用 AT89C51 输出四相八拍（半步）励磁脉冲，经 ULN2003A 达林顿管功率放大后驱动四相步进电机平滑转动；P1 口同步挂载 4 路相序状态 LED，P3.2 按键支持实时正反转切换。",
+      "highlights": [
+        "四相八拍励磁表（01H→03H→02H→06H→04H→0CH→08H→09H），步距角减半更平稳",
+        "ULN2003A 内置续流二极管，直接隔离单片机与感性电机绕组",
+        "Proteus 实时显示转子指针与旋转角度度数，配合 4 色相序灯直观可读"
+      ],
+      "components": [
+        "AT89C51",
+        "ULN2003A",
+        "MOTOR-STEPPER (5V/45°)",
+        "LED-RED/YELLOW/GREEN/BLUE",
+        "BUTTON (K1)"
+      ],
+      "tags": [
+        "AT89C51",
+        "步进电机",
+        "ULN2003A",
+        "四相八拍",
+        "电机驱动"
+      ],
+      "usageNote": "打开 stepper_motor.pdsprj 后，将 U1 的 Program File 指向 stepper.hex。",
+      "images": [
+        {
+          "src": "assets/circuits/mcu-04-stepper-motor/01-原理图.png",
+          "label": "原理图总览"
+        },
+        {
+          "src": "assets/circuits/mcu-04-stepper-motor/02-顺时针步进初始.png",
+          "label": "四相八拍步进运行中"
+        },
+        {
+          "src": "assets/circuits/mcu-04-stepper-motor/03-顺时针持续转动.png",
+          "label": "持续转动与相序 LED 同步"
+        }
+      ],
+      "cover": "assets/circuits/mcu-04-stepper-motor/03-顺时针持续转动.png",
+      "pdsprjFile": "stepper_motor.pdsprj",
+      "pdsprjUrl": "downloads/mcu-04-stepper-motor.pdsprj",
+      "pdsprjSize": "20.0 KB",
+      "zipUrl": "downloads/mcu-04-stepper-motor.zip",
+      "zipSize": "726.6 KB",
+      "hexFile": "stepper.hex",
+      "sourceFile": "STEPPER.A51",
+      "sourceCode": ";==============================================================================\n; 实例 04：四相八拍步进电机驱动（AT89C51 + ULN2003A + MOTOR-STEPPER）\n;   P2.0~P2.3 : 经 ULN2003A 驱动步进电机四相绕组（A1/B1/A2/B2，高电平励磁）\n;   P1.0~P1.3 : 四相励磁状态指示 LED（低电平点亮）\n;   P3.2      : 正反转切换按键 K1（低电平有效）\n;==============================================================================\n        STEP_IX EQU 30H         ; 当前拍序 0~7\n        DIR     EQU 31H         ; 0=顺时针 1=逆时针\n\n        ORG     0000H\n        LJMP    MAIN\n\n        ORG     0100H\nMAIN:\n        MOV     SP, #60H\n        MOV     STEP_IX, #0\n        MOV     DIR, #0\n\nLOOP:\n        ; 检测正反转按键 P3.2\n        JB      P3.2, DO_STEP\n        ACALL   DELAY_20MS\n        JB      P3.2, DO_STEP\n        MOV     A, DIR\n        XRL     A, #01H\n        MOV     DIR, A\nWAIT_REL:\n        JNB     P3.2, WAIT_REL\n        ACALL   DELAY_20MS\n\nDO_STEP:\n        MOV     A, STEP_IX\n        MOV     DPTR, #STEP_TAB\n        MOVC    A, @A+DPTR\n        MOV     P2, A           ; 高电平驱动 ULN2003A\n        CPL     A               ; 取反点亮 P1 口低有效相序 LED\n        ORL     A, #0F0H\n        MOV     P1, A\n\n        ACALL   DELAY_150MS\n\n        MOV     A, DIR\n        JNZ     REV_STEP\n        INC     STEP_IX\n        SJMP    WRAP_IX\nREV_STEP:\n        DEC     STEP_IX\nWRAP_IX:\n        ANL     STEP_IX, #07H\n        SJMP    LOOP\n\nDELAY_20MS:\n        MOV     R6, #40\nD20_1:  MOV     R7, #230\nD20_2:  DJNZ    R7, D20_2\n        DJNZ    R6, D20_1\n        RET\n\nDELAY_150MS:\n        MOV     R3, #3\nD150_0: MOV     R6, #100\nD150_1: MOV     R7, #230\nD150_2: DJNZ    R7, D150_2\n        DJNZ    R6, D150_1\n        DJNZ    R3, D150_0\n        RET\n\n; 四相八拍励磁表：A -> AB -> B -> BC -> C -> CD -> D -> DA\nSTEP_TAB:\n        DB      01H, 03H, 02H, 06H, 04H, 0CH, 08H, 09H\n\n        END\n"
+    },
+    {
+      "id": "mcu-05-uart-terminal",
+      "title": "8051 串行口通讯与终端控制",
+      "subtitle": "AT89C51 + Virtual Terminal (9600bps) + 命令解析与 LED 控制",
+      "category": "mcu-8051",
+      "difficulty": "进阶",
+      "hasFirmware": true,
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-29",
+      "summary": "Timer1 方式 2 波特率发生器（11.0592 MHz 晶振，9600 bit/s 零误差），AT89C51 与 Proteus 虚拟终端全双工通信，支持指令表帮助（?）、串口控制 LED 开关（1/0）与任意字符回显。",
+      "highlights": [
+        "11.0592 MHz 晶振配合 TH1=0FDH 实现精确 9600 bps 异步串口通信",
+        "内置命令解析交互协议，可在虚拟终端直接键入命令控制硬件 LED",
+        "附完整串口收发汇编源码与 Proteus 仿真日志"
+      ],
+      "components": [
+        "AT89C51",
+        "VIRTUAL TERMINAL (9600bps)",
+        "LED-RED",
+        "330Ω",
+        "11.0592MHz CRYSTAL"
+      ],
+      "tags": [
+        "AT89C51",
+        "UART",
+        "串口通信",
+        "虚拟终端",
+        "9600bps"
+      ],
+      "usageNote": "打开 uart_terminal.pdsprj 后，将 U1 的 Program File 指向 exp08.hex，运行后在 Virtual Terminal 窗口键入 1 / 0 / ?。",
+      "images": [
+        {
+          "src": "assets/circuits/mcu-05-uart-terminal/01-原理图.png",
+          "label": "原理图总览"
+        },
+        {
+          "src": "assets/circuits/mcu-05-uart-terminal/02-上电自检.png",
+          "label": "虚拟终端上电自检输出"
+        },
+        {
+          "src": "assets/circuits/mcu-05-uart-terminal/03-命令1点亮LED.png",
+          "label": "串口发送指令 '1' 控制 LED"
+        }
+      ],
+      "cover": "assets/circuits/mcu-05-uart-terminal/03-命令1点亮LED.png",
+      "pdsprjFile": "uart_terminal.pdsprj",
+      "pdsprjUrl": "downloads/mcu-05-uart-terminal.pdsprj",
+      "pdsprjSize": "16.9 KB",
+      "zipUrl": "downloads/mcu-05-uart-terminal.zip",
+      "zipSize": "219.1 KB",
+      "hexFile": "exp08.hex",
+      "sourceFile": "EXP08.A51",
+      "sourceCode": ";=============================================================\n; 实验八  串行口通讯\n; 功能：单片机与上位机（串口调试终端）双向通讯：\n;       ① 上电后主动发送欢迎信息；\n;       ② 收到任意字符后原样回送（回显）；\n;       ③ 收到 '1' 点亮 P1.0 的 LED，收到 '0' 熄灭，收到 '?' 返回命令表\n; 参数：9600 bit/s，8 位数据，无校验，1 位停止位，晶振 11.0592MHz，12T\n; 接线：P3.0(RXD)、P3.1(TXD) 经电平转换与上位机相连；P1.0 接 LED（低电平点亮）\n;=============================================================\n        ORG     0000H\n        LJMP    MAIN                ; 复位后转入主程序\n        ORG     0030H\nMAIN:   MOV     SP, #5FH            ; 堆栈放在 60H 以上\n        MOV     TMOD, #20H          ; 定时器 1 方式 2：8 位自动重装，作波特率发生器\n        MOV     TH1, #0FDH          ; 256-11059200/(12*32*9600)=253=FDH\n        MOV     TL1, #0FDH\n        MOV     SCON, #50H          ; 串口方式 1（8 位 UART），REN=1 允许接收\n        MOV     PCON, #00H          ; SMOD=0，波特率不倍增\n        SETB    TR1                 ; 启动定时器 1\n        SETB    TI                  ; 置位 TI，使第一个字节可以直接发送\n        SETB    P1.0                ; LED 先熄灭（低电平点亮）\n        MOV     DPTR, #BANNER       ; 上电先向上位机发送欢迎信息\n        LCALL   SEND_STR\nLOOP:   JNB     RI, LOOP            ; 等待上位机送来一个字节\n        CLR     RI\n        MOV     A, SBUF             ; 取出接收到的数据\n        CJNE    A, #'?', CHK_ON\n        MOV     DPTR, #HELP         ; '?'：返回命令表\n        LCALL   SEND_STR\n        SJMP    LOOP\nCHK_ON: CJNE    A, #'1', CHK_OFF\n        CLR     P1.0                ; '1'：点亮 LED\n        MOV     DPTR, #ON\n        LCALL   SEND_STR\n        SJMP    LOOP\nCHK_OFF:CJNE    A, #'0', CHK_CR\n        SETB    P1.0                ; '0'：熄灭 LED\n        MOV     DPTR, #OFF\n        LCALL   SEND_STR\n        SJMP    LOOP\nCHK_CR: CJNE    A, #0DH, ECHO       ; 回车：补发换行，便于终端换行显示\n        MOV     A, #0DH\n        LCALL   PUTBYTE\n        MOV     A, #0AH\n        LCALL   PUTBYTE\n        SJMP    LOOP\nECHO:   LCALL   PUTBYTE             ; 其余字符原样回送\n        SJMP    LOOP\n;------- 发送一个字节：先等上一个字节发送完毕 -----------------\nPUTBYTE:JNB     TI, $               ; TI=1 表示发送缓冲器已空\n        CLR     TI\n        MOV     SBUF, A\n        RET\n;------- 发送以 00H 结尾的字符串 ------------------------------\nSEND_STR:MOV    A, #0\n        MOVC    A, @A+DPTR\n        JZ      DONE\n        LCALL   PUTBYTE\n        INC     DPTR\n        SJMP    SEND_STR\nDONE:   RET\n;------- 提示信息（ASCII 字符） ------------------------------\nBANNER: DB      'AT89C51 UART READY', 0DH, 0AH\n        DB      '9600 8N1  ?=HELP', 0DH, 0AH, 0\nHELP:   DB      'CMD: 1=LED ON 0=LED OFF ?=HELP', 0DH, 0AH, 0\nON:     DB      'LED ON', 0DH, 0AH, 0\nOFF:    DB      'LED OFF', 0DH, 0AH, 0\n        END\n"
+    },
+    {
+      "id": "mcu-06-digital-clock",
+      "title": "六位数码管多功能数字时钟",
+      "subtitle": "AT89C51 + 7SEG-MPX6-CA + 四键调时 + 秒点闪烁",
+      "category": "mcu-8051",
+      "difficulty": "综合",
+      "hasFirmware": true,
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-29",
+      "summary": "完整的 24 小时制数字电子时钟：Timer0 定时中断计时与 0.5 s 秒点闪烁，6 位共阳数码管动态扫描显示 HH.MM.SS，配备选择/加/减/确认四按键实现选中位闪烁调时与边界回绕。",
+      "highlights": [
+        "6 位共阳数码管无交叉并行扇出布线，画面清爽易读",
+        "支持时/分/秒独立选中闪烁编辑与 00↔59 回绕",
+        "第 2 位小数点常亮分隔时分，第 4 位小数点 1 Hz 闪烁指示秒拍"
+      ],
+      "components": [
+        "AT89C51",
+        "7SEG-MPX6-CA",
+        "BUTTON ×4 (选择/加/减/确认)",
+        "11.0592MHz CRYSTAL"
+      ],
+      "tags": [
+        "AT89C51",
+        "数字时钟",
+        "六位数码管",
+        "定时器中断",
+        "动态扫描"
+      ],
+      "usageNote": "打开 digital_clock.pdsprj 后，将 U1 的 Program File 指向 exp09.hex 即可仿真运行。",
+      "images": [
+        {
+          "src": "assets/circuits/mcu-06-digital-clock/01-原理图.png",
+          "label": "原理图总览"
+        },
+        {
+          "src": "assets/circuits/mcu-06-digital-clock/02-上电显示.png",
+          "label": "上电显示 12.00.02 走时"
+        },
+        {
+          "src": "assets/circuits/mcu-06-digital-clock/08-确认后走时.png",
+          "label": "调时完成并正常进位走时"
+        }
+      ],
+      "cover": "assets/circuits/mcu-06-digital-clock/08-确认后走时.png",
+      "pdsprjFile": "digital_clock.pdsprj",
+      "pdsprjUrl": "downloads/mcu-06-digital-clock.pdsprj",
+      "pdsprjSize": "19.2 KB",
+      "zipUrl": "downloads/mcu-06-digital-clock.zip",
+      "zipSize": "222.7 KB",
+      "hexFile": "exp09.hex",
+      "sourceFile": "EXP09.A51",
+      "sourceCode": ";=============================================================\n; 实验九  多功能数字时钟\n; 功能：① 六位数码管显示 时.分.秒，第 2、4 位带小数点，\n;          第 4 位的小数点每秒钟闪烁一次\n;       ② 四个按键——选择、加、减、确认，用来设定起始时间：\n;          选择键每按一次，被修改的两位依次右移并闪烁；\n;          加减键修改数值，确认键结束修改\n;       ③ 计时用 Timer0 方式 1 定时中断完成\n; 接法：P0.0~P0.7 接 7SEG-MPX6-CA 的段 A~H（共阳极，低电平点亮）\n;       P2.0~P2.5 接六位的公共端 1~6（高电平选中该位）\n;       P3.2 选择，P3.3 加，P3.4 减，P3.5 确认（按下接地，低有效）\n; 参数：晶振 11.0592MHz，12T 方式；定时 50ms，20 次为 1s\n;=============================================================\n        ORG     0000H\n        LJMP    MAIN\n        ORG     000BH\n        LJMP    T0ISR               ; Timer0 中断入口\n        ORG     0030H\n\nBLINK   BIT     20H.0               ; 每 0.5s 翻转一次，供小数点与调整位闪烁\n\nH1      EQU     30H                 ; 时十位\nH0      EQU     31H                 ; 时个位\nM1      EQU     32H                 ; 分十位\nM0      EQU     33H                 ; 分个位\nS1      EQU     34H                 ; 秒十位\nS0      EQU     35H                 ; 秒个位\nTICK    EQU     36H                 ; 50ms 计数（0~19）\nEDIT    EQU     37H                 ; 0 走时，1 调时，2 调分，3 调秒\nKCAND   EQU     38H                 ; 本次按键采样\nKLAST   EQU     39H                 ; 已确认的按键状态\nKCNT    EQU     3AH                 ; 采样稳定计数\n\n;------- 主程序 ----------------------------------------------\nMAIN:   MOV     SP, #5FH            ; 堆栈放在 60H 以上\n        MOV     TMOD, #01H          ; Timer0 方式 1：16 位定时\n        MOV     TH0, #4CH           ; 65536-46080=19456 → 50.00ms\n        MOV     TL0, #00H\n        MOV     TICK, #0\n        MOV     EDIT, #0\n        MOV     KLAST, #0\n        MOV     KCNT, #0\n        CLR     BLINK\n        MOV     H1, #1              ; 上电显示 12.00.00\n        MOV     H0, #2\n        MOV     M1, #0\n        MOV     M0, #0\n        MOV     S1, #0\n        MOV     S0, #0\n        SETB    ET0                 ; 允许 Timer0 中断\n        SETB    EA\n        SETB    TR0                 ; 启动定时器\n\nLOOP:   LCALL   SCAN                ; 扫描一遍六位数码管\n        LCALL   KEYS                ; 读一次按键\n        SJMP    LOOP\n;------- Timer0 中断：50ms 一次 -------------------------------\nT0ISR:  PUSH    ACC\n        MOV     TH0, #4CH           ; 重装初值\n        MOV     TL0, #00H\n        INC     TICK\n        MOV     A, TICK\n        CJNE    A, #10, T_NB\n        CPL     BLINK               ; 0.5s 到，闪烁标志翻转\nT_NB:   CJNE    A, #20, T_DONE\n        MOV     TICK, #0\n        MOV     A, EDIT\n        JNZ     T_DONE              ; 调整时间时暂停走时\n        LCALL   TICK1               ; 1s 到，时间加 1\nT_DONE: POP     ACC\n        RETI\n;------- 时间加 1s，逢 10 进 1、逢 6 进 1、逢 24 归零 --------\nTICK1:  INC     S0\n        MOV     A, S0\n        CJNE    A, #10, T_RET\n        MOV     S0, #0\n        INC     S1\n        MOV     A, S1\n        CJNE    A, #6, T_RET\n        MOV     S1, #0\n        INC     M0\n        MOV     A, M0\n        CJNE    A, #10, T_RET\n        MOV     M0, #0\n        INC     M1\n        MOV     A, M1\n        CJNE    A, #6, T_RET\n        MOV     M1, #0\n        INC     H0\n        MOV     A, H0\n        CJNE    A, #10, T_HOUR\n        MOV     H0, #0\n        INC     H1\nT_HOUR: MOV     A, H1\n        CJNE    A, #2, T_H3\n        MOV     A, H0\n        CJNE    A, #4, T_RET\n        SJMP    T_CLEAR\nT_H3:   MOV     A, H1\n        CJNE    A, #3, T_RET\nT_CLEAR: MOV    H1, #0\n        MOV     H0, #0\nT_RET:  RET\n;------- 扫描六位数码管 --------------------------------------\nSCAN:   MOV     DPTR, #SEGTAB\n        MOV     R0, #30H            ; R0 指向显示缓冲区\n        MOV     R1, #01H            ; R1 为位选码，先选第 1 位\n        MOV     R2, #0              ; R2 为当前位号 0~5\nSC_FRAME:\n        MOV     A, @R0\n        MOVC    A, @A+DPTR          ; 查表得段码\n        MOV     R3, A\n        CJNE    R2, #1, SC_DOT4\n        ANL     A, #7FH             ; 第 2 位小数点常亮\n        MOV     R3, A\n        SJMP    SC_EDIT\nSC_DOT4:CJNE    R2, #3, SC_EDIT\n        JNB     BLINK, SC_EDIT\n        ANL     A, #7FH             ; 第 4 位小数点按 1s 周期闪烁\n        MOV     R3, A\nSC_EDIT:MOV     A, EDIT\n        JZ      SC_SHOW\n        DEC     A\n        RL      A                   ; 选中两位的起始位号 0/2/4\n        MOV     R4, A\n        MOV     A, R2\n        CLR     C\n        SUBB    A, R4\n        JZ      SC_MAYBE\n        DEC     A\n        JNZ     SC_SHOW\nSC_MAYBE:\n        JB      BLINK, SC_SHOW\n        MOV     R3, #0FFH           ; 闪烁暗相：两位整位熄灭\nSC_SHOW:\n        MOV     P0, R3              ; 段码\n        MOV     P2, R1              ; 位选\n        LCALL   DLY1\n        MOV     P0, #0FFH           ; 消隐\n        MOV     P2, #00H\n        INC     R0\n        MOV     A, R1\n        RL      A\n        MOV     R1, A\n        INC     R2\n        CJNE    R2, #6, SC_FRAME\n        RET\n;------- 延时约 1ms ------------------------------------------\nDLY1:   MOV     R7, #2\nD1:     MOV     R6, #230\nD2:     DJNZ    R6, D2\n        DJNZ    R7, D1\n        RET\n;------- 按键扫描：三次采样一致才认这次变化 ------------------\nKEYS:   MOV     A, P3\n        CPL     A\n        ANL     A, #3CH             ; P3.2~P3.5，按下为 1\n        XRL     A, KCAND\n        JZ      KE_SAME\n        MOV     A, P3\n        CPL     A\n        ANL     A, #3CH\n        MOV     KCAND, A\n        MOV     KCNT, #0\n        RET\nKE_SAME:\n        INC     KCNT\n        MOV     A, KCNT\n        CJNE    A, #3, KE_RET\n        MOV     KCNT, #0\n        MOV     A, KCAND\n        XRL     A, KLAST\n        JZ      KE_RET              ; 状态没变\n        MOV     A, KLAST\n        CPL     A\n        ANL     A, KCAND            ; 只取新按下的键\n        MOV     KLAST, KCAND\n        JZ      KE_RET\n        JNB     ACC.2, KE_PLUS\n        LCALL   KEY_SEL\n        RET\nKE_PLUS:\n        JNB     ACC.3, KE_MINUS\n        LCALL   KEY_PLUS\n        RET\nKE_MINUS:\n        JNB     ACC.4, KE_CONF\n        LCALL   KEY_MINUS\n        RET\nKE_CONF:\n        MOV     EDIT, #0            ; 确认键结束修改\nKE_RET: RET\n;------- 选择键：调时→调分→调秒→调时 ------------------------\nKEY_SEL:\n        INC     EDIT\n        MOV     A, EDIT\n        CJNE    A, #4, KS_RET\n        MOV     EDIT, #1\nKS_RET: RET\n;------- 加键 ------------------------------------------------\nKEY_PLUS:\n        MOV     A, EDIT\n        JZ      KP_RET\n        CJNE    A, #1, KP_MIN\n        LCALL   INC_H\n        RET\nKP_MIN: CJNE    A, #2, KP_SEC\n        MOV     R0, #33H            ; 分个位\n        MOV     R1, #32H            ; 分十位\n        LCALL   INC_PAIR\n        RET\nKP_SEC: MOV     R0, #35H            ; 秒个位\n        MOV     R1, #34H            ; 秒十位\n        LCALL   INC_PAIR\nKP_RET: RET\n;------- 减键 ------------------------------------------------\nKEY_MINUS:\n        MOV     A, EDIT\n        JZ      KM_RET\n        CJNE    A, #1, KM_MIN\n        LCALL   DEC_H\n        RET\nKM_MIN: CJNE    A, #2, KM_SEC\n        MOV     R0, #33H\n        MOV     R1, #32H\n        LCALL   DEC_PAIR\n        RET\nKM_SEC: MOV     R0, #35H\n        MOV     R1, #34H\n        LCALL   DEC_PAIR\nKM_RET: RET\n;------- 时加 1，24 归零 ------------------------------------\nINC_H:  INC     H0\n        MOV     A, H0\n        CJNE    A, #10, IH_CHK\n        MOV     H0, #0\n        INC     H1\nIH_CHK: MOV     A, H1\n        CJNE    A, #2, IH_H3\n        MOV     A, H0\n        CJNE    A, #4, IH_RET\n        SJMP    IH_CLEAR\nIH_H3:  MOV     A, H1\n        CJNE    A, #3, IH_RET\nIH_CLEAR:\n        MOV     H1, #0\n        MOV     H0, #0\nIH_RET: RET\n;------- 时减 1，00 回绕到 23 --------------------------------\nDEC_H:  MOV     A, H0\n        JNZ     DH_ONE\n        MOV     A, H1\n        JNZ     DH_UP\n        MOV     H1, #2\n        MOV     H0, #3              ; 00 的前一秒是 23\n        RET\nDH_UP:  DEC     H1\n        MOV     H0, #9\n        RET\nDH_ONE: DEC     H0\n        RET\n;------- 分、秒加 1，59 归零（R0 个位，R1 十位）--------------\nINC_PAIR:\n        INC     @R0\n        MOV     A, @R0\n        CJNE    A, #10, IP_RET\n        MOV     @R0, #0\n        INC     @R1\n        MOV     A, @R1\n        CJNE    A, #6, IP_RET\n        MOV     @R1, #0\nIP_RET: RET\n;------- 分、秒减 1，00 回绕到 59 ----------------------------\nDEC_PAIR:\n        MOV     A, @R0\n        JNZ     DP_ONE\n        MOV     A, @R1\n        JNZ     DP_UP\n        MOV     @R1, #5\n        MOV     @R0, #9\n        RET\nDP_UP:  DEC     @R1\n        MOV     @R0, #9\n        RET\nDP_ONE: DEC     @R0\n        RET\n;------- 共阳极段码表 0~9 -----------------------------------\nSEGTAB: DB      0C0H,0F9H,0A4H,0B0H,99H,92H,82H,0F8H,80H,90H\n        END\n"
+    },
+    {
+      "id": "pwr-01-7805-regulator",
+      "title": "7805 三端线性稳压 5V 直流电源",
+      "subtitle": "12V 输入 → 5.00V 稳压输出 + 双 100µF 滤波 + 电源指示灯 + 双电压表",
+      "category": "power-supply",
+      "difficulty": "入门",
+      "hasFirmware": false,
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-29",
+      "summary": "嵌入式系统最常用的 7805 三端线性稳压电源参考电路：12 V 直流输入经输入滤波电容 C1 与 7805 稳压芯片输出稳定 +5.00 V 直流电压，配合输出滤波 C2、绿色电源指示灯及双路电压表实时监测。",
+      "highlights": [
+        "输入/输出双路 DC 电压表直观显示 12.0 V → +5.00 V 线性稳压过程",
+        "完整配置前后级 100 µF 滤波电容与 330 Ω 限流电源 LED",
+        "可直接复制该电源子模块用于各类 5V 单片机与 74LS 逻辑电路供电"
+      ],
+      "components": [
+        "7805 三端稳压器",
+        "CELL 12V",
+        "CAPACITOR 100µF ×2",
+        "RESISTOR 330Ω",
+        "LED-GREEN",
+        "DC VOLTMETER ×2"
+      ],
+      "tags": [
+        "7805",
+        "线性稳压",
+        "5V电源",
+        "电源管理",
+        "LDO"
+      ],
+      "usageNote": "纯硬件电源电路，运行后直接查看 VIN 与 VOUT 电压表及电源指示灯。",
+      "images": [
+        {
+          "src": "assets/circuits/pwr-01-7805-regulator/01-原理图.png",
+          "label": "原理图总览"
+        },
+        {
+          "src": "assets/circuits/pwr-01-7805-regulator/02-稳压输出5V.png",
+          "label": "仿真稳压输出 +5.00V 与电源灯点亮"
+        }
+      ],
+      "cover": "assets/circuits/pwr-01-7805-regulator/02-稳压输出5V.png",
+      "pdsprjFile": "regulator_7805.pdsprj",
+      "pdsprjUrl": "downloads/pwr-01-7805-regulator.pdsprj",
+      "pdsprjSize": "14.7 KB",
+      "zipUrl": "downloads/pwr-01-7805-regulator.zip",
+      "zipSize": "292.9 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    }
+  ]
+}

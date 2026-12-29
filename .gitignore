@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.workspace
+*.pdsprj.HP.*
+Project Backups/
+.DS_Store
+Thumbs.db

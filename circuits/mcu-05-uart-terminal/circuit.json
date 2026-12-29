@@ -1,0 +1,44 @@
+{
+  "id": "mcu-05-uart-terminal",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-29",
+  "title": "8051 串行口通讯与终端控制",
+  "subtitle": "AT89C51 + Virtual Terminal (9600bps) + 命令解析与 LED 控制",
+  "category": "mcu-8051",
+  "difficulty": "进阶",
+  "summary": "Timer1 方式 2 波特率发生器（11.0592 MHz 晶振，9600 bit/s 零误差），AT89C51 与 Proteus 虚拟终端全双工通信，支持指令表帮助（?）、串口控制 LED 开关（1/0）与任意字符回显。",
+  "highlights": [
+    "11.0592 MHz 晶振配合 TH1=0FDH 实现精确 9600 bps 异步串口通信",
+    "内置命令解析交互协议，可在虚拟终端直接键入命令控制硬件 LED",
+    "附完整串口收发汇编源码与 Proteus 仿真日志"
+  ],
+  "components": [
+    "AT89C51",
+    "VIRTUAL TERMINAL (9600bps)",
+    "LED-RED",
+    "330Ω",
+    "11.0592MHz CRYSTAL"
+  ],
+  "tags": [
+    "AT89C51",
+    "UART",
+    "串口通信",
+    "虚拟终端",
+    "9600bps"
+  ],
+  "usageNote": "打开 uart_terminal.pdsprj 后，将 U1 的 Program File 指向 exp08.hex，运行后在 Virtual Terminal 窗口键入 1 / 0 / ?。",
+  "images": [
+    {
+      "file": "01-原理图.png",
+      "label": "原理图总览"
+    },
+    {
+      "file": "02-上电自检.png",
+      "label": "虚拟终端上电自检输出"
+    },
+    {
+      "file": "03-命令1点亮LED.png",
+      "label": "串口发送指令 '1' 控制 LED"
+    }
+  ]
+}

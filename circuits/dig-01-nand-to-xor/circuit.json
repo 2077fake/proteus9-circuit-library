@@ -1,0 +1,34 @@
+{
+  "id": "dig-01-nand-to-xor",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-29",
+  "title": "74LS00 四与非门构建异或门",
+  "subtitle": "纯硬件 TTL 数字逻辑变换 + LOGICSTATE 开关 + LOGICPROBE 探针",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "利用单颗 74LS00 芯片内部的 4 个二输入与非门，通过摩根定律等价变换实现标准异或门 Y = A ⊕ B，配备交互式逻辑开关与电平探针，点击即可验证全部真值表。",
+  "highlights": [
+    "纯硬件免代码，双击打开即玩",
+    "交互式 LOGICSTATE 输入开关，直观验证 00/01/10/11 四组状态",
+    "经典数电教材必考电路：仅用 4 个 NAND 门实现 XOR"
+  ],
+  "components": [
+    "74LS00 (四2输入与非门)",
+    "LOGICSTATE ×2",
+    "LOGICPROBE"
+  ],
+  "tags": [
+    "74LS00",
+    "与非门",
+    "异或门",
+    "数字逻辑",
+    "TTL"
+  ],
+  "usageNote": "纯硬件电路，直接运行仿真后点击 A/B 逻辑电平开关即可切换输入。",
+  "images": [
+    {
+      "file": "图1-6_与非门组成异或门.png",
+      "label": "74LS00 四与非门构建异或门仿真"
+    }
+  ]
+}

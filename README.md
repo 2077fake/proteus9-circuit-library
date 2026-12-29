@@ -1,0 +1,32 @@
+# Proteus 9.1 Circuit Library
+
+> 开箱即用的 Proteus 9.1 SP2 实机仿真电路库 · 涵盖 51 单片机、数字逻辑 IC、模拟与 555 定时、电源稳压与电机驱动。
+
+**在线浏览与下载站（GitHub Pages）：** https://2077fake.github.io/proteus9-circuit-library/
+
+## 收录门类（首批 14 个实机仿真通过电路）
+
+| 分类 | 数量 | 代表电路 |
+| --- | --- | --- |
+| **51 单片机应用 (`mcu-8051`)** | 6 | 十字路口交通灯、LCD1602 双页显示、CD4094 三线扩展 8 路 LED、四相八拍步进电机、9600bps 串口通讯、六位数码管数字时钟 |
+| **数字逻辑 IC (`digital-logic`)** | 4 | 74LS00 四与非门构建异或门、74LS138 组合逻辑函数、双片 74LS90 六十进制计数器、74LS175 四路智力竞赛抢答器 |
+| **模拟与定时电路 (`analog-555`)** | 2 | NE555 多谐振荡器双色 LED 交替闪烁、LM741 反相比例放大器（双电压表实时读数） |
+| **电源与稳压 (`power-supply`)** | 1 | 7805 三端线性稳压 12V→5.00V 直流电源（含双滤波电容、指示灯与双电压表） |
+| **电机与驱动接口 (`motor-interface`)** | 1 | L293D H 桥 12V 直流电机正反转与制动驱动电路 |
+
+## 后续持续扩展电路的流程
+
+本仓库采用**数据驱动架构**，每次新增电路只需：
+
+1. 将新电路的 `.pdsprj`、仿真截图（`images/*.png`）、固件/网表与 `circuit.json` 放入 `circuits/<circuit-id>/`；
+2. 运行打包脚本自动更新前端目录与 ZIP 下载包：
+   ```bash
+   python scripts/build_catalog.py
+   ```
+3. 提交并推送至 `main`，GitHub Actions（`.github/workflows/pages.yml`）会自动部署最新站点至 GitHub Pages。
+
+## 说明
+
+- 所有电路均在 **Proteus 9.1 SP2 (Build 42460)** 中实机运行并截屏验证。
+- 含 51 单片机的电路包内均附带 `.A51` 汇编源码与已编译的 `.hex` 文件；打开 `.pdsprj` 后如路径不同，双击 `U1 (AT89C51)` 将 `Program File` 指向压缩包内的 `.hex` 即可运行。
+- 本仓库仅供个人学习、教学演示与仿真实验参考；Proteus 为 Labcenter Electronics Ltd. 的商标。
