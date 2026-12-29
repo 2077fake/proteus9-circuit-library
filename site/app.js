@@ -5,6 +5,7 @@
     firmware: "all",
     difficulty: "all",
     query: "",
+    animateCards: true,
   };
 
   const els = {
@@ -15,6 +16,8 @@
     categoryTabs: document.getElementById("categoryTabs"),
     firmwareFilters: document.getElementById("firmwareFilters"),
     difficultyFilters: document.getElementById("difficultyFilters"),
+    animToggle: document.getElementById("animToggle"),
+    animToggleLabel: document.getElementById("animToggleLabel"),
     resultCount: document.getElementById("resultCount"),
     circuitGrid: document.getElementById("circuitGrid"),
     emptyState: document.getElementById("emptyState"),
@@ -120,10 +123,18 @@
 
     els.circuitGrid.innerHTML = items
       .map(
-        (item) => `
+        (item) => {
+          const previewSrc =
+            state.animateCards && item.hasAnimation && item.animation
+              ? item.animation
+              : item.cover;
+          const liveBadge = item.hasAnimation
+            ? `<span class="badge badge-live"><span class="live-dot"></span>LIVE 实操</span>`
+            : "";
+          return `
         <article class="circuit-card" data-id="${escapeHtml(item.id)}">
           <div class="card-thumb" data-open="${escapeHtml(item.id)}">
-            <img src="${escapeHtml(item.cover)}" alt="${escapeHtml(item.title)}" loading="lazy" />
+            <img src="${escapeHtml(previewSrc)}" alt="${escapeHtml(item.title)}" loading="lazy" />
           </div>
           <div class="card-body">
             <div class="card-meta-row">
@@ -132,6 +143,7 @@
                 <span class="badge ${item.hasFirmware ? "badge-fw" : "badge-hw"}">
                   ${item.hasFirmware ? "含汇编固件" : "纯硬件免代码"}
                 </span>
+                ${liveBadge}
               </div>
               <span class="diff-pill">${escapeHtml(item.difficulty)}</span>
             </div>
@@ -144,7 +156,7 @@
                 .join("")}
             </div>
             <div class="card-actions">
-              <button class="btn" type="button" data-open="${escapeHtml(item.id)}">查看详情与截图</button>
+              <button class="btn" type="button" data-open="${escapeHtml(item.id)}">查看详情与演示</button>
               <a class="btn btn-dl" href="${escapeHtml(item.pdsprjUrl)}" download="${escapeHtml(item.pdsprjFile)}" title="直接下载 Proteus 9.1 .pdsprj 工程文件">
                 .pdsprj
               </a>
@@ -153,7 +165,8 @@
               </a>
             </div>
           </div>
-        </article>`
+        </article>`;
+        }
       )
       .join("");
 
@@ -166,7 +179,7 @@
     const item = state.catalog.circuits.find((c) => c.id === id);
     if (!item) return;
 
-    const initialIdx = item.images.length > 1 ? 1 : 0;
+    const initialIdx = item.hasAnimation ? 0 : (item.images.length > 1 ? 1 : 0);
     const activeImg = item.images[initialIdx];
 
     const codeSection = item.sourceCode
@@ -326,6 +339,15 @@
     });
   });
 
+  if (els.animToggle) {
+    els.animToggle.addEventListener("click", () => {
+      state.animateCards = !state.animateCards;
+      els.animToggle.classList.toggle("active", state.animateCards);
+      els.animToggleLabel.textContent = state.animateCards ? "实操动画：开" : "实操动画：关";
+      renderGrid();
+    });
+  }
+
   els.resetFilters.addEventListener("click", () => {
     state.category = "all";
     state.firmware = "all";
@@ -355,7 +377,7 @@
   });
 
   // Boot
-  fetch("data/circuits.json?v=7b422554")
+  fetch("data/circuits.json?v=f94b6127")
     .then((res) => {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.json();

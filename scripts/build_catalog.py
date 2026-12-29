@@ -219,6 +219,20 @@ def build_catalog() -> dict:
         if not images_meta:
             raise ValueError(f"{cid}: at least one preview image is required")
 
+        # Detect optional live simulation animated WebP (recorded via record_animations.py)
+        anim_src = folder / "images" / "demo.webp"
+        animation_url = None
+        if anim_src.is_file():
+            anim_dst = img_out_dir / "demo.webp"
+            shutil.copy2(anim_src, anim_dst)
+            anim_hash = hashlib.sha256(anim_dst.read_bytes()).hexdigest()[:8]
+            animation_url = f"assets/circuits/{cid}/demo.webp?v={anim_hash}"
+            images_meta.insert(0, {
+                "src": animation_url,
+                "label": "▶ 实机仿真动画 (LIVE)",
+                "isAnimation": True,
+            })
+
         # Direct .pdsprj download copy
         direct_pdsprj = DOWNLOADS_DIR / f"{cid}.pdsprj"
         shutil.copy2(pdsprj, direct_pdsprj)
@@ -248,7 +262,9 @@ def build_catalog() -> dict:
                 rel = item.relative_to(folder).as_posix()
                 zf.write(item, f"{cid}/{rel}")
 
-        cover_idx = meta.get("coverIndex", len(images_meta) - 1)
+        raw_cover_idx = meta.get("coverIndex", len(meta.get("images", [])) - 1)
+        cover_offset = 1 if animation_url else 0
+        static_cover = images_meta[cover_offset + raw_cover_idx]["src"]
         entries.append({
             "id": cid,
             "title": meta["title"],
@@ -256,6 +272,8 @@ def build_catalog() -> dict:
             "category": meta["category"],
             "difficulty": meta.get("difficulty", "入门"),
             "hasFirmware": bool(hex_name or source_filename),
+            "hasAnimation": bool(animation_url),
+            "animation": animation_url,
             "proteusVersion": meta.get("proteusVersion", "Proteus 9.1 SP2"),
             "updated": meta.get("updated", date.today().isoformat()),
             "summary": meta["summary"],
@@ -264,7 +282,7 @@ def build_catalog() -> dict:
             "tags": meta.get("tags", []),
             "usageNote": meta.get("usageNote", ""),
             "images": images_meta,
-            "cover": images_meta[cover_idx]["src"],
+            "cover": static_cover,
             "pdsprjFile": pdsprj.name,
             "pdsprjUrl": f"downloads/{cid}.pdsprj",
             "pdsprjSize": _human_size(pdsprj.stat().st_size),

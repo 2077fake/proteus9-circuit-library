@@ -508,6 +508,39 @@ code {
   border: 1px solid var(--border);
 }
 
+.badge-live {
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--accent);
+  border: 1px solid rgba(16, 185, 129, 0.42);
+  gap: 5px;
+}
+
+.live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: livePulse 1.6s infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.82); }
+}
+
+.chip-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chip-live.active {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .diff-pill {
   padding: 1px 8px;
   border-radius: 6px;

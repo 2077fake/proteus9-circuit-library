@@ -19,14 +19,19 @@
 本仓库采用**数据驱动架构**，每次新增电路只需：
 
 1. 将新电路的 `.pdsprj`、仿真截图（`images/*.png`）、固件/网表与 `circuit.json` 放入 `circuits/<circuit-id>/`；
-2. 运行打包脚本自动更新前端目录与 ZIP 下载包：
+2. （可选）对于动态/交互电路，运行实机录屏脚本自动录制去界面、无抖动的 Proteus 9.1 实操动画（`images/demo.webp`）：
+   ```bash
+   python scripts/record_animations.py <circuit-id>
+   ```
+3. 运行打包脚本自动完成零斜线布线质检、16:10 纯电路裁切、内容哈希防缓存以及 ZIP 下载包更新：
    ```bash
    python scripts/build_catalog.py
    ```
-3. 提交并推送至 `main`，GitHub Actions（`.github/workflows/pages.yml`）会自动部署最新站点至 GitHub Pages。
+4. 提交并推送至 `main`，GitHub Actions（`.github/workflows/pages.yml`）会自动部署最新站点至 GitHub Pages。
 
 ## 说明
 
-- 所有电路均在 **Proteus 9.1 SP2 (Build 42460)** 中实机运行并截屏验证。
+- 所有电路均在 **Proteus 9.1 SP2 (Build 42460)** 中实机运行并截屏/录屏验证，且全库执行 **0 斜线正交布线门禁**。
+- 站点支持一键切换 **LIVE 实操动画**（卡片预览与详情大图均默认播放真实仿真动图，可随时切回静态原理图）。
 - 含 51 单片机的电路包内均附带 `.A51` 汇编源码与已编译的 `.hex` 文件；打开 `.pdsprj` 后如路径不同，双击 `U1 (AT89C51)` 将 `Program File` 指向压缩包内的 `.hex` 即可运行。
 - 本仓库仅供个人学习、教学演示与仿真实验参考；Proteus 为 Labcenter Electronics Ltd. 的商标。
