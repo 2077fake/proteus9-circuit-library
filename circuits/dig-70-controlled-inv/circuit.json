@@ -1,0 +1,33 @@
+{
+  "id": "dig-70-controlled-inv",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "三位可控反相器（异或门补码电路核心）",
+  "subtitle": "ALU 加减法切换核心 · INV=0 直通 / INV=1 按位取反",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "三只 74LS86 异或门共用控制信号 INV：INV=0 时原码直通，INV=1 时按位取反输出反码，是补码减法器的核心模块。",
+  "highlights": [
+    "ALU 加减法切换核心 · INV=0 直通 / INV=1 按位取反",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "74LS86 ×3",
+    "LOGICSTATE ×4",
+    "LOGICPROBE ×3"
+  ],
+  "tags": [
+    "可控反相器",
+    "补码",
+    "ALU",
+    "高校考题"
+  ],
+  "usageNote": "点击底部 INV 开关即可在直通与按位取反间一键切换。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-可控反相器.png",
+      "label": "三位可控反相器（异或门补码电路核心）"
+    }
+  ]
+}

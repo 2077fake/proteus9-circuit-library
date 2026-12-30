@@ -1,0 +1,34 @@
+{
+  "id": "ifc-17-pc817-24v",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "PC817 光耦 5V→24V 工业级隔离接口",
+  "subtitle": "PLC / 工控 24V 侧隔离电平转换",
+  "category": "motor-interface",
+  "difficulty": "入门",
+  "summary": "PC817 将 5V 单片机信号隔离转换至 24V 工业控制总线电压。",
+  "highlights": [
+    "PLC / 工控 24V 侧隔离电平转换",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "PC817",
+    "330Ω",
+    "2.2kΩ",
+    "LED-GREEN",
+    "DC VOLTMETER"
+  ],
+  "tags": [
+    "PC817",
+    "24V工控",
+    "光耦隔离"
+  ],
+  "usageNote": "点击 IN_5V 观察 24V 侧绿灯与 VCE。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-PC817_24V隔离.png",
+      "label": "PC817 光耦 5V→24V 工业级隔离接口"
+    }
+  ]
+}

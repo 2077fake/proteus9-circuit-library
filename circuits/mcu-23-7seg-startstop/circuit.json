@@ -1,0 +1,32 @@
+{
+  "id": "mcu-23-7seg-startstop",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "51 单片机单键启停 0~9 秒表计数器",
+  "subtitle": "K1 一键暂停/继续 + 无阻塞轮询",
+  "category": "mcu-8051",
+  "difficulty": "中级",
+  "summary": "按下 K1 按键即可实时暂停或恢复 0~9 自动计数，模拟简易电子秒表控制逻辑。",
+  "highlights": [
+    "K1 一键暂停/继续 + 无阻塞轮询",
+    "Keil C51 零错误零警告汇编生成 · 内置相对路径 HEX 解压即跑"
+  ],
+  "components": [
+    "AT89C51",
+    "11.0592MHz CRYSTAL"
+  ],
+  "tags": [
+    "AT89C51",
+    "51单片机",
+    "汇编",
+    "高校课设"
+  ],
+  "usageNote": "解压后直接打开 seg_startstop.pdsprj 点击播放即可运行（已内置相对路径 seg_startstop.hex）。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-mcu-23-7seg-startstop.png",
+      "label": "51 单片机单键启停 0~9 秒表计数器"
+    }
+  ]
+}

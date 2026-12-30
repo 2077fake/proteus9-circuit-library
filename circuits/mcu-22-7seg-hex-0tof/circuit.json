@@ -1,0 +1,32 @@
+{
+  "id": "mcu-22-7seg-hex-0tof",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "51 单片机十六进制 0~F 数码管循环显示",
+  "subtitle": "完整 16 字节段码表（含 A/b/C/d/E/F）",
+  "category": "mcu-8051",
+  "difficulty": "入门",
+  "summary": "覆盖 0~9 与 A、b、C、d、E、F 全部 16 个十六进制字符段码表验证。",
+  "highlights": [
+    "完整 16 字节段码表（含 A/b/C/d/E/F）",
+    "Keil C51 零错误零警告汇编生成 · 内置相对路径 HEX 解压即跑"
+  ],
+  "components": [
+    "AT89C51",
+    "11.0592MHz CRYSTAL"
+  ],
+  "tags": [
+    "AT89C51",
+    "51单片机",
+    "汇编",
+    "高校课设"
+  ],
+  "usageNote": "解压后直接打开 seg_0tof.pdsprj 点击播放即可运行（已内置相对路径 seg_0tof.hex）。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-mcu-22-7seg-hex-0tof.png",
+      "label": "51 单片机十六进制 0~F 数码管循环显示"
+    }
+  ]
+}

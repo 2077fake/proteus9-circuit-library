@@ -1,0 +1,32 @@
+{
+  "id": "mcu-20-7seg-0to9",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "51 单片机共阳数码管 0~9 自动循环计数",
+  "subtitle": "单片机数码管第一课 · P0 口查表驱动",
+  "category": "mcu-8051",
+  "difficulty": "入门",
+  "summary": "AT89C51 P0 口直驱共阳数码管，通过 MOVC 查表实现 0→9→0 稳定十进制循环显示。",
+  "highlights": [
+    "单片机数码管第一课 · P0 口查表驱动",
+    "Keil C51 零错误零警告汇编生成 · 内置相对路径 HEX 解压即跑"
+  ],
+  "components": [
+    "AT89C51",
+    "11.0592MHz CRYSTAL"
+  ],
+  "tags": [
+    "AT89C51",
+    "51单片机",
+    "汇编",
+    "高校课设"
+  ],
+  "usageNote": "解压后直接打开 seg_0to9.pdsprj 点击播放即可运行（已内置相对路径 seg_0to9.hex）。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-mcu-20-7seg-0to9.png",
+      "label": "51 单片机共阳数码管 0~9 自动循环计数"
+    }
+  ]
+}

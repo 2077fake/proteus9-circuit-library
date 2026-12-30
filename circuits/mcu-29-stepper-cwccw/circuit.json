@@ -1,0 +1,32 @@
+{
+  "id": "mcu-29-stepper-cwccw",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "51 单片机 + ULN2003A 步进电机正反转切换",
+  "subtitle": "K1 一键反转 · 四相八拍相序 LED 指示",
+  "category": "mcu-8051",
+  "difficulty": "进阶",
+  "summary": "AT89C51 驱动 ULN2003A 与四相步进电机，按下 K1 即可在顺时针与逆时针之间平滑换向。",
+  "highlights": [
+    "K1 一键反转 · 四相八拍相序 LED 指示",
+    "Keil C51 零错误零警告汇编生成 · 内置相对路径 HEX 解压即跑"
+  ],
+  "components": [
+    "AT89C51",
+    "11.0592MHz CRYSTAL"
+  ],
+  "tags": [
+    "AT89C51",
+    "51单片机",
+    "汇编",
+    "高校课设"
+  ],
+  "usageNote": "解压后直接打开 stepper_cwccw.pdsprj 点击播放即可运行（已内置相对路径 stepper_cwccw.hex）。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-mcu-29-stepper-cwccw.png",
+      "label": "51 单片机 + ULN2003A 步进电机正反转切换"
+    }
+  ]
+}

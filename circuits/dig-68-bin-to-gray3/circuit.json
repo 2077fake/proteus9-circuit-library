@@ -1,0 +1,33 @@
+{
+  "id": "dig-68-bin-to-gray3",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "三位二进制转格雷码电路（Binary → Gray）",
+  "subtitle": "高频面试/考研码制转换 · G2=B2, G1=B2⊕B1, G0=B1⊕B0",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "两只 74LS86 异或门实现自然二进制码到循环格雷码的无延迟组合转换，消除跨时钟域多 bit 翻转毛刺。",
+  "highlights": [
+    "高频面试/考研码制转换 · G2=B2, G1=B2⊕B1, G0=B1⊕B0",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "74LS86 ×2",
+    "LOGICSTATE ×3",
+    "LOGICPROBE ×3"
+  ],
+  "tags": [
+    "格雷码",
+    "码制转换",
+    "74LS86",
+    "IC面试题"
+  ],
+  "usageNote": "拨动左侧 B2/B1/B0 开关，右侧实时输出对应格雷码 G2/G1/G0。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-二进制转格雷码.png",
+      "label": "三位二进制转格雷码电路（Binary → Gray）"
+    }
+  ]
+}

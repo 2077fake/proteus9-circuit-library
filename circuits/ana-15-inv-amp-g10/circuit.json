@@ -1,0 +1,35 @@
+{
+  "id": "ana-15-inv-amp-g10",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "LM741 反相比例放大器（Av = -10）",
+  "subtitle": "Rin=10k, Rf=100k · 0.5V/1V 输入切换",
+  "category": "analog-555",
+  "difficulty": "入门",
+  "summary": "典型反相比例运算放大电路，增益 Av = -Rf/Rin = -10，拨动 SW1 在 0.5V/1V 间切换双表直读。",
+  "highlights": [
+    "Rin=10k, Rf=100k · 0.5V/1V 输入切换",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "LM741",
+    "Rin=10k",
+    "Rf=100k",
+    "SW-SPDT",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "LM741",
+    "反相放大",
+    "Av=-10",
+    "高校考题"
+  ],
+  "usageNote": "点击 SW1 在 0.5V 与 1V 间切换观察 -10 倍反相输出。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-ana-15-inv-amp-g10.png",
+      "label": "LM741 反相比例放大器（Av = -10）"
+    }
+  ]
+}

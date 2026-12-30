@@ -1,0 +1,33 @@
+{
+  "id": "dig-24-nor-to-and",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "三或非门 74LS02 构建与门（AND）",
+  "subtitle": "德摩根对偶变换 · ~(~A+~B) = A·B",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "三只 74LS02 或非门利用德摩根对偶律实现二输入与门。",
+  "highlights": [
+    "德摩根对偶变换 · ~(~A+~B) = A·B",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "74LS02 ×3",
+    "LOGICSTATE ×2",
+    "LOGICPROBE"
+  ],
+  "tags": [
+    "74LS02",
+    "德摩根定律",
+    "与门",
+    "高校考题"
+  ],
+  "usageNote": "拨动 A、B 开关验证与门真值表。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-或非转与门.png",
+      "label": "三或非门 74LS02 构建与门（AND）"
+    }
+  ]
+}

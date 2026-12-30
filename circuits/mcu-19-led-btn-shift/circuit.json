@@ -1,0 +1,32 @@
+{
+  "id": "mcu-19-led-btn-shift",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "51 单片机按键移位彩灯（每按左移 1 位）",
+  "subtitle": "RL 循环左移指令 + 按键消抖实战",
+  "category": "mcu-8051",
+  "difficulty": "入门",
+  "summary": "按下 K1 按键后 P1 口单灯严格循环左移 1 位，直观掌握 RL 指令与消抖。",
+  "highlights": [
+    "RL 循环左移指令 + 按键消抖实战",
+    "Keil C51 零错误零警告汇编生成 · 内置相对路径 HEX 解压即跑"
+  ],
+  "components": [
+    "AT89C51",
+    "11.0592MHz CRYSTAL"
+  ],
+  "tags": [
+    "AT89C51",
+    "51单片机",
+    "汇编",
+    "高校课设"
+  ],
+  "usageNote": "解压后直接打开 led_btn_shift.pdsprj 点击播放即可运行（已内置相对路径 led_btn_shift.hex）。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-mcu-19-led-btn-shift.png",
+      "label": "51 单片机按键移位彩灯（每按左移 1 位）"
+    }
+  ]
+}

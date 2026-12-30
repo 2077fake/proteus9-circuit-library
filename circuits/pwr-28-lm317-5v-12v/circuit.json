@@ -1,0 +1,36 @@
+{
+  "id": "pwr-28-lm317-5v-12v",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "LM317T 可调稳压电源（5.0V ↔ 11.9V）",
+  "subtitle": "公式验证 Vo ≈ 1.25(1+R2/R1) · R1=240Ω",
+  "category": "power-supply",
+  "difficulty": "中级",
+  "summary": "LM317T 三端可调稳压器，通过 SW1 切换下偏电阻 720Ω 与 2.05kΩ，在 5.0V ↔ 11.9V 两档精准切换。",
+  "highlights": [
+    "公式验证 Vo ≈ 1.25(1+R2/R1) · R1=240Ω",
+    "全正交 90° 零斜线规范布线，双 DC 电压表直读验证"
+  ],
+  "components": [
+    "LM317T",
+    "R1=240Ω",
+    "R2=720Ω",
+    "R3=2.05kΩ",
+    "SW-SPDT",
+    "DC VOLTMETER"
+  ],
+  "tags": [
+    "LM317",
+    "可调稳压",
+    "5V/12V",
+    "电赛基础"
+  ],
+  "usageNote": "点击底部 SW1 在 5.0V ↔ 11.9V 两档间切换。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-LM317_5V_12V.png",
+      "label": "LM317T 可调稳压电源（5.0V ↔ 11.9V）"
+    }
+  ]
+}

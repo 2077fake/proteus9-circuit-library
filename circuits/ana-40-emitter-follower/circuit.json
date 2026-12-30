@@ -1,0 +1,34 @@
+{
+  "id": "ana-40-emitter-follower",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "2N2222 射极跟随器（共集电极缓冲）",
+  "subtitle": "Av ≈ 1 · Ve ≈ Vb - 0.7V 压降实测",
+  "category": "analog-555",
+  "difficulty": "入门",
+  "summary": "经典共集电极放大电路，高输入阻抗低输出阻抗，切换 5V/8V 输入直观验证 Ve 始终低于 Vb 约 0.7V。",
+  "highlights": [
+    "Av ≈ 1 · Ve ≈ Vb - 0.7V 压降实测",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "2N2222",
+    "R1=1kΩ",
+    "SW-SPDT",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "2N2222",
+    "射极跟随器",
+    "共集电极",
+    "高校考题"
+  ],
+  "usageNote": "点击 SW1 切换 5V/8V 观察 VOUT ≈ VIN - 0.7V。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-射极跟随器.png",
+      "label": "2N2222 射极跟随器（共集电极缓冲）"
+    }
+  ]
+}

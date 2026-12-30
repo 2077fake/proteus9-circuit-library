@@ -1,0 +1,33 @@
+{
+  "id": "dig-69-gray-to-bin3",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "三位格雷码转二进制电路（Gray → Binary）",
+  "subtitle": "高频面试/考研码制转换 · B2=G2, B1=B2⊕G1, B0=B1⊕G0",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "级联异或链将格雷码逆变换回自然二进制码，与 Binary→Gray 构成完整编码/译码对。",
+  "highlights": [
+    "高频面试/考研码制转换 · B2=G2, B1=B2⊕G1, B0=B1⊕G0",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "74LS86 ×2",
+    "LOGICSTATE ×3",
+    "LOGICPROBE ×3"
+  ],
+  "tags": [
+    "格雷码",
+    "二进制",
+    "74LS86",
+    "IC面试题"
+  ],
+  "usageNote": "拨动左侧 G2/G1/G0 开关，右侧实时还原二进制码 B2/B1/B0。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-格雷码转二进制.png",
+      "label": "三位格雷码转二进制电路（Gray → Binary）"
+    }
+  ]
+}

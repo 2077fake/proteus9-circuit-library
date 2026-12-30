@@ -1,0 +1,34 @@
+{
+  "id": "ana-45-diode-or-gate",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "二极管“或”门逻辑电路（2×1N4148）",
+  "subtitle": "数电分立元件入门考题 · 正极钳位取大值",
+  "category": "analog-555",
+  "difficulty": "入门",
+  "summary": "两只 1N4148 二极管与 10kΩ 下拉电阻构成典型二极管或门，验证 0.7V 管压降。",
+  "highlights": [
+    "数电分立元件入门考题 · 正极钳位取大值",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "1N4148 ×2",
+    "10kΩ",
+    "LOGICSTATE ×2",
+    "DC VOLTMETER"
+  ],
+  "tags": [
+    "二极管或门",
+    "1N4148",
+    "分立逻辑",
+    "高校考题"
+  ],
+  "usageNote": "拨动 A/B 开关观察输出高电平(~4.3V)与低电平(0V)。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-二极管或门.png",
+      "label": "二极管“或”门逻辑电路（2×1N4148）"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "ana-43-divider-3to1",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "电阻分压电路（3:1 → 3.00V）",
+  "subtitle": "12V 采样分压至 3.00V ADC 量程原型",
+  "category": "analog-555",
+  "difficulty": "入门",
+  "summary": "12V 经 30kΩ/10kΩ 分压至 3.00V，单片机电压采样经典前端。",
+  "highlights": [
+    "12V 采样分压至 3.00V ADC 量程原型",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "12V CELL",
+    "30kΩ",
+    "10kΩ",
+    "DC VOLTMETER"
+  ],
+  "tags": [
+    "分压电路",
+    "电压采样",
+    "电路原理"
+  ],
+  "usageNote": "运行后读取 3.00V 输出。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-分压3V.png",
+      "label": "电阻分压电路（3:1 → 3.00V）"
+    }
+  ]
+}

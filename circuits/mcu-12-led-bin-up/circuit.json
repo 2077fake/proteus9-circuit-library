@@ -1,0 +1,32 @@
+{
+  "id": "mcu-12-led-bin-up",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "51 单片机 8 位二进制 LED 加法计数器",
+  "subtitle": "P1 口 00000000→11111111 递增显示",
+  "category": "mcu-8051",
+  "difficulty": "入门",
+  "summary": "经典的 51 单片机二进制 LED 计数器，实时将 0~255 计数以取反低有效方式映射到 8 路彩灯。",
+  "highlights": [
+    "P1 口 00000000→11111111 递增显示",
+    "Keil C51 零错误零警告汇编生成 · 内置相对路径 HEX 解压即跑"
+  ],
+  "components": [
+    "AT89C51",
+    "11.0592MHz CRYSTAL"
+  ],
+  "tags": [
+    "AT89C51",
+    "51单片机",
+    "汇编",
+    "高校课设"
+  ],
+  "usageNote": "解压后直接打开 led_bin_up.pdsprj 点击播放即可运行（已内置相对路径 led_bin_up.hex）。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-mcu-12-led-bin-up.png",
+      "label": "51 单片机 8 位二进制 LED 加法计数器"
+    }
+  ]
+}

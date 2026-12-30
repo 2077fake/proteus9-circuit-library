@@ -1,0 +1,32 @@
+{
+  "id": "mcu-26-2dig-10to00",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "51 单片机双位数码管 10~00 发射倒计时器",
+  "subtitle": "10 秒自动倒数归零并重装",
+  "category": "mcu-8051",
+  "difficulty": "中级",
+  "summary": "从 10 递减倒数至 00 后自动重新装载 10，适合做交通灯/倒计时课程模块。",
+  "highlights": [
+    "10 秒自动倒数归零并重装",
+    "Keil C51 零错误零警告汇编生成 · 内置相对路径 HEX 解压即跑"
+  ],
+  "components": [
+    "AT89C51",
+    "11.0592MHz CRYSTAL"
+  ],
+  "tags": [
+    "AT89C51",
+    "51单片机",
+    "汇编",
+    "高校课设"
+  ],
+  "usageNote": "解压后直接打开 seg2_10to00.pdsprj 点击播放即可运行（已内置相对路径 seg2_10to00.hex）。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-mcu-26-2dig-10to00.png",
+      "label": "51 单片机双位数码管 10~00 发射倒计时器"
+    }
+  ]
+}

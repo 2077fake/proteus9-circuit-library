@@ -1,0 +1,36 @@
+{
+  "id": "ana-34-555-astable-3hz",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "NE555 多谐振荡器（≈ 2.88Hz 双色闪烁）",
+  "subtitle": "R1=10k, R2=20k, C2=10uF · f = 1.44/((R1+2R2)C)",
+  "category": "analog-555",
+  "difficulty": "入门",
+  "summary": "NE555 无稳态振荡器，参数 R1=10k、R2=20k、C2=10uF，理论频率约 2.88Hz，驱动红绿 LED 交替闪烁。",
+  "highlights": [
+    "R1=10k, R2=20k, C2=10uF · f = 1.44/((R1+2R2)C)",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "NE555",
+    "R1=10k",
+    "R2=20k",
+    "C2=10uF",
+    "LED-RED",
+    "LED-GREEN"
+  ],
+  "tags": [
+    "NE555",
+    "多谐振荡器",
+    "2.88Hz",
+    "高校考题"
+  ],
+  "usageNote": "运行后观察红/绿双色 LED 按约 2.88Hz 交替闪烁。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-555振荡_2.88Hz.png",
+      "label": "NE555 多谐振荡器（≈ 2.88Hz 双色闪烁）"
+    }
+  ]
+}

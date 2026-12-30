@@ -1,0 +1,33 @@
+{
+  "id": "ifc-09-tip122-motor",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "TIP122 达林顿管驱动 12V 直流电机",
+  "subtitle": "高增益大电流驱动 · 4.7kΩ 即可饱和",
+  "category": "motor-interface",
+  "difficulty": "中级",
+  "summary": "TIP122 复合达林顿管以极小基极电流直接驱动 12V 直流电机（含续流保护）。",
+  "highlights": [
+    "高增益大电流驱动 · 4.7kΩ 即可饱和",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "TIP122",
+    "MOTOR-DC",
+    "1N4007",
+    "4.7kΩ"
+  ],
+  "tags": [
+    "TIP122",
+    "达林顿管",
+    "电机驱动"
+  ],
+  "usageNote": "点击 CTRL 启停 12V 电机。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-TIP122电机.png",
+      "label": "TIP122 达林顿管驱动 12V 直流电机"
+    }
+  ]
+}

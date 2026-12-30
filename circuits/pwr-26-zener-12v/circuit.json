@@ -1,0 +1,35 @@
+{
+  "id": "pwr-26-zener-12v",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "1N4742A 稳压二极管（12V）并联稳压电路",
+  "subtitle": "输入 16V/22V 波动 vs 输出钳位 12V",
+  "category": "power-supply",
+  "difficulty": "入门",
+  "summary": "以 1N4742A（12V）与限流电阻 330Ω 组成经典并联稳压电路，拨动 SW1 切换 16V/22V 输入直观验证输出钳位特性。",
+  "highlights": [
+    "输入 16V/22V 波动 vs 输出钳位 12V",
+    "全正交 90° 零斜线规范布线，双 DC 电压表直读验证"
+  ],
+  "components": [
+    "1N4742A",
+    "R1=330Ω",
+    "RL=3.3kΩ",
+    "SW-SPDT",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "1N4742A",
+    "稳压二极管",
+    "12V",
+    "高校考题"
+  ],
+  "usageNote": "点击 SW1 切换 16V 与 22V 输入，对比输出端稳压在 12V 附近。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-稳压管12V.png",
+      "label": "1N4742A 稳压二极管（12V）并联稳压电路"
+    }
+  ]
+}

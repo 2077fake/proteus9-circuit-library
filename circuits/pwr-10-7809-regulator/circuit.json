@@ -1,0 +1,35 @@
+{
+  "id": "pwr-10-7809-regulator",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "7809 三端正稳压电源（12V → +9.0V）",
+  "subtitle": "78xx 线性稳压系列 · 输入 12V 稳压至 +9.0V + 绿灯指示",
+  "category": "power-supply",
+  "difficulty": "入门",
+  "summary": "经典 7809 三端线性正稳压器电路，配双 100µF 滤波电容、电源指示灯与双 DC 电压表，实测验证 12V → +9.0V 稳压输出。",
+  "highlights": [
+    "78xx 线性稳压系列 · 输入 12V 稳压至 +9.0V + 绿灯指示",
+    "全正交 90° 零斜线规范布线，双 DC 电压表直读验证"
+  ],
+  "components": [
+    "7809",
+    "100µF ×2",
+    "LED-GREEN",
+    "560Ω",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "7809",
+    "线性稳压",
+    "正电源",
+    "直流电源"
+  ],
+  "usageNote": "运行后左侧电压表显示 12V，右侧电压表稳定输出 +9.0V。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-7809稳压.png",
+      "label": "7809 三端正稳压电源（12V → +9.0V）"
+    }
+  ]
+}

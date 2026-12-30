@@ -1,0 +1,33 @@
+{
+  "id": "dig-22-nor-to-not",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "或非门 74LS02 构建非门（NOT）",
+  "subtitle": "或非门等价转换基础 · ~(A+A) = ~A",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "将 74LS02 二输入或非门双输入短接实现反相非门，考研化简常用技巧。",
+  "highlights": [
+    "或非门等价转换基础 · ~(A+A) = ~A",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "74LS02",
+    "LOGICSTATE",
+    "LOGICPROBE"
+  ],
+  "tags": [
+    "74LS02",
+    "或非门",
+    "非门",
+    "高校考题"
+  ],
+  "usageNote": "点击左侧 A 开关验证 Y = ~A。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-或非转非门.png",
+      "label": "或非门 74LS02 构建非门（NOT）"
+    }
+  ]
+}

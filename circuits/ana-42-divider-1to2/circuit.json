@@ -1,0 +1,33 @@
+{
+  "id": "ana-42-divider-1to2",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "电阻分压电路（1:2 → 8.00V）",
+  "subtitle": "12V 直流源分压至 8.00V 实测",
+  "category": "analog-555",
+  "difficulty": "入门",
+  "summary": "12V 经 10kΩ/20kΩ 电阻分压精确输出 8.00V。",
+  "highlights": [
+    "12V 直流源分压至 8.00V 实测",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "12V CELL",
+    "10kΩ",
+    "20kΩ",
+    "DC VOLTMETER"
+  ],
+  "tags": [
+    "分压电路",
+    "欧姆定律",
+    "电路原理"
+  ],
+  "usageNote": "运行后读取 8.00V 输出。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-分压8V.png",
+      "label": "电阻分压电路（1:2 → 8.00V）"
+    }
+  ]
+}

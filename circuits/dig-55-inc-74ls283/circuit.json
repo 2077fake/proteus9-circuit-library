@@ -1,0 +1,33 @@
+{
+  "id": "dig-55-inc-74ls283",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "74LS283 四位二进制加一器（A + 1）",
+  "subtitle": "计组 PC 自增单元原型 · C0=1, B=0000 巧用法",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "将 74LS283 的 B 端全接地、进位输入 C0 置高电平，即可零额外门电路实现四位自增器 S = A + 1。",
+  "highlights": [
+    "计组 PC 自增单元原型 · C0=1, B=0000 巧用法",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "74LS283",
+    "LOGICSTATE ×4",
+    "LOGICPROBE ×5"
+  ],
+  "tags": [
+    "74LS283",
+    "加一器",
+    "程序计数器",
+    "高校考题"
+  ],
+  "usageNote": "拨动左侧 A0~A3，右侧 S3~S0 与 C4 实时显示 A+1。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-74LS283加一器.png",
+      "label": "74LS283 四位二进制加一器（A + 1）"
+    }
+  ]
+}

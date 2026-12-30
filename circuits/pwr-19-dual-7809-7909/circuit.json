@@ -1,0 +1,34 @@
+{
+  "id": "pwr-19-dual-7809-7909",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "7809 / 7909 正负对称 ±9V 双电源",
+  "subtitle": "模拟系统双极性供电母板 · ±12V → ±9V",
+  "category": "power-supply",
+  "difficulty": "入门",
+  "summary": "由 7809 与 7909 构成的对称 ±9V 直流双电源，适配各类运放、比较器与音频功放电路。",
+  "highlights": [
+    "模拟系统双极性供电母板 · ±12V → ±9V",
+    "全正交 90° 零斜线规范布线，双 DC 电压表直读验证"
+  ],
+  "components": [
+    "7809",
+    "7909",
+    "100µF ×4",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "7809",
+    "7909",
+    "双电源",
+    "±9V"
+  ],
+  "usageNote": "运行后上下电压表分别显示 +9V 与 -9V。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-双电源±9V.png",
+      "label": "7809 / 7909 正负对称 ±9V 双电源"
+    }
+  ]
+}

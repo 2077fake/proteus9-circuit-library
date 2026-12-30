@@ -1,0 +1,35 @@
+{
+  "id": "ana-23-cmp-2v5",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "LM741 电压比较器（Vref = 2.5V）",
+  "subtitle": "参考阈值 2.5V · 5V/1V 输入切换",
+  "category": "analog-555",
+  "difficulty": "入门",
+  "summary": "开环比较器对比输入电压与基准 2.5V，实时翻转输出饱和电压与报警灯。",
+  "highlights": [
+    "参考阈值 2.5V · 5V/1V 输入切换",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "LM741",
+    "SW-SPDT",
+    "LED-GREEN",
+    "1kΩ",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "LM741",
+    "比较器",
+    "Vref=2.5V",
+    "高校考题"
+  ],
+  "usageNote": "点击 SW1 在 5V 与 1V 间切换观察比较器翻转。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-ana-23-cmp-2v5.png",
+      "label": "LM741 电压比较器（Vref = 2.5V）"
+    }
+  ]
+}

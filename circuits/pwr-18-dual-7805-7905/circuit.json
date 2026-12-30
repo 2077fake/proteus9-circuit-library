@@ -1,0 +1,34 @@
+{
+  "id": "pwr-18-dual-7805-7905",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "7805 / 7905 正负对称 ±5V 双电源",
+  "subtitle": "模拟系统双极性供电母板 · ±9V → ±5V",
+  "category": "power-supply",
+  "difficulty": "入门",
+  "summary": "由 7805 与 7905 构成的对称 ±5V 直流双电源，适配各类运放、比较器与音频功放电路。",
+  "highlights": [
+    "模拟系统双极性供电母板 · ±9V → ±5V",
+    "全正交 90° 零斜线规范布线，双 DC 电压表直读验证"
+  ],
+  "components": [
+    "7805",
+    "7905",
+    "100µF ×4",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "7805",
+    "7905",
+    "双电源",
+    "±5V"
+  ],
+  "usageNote": "运行后上下电压表分别显示 +5V 与 -5V。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-双电源±5V.png",
+      "label": "7805 / 7905 正负对称 ±5V 双电源"
+    }
+  ]
+}

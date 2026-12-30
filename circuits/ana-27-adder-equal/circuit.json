@@ -1,0 +1,34 @@
+{
+  "id": "ana-27-adder-equal",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "LM741 等权反相加法器（Vo = -(V1+V2)）",
+  "subtitle": "R1=R2=Rf=10kΩ · 实时切换相加",
+  "category": "analog-555",
+  "difficulty": "中级",
+  "summary": "等权重双输入反相求和电路，V1 切换 1V/3V 与 V2=2V 相加，验证 -3.00V / -5.00V。",
+  "highlights": [
+    "R1=R2=Rf=10kΩ · 实时切换相加",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "LM741",
+    "10kΩ ×3",
+    "SW-SPDT",
+    "DC VOLTMETER"
+  ],
+  "tags": [
+    "LM741",
+    "加法器",
+    "反相求和",
+    "高校考题"
+  ],
+  "usageNote": "点击 SW1 切换 V1 验证 Vo = -(V1+V2)。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-等权加法器.png",
+      "label": "LM741 等权反相加法器（Vo = -(V1+V2)）"
+    }
+  ]
+}

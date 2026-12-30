@@ -1,0 +1,32 @@
+{
+  "id": "ifc-13-irlz44n-buzzer",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "IRLZ44N MOSFET 低边蜂鸣器驱动",
+  "subtitle": "逻辑电平 MOSFET 驱动报警器",
+  "category": "motor-interface",
+  "difficulty": "入门",
+  "summary": "使用 IRLZ44N 功率 MOSFET 开关 12V 蜂鸣器负载。",
+  "highlights": [
+    "逻辑电平 MOSFET 驱动报警器",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "IRLZ44N",
+    "BUZZER",
+    "100Ω"
+  ],
+  "tags": [
+    "IRLZ44N",
+    "MOSFET",
+    "蜂鸣器"
+  ],
+  "usageNote": "点击 GATE 启停蜂鸣器。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-MOSFET蜂鸣器.png",
+      "label": "IRLZ44N MOSFET 低边蜂鸣器驱动"
+    }
+  ]
+}

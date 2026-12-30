@@ -1,0 +1,35 @@
+{
+  "id": "ana-28-adder-avg",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "LM741 反相平均值电路（Vo = -(V1+V2)/2）",
+  "subtitle": "R1=R2=20kΩ, Rf=10kΩ · 模拟均值计算",
+  "category": "analog-555",
+  "difficulty": "中级",
+  "summary": "信号调理常用反相平均器，输出精确等于两输入电压负平均值。",
+  "highlights": [
+    "R1=R2=20kΩ, Rf=10kΩ · 模拟均值计算",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "LM741",
+    "20kΩ ×2",
+    "10kΩ",
+    "SW-SPDT",
+    "DC VOLTMETER"
+  ],
+  "tags": [
+    "LM741",
+    "均值电路",
+    "反相求和",
+    "高校考题"
+  ],
+  "usageNote": "点击 SW1 切换 V1(2V/6V) 观察输出 -3.00V / -5.00V。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-反相均值电路.png",
+      "label": "LM741 反相平均值电路（Vo = -(V1+V2)/2）"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "dig-51-jk-div4-74ls112",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "74LS112 双 JK 触发器四分频电路",
+  "subtitle": "下降沿 JK 触发器异步级联 · f/2 与 f/4 输出",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "使用 74LS112 负边沿触发 JK 触发器搭建 T' 翻转链，同时观察 CLK、f/2、f/4 三级分频探针。",
+  "highlights": [
+    "下降沿 JK 触发器异步级联 · f/2 与 f/4 输出",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "74LS112 ×2",
+    "CLOCK (4Hz)",
+    "LOGICPROBE ×3"
+  ],
+  "tags": [
+    "74LS112",
+    "JK触发器",
+    "分频器",
+    "高校考题"
+  ],
+  "usageNote": "运行后观察三路探针按 00→01→10→11 递减分频。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-74LS112四分频.png",
+      "label": "74LS112 双 JK 触发器四分频电路"
+    }
+  ]
+}

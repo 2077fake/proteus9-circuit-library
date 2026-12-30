@@ -1,0 +1,32 @@
+{
+  "id": "ifc-10-tip122-lamp",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "TIP122 达林顿管驱动 12V 大功率灯",
+  "subtitle": "高 β 值小电流控制大功率照明",
+  "category": "motor-interface",
+  "difficulty": "入门",
+  "summary": "使用 TIP122 达林顿管以微弱控制信号驱动 12V 大电流灯泡。",
+  "highlights": [
+    "高 β 值小电流控制大功率照明",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "TIP122",
+    "LAMP (12V)",
+    "4.7kΩ"
+  ],
+  "tags": [
+    "TIP122",
+    "达林顿管",
+    "灯泡驱动"
+  ],
+  "usageNote": "点击 CTRL 开关 12V 灯泡。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-TIP122灯泡.png",
+      "label": "TIP122 达林顿管驱动 12V 大功率灯"
+    }
+  ]
+}

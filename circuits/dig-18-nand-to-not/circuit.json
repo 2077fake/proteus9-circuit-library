@@ -1,0 +1,33 @@
+{
+  "id": "dig-18-nand-to-not",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "与非门 74LS00 构建非门（NOT）",
+  "subtitle": "数电门电路等价转换基础 · 双输入短接法",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "将 74LS00 二输入与非门的两个输入端短接，利用 ~(A·A) = ~A 实现反相非门功能。",
+  "highlights": [
+    "数电门电路等价转换基础 · 双输入短接法",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "74LS00",
+    "LOGICSTATE",
+    "LOGICPROBE"
+  ],
+  "tags": [
+    "74LS00",
+    "与非门",
+    "非门",
+    "高校考题"
+  ],
+  "usageNote": "点击左侧 A 开关即可验证 Y = ~A。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-与非转非门.png",
+      "label": "与非门 74LS00 构建非门（NOT）"
+    }
+  ]
+}

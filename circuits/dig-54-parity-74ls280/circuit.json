@@ -1,0 +1,33 @@
+{
+  "id": "dig-54-parity-74ls280",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "74LS280 奇偶校验产生与检测器",
+  "subtitle": "通信差错校验经典器件 · EVEN / ODD 实时翻转",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "采用 74LS280 校验器接收四位数据 D0~D3，实时输出 EVEN（偶校验）与 ODD（奇校验）标志。",
+  "highlights": [
+    "通信差错校验经典器件 · EVEN / ODD 实时翻转",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "74LS280",
+    "LOGICSTATE ×4",
+    "LOGICPROBE ×2"
+  ],
+  "tags": [
+    "74LS280",
+    "奇偶校验",
+    "差错检测",
+    "高校考题"
+  ],
+  "usageNote": "拨动左侧 D0~D3 观察 1 的个数变化时 EVEN/ODD 翻转。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-74LS280奇偶校验.png",
+      "label": "74LS280 奇偶校验产生与检测器"
+    }
+  ]
+}

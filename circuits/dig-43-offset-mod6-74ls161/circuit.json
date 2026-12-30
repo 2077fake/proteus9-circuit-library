@@ -1,0 +1,35 @@
+{
+  "id": "dig-43-offset-mod6-74ls161",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "74LS161 预置偏移 6 进制计数器（2~7）",
+  "subtitle": "考研进阶题型 · 预置初值 0010₂(2) 译码 0111₂(7)",
+  "category": "digital-logic",
+  "difficulty": "进阶",
+  "summary": "高校数电考研常见变形题：预置端 D 置为 2（0010₂）而非 0，由 74LS10 检测 7（Q2·Q1·Q0）触发同步置数，实现严格 2→7→2 共 6 个有效状态循环。",
+  "highlights": [
+    "考研进阶题型 · 预置初值 0010₂(2) 译码 0111₂(7)",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "74LS161",
+    "74LS10",
+    "7SEG-BCD-GRN",
+    "CLOCK (4Hz)",
+    "LOGICPROBE ×4"
+  ],
+  "tags": [
+    "74LS161",
+    "预置置数",
+    "6进制",
+    "考研变形题"
+  ],
+  "usageNote": "纯硬件仿真，运行后观察数码管按 2→7→2 循环计数。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-预置偏移_2到7.png",
+      "label": "74LS161 预置偏移 6 进制计数器（2~7）"
+    }
+  ]
+}

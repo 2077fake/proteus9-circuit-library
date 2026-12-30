@@ -1,0 +1,33 @@
+{
+  "id": "dig-25-xnor-74ls266",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "74LS266 同或门（XNOR 一位相等比较器）",
+  "subtitle": "数字相等判别基础 · 相同出 1 相异出 0",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "采用 74LS266 同或门直观演示一位二进制相等比较逻辑 Y = A⊙B。",
+  "highlights": [
+    "数字相等判别基础 · 相同出 1 相异出 0",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "74LS266",
+    "LOGICSTATE ×2",
+    "LOGICPROBE"
+  ],
+  "tags": [
+    "74LS266",
+    "同或门",
+    "比较器",
+    "高校考题"
+  ],
+  "usageNote": "拨动 A、B 开关观察同或门输出。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-同或门验证.png",
+      "label": "74LS266 同或门（XNOR 一位相等比较器）"
+    }
+  ]
+}

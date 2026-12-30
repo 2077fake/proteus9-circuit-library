@@ -1,0 +1,34 @@
+{
+  "id": "dig-66-half-adder",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "经典一位半加器（74LS86 + 74LS08）",
+  "subtitle": "S = A⊕B, C = A·B · 算术逻辑起点",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "由一个异或门与一个与门组成标准一位半加器，直观验证两位相加的和数与进位。",
+  "highlights": [
+    "S = A⊕B, C = A·B · 算术逻辑起点",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "74LS86",
+    "74LS08",
+    "LOGICSTATE ×2",
+    "LOGICPROBE ×2"
+  ],
+  "tags": [
+    "半加器",
+    "74LS86",
+    "算术电路",
+    "高校考题"
+  ],
+  "usageNote": "拨动左侧 A、B 开关观察 SUM 与 CARRY。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-半加器.png",
+      "label": "经典一位半加器（74LS86 + 74LS08）"
+    }
+  ]
+}

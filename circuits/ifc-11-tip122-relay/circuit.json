@@ -1,0 +1,33 @@
+{
+  "id": "ifc-11-tip122-relay",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "TIP122 达林顿管驱动 12V 电磁继电器",
+  "subtitle": "工业级高裕量继电器开关驱动",
+  "category": "motor-interface",
+  "difficulty": "中级",
+  "summary": "以 TIP122 达林顿管配合 1N4007 续流二极管安全驱动继电器切换双色负载。",
+  "highlights": [
+    "工业级高裕量继电器开关驱动",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "TIP122",
+    "RELAY",
+    "1N4007",
+    "LED ×2"
+  ],
+  "tags": [
+    "TIP122",
+    "继电器",
+    "达林顿管"
+  ],
+  "usageNote": "点击 CTRL 切换继电器。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-TIP122继电器.png",
+      "label": "TIP122 达林顿管驱动 12V 电磁继电器"
+    }
+  ]
+}

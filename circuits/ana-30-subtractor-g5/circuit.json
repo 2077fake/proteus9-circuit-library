@@ -1,0 +1,35 @@
+{
+  "id": "ana-30-subtractor-g5",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "LM741 差分减法器（Av = 5, Vo = 5(V2-V1)）",
+  "subtitle": "R1=R2=10kΩ, R3=R4=50kΩ",
+  "category": "analog-555",
+  "difficulty": "中级",
+  "summary": "高增益差分放大器，将 ±1V 微小差模电压放大至 ±5.00V 输出。",
+  "highlights": [
+    "R1=R2=10kΩ, R3=R4=50kΩ",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "LM741",
+    "10kΩ ×2",
+    "50kΩ ×2",
+    "SW-SPDT",
+    "DC VOLTMETER"
+  ],
+  "tags": [
+    "LM741",
+    "差分放大",
+    "高增益",
+    "高校考题"
+  ],
+  "usageNote": "点击 SW1 切换 V2 观察 Vo = 5(V2 - V1)。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-5倍差分减法.png",
+      "label": "LM741 差分减法器（Av = 5, Vo = 5(V2-V1)）"
+    }
+  ]
+}

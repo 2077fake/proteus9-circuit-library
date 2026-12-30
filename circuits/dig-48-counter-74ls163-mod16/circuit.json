@@ -1,0 +1,35 @@
+{
+  "id": "dig-48-counter-74ls163-mod16",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "74LS163 四位同步二进制模 16 计数器",
+  "subtitle": "同步清零计数器标准演示 · 四色 LED + 二进制探针",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "74LS163（与 161 的区别在于同步清零）自由运行 0000~1111 完整 16 进制计数，配备四色 LED 与探针实时读取。",
+  "highlights": [
+    "同步清零计数器标准演示 · 四色 LED + 二进制探针",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "74LS163",
+    "CLOCK (4Hz)",
+    "LED ×4",
+    "330Ω ×4",
+    "LOGICPROBE ×4"
+  ],
+  "tags": [
+    "74LS163",
+    "模16计数器",
+    "同步清零",
+    "高校考题"
+  ],
+  "usageNote": "运行后观察四色 LED 与 Q3~Q0 探针按 0000→1111 循环。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-74LS163模16.png",
+      "label": "74LS163 四位同步二进制模 16 计数器"
+    }
+  ]
+}

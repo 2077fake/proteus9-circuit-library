@@ -1,0 +1,33 @@
+{
+  "id": "ifc-20-l293d-enable",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "L293D H 桥直流电机（含使能 EN1 控制）",
+  "subtitle": "方向 IN1/IN2 + 使能 EN1 三态控制",
+  "category": "motor-interface",
+  "difficulty": "中级",
+  "summary": "在 L293D H 桥中加入独立 EN1 逻辑开关，可同时演示正转、反转、刹车与高阻自由滑行。",
+  "highlights": [
+    "方向 IN1/IN2 + 使能 EN1 三态控制",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "L293D",
+    "MOTOR-DC",
+    "LOGICSTATE ×3",
+    "12V CELL"
+  ],
+  "tags": [
+    "L293D",
+    "H桥",
+    "使能控制"
+  ],
+  "usageNote": "拨动 EN1 启停电机，拨动 IN1/IN2 切换转向。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-L293D带使能控制.png",
+      "label": "L293D H 桥直流电机（含使能 EN1 控制）"
+    }
+  ]
+}

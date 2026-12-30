@@ -1,0 +1,34 @@
+{
+  "id": "ifc-16-4n25-iso",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "4N25 光耦 5V→12V 电气隔离驱动",
+  "subtitle": "通用 DIP-6 光耦高低压信号隔离",
+  "category": "motor-interface",
+  "difficulty": "入门",
+  "summary": "经典 4N25 光电耦合器实现 5V 逻辑侧与 12V 负载侧完全电气隔离。",
+  "highlights": [
+    "通用 DIP-6 光耦高低压信号隔离",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "4N25",
+    "330Ω",
+    "1kΩ",
+    "LED-GREEN",
+    "DC VOLTMETER"
+  ],
+  "tags": [
+    "4N25",
+    "光耦",
+    "电气隔离"
+  ],
+  "usageNote": "点击 IN_5V 开关观察 VCE 与绿灯。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-4N25光耦隔离.png",
+      "label": "4N25 光耦 5V→12V 电气隔离驱动"
+    }
+  ]
+}

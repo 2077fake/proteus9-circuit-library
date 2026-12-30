@@ -1,0 +1,35 @@
+{
+  "id": "dig-38-mod4-74ls160",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "74LS160 同步置数法 4 进制计数器",
+  "subtitle": "十进制计数器模数定制 · 译码 3 (Q1·Q0) 无毛刺归零",
+  "category": "digital-logic",
+  "difficulty": "中级",
+  "summary": "使用 BCD 十进制同步计数器 74LS160 配合 74LS00 检测 3（0011₂）同步置入 0000，实现稳定 4 进制（0~3）循环计数。",
+  "highlights": [
+    "十进制计数器模数定制 · 译码 3 (Q1·Q0) 无毛刺归零",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "74LS160",
+    "74LS00",
+    "7SEG-BCD-GRN",
+    "CLOCK (4Hz)",
+    "LOGICPROBE ×4"
+  ],
+  "tags": [
+    "74LS160",
+    "4进制",
+    "BCD计数器",
+    "高校考题"
+  ],
+  "usageNote": "纯硬件仿真，运行后自动演示 0→3→0 计数循环。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-74LS160_4进制.png",
+      "label": "74LS160 同步置数法 4 进制计数器"
+    }
+  ]
+}

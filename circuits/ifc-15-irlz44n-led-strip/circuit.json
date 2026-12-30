@@ -1,0 +1,33 @@
+{
+  "id": "ifc-15-irlz44n-led-strip",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "IRLZ44N MOSFET 双路 12V LED 灯带开关",
+  "subtitle": "大电流 LED 灯条低边开关原型",
+  "category": "motor-interface",
+  "difficulty": "入门",
+  "summary": "IRLZ44N 低边开关同时驱动蓝/黄双路 12V LED 灯带。",
+  "highlights": [
+    "大电流 LED 灯条低边开关原型",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "IRLZ44N",
+    "LED ×2",
+    "470Ω ×2",
+    "100Ω"
+  ],
+  "tags": [
+    "IRLZ44N",
+    "MOSFET",
+    "LED灯带"
+  ],
+  "usageNote": "点击 GATE 同时开关双色灯带。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-MOSFET灯带.png",
+      "label": "IRLZ44N MOSFET 双路 12V LED 灯带开关"
+    }
+  ]
+}

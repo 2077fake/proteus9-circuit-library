@@ -1,0 +1,32 @@
+{
+  "id": "mcu-17-led-sos-morse",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "51 单片机 SOS 摩尔斯电码求救闪烁灯",
+  "subtitle": "三短三长三短 · 经典时序编码实验",
+  "category": "mcu-8051",
+  "difficulty": "入门",
+  "summary": "以 8 路彩灯同步编码国际通用求救信号 SOS（... --- ...）摩尔斯闪烁节拍。",
+  "highlights": [
+    "三短三长三短 · 经典时序编码实验",
+    "Keil C51 零错误零警告汇编生成 · 内置相对路径 HEX 解压即跑"
+  ],
+  "components": [
+    "AT89C51",
+    "11.0592MHz CRYSTAL"
+  ],
+  "tags": [
+    "AT89C51",
+    "51单片机",
+    "汇编",
+    "高校课设"
+  ],
+  "usageNote": "解压后直接打开 led_sos_morse.pdsprj 点击播放即可运行（已内置相对路径 led_sos_morse.hex）。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-mcu-17-led-sos-morse.png",
+      "label": "51 单片机 SOS 摩尔斯电码求救闪烁灯"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "mcu-14-led-gray-code",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "51 单片机格雷码 LED 计数器",
+  "subtitle": "相邻步仅翻转 1 颗 LED · 0~15 格雷序列",
+  "category": "mcu-8051",
+  "difficulty": "中级",
+  "summary": "利用查表输出 4 位反射格雷码（每次仅改变 1 位），直观对比自然二进制码与格雷码区别。",
+  "highlights": [
+    "相邻步仅翻转 1 颗 LED · 0~15 格雷序列",
+    "Keil C51 零错误零警告汇编生成 · 内置相对路径 HEX 解压即跑"
+  ],
+  "components": [
+    "AT89C51",
+    "11.0592MHz CRYSTAL"
+  ],
+  "tags": [
+    "AT89C51",
+    "51单片机",
+    "汇编",
+    "高校课设"
+  ],
+  "usageNote": "解压后直接打开 led_gray_code.pdsprj 点击播放即可运行（已内置相对路径 led_gray_code.hex）。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-mcu-14-led-gray-code.png",
+      "label": "51 单片机格雷码 LED 计数器"
+    }
+  ]
+}

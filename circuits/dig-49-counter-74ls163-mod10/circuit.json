@@ -1,0 +1,35 @@
+{
+  "id": "dig-49-counter-74ls163-mod10",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "74LS163 同步置数法十进制 BCD 计数器",
+  "subtitle": "二进制改十进制经典题 · 译码 1001₂(9) 同步归零",
+  "category": "digital-logic",
+  "difficulty": "中级",
+  "summary": "利用 74LS163 与 74LS00 检测 9（Q3·Q0）触发同步置数归零，实现 0~9 稳定 BCD 循环计数。",
+  "highlights": [
+    "二进制改十进制经典题 · 译码 1001₂(9) 同步归零",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "74LS163",
+    "74LS00",
+    "7SEG-BCD-GRN",
+    "CLOCK (4Hz)",
+    "LOGICPROBE ×4"
+  ],
+  "tags": [
+    "74LS163",
+    "十进制",
+    "BCD",
+    "高校考题"
+  ],
+  "usageNote": "运行后观察 0→9→0 完整十进制循环。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-74LS163十进制.png",
+      "label": "74LS163 同步置数法十进制 BCD 计数器"
+    }
+  ]
+}

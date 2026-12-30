@@ -1,0 +1,33 @@
+{
+  "id": "ana-16-voltage-follower",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "LM741 电压跟随器（缓冲器 Av = +1）",
+  "subtitle": "高输入阻抗低输出阻抗隔离 · Vout = Vin",
+  "category": "analog-555",
+  "difficulty": "入门",
+  "summary": "运放输出直接短接反相端构成单位增益缓冲器，完美实现阻抗变换与信号隔离。",
+  "highlights": [
+    "高输入阻抗低输出阻抗隔离 · Vout = Vin",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "LM741",
+    "SW-SPDT",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "LM741",
+    "电压跟随器",
+    "缓冲器",
+    "高校考题"
+  ],
+  "usageNote": "点击 SW1 在 2V/5V 间切换，观察 VOUT 精确跟随 VIN。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-电压跟随器.png",
+      "label": "LM741 电压跟随器（缓冲器 Av = +1）"
+    }
+  ]
+}

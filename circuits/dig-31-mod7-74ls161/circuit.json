@@ -1,0 +1,35 @@
+{
+  "id": "dig-31-mod7-74ls161",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "74LS161 同步置数法 7 进制计数器",
+  "subtitle": "数电考研高频母题 · 译码 6 (Q2·Q1) 同步归零",
+  "category": "digital-logic",
+  "difficulty": "中级",
+  "summary": "采用 74LS161 同步置数法实现严格 7 进制循环（0~6）：由 74LS00 检测终止态 6（0110₂）产生低电平 LOAD 信号，下一时钟沿无毛刺归零。",
+  "highlights": [
+    "数电考研高频母题 · 译码 6 (Q2·Q1) 同步归零",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "74LS161",
+    "74LS00",
+    "CLOCK (4Hz)",
+    "LOGICPROBE ×4",
+    "7SEG-BCD-GRN"
+  ],
+  "tags": [
+    "74LS161",
+    "7进制",
+    "同步置数",
+    "高校考题"
+  ],
+  "usageNote": "纯硬件仿真，运行后自动以 4Hz 循环演示 0→6→0 完整 7 进制计数。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-74LS161_7进制.png",
+      "label": "74LS161 同步置数法 7 进制计数器"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "ana-44-wheatstone-bridge",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "惠斯通电桥（平衡 vs 失衡切换实验）",
+  "subtitle": "传感器测量必考母题 · R1·R4 = R2·R3",
+  "category": "analog-555",
+  "difficulty": "中级",
+  "summary": "经典惠斯通电桥：SW1 切至 10kΩ 时 VA=VB=5.00V（平衡），切至 20kΩ 时 VB 跃升至 6.67V（失衡）。",
+  "highlights": [
+    "传感器测量必考母题 · R1·R4 = R2·R3",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "10kΩ ×4",
+    "20kΩ",
+    "SW-SPDT",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "惠斯通电桥",
+    "传感器",
+    "电路原理",
+    "高校考题"
+  ],
+  "usageNote": "点击 SW1 在平衡(10k)与失衡(20k)桥臂间切换。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-惠斯通电桥.png",
+      "label": "惠斯通电桥（平衡 vs 失衡切换实验）"
+    }
+  ]
+}

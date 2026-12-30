@@ -1,0 +1,35 @@
+{
+  "id": "dig-56-mux-odd-parity",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "74LS151 实现三变量奇校验（异或链）",
+  "subtitle": "F = A⊕B⊕C = Σm(1,2,4,7)",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "高校《数字电子技术》MSI 组合逻辑高频考题：利用 8 选 1 数据选择器 74LS151 将最小项 (1, 2, 4, 7) 接 VCC、其余接 GND，无需额外门电路即实现 F = A⊕B⊕C = Σm(1,2,4,7)。",
+  "highlights": [
+    "F = A⊕B⊕C = Σm(1,2,4,7)",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "74LS151 (74151)",
+    "LOGICSTATE ×3",
+    "LOGICPROBE ×2",
+    "LED-GREEN",
+    "330Ω"
+  ],
+  "tags": [
+    "74LS151",
+    "数据选择器",
+    "组合逻辑",
+    "高校考题"
+  ],
+  "usageNote": "运行后点击左侧 A、B、C 开关遍历输入组合并观察输出探针 F 与绿灯。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-dig-56-mux-odd-parity.png",
+      "label": "74LS151 实现三变量奇校验（异或链）"
+    }
+  ]
+}

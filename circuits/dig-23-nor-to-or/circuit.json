@@ -1,0 +1,33 @@
+{
+  "id": "dig-23-nor-to-or",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "双或非门 74LS02 构建或门（OR）",
+  "subtitle": "或非门二次取反 · ~~(A+B) = A+B",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "两级 74LS02 或非门级联构成标准二输入或门。",
+  "highlights": [
+    "或非门二次取反 · ~~(A+B) = A+B",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "74LS02 ×2",
+    "LOGICSTATE ×2",
+    "LOGICPROBE"
+  ],
+  "tags": [
+    "74LS02",
+    "或非门",
+    "或门",
+    "高校考题"
+  ],
+  "usageNote": "拨动 A、B 开关验证或门真值表。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-或非转或门.png",
+      "label": "双或非门 74LS02 构建或门（OR）"
+    }
+  ]
+}

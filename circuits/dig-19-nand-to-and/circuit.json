@@ -1,0 +1,33 @@
+{
+  "id": "dig-19-nand-to-and",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "双与非门 74LS00 构建与门（AND）",
+  "subtitle": "德摩根等价转换 · 与非-非级联",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "使用两级 74LS00 与非门实现标准二输入与门 Y = ~~(A·B) = A·B。",
+  "highlights": [
+    "德摩根等价转换 · 与非-非级联",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "74LS00 ×2",
+    "LOGICSTATE ×2",
+    "LOGICPROBE"
+  ],
+  "tags": [
+    "74LS00",
+    "与非门",
+    "与门",
+    "高校考题"
+  ],
+  "usageNote": "拨动 A、B 开关遍历与门真值表。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-与非转与门.png",
+      "label": "双与非门 74LS00 构建与门（AND）"
+    }
+  ]
+}

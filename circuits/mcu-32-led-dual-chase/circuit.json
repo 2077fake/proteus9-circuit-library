@@ -1,0 +1,32 @@
+{
+  "id": "mcu-32-led-dual-chase",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "51 单片机双灯同步流水彩灯",
+  "subtitle": "相邻两颗彩灯同步循环移位",
+  "category": "mcu-8051",
+  "difficulty": "入门",
+  "summary": "经典双灯并排流动彩灯效果，P1 口按 FC/F9/F3/E7/CF/9F/3F/7E 循环输出。",
+  "highlights": [
+    "相邻两颗彩灯同步循环移位",
+    "Keil C51 零错误零警告汇编生成 · 内置相对路径 HEX 解压即跑"
+  ],
+  "components": [
+    "AT89C51",
+    "11.0592MHz CRYSTAL"
+  ],
+  "tags": [
+    "AT89C51",
+    "51单片机",
+    "汇编",
+    "高校课设"
+  ],
+  "usageNote": "解压后直接打开 led_dual_chase.pdsprj 点击播放即可运行（已内置相对路径 led_dual_chase.hex）。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-mcu-32-led-dual-chase.png",
+      "label": "51 单片机双灯同步流水彩灯"
+    }
+  ]
+}

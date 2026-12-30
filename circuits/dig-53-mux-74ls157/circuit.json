@@ -1,0 +1,33 @@
+{
+  "id": "dig-53-mux-74ls157",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "74LS157 四路二选一数据选择器",
+  "subtitle": "双总线切换经典芯片 · 1010 vs 0101 实时切换",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "输入总线 A=1010、B=0101，点击选择开关 A/~B 在两组四位总线间一键切换输出 Y1~Y4。",
+  "highlights": [
+    "双总线切换经典芯片 · 1010 vs 0101 实时切换",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "74LS157",
+    "LOGICSTATE",
+    "LOGICPROBE ×4"
+  ],
+  "tags": [
+    "74LS157",
+    "数据选择器",
+    "总线切换",
+    "高校考题"
+  ],
+  "usageNote": "点击 A/~B 开关在 1010 与 0101 两组总线间切换。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-74LS157选择器.png",
+      "label": "74LS157 四路二选一数据选择器"
+    }
+  ]
+}

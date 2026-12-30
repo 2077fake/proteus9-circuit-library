@@ -1,0 +1,35 @@
+{
+  "id": "pwr-21-zener-3v3",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "1N4728A 稳压二极管（3.3V）并联稳压电路",
+  "subtitle": "输入 6V/9V 波动 vs 输出钳位 3.3V",
+  "category": "power-supply",
+  "difficulty": "入门",
+  "summary": "以 1N4728A（3.3V）与限流电阻 220Ω 组成经典并联稳压电路，拨动 SW1 切换 6V/9V 输入直观验证输出钳位特性。",
+  "highlights": [
+    "输入 6V/9V 波动 vs 输出钳位 3.3V",
+    "全正交 90° 零斜线规范布线，双 DC 电压表直读验证"
+  ],
+  "components": [
+    "1N4728A",
+    "R1=220Ω",
+    "RL=2.2kΩ",
+    "SW-SPDT",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "1N4728A",
+    "稳压二极管",
+    "3.3V",
+    "高校考题"
+  ],
+  "usageNote": "点击 SW1 切换 6V 与 9V 输入，对比输出端稳压在 3.3V 附近。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-稳压管3.3V.png",
+      "label": "1N4728A 稳压二极管（3.3V）并联稳压电路"
+    }
+  ]
+}

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -165,12 +166,28 @@ def _save_webp(
     print(f"  saved {dest.name}: {len(frames)} frames, {dest.stat().st_size / 1024:.1f} KB", flush=True)
 
 
-def run_spec(spec: dict, *, master: Path, dry_run: bool = False) -> None:
+def run_spec(
+    spec: dict,
+    *,
+    master: Path,
+    dry_run: bool = False,
+    skip_existing: bool = False,
+) -> None:
     cid = spec["id"]
     folder = CIRCUITS_DIR / cid
     img_dir = folder / "images"
     img_dir.mkdir(parents=True, exist_ok=True)
     pdsprj = folder / spec["filename"]
+    cjson = folder / "circuit.json"
+
+    if skip_existing and not dry_run and pdsprj.is_file() and cjson.is_file():
+        need_anim = bool(spec.get("anim"))
+        has_anim = (img_dir / "demo.webp").is_file()
+        has_log = (folder / "simulation.log").is_file()
+        has_shots = all((img_dir / fname).is_file() for fname, _ in spec["sim_shots"])
+        if has_shots and has_log and (not need_anim or has_anim):
+            print(f"[{cid}] SKIP (already verified)", flush=True)
+            return
 
     spec["builder"](pdsprj, blank=BLANK, master=master)
     assert_zero_diagonals(pdsprj)
@@ -179,76 +196,101 @@ def run_spec(spec: dict, *, master: Path, dry_run: bool = False) -> None:
         return
 
     print(f"[{cid}] normalizing + live simulating...", flush=True)
-    mc51_run.normalise(pdsprj)
-    session = Session(pdsprj)
-    try:
-        time.sleep(1.3)
-        session.start()
-        time.sleep(0.7)
-        mc51_run.fit_view(session)
-        time.sleep(0.3)
-
-        # Static preview screenshot(s)
-        for fname, target_t in spec["sim_shots"]:
-            now = mc51_run.sim_now(session)
-            if target_t > now:
-                mc51_run.wait_sim(session, target_t, timeout=30.0)
-            session.capture(img_dir / fname, crop_top=win32.PROTEUS_TITLEBAR_PX)
-            print(f"  shot {fname} @ t={mc51_run.sim_now(session):.2f}s", flush=True)
-
-        # Optional live WebP animation recorded in the SAME session!
-        anim = spec.get("anim")
-        if anim:
-            raw_frames: list[Image.Image] = []
-            durations: list[int] = []
-            bbox = None
-            bg_rgb = None
-            ref_nb = None
-
-            if anim["mode"] == "series":
-                for delta in anim["steps"]:
-                    if delta > 0:
-                        now = mc51_run.sim_now(session)
-                        mc51_run.wait_sim(session, now + delta, timeout=30.0)
-                    snap = _snapshot_stable(session, bbox, bg_rgb, ref_nb)
-                    if bbox is None:
-                        bbox, bg_rgb = _compute_locked_crop([snap])
-                        ref_nb = _non_bg_count(snap.convert("RGB").crop(bbox), bg_rgb)
-                    raw_frames.append(snap)
-                durations = [anim["frame_ms"]] * len(raw_frames)
-            else:
-                page = mc51_run.page_map(session)
-                for click_pt, settle_s, hold_ms in anim["actions"]:
-                    if click_pt is not None:
-                        px, py = page.to_pixel(*click_pt)
-                        session.window.click(px, py, hold=0.18)
-                        time.sleep(0.15)
-                    if settle_s > 0:
-                        now = mc51_run.sim_now(session)
-                        mc51_run.wait_sim(session, now + settle_s, timeout=30.0)
-                    snap = _snapshot_stable(session, bbox, bg_rgb, ref_nb)
-                    if bbox is None:
-                        bbox, bg_rgb = _compute_locked_crop([snap])
-                        ref_nb = _non_bg_count(snap.convert("RGB").crop(bbox), bg_rgb)
-                    raw_frames.append(snap)
-                    durations.append(hold_ms)
-
-            bbox, bg_rgb = _compute_locked_crop(raw_frames)
-            frames = [_crop_frame_locked(img, bbox, bg_rgb) for img in raw_frames]
-            _save_webp(frames, durations, img_dir / "demo.webp", bg_rgb=bg_rgb)
-
-        sim_log = session.log()
-        if sim_log:
-            (folder / "simulation.log").write_text(sim_log, encoding="utf-8")
-            if "Error " in sim_log or "FATAL" in sim_log:
-                raise RuntimeError(f"[{cid}] PROSPICE simulation error:\n{sim_log}")
+    for attempt in (1, 2):
+        session = None
         try:
-            session.export_netlist(folder / f"{pdsprj.stem}.sdf")
-        except Exception as exc:
-            print(f"  note: netlist skipped ({exc})", flush=True)
-        session.save()
-    finally:
-        session.close()
+            mc51_run.normalise(pdsprj)
+            session = Session(pdsprj)
+            time.sleep(0.9)
+            session.start()
+            time.sleep(0.5)
+            mc51_run.fit_view(session)
+            time.sleep(0.2)
+
+            # Static preview screenshot(s)
+            for fname, target_t in spec["sim_shots"]:
+                now = mc51_run.sim_now(session)
+                if target_t > now:
+                    mc51_run.wait_sim(session, target_t, timeout=30.0)
+                session.capture(img_dir / fname, crop_top=win32.PROTEUS_TITLEBAR_PX)
+                print(f"  shot {fname} @ t={mc51_run.sim_now(session):.2f}s", flush=True)
+
+            # Optional live WebP animation recorded in the SAME session!
+            anim = spec.get("anim")
+            if anim:
+                raw_frames: list[Image.Image] = []
+                durations: list[int] = []
+                bbox = None
+                bg_rgb = None
+                ref_nb = None
+
+                if anim["mode"] == "series":
+                    for delta in anim["steps"]:
+                        if delta > 0:
+                            now = mc51_run.sim_now(session)
+                            mc51_run.wait_sim(session, now + delta, timeout=30.0)
+                        snap = _snapshot_stable(session, bbox, bg_rgb, ref_nb)
+                        if bbox is None:
+                            bbox, bg_rgb = _compute_locked_crop([snap])
+                            ref_nb = _non_bg_count(snap.convert("RGB").crop(bbox), bg_rgb)
+                        raw_frames.append(snap)
+                    durations = [anim["frame_ms"]] * len(raw_frames)
+                else:
+                    page = mc51_run.page_map(session)
+                    for click_pt, settle_s, hold_ms in anim["actions"]:
+                        if click_pt is not None:
+                            px, py = page.to_pixel(*click_pt)
+                            session.window.click(px, py, hold=0.14)
+                            time.sleep(0.12)
+                        if settle_s > 0:
+                            now = mc51_run.sim_now(session)
+                            mc51_run.wait_sim(session, now + settle_s, timeout=30.0)
+                        snap = _snapshot_stable(session, bbox, bg_rgb, ref_nb)
+                        if bbox is None:
+                            bbox, bg_rgb = _compute_locked_crop([snap])
+                            ref_nb = _non_bg_count(snap.convert("RGB").crop(bbox), bg_rgb)
+                        raw_frames.append(snap)
+                        durations.append(hold_ms)
+
+                bbox, bg_rgb = _compute_locked_crop(raw_frames)
+                frames = [_crop_frame_locked(img, bbox, bg_rgb) for img in raw_frames]
+                _save_webp(frames, durations, img_dir / "demo.webp", bg_rgb=bg_rgb)
+
+            sim_log = session.log()
+            if sim_log:
+                (folder / "simulation.log").write_text(sim_log, encoding="utf-8")
+                if "Error " in sim_log or "FATAL" in sim_log:
+                    raise RuntimeError(f"[{cid}] PROSPICE simulation error:\n{sim_log}")
+            try:
+                session.export_netlist(folder / f"{pdsprj.stem}.sdf")
+            except Exception as exc:
+                print(f"  note: netlist skipped ({exc})", flush=True)
+            session.save()
+            break
+        except win32.UiBlocked as exc:
+            if session is not None:
+                try:
+                    session.close()
+                except Exception:
+                    pass
+                session = None
+            subprocess.run(
+                ["taskkill", "/F", "/IM", "PDS.EXE"],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            subprocess.run(
+                ["taskkill", "/F", "/IM", "PROSPICE.exe"],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            time.sleep(2.5)
+            if attempt == 2:
+                raise
+            print(f"  transient UiBlocked ({exc}); retrying {cid} (attempt 2/2)...", flush=True)
+        finally:
+            if session is not None:
+                session.close()
 
     (folder / "circuit.json").write_text(
         json.dumps(spec["manifest"], ensure_ascii=False, indent=2) + "\n",

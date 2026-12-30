@@ -1,0 +1,35 @@
+{
+  "id": "ana-24-cmp-4v0",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "LM741 电压比较器（Vref = 4.0V）",
+  "subtitle": "参考阈值 4.0V · 6V/2V 输入切换",
+  "category": "analog-555",
+  "difficulty": "入门",
+  "summary": "开环比较器对比输入电压与基准 4.0V，实时翻转输出饱和电压与报警灯。",
+  "highlights": [
+    "参考阈值 4.0V · 6V/2V 输入切换",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "LM741",
+    "SW-SPDT",
+    "LED-BLUE",
+    "1kΩ",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "LM741",
+    "比较器",
+    "Vref=4.0V",
+    "高校考题"
+  ],
+  "usageNote": "点击 SW1 在 6V 与 2V 间切换观察比较器翻转。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-ana-24-cmp-4v0.png",
+      "label": "LM741 电压比较器（Vref = 4.0V）"
+    }
+  ]
+}

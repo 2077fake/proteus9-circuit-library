@@ -1,0 +1,35 @@
+{
+  "id": "pwr-22-zener-4v7",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "1N4732A 稳压二极管（4.7V）并联稳压电路",
+  "subtitle": "输入 9V/12V 波动 vs 输出钳位 4.7V",
+  "category": "power-supply",
+  "difficulty": "入门",
+  "summary": "以 1N4732A（4.7V）与限流电阻 220Ω 组成经典并联稳压电路，拨动 SW1 切换 9V/12V 输入直观验证输出钳位特性。",
+  "highlights": [
+    "输入 9V/12V 波动 vs 输出钳位 4.7V",
+    "全正交 90° 零斜线规范布线，双 DC 电压表直读验证"
+  ],
+  "components": [
+    "1N4732A",
+    "R1=220Ω",
+    "RL=2.2kΩ",
+    "SW-SPDT",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "1N4732A",
+    "稳压二极管",
+    "4.7V",
+    "高校考题"
+  ],
+  "usageNote": "点击 SW1 切换 9V 与 12V 输入，对比输出端稳压在 4.7V 附近。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-稳压管4.7V.png",
+      "label": "1N4732A 稳压二极管（4.7V）并联稳压电路"
+    }
+  ]
+}

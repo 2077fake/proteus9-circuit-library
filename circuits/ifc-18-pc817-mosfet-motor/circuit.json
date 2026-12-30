@@ -1,0 +1,33 @@
+{
+  "id": "ifc-18-pc817-mosfet-motor",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "PC817 光耦隔离驱动 MOSFET 电机",
+  "subtitle": "抗干扰强弱电隔离电机控制链",
+  "category": "motor-interface",
+  "difficulty": "进阶",
+  "summary": "光耦反相隔离输出直接控制 IRLZ44N 栅极驱动 12V 直流电机，保护主控免受反峰干扰。",
+  "highlights": [
+    "抗干扰强弱电隔离电机控制链",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "PC817",
+    "IRLZ44N",
+    "MOTOR-DC",
+    "2.2kΩ"
+  ],
+  "tags": [
+    "PC817",
+    "IRLZ44N",
+    "光耦电机"
+  ],
+  "usageNote": "点击 IN_5V 启停隔离电机。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-光耦隔离MOS电机.png",
+      "label": "PC817 光耦隔离驱动 MOSFET 电机"
+    }
+  ]
+}

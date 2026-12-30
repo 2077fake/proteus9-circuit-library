@@ -1,0 +1,35 @@
+{
+  "id": "dig-50-updown-74ls193",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "74LS193 四位二进制可逆（加/减）计数器",
+  "subtitle": "双时钟二进制加减计数 · SPDT 切换方向",
+  "category": "digital-logic",
+  "difficulty": "中级",
+  "summary": "采用 74LS193 四位二进制可逆计数器与双 4.7kΩ 上拉电阻，拨动 SW1 实时在递增与递减方向间切换。",
+  "highlights": [
+    "双时钟二进制加减计数 · SPDT 切换方向",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "74LS193",
+    "SW-SPDT",
+    "CLOCK (3Hz)",
+    "4.7kΩ ×2",
+    "LOGICPROBE ×4"
+  ],
+  "tags": [
+    "74LS193",
+    "可逆计数器",
+    "二进制",
+    "高校考题"
+  ],
+  "usageNote": "运行后默认加计数，点击 SW1 切换为减计数。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-74LS193可逆.png",
+      "label": "74LS193 四位二进制可逆（加/减）计数器"
+    }
+  ]
+}

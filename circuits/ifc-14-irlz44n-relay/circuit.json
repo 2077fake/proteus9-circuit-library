@@ -1,0 +1,33 @@
+{
+  "id": "ifc-14-irlz44n-relay",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "IRLZ44N MOSFET 驱动 12V 继电器",
+  "subtitle": "零静态栅极电流继电器开关",
+  "category": "motor-interface",
+  "difficulty": "入门",
+  "summary": "功率 MOSFET 配 1N4007 续流二极管驱动 12V 电磁继电器。",
+  "highlights": [
+    "零静态栅极电流继电器开关",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "IRLZ44N",
+    "RELAY",
+    "1N4007",
+    "LED-GREEN"
+  ],
+  "tags": [
+    "IRLZ44N",
+    "MOSFET",
+    "继电器"
+  ],
+  "usageNote": "点击 GATE 吸合继电器点亮绿灯。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-MOSFET继电器.png",
+      "label": "IRLZ44N MOSFET 驱动 12V 继电器"
+    }
+  ]
+}

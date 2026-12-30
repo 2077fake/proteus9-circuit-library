@@ -1,0 +1,33 @@
+{
+  "id": "ifc-05-2n2222-lamp",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "2N2222 三极管驱动 12V 照明灯",
+  "subtitle": "5V 逻辑控 12V 灯泡开关",
+  "category": "motor-interface",
+  "difficulty": "入门",
+  "summary": "经典 NPN 开关三极管驱动 12V 白炽灯负载。",
+  "highlights": [
+    "5V 逻辑控 12V 灯泡开关",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "2N2222",
+    "LAMP (12V)",
+    "1kΩ",
+    "LOGICSTATE"
+  ],
+  "tags": [
+    "2N2222",
+    "灯泡驱动",
+    "低边开关"
+  ],
+  "usageNote": "点击 CTRL 开关灯。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-2N2222灯泡.png",
+      "label": "2N2222 三极管驱动 12V 照明灯"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "dig-67-half-subtractor",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "经典一位半减器（差值与借位）",
+  "subtitle": "D = A⊕B, Bout = ~A·B · 减法基础单元",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "由异或门、非门和与门构建一位半减器，清晰展示 0-1=1（借位 1）等四组真值。",
+  "highlights": [
+    "D = A⊕B, Bout = ~A·B · 减法基础单元",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "74LS86",
+    "74LS04",
+    "74LS08",
+    "LOGICSTATE ×2",
+    "LOGICPROBE ×2"
+  ],
+  "tags": [
+    "半减器",
+    "借位",
+    "算术电路",
+    "高校考题"
+  ],
+  "usageNote": "拨动左侧 A、B 开关观察 DIFF 与 BORROW。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-半减器.png",
+      "label": "经典一位半减器（差值与借位）"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "mcu-16-led-vu-bar",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "51 单片机进度条 / VU 音量柱彩灯",
+  "subtitle": "渐进点亮与渐进熄灭对称柱状灯",
+  "category": "mcu-8051",
+  "difficulty": "入门",
+  "summary": "模拟音频 VU 电平表与电池充电进度条，8 路 LED 逐级填满后平滑回落。",
+  "highlights": [
+    "渐进点亮与渐进熄灭对称柱状灯",
+    "Keil C51 零错误零警告汇编生成 · 内置相对路径 HEX 解压即跑"
+  ],
+  "components": [
+    "AT89C51",
+    "11.0592MHz CRYSTAL"
+  ],
+  "tags": [
+    "AT89C51",
+    "51单片机",
+    "汇编",
+    "高校课设"
+  ],
+  "usageNote": "解压后直接打开 led_vu_bar.pdsprj 点击播放即可运行（已内置相对路径 led_vu_bar.hex）。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-mcu-16-led-vu-bar.png",
+      "label": "51 单片机进度条 / VU 音量柱彩灯"
+    }
+  ]
+}

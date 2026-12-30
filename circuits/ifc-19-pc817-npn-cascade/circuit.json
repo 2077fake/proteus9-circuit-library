@@ -1,0 +1,33 @@
+{
+  "id": "ifc-19-pc817-npn-cascade",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "PC817 光耦 + 2N2222 二级放大驱动",
+  "subtitle": "光耦输出扩流级联拓扑",
+  "category": "motor-interface",
+  "difficulty": "中级",
+  "summary": "解决光耦 CTR 与输出电流不足的经典二级放大方案：PC817 隔离反相驱动 2N2222。",
+  "highlights": [
+    "光耦输出扩流级联拓扑",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "PC817",
+    "2N2222",
+    "LED-RED",
+    "2.2kΩ / 680Ω"
+  ],
+  "tags": [
+    "PC817",
+    "2N2222",
+    "二级放大"
+  ],
+  "usageNote": "点击 IN_5V 切换隔离红灯负载。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-光耦级联NPN.png",
+      "label": "PC817 光耦 + 2N2222 二级放大驱动"
+    }
+  ]
+}

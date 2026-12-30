@@ -1,0 +1,32 @@
+{
+  "id": "mcu-34-7seg-even-odd",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "51 单片机偶数列/奇数列数码管序列显示",
+  "subtitle": "0-2-4-6-8-1-3-5-7-9 分组轮播",
+  "category": "mcu-8051",
+  "difficulty": "入门",
+  "summary": "演示自定义非连续数字序列的查表映射输出（先偶数后奇数）。",
+  "highlights": [
+    "0-2-4-6-8-1-3-5-7-9 分组轮播",
+    "Keil C51 零错误零警告汇编生成 · 内置相对路径 HEX 解压即跑"
+  ],
+  "components": [
+    "AT89C51",
+    "11.0592MHz CRYSTAL"
+  ],
+  "tags": [
+    "AT89C51",
+    "51单片机",
+    "汇编",
+    "高校课设"
+  ],
+  "usageNote": "解压后直接打开 seg_even.pdsprj 点击播放即可运行（已内置相对路径 seg_even.hex）。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-mcu-34-7seg-even-odd.png",
+      "label": "51 单片机偶数列/奇数列数码管序列显示"
+    }
+  ]
+}

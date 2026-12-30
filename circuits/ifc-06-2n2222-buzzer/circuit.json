@@ -1,0 +1,33 @@
+{
+  "id": "ifc-06-2n2222-buzzer",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "2N2222 三极管驱动有源蜂鸣器",
+  "subtitle": "单片机报警声响接口经典电路",
+  "category": "motor-interface",
+  "difficulty": "入门",
+  "summary": "5V 逻辑经 2N2222 放大电流驱动有源蜂鸣器发声。",
+  "highlights": [
+    "单片机报警声响接口经典电路",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "2N2222",
+    "BUZZER",
+    "1kΩ",
+    "LOGICSTATE"
+  ],
+  "tags": [
+    "2N2222",
+    "蜂鸣器",
+    "报警接口"
+  ],
+  "usageNote": "点击 CTRL 启停蜂鸣器。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-2N2222蜂鸣器.png",
+      "label": "2N2222 三极管驱动有源蜂鸣器"
+    }
+  ]
+}

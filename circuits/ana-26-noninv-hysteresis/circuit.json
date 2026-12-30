@@ -1,0 +1,36 @@
+{
+  "id": "ana-26-noninv-hysteresis",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "LM741 同相滞回比较器（双门限施密特）",
+  "subtitle": "正反馈同相输入 · ±6V 切换验证翻转",
+  "category": "analog-555",
+  "difficulty": "进阶",
+  "summary": "经典同相滞回比较器，由 R1=10k/R2=20k 正反馈产生对称回差门限，抗干扰强。",
+  "highlights": [
+    "正反馈同相输入 · ±6V 切换验证翻转",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "LM741",
+    "R1=10kΩ",
+    "R2=20kΩ",
+    "SW-SPDT",
+    "LED-GREEN",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "LM741",
+    "同相滞回",
+    "施密特触发器",
+    "考研高频"
+  ],
+  "usageNote": "点击 SW1 在 +6V / -6V 间切换观察同相滞回翻转。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-同相滞回比较器.png",
+      "label": "LM741 同相滞回比较器（双门限施密特）"
+    }
+  ]
+}

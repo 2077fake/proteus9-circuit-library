@@ -1,0 +1,33 @@
+{
+  "id": "pwr-14-7905-regulator",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "7905 三端负稳压电源（-9V → -5.0V）",
+  "subtitle": "79xx 线性负稳压系列 · 输入 -9V 稳压至 -5.0V",
+  "category": "power-supply",
+  "difficulty": "入门",
+  "summary": "经典 7905 三端线性负稳压器，规范演示电池正极接地、负极输入的负电源稳压接法。",
+  "highlights": [
+    "79xx 线性负稳压系列 · 输入 -9V 稳压至 -5.0V",
+    "全正交 90° 零斜线规范布线，双 DC 电压表直读验证"
+  ],
+  "components": [
+    "7905",
+    "100µF ×2",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "7905",
+    "负稳压",
+    "线性电源",
+    "直流电源"
+  ],
+  "usageNote": "运行后直接读取右侧 -5.0V 负压稳定输出。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-7905负稳压.png",
+      "label": "7905 三端负稳压电源（-9V → -5.0V）"
+    }
+  ]
+}

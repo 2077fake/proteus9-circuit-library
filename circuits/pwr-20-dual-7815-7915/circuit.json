@@ -1,0 +1,34 @@
+{
+  "id": "pwr-20-dual-7815-7915",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "7815 / 7915 正负对称 ±15V 双电源",
+  "subtitle": "模拟系统双极性供电母板 · ±20V → ±15V",
+  "category": "power-supply",
+  "difficulty": "入门",
+  "summary": "由 7815 与 7915 构成的对称 ±15V 直流双电源，适配各类运放、比较器与音频功放电路。",
+  "highlights": [
+    "模拟系统双极性供电母板 · ±20V → ±15V",
+    "全正交 90° 零斜线规范布线，双 DC 电压表直读验证"
+  ],
+  "components": [
+    "7815",
+    "7915",
+    "100µF ×4",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "7815",
+    "7915",
+    "双电源",
+    "±15V"
+  ],
+  "usageNote": "运行后上下电压表分别显示 +15V 与 -15V。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-双电源±15V.png",
+      "label": "7815 / 7915 正负对称 ±15V 双电源"
+    }
+  ]
+}

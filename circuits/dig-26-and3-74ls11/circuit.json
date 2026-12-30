@@ -1,0 +1,33 @@
+{
+  "id": "dig-26-and3-74ls11",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "74LS11 三输入与门逻辑验证",
+  "subtitle": "多输入基本门电路 · 全 1 出 1",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "采用 74LS11 三输入与门配合三路逻辑开关验证 Y = A·B·C。",
+  "highlights": [
+    "多输入基本门电路 · 全 1 出 1",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "74LS11",
+    "LOGICSTATE ×3",
+    "LOGICPROBE"
+  ],
+  "tags": [
+    "74LS11",
+    "三输入与门",
+    "门电路",
+    "高校考题"
+  ],
+  "usageNote": "拨动 A、B、C 开关验证全 1 输出高电平。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-三输入与门.png",
+      "label": "74LS11 三输入与门逻辑验证"
+    }
+  ]
+}

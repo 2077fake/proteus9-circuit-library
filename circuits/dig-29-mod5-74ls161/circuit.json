@@ -1,0 +1,35 @@
+{
+  "id": "dig-29-mod5-74ls161",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "74LS161 同步置数法 5 进制计数器",
+  "subtitle": "数电考研高频母题 · 译码 4 (Q2) 同步归零",
+  "category": "digital-logic",
+  "difficulty": "中级",
+  "summary": "采用 74LS161 同步置数法实现严格 5 进制循环（0~4）：由 74LS04 检测终止态 4（0100₂）产生低电平 LOAD 信号，下一时钟沿无毛刺归零。",
+  "highlights": [
+    "数电考研高频母题 · 译码 4 (Q2) 同步归零",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "74LS161",
+    "74LS04",
+    "CLOCK (4Hz)",
+    "LOGICPROBE ×4",
+    "7SEG-BCD-GRN"
+  ],
+  "tags": [
+    "74LS161",
+    "5进制",
+    "同步置数",
+    "高校考题"
+  ],
+  "usageNote": "纯硬件仿真，运行后自动以 4Hz 循环演示 0→4→0 完整 5 进制计数。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-74LS161_5进制.png",
+      "label": "74LS161 同步置数法 5 进制计数器"
+    }
+  ]
+}

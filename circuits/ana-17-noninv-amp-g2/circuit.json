@@ -1,0 +1,35 @@
+{
+  "id": "ana-17-noninv-amp-g2",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "LM741 同相比例放大器（Av = +2）",
+  "subtitle": "R1=10k, Rf=10k · 2V/4V 输入切换",
+  "category": "analog-555",
+  "difficulty": "入门",
+  "summary": "同相比例放大电路 Av = 1 + Rf/R1 = +2，双 DC 电压表直读验证线性放大。",
+  "highlights": [
+    "R1=10k, Rf=10k · 2V/4V 输入切换",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "LM741",
+    "R1=10k",
+    "Rf=10k",
+    "SW-SPDT",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "LM741",
+    "同相放大",
+    "Av=+2",
+    "高校考题"
+  ],
+  "usageNote": "点击 SW1 切换 2V/4V 输入观察 +2 倍输出。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-ana-17-noninv-amp-g2.png",
+      "label": "LM741 同相比例放大器（Av = +2）"
+    }
+  ]
+}

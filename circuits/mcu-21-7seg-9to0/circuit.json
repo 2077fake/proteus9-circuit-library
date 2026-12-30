@@ -1,0 +1,32 @@
+{
+  "id": "mcu-21-7seg-9to0",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "51 单片机共阳数码管 9~0 倒计时显示",
+  "subtitle": "简易红绿灯/发射倒计时原型",
+  "category": "mcu-8051",
+  "difficulty": "入门",
+  "summary": "共阳数码管查表倒序显示 9→8→...→0→9 循环倒计时。",
+  "highlights": [
+    "简易红绿灯/发射倒计时原型",
+    "Keil C51 零错误零警告汇编生成 · 内置相对路径 HEX 解压即跑"
+  ],
+  "components": [
+    "AT89C51",
+    "11.0592MHz CRYSTAL"
+  ],
+  "tags": [
+    "AT89C51",
+    "51单片机",
+    "汇编",
+    "高校课设"
+  ],
+  "usageNote": "解压后直接打开 seg_9to0.pdsprj 点击播放即可运行（已内置相对路径 seg_9to0.hex）。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-mcu-21-7seg-9to0.png",
+      "label": "51 单片机共阳数码管 9~0 倒计时显示"
+    }
+  ]
+}

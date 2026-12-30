@@ -1,0 +1,32 @@
+{
+  "id": "ifc-12-irlz44n-lamp",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "IRLZ44N MOSFET 低边 12V 灯泡开关",
+  "subtitle": "超低导通电阻压控照明开关",
+  "category": "motor-interface",
+  "difficulty": "入门",
+  "summary": "5V 逻辑电平直驱 IRLZ44N 栅极控制 12V 照明灯。",
+  "highlights": [
+    "超低导通电阻压控照明开关",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "IRLZ44N",
+    "LAMP (12V)",
+    "100Ω"
+  ],
+  "tags": [
+    "IRLZ44N",
+    "MOSFET",
+    "照明开关"
+  ],
+  "usageNote": "点击 GATE 开关灯泡。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-MOSFET灯泡.png",
+      "label": "IRLZ44N MOSFET 低边 12V 灯泡开关"
+    }
+  ]
+}

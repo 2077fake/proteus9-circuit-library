@@ -1,0 +1,32 @@
+{
+  "id": "mcu-31-int-alarm-latch",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "51 单片机双外部中断报警锁存与复位",
+  "subtitle": "INT0 触发红灯报警 · INT1 一键解除回绿灯",
+  "category": "mcu-8051",
+  "difficulty": "中级",
+  "summary": "工业报警器最小模型：INT0（下降沿）置位红色报警锁存，INT1（下降沿）一键清零恢复正常绿灯。",
+  "highlights": [
+    "INT0 触发红灯报警 · INT1 一键解除回绿灯",
+    "Keil C51 零错误零警告汇编生成 · 内置相对路径 HEX 解压即跑"
+  ],
+  "components": [
+    "AT89C51",
+    "11.0592MHz CRYSTAL"
+  ],
+  "tags": [
+    "AT89C51",
+    "51单片机",
+    "汇编",
+    "高校课设"
+  ],
+  "usageNote": "解压后直接打开 int_alarm_latch.pdsprj 点击播放即可运行（已内置相对路径 int_alarm_latch.hex）。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-mcu-31-int-alarm-latch.png",
+      "label": "51 单片机双外部中断报警锁存与复位"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "ana-38-555-mono-220s",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "NE555 单稳态触发器（脉宽 2.20s）",
+  "subtitle": "R2=200k, C2=10uF · Tw ≈ 1.1RC = 2.20s",
+  "category": "analog-555",
+  "difficulty": "入门",
+  "summary": "经典 555 单稳态定时电路，参数 R2=200k、C2=10uF，按下 TRIG 后输出 +4.9V 脉冲维持约 2.20s 后自动归零。",
+  "highlights": [
+    "R2=200k, C2=10uF · Tw ≈ 1.1RC = 2.20s",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "NE555",
+    "R2=200k",
+    "C2=10uF",
+    "BUTTON (TRIG)",
+    "LED-GREEN",
+    "DC VOLTMETER"
+  ],
+  "tags": [
+    "NE555",
+    "单稳态",
+    "2.20s",
+    "高校考题"
+  ],
+  "usageNote": "点击 TRIG 按键触发一次约 2.20s 的正脉冲。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-555单稳态_2.20s.png",
+      "label": "NE555 单稳态触发器（脉宽 2.20s）"
+    }
+  ]
+}

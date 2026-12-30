@@ -1,0 +1,33 @@
+{
+  "id": "dig-52-decoder-74ls139",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "74LS139 二线-四线译码器（含使能端）",
+  "subtitle": "MSI 地址译码基础 · 低电平有效独热输出",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "交互控制地址 A/B 与低有效使能端 ~E，直观验证 74LS139 四路输出 ~Y0~Y3 唯一拉低与全高禁止。",
+  "highlights": [
+    "MSI 地址译码基础 · 低电平有效独热输出",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "74LS139",
+    "LOGICSTATE ×3",
+    "LOGICPROBE ×4"
+  ],
+  "tags": [
+    "74LS139",
+    "译码器",
+    "地址译码",
+    "高校考题"
+  ],
+  "usageNote": "拨动左侧 A、B 与 ~E 开关观察 ~Y0~Y3 变化。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-74LS139译码.png",
+      "label": "74LS139 二线-四线译码器（含使能端）"
+    }
+  ]
+}

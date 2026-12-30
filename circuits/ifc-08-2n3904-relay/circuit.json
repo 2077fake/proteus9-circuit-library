@@ -1,0 +1,33 @@
+{
+  "id": "ifc-08-2n3904-relay",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "2N3904 三极管 + 12V 继电器续流驱动",
+  "subtitle": "通用小信号 NPN 继电器驱动对标",
+  "category": "motor-interface",
+  "difficulty": "入门",
+  "summary": "使用 2N3904 驱动 12V 继电器与 1N4007 续流二极管切换红/绿指示灯。",
+  "highlights": [
+    "通用小信号 NPN 继电器驱动对标",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "2N3904",
+    "RELAY",
+    "1N4007",
+    "LED ×2"
+  ],
+  "tags": [
+    "2N3904",
+    "继电器",
+    "续流保护"
+  ],
+  "usageNote": "点击 CTRL 切换继电器 NC/NO。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-2N3904继电器.png",
+      "label": "2N3904 三极管 + 12V 继电器续流驱动"
+    }
+  ]
+}

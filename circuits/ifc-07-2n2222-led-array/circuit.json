@@ -1,0 +1,33 @@
+{
+  "id": "ifc-07-2n2222-led-array",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "2N2222 三极管并联双路 LED 扩流驱动",
+  "subtitle": "弱信号扩流同时驱动多路指示灯",
+  "category": "motor-interface",
+  "difficulty": "入门",
+  "summary": "利用 NPN 三极管同时开关两路 12V 限流 LED 支路。",
+  "highlights": [
+    "弱信号扩流同时驱动多路指示灯",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "2N2222",
+    "LED ×2",
+    "470Ω ×2",
+    "1kΩ"
+  ],
+  "tags": [
+    "2N2222",
+    "扩流驱动",
+    "LED阵列"
+  ],
+  "usageNote": "点击 CTRL 同时开关双路 LED。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-2N2222双灯.png",
+      "label": "2N2222 三极管并联双路 LED 扩流驱动"
+    }
+  ]
+}

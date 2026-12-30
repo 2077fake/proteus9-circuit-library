@@ -1,0 +1,33 @@
+{
+  "id": "dig-21-nand-to-nor",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "四与非门 74LS00 构建或非门（NOR）",
+  "subtitle": "全与非门通用完备性验证 · Y = ~(A+B)",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "使用四只 74LS00 与非门构建完整或非门，验证与非门逻辑完备性。",
+  "highlights": [
+    "全与非门通用完备性验证 · Y = ~(A+B)",
+    "全正交 90° 零斜线规范布线，PROSPICE 零报错实机验证"
+  ],
+  "components": [
+    "74LS00 ×4",
+    "LOGICSTATE ×2",
+    "LOGICPROBE"
+  ],
+  "tags": [
+    "74LS00",
+    "或非门",
+    "完备性",
+    "高校考题"
+  ],
+  "usageNote": "拨动 A、B 开关验证或非门真值表。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-与非转或非门.png",
+      "label": "四与非门 74LS00 构建或非门（NOR）"
+    }
+  ]
+}
