@@ -1,0 +1,37 @@
+{
+  "id": "ana-05-opamp-adder",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "LM741 反相求和运算电路（加权模拟加法器）",
+  "subtitle": "模电信号运算必考题 · Vo = -(2V1 + V2) 虚地法验证",
+  "category": "analog-555",
+  "difficulty": "中级",
+  "summary": "高校《模拟电子技术》运算电路高频考题：利用运放反相端虚地特性，令 R1=10kΩ、R2=20kΩ、Rf=20kΩ，实现精确加权求和 Vo = -(2V1 + V2)；通过 SW1 切换 V1 在 1V / 2V 之间变化（V2=2V），输出电压表实时验证 -4.00V 与 -6.00V。",
+  "highlights": [
+    "直观演示不同权重的模拟量线性叠加（比例系数分别为 -2 与 -1）",
+    "实操动图切换输入即刻看到输出在 -4.00V 与 -6.00V 间精确跳变"
+  ],
+  "components": [
+    "LM741",
+    "R1=10kΩ",
+    "R2=20kΩ",
+    "Rf=20kΩ",
+    "SW-SPDT",
+    "DC VOLTMETER"
+  ],
+  "tags": [
+    "LM741",
+    "求和电路",
+    "模拟加法器",
+    "虚地",
+    "高校考题"
+  ],
+  "usageNote": "运行后点击 SW1 切换 V1（1V / 2V），验证输出 Vo = -(2V1 + V2)。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-反相求和运算.png",
+      "label": "反相求和电路输出电压实测"
+    }
+  ]
+}

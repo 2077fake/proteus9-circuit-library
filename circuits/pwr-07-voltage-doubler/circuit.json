@@ -1,0 +1,36 @@
+{
+  "id": "pwr-07-voltage-doubler",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "二倍压整流升压电路（Greinacher 电荷泵倍压器）",
+  "subtitle": "模电拓展高频考题 · 12Vrms 交流无电感升压至 ~31V DC",
+  "category": "power-supply",
+  "difficulty": "中级",
+  "summary": "高校《模拟电子技术》特种整流拓展考题：由两只 1N4007 二极管与两只 470µF 电容构成的经典 Greinacher 半波二倍压整流器；负半周通过 D1 将 C1 充至峰值 U2m，正半周电源与 C1 电压串联叠加经 D2 向 C2 充电，将 12Vrms 交流直接升压至约 31V 直流输出。",
+  "highlights": [
+    "无需变压器升压或电感开关，仅用两管两容即可实现接近 2√2·U2 ≈ 32V 的直流升压",
+    "实操动图清晰记录上电后输出电压逐周期泵升并稳定在 ~31V 的建压过程"
+  ],
+  "components": [
+    "ALTERNATOR (12Vrms 50Hz)",
+    "1N4007 ×2",
+    "470µF ×2",
+    "RL=4.7kΩ",
+    "DC VOLTMETER"
+  ],
+  "tags": [
+    "倍压整流",
+    "二倍压",
+    "电荷泵",
+    "无电感升压",
+    "高校考题"
+  ],
+  "usageNote": "纯硬件仿真，运行后观察右侧 DC 电压表从 0V 泵升至约 +31V 稳定直流。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-二倍压整流升压31V.png",
+      "label": "12Vrms 交流经二倍压整流升压至 ~31V DC"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mcu-10-ext-int-counter",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "51 单片机双外部中断（INT0/INT1）双向计数器",
+  "subtitle": "高校 51 单片机中断系统必考母题 · 下降沿触发 00~99 加减计数",
+  "category": "mcu-8051",
+  "difficulty": "中级",
+  "summary": "高校《单片机原理及应用》中断系统核心考题：配置 IT0=IT1=1、EX0=EX1=1 使能双下降沿外部中断，K1（INT0）触发加一中断、K2（INT1）触发减一中断（支持 00↔99 边界回绕），主循环无阻塞动态扫描两位共阳数码管并以绿/红 LED 指示最近增减方向。",
+  "highlights": [
+    "标准 0003H（INT0）与 0013H（INT1）双中断向量 + 现场保护 PUSH/POP 教科书范例",
+    "实操动图实机依次按下 K1(+1) 与 K2(-1)，清晰展示 05→06→07→06→05 与绿/红方向灯切换"
+  ],
+  "components": [
+    "AT89C51",
+    "7SEG-MPX2-CA",
+    "BUTTON ×2 (INT0/INT1)",
+    "LED-GREEN / LED-RED",
+    "11.0592MHz CRYSTAL"
+  ],
+  "tags": [
+    "AT89C51",
+    "外部中断",
+    "INT0",
+    "INT1",
+    "双向计数器",
+    "高校考题"
+  ],
+  "usageNote": "解压后直接打开 ext_int_updown_counter.pdsprj 运行，点击 K1(+1) 或 K2(-1) 触发外部中断加减计数。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-外部中断双向计数05.png",
+      "label": "双外部中断计数器上电显示初始值 05"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "ifc-04-mosfet-switch",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "IRLZ44N 逻辑电平功率 MOSFET 低边电机开关",
+  "subtitle": "电力电子/嵌入式大电流开关经典电路 · 5V 栅极直驱 12V 直流电机",
+  "category": "motor-interface",
+  "difficulty": "入门",
+  "summary": "现代单片机/嵌入式系统驱动大电流感性负载的首选方案：采用逻辑电平 N 沟道功率 MOSFET（IRLZ44N）作为低边电子开关，5V 逻辑信号经 100Ω 栅极阻尼电阻即可低导通电阻驱动 12V 直流电机，并反并联 1N4007 续流二极管保护漏极免受关断尖峰击穿。",
+  "highlights": [
+    "压控型栅极几乎零静态驱动电流，比传统三极管更适合 3.3V/5V 单片机大电流 PWM 驱动",
+    "实操动图开关 GATE 实时观察电机高速运转 → 惯性减速 → 重新加速的 RPM 变化"
+  ],
+  "components": [
+    "IRLZ44N",
+    "MOTOR-DC (12V)",
+    "1N4007",
+    "100Ω",
+    "LOGICSTATE",
+    "12V CELL"
+  ],
+  "tags": [
+    "IRLZ44N",
+    "MOSFET",
+    "低边开关",
+    "直流电机",
+    "续流保护"
+  ],
+  "usageNote": "运行后点击左侧 GATE 开关切换 1/0，实时观察 12V 直流电机启停与转速读数。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-MOSFET低边驱动12V电机.png",
+      "label": "GATE=1 时 IRLZ44N 饱和导通驱动 12V 电机高速运转"
+    }
+  ]
+}

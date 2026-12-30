@@ -1,0 +1,36 @@
+{
+  "id": "pwr-03-zener-regulator",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "1N4733A 稳压二极管（5.1V）并联稳压电路",
+  "subtitle": "模电二极管应用必考母题 · 输入 9V/12V 波动 vs 输出稳压对比",
+  "category": "power-supply",
+  "difficulty": "入门",
+  "summary": "高校《模拟电子技术》二极管章节必考并联稳压电路：由限流电阻 R1=220Ω 与反向击穿工作的 5.1V 稳压管 1N4733A 组成，配合 SW1 切换 9V 与 12V 未稳压输入，双 DC 电压表直观对比输入大幅波动时输出端如何牢牢钳位在 5.1V 附近。",
+  "highlights": [
+    "清晰验证稳压管反向击穿区动态电阻极小的稳压机理与限流电阻 R1 选型计算",
+    "实操动图切换 9.00V / 12.0V 输入，右侧 VOUT 几乎纹丝不动维持在 ~5.1V"
+  ],
+  "components": [
+    "1N4733A (5.1V)",
+    "R1=220Ω",
+    "RL=1kΩ",
+    "SW-SPDT",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "稳压二极管",
+    "1N4733A",
+    "并联稳压",
+    "电源电路",
+    "高校考题"
+  ],
+  "usageNote": "运行后点击 SW1 在 9V 与 12V 输入间切换，对比左侧 VIN 波动与右侧 VOUT 稳定读数。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-稳压管5V1钳位输出.png",
+      "label": "输入波动与稳压管 5.1V 钳位输出双表对比"
+    }
+  ]
+}

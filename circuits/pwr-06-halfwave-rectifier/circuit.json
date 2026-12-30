@@ -1,0 +1,37 @@
+{
+  "id": "pwr-06-halfwave-rectifier",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "单相半波整流与电容滤波对比电路",
+  "subtitle": "模电整流滤波基础对照题 · 12Vrms 50Hz + 单二极管 1N4007",
+  "category": "power-supply",
+  "difficulty": "入门",
+  "summary": "与桥式整流形成经典期末对比的单相半波整流电路：12Vrms/50Hz 交流源经单只 1N4007 二极管实现半波整流（仅 1 个管压降 0.7V），并配交互开关 SW1 投切 470µF 滤波电容，直观对比半波整流与全波桥式整流在压降、纹波和效率上的差异。",
+  "highlights": [
+    "与本库 pwr-02 桥式整流采用完全一致的 12Vrms/50Hz/470µF/1kΩ 参数，方便教学横向对比",
+    "实操动图一键投切滤波电容，清晰呈现平滑直流与半波脉动差异"
+  ],
+  "components": [
+    "ALTERNATOR (12Vrms 50Hz)",
+    "1N4007",
+    "SW-SPDT",
+    "470µF",
+    "RL=1kΩ",
+    "DC VOLTMETER"
+  ],
+  "tags": [
+    "半波整流",
+    "电容滤波",
+    "1N4007",
+    "模电对比题",
+    "直流电源"
+  ],
+  "usageNote": "运行后默认接入 470µF 滤波电容，点击 SW1 可断开电容对比未滤波半波脉动。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-半波整流电容滤波.png",
+      "label": "单相半波整流接 470µF 滤波输出"
+    }
+  ]
+}

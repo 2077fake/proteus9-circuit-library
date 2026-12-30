@@ -1,0 +1,37 @@
+{
+  "id": "mcu-09-adc0808-voltmeter",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "51 单片机 + ADC0808 数字电压表（0.0~5.0V）",
+  "subtitle": "高校单片机 A/D 转换压轴必考题 · 8 位逐次逼近采样 + 小数点数码管",
+  "category": "mcu-8051",
+  "difficulty": "综合",
+  "summary": "高校《单片机原理及应用》A/D 模数转换经典大作业：AT89C51 控制 8 位并行 ADC0808 完成 START/ALE 触发、EOC 判忙、OE 读数全时序，通过定点运算 (ADC×50+128)/256 将 0~255 量化值精确换算为 0.0~5.0V，在两位共阳数码管上动态刷新显示（带小数点）。",
+  "highlights": [
+    "完整展现 ADC0808 转换控制时序（START/ALE/EOC/OE/500kHz CLOCK）与 8051 定点标度变换算法",
+    "实操动图实机拨动 SW1 在 2.5V 与 4.5V 间切换，数码管实时精确跳变显示 2.5 ↔ 4.5"
+  ],
+  "components": [
+    "AT89C51",
+    "ADC0808",
+    "7SEG-MPX2-CA",
+    "SW-SPDT",
+    "CLOCK (500kHz)",
+    "11.0592MHz CRYSTAL"
+  ],
+  "tags": [
+    "AT89C51",
+    "ADC0808",
+    "数字电压表",
+    "模数转换",
+    "高校课设"
+  ],
+  "usageNote": "解压后直接打开 adc0808_digital_voltmeter.pdsprj 运行，点击左侧 SW1 切换 2.5V / 4.5V 模拟输入即可实时读数。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-ADC0808数字电压表2V5.png",
+      "label": "ADC0808 采集 2.5V 并在双位数码管精确显示 2.5"
+    }
+  ]
+}

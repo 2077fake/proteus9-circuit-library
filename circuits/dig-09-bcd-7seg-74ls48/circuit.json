@@ -1,0 +1,35 @@
+{
+  "id": "dig-09-bcd-7seg-74ls48",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "74LS48 BCD-七段显示译码驱动电路",
+  "subtitle": "数电显示译码必考题 · 8421 BCD 驱动共阴数码管",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "高校《数字电子技术》译码器经典实验电路：采用 74LS48 七段显示译码器将四位 8421 BCD 码（D/C/B/A）直接转换为共阴极数码管（7SEG-COM-CAT-GRN）的 a~g 段驱动信号，并将试灯 LT、灭零输入 RBI、灭灯 BI/RBO 规范接高电平。",
+  "highlights": [
+    "7 路平行零弯折总线直连共阴数码管，原理图清爽直观",
+    "交互拨动 A(1)/B(2)/C(4)/D(8) 实时显示 0~9 十进制数字",
+    "完整展现 LT / RBI / BI 控制引脚在正常译码时的接法（期末填空高频考点）"
+  ],
+  "components": [
+    "74LS48",
+    "7SEG-COM-CAT-GRN",
+    "LOGICSTATE ×4"
+  ],
+  "tags": [
+    "74LS48",
+    "七段译码器",
+    "BCD",
+    "数码管",
+    "高校考题"
+  ],
+  "usageNote": "纯硬件仿真，运行后点击左侧 A(1)/B(2)/C(4)/D(8) 开关组合 0000~1001 观察数码管显示。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-74LS48译码显示5.png",
+      "label": "输入 0101（8421 BCD）译码显示数字 5"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "ana-08-opamp-hysteresis",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "LM741 反相滞回比较器（双门限施密特触发器）",
+  "subtitle": "模电考研高频压轴考点 · 正反馈双门限 Ut = ±R1/(R1+R2)·Uz",
+  "category": "analog-555",
+  "difficulty": "进阶",
+  "summary": "高校《模拟电子技术》期末与考研必考的滞回电压比较器：在 LM741 同相端引入由 R1=10kΩ、R2=20kΩ 组成的正反馈网络，产生对称双门限电压 Ut± ≈ ±3.6V（回差 ΔUt ≈ 7.2V），具备极强抗噪声抖动能力；切换 +5V / -5V 输入即可实时验证反相翻转与绿灯状态。",
+  "highlights": [
+    "正反馈滞回拓扑标准教科书电路，清晰验证反相传输特性（VIN>+Ut 输出负饱和，VIN<-Ut 输出正饱和）",
+    "实操动图切换 ±5V 输入实时呈现输出正负翻转与绿灯亮灭"
+  ],
+  "components": [
+    "LM741",
+    "R1=10kΩ",
+    "R2=20kΩ",
+    "SW-SPDT",
+    "LED-GREEN",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "LM741",
+    "滞回比较器",
+    "施密特触发器",
+    "正反馈",
+    "考研高频"
+  ],
+  "usageNote": "运行后点击 SW1 在 +5V 与 -5V 间切换，观察反相滞回翻转与 VOUT 电压表。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-滞回比较器翻转.png",
+      "label": "滞回比较器正反馈双门限实测"
+    }
+  ]
+}

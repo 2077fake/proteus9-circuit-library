@@ -1,0 +1,36 @@
+{
+  "id": "ana-07-opamp-comparator",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "LM741 单门限过压电压比较器（红灯报警）",
+  "subtitle": "模电运放非线性应用高频考题 · Vref = 3.0V 阈值判别",
+  "category": "analog-555",
+  "difficulty": "入门",
+  "summary": "高校《模拟电子技术》电压比较器基础必考题：LM741 工作于开环非线性区，反相端接 3.0V 基准电压 Vref，同相端通过 SW1 切换 5V（过压）与 1V（正常）；当 VIN > 3V 时输出饱和至 +10.8V 点亮红色报警灯，低于阈值则翻负熄灭。",
+  "highlights": [
+    "直观看懂运放开环饱和区输出特性（±10.8V 轨压）与单门限过压报警应用",
+    "实操动图切换 5V / 1V 实时触发红灯亮灭与输出正负饱和翻转"
+  ],
+  "components": [
+    "LM741",
+    "SW-SPDT",
+    "LED-RED",
+    "1kΩ",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "LM741",
+    "电压比较器",
+    "过压报警",
+    "非线性区",
+    "高校考题"
+  ],
+  "usageNote": "运行后点击 SW1 在 5V（过压报警）与 1V（正常）之间切换，观察红灯与 VOUT 跳变。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-过压比较报警.png",
+      "label": "过压比较器阈值判别实测"
+    }
+  ]
+}

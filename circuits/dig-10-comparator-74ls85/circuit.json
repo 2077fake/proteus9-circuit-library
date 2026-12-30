@@ -1,0 +1,37 @@
+{
+  "id": "dig-10-comparator-74ls85",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "74LS85 四位二进制数值比较器",
+  "subtitle": "数电 MSI 组合逻辑高频考题 · 红黄绿三灯判别大小",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "高校《数字电子技术》数值比较器经典题：以 74LS85 为核心，规范配置级联输入端（I(A=B)=1, I(A>B)=I(A<B)=0），通过交互开关实时比较两组二进制数 A 与 B，分别以红（A<B）、黄（A=B）、绿（A>B）三色 LED 与探针给出直观判别结果。",
+  "highlights": [
+    "清晰演示单片 74LS85 级联输入端 (A=B)=1 的必考接法",
+    "动图实机切换 A>B（绿灯）→ A<B（红灯）→ A=B（黄灯）三种状态",
+    "可扩展为 8 位/12 位级联数值比较器课程设计"
+  ],
+  "components": [
+    "74LS85",
+    "LOGICSTATE ×4",
+    "LOGICPROBE ×3",
+    "LED (红/黄/绿)",
+    "330Ω ×3"
+  ],
+  "tags": [
+    "74LS85",
+    "数值比较器",
+    "组合逻辑",
+    "三色指示",
+    "高校考题"
+  ],
+  "usageNote": "运行后点击左侧 A0/A1 与 B0/B1 开关，实时观察右侧 A<B、A=B、A>B 三色 LED 切换。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-数值比较A大于B.png",
+      "label": "A=10₂(2) > B=01₂(1)：绿灯点亮"
+    }
+  ]
+}

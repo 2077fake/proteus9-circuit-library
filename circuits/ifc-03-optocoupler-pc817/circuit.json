@@ -1,0 +1,38 @@
+{
+  "id": "ifc-03-optocoupler-pc817",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "PC817 光电耦合器 5V→12V 电气隔离驱动电路",
+  "subtitle": "工控/嵌入式高低压隔离经典电路 · 红外光耦隔离 + VCE 实时监测",
+  "category": "motor-interface",
+  "difficulty": "入门",
+  "summary": "工业控制与单片机抗干扰设计核心接口电路：输入侧 5V 逻辑信号经 330Ω 限流驱动 PC817 内部红外 LED，光敏三极管侧受光导通驱动 12V 负载支路点亮绿色指示灯，同时接入 DC 电压表直读光耦集射压降 VCE 在 12V（截止）与 ~0.1V（饱和）间的切换。",
+  "highlights": [
+    "通过“电→光→电”隔离信号传输，有效阻断 12V/24V 工业侧浪涌反灌损坏 5V 单片机",
+    "实操动图切换 5V 逻辑开关，实时观察 12V 负载绿灯亮灭与 VCE 电压表翻转"
+  ],
+  "components": [
+    "PC817",
+    "LOGICSTATE",
+    "12V CELL",
+    "330Ω",
+    "1kΩ",
+    "LED-GREEN",
+    "DC VOLTMETER"
+  ],
+  "tags": [
+    "PC817",
+    "光电耦合器",
+    "电气隔离",
+    "电平转换",
+    "工控接口"
+  ],
+  "usageNote": "运行后点击左侧 IN_5V 开关切换 1/0，观察右侧 12V 隔离负载绿灯与 VCE 读数。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-光耦PC817隔离导通.png",
+      "label": "IN_5V=1 时 PC817 导通驱动 12V 侧绿灯点亮"
+    }
+  ]
+}

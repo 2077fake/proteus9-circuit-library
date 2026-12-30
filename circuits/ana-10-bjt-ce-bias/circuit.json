@@ -1,0 +1,38 @@
+{
+  "id": "ana-10-bjt-ce-bias",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "2N2222 共射极分压式偏置放大电路（静态工作点 Q 实测）",
+  "subtitle": "模电三极管章节必考母题 · 三路 DC 电压表直读 VB / VE / VC",
+  "category": "analog-555",
+  "difficulty": "入门",
+  "summary": "高校《模拟电子技术》双极型三极管静态分析必考母题：以 2N2222 搭建典型分压式射极偏置电路（VCC=12V, RB1=33kΩ, RB2=10kΩ, RC=2.2kΩ, RE=1kΩ），接入三只 DC 电压表分别直读基极 VB、发射极 VE、集电极 VC，一目了然验证 VBE ≈ 0.7V 且 VCE > 1V 的放大区静态工作点。",
+  "highlights": [
+    "三路电压表直接对应期末计算题的三大必求量：VB、VE、VC（进而得 IE、IC、VCE）",
+    "可任意修改 RB1/RB2/RC/RE 观察晶体管从放大区进入饱和区或截止区的边界变化"
+  ],
+  "components": [
+    "2N2222",
+    "33kΩ",
+    "10kΩ",
+    "2.2kΩ",
+    "1kΩ",
+    "12V CELL",
+    "DC VOLTMETER ×3"
+  ],
+  "tags": [
+    "2N2222",
+    "共射极放大",
+    "静态工作点",
+    "分压偏置",
+    "高校考题"
+  ],
+  "usageNote": "纯硬件静态实测电路，运行后直接读取三只电压表的 VB、VE、VC 数值即可对照手算结果。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-共射极静态工作点实测.png",
+      "label": "三路电压表实时读取放大区静态工作点 VB / VE / VC"
+    }
+  ]
+}

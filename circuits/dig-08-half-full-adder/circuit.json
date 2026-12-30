@@ -1,0 +1,37 @@
+{
+  "id": "dig-08-half-full-adder",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "经典一位二进制全加器（双半加器级联）",
+  "subtitle": "数电算术电路入门母题 · 74LS86 + 74LS08 + 74LS32",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "高校《数字电子技术》组合逻辑与计算机组成原理开篇必考电路：由两级半加器与或门构成标准一位全加器，实现 S = A ⊕ B ⊕ Cin 与 Cout = AB + Cin(A ⊕ B)，配备三路交互开关与和/进位探针实时验证 8 组真值表。",
+  "highlights": [
+    "严格呈现“双半加器 + 或门进位”经典教材拓扑结构",
+    "实操动图遍历 1+1+0、1+1+1、1+0+1、0+0+1、0+0+0 关键状态",
+    "全正交布线零斜线，可直接作为多位串行进位加法器子模块"
+  ],
+  "components": [
+    "74LS86 ×2",
+    "74LS08 ×2",
+    "74LS32",
+    "LOGICSTATE ×3",
+    "LOGICPROBE ×2"
+  ],
+  "tags": [
+    "全加器",
+    "74LS86",
+    "组合逻辑",
+    "算术电路",
+    "高校考题"
+  ],
+  "usageNote": "纯硬件交互仿真，点击左侧 A、B、Cin 开关即可实时验证和数 SUM 与进位 COUT。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-全加器仿真_1加1进位.png",
+      "label": "A=1, B=1, Cin=0：SUM=0, COUT=1"
+    }
+  ]
+}

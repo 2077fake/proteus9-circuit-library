@@ -1,0 +1,35 @@
+{
+  "id": "ana-06-opamp-subtractor",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "LM741 差分减法运算电路（Vo = V2 - V1）",
+  "subtitle": "模电传感器电桥调理核心考题 · 四等阻对称差分放大",
+  "category": "analog-555",
+  "difficulty": "中级",
+  "summary": "高校《模拟电子技术》减法电路与传感器电桥放大必考拓扑：采用四只 10kΩ 匹配电阻构成对称差分放大器（Vo = V2 - V1），固定 V1 = 3V，通过 SW1 切换 V2 在 5V 与 1V 之间变化，电压表直观呈现 +2.00V 与 -2.00V 双极性差分输出。",
+  "highlights": [
+    "精准验证电阻平衡条件 R1/Rf = R2/R3 下的共模抑制与纯净差模相减",
+    "实操动图切换 V2=5V / 1V，电压表在 +2.00V 与 -2.00V 间精确翻转极性"
+  ],
+  "components": [
+    "LM741",
+    "10kΩ ×4",
+    "SW-SPDT",
+    "DC VOLTMETER"
+  ],
+  "tags": [
+    "LM741",
+    "减法电路",
+    "差分放大",
+    "电桥调理",
+    "高校考题"
+  ],
+  "usageNote": "运行后点击 SW1 切换 V2（5V 或 1V），观察 VOUT 在 +2.00V 与 -2.00V 间切换。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-差分减法运算.png",
+      "label": "四等阻差分减法器输出电压实测"
+    }
+  ]
+}

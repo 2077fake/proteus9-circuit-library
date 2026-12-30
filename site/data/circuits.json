@@ -2,7 +2,7 @@
   "siteTitle": "Proteus 9.1 Circuit Library",
   "siteSubtitle": "开箱即用的 Proteus 9.1 实机仿真电路库",
   "generatedAt": "2026-12-30",
-  "totalCircuits": 20,
+  "totalCircuits": 50,
   "categories": [
     {
       "id": "all",
@@ -205,6 +205,422 @@
       "pdsprjSize": "15.1 KB",
       "zipUrl": "downloads/ana-03-555-monostable.zip",
       "zipSize": "178.7 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "ana-04-opamp-noninverting",
+      "title": "LM741 同相比例运算放大电路（Av = +4）",
+      "subtitle": "模电运放线性应用必考母题 · 电压串联负反馈 + 双表直读",
+      "category": "analog-555",
+      "difficulty": "入门",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/ana-04-opamp-noninverting/demo.webp?v=93f91506",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "高校《模拟电子技术》运放基础必考电路：以 LM741 搭建同相比例放大器（R1=10kΩ, Rf=30kΩ, Av = 1 + Rf/R1 = +4.0），配备单刀双掷切换开关在 1V 与 2V 输入之间实时切换，双 DC 电压表直读验证 +4.00V 与 +8.00V 线性放大。",
+      "highlights": [
+        "高输入电阻、低输出电阻的典型电压串联负反馈拓扑",
+        "实操动图一键切换 1.00V→+4.00V 与 2.00V→+8.00V，与反相放大器形成直观对照"
+      ],
+      "components": [
+        "LM741",
+        "R1=10kΩ",
+        "Rf=30kΩ",
+        "RL=10kΩ",
+        "SW-SPDT",
+        "DC VOLTMETER ×2"
+      ],
+      "tags": [
+        "LM741",
+        "同相放大",
+        "运算放大器",
+        "模拟电子技术",
+        "高校考题"
+      ],
+      "usageNote": "运行后点击左侧 SW1 开关可在 1V / 2V 输入间切换，观察 VOUT 精确放大 4 倍。",
+      "images": [
+        {
+          "src": "assets/circuits/ana-04-opamp-noninverting/demo.webp?v=93f91506",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/ana-04-opamp-noninverting/01-同相比例放大4倍.png?v=32f6b632",
+          "label": "同相比例放大器实时双电压表读数"
+        }
+      ],
+      "cover": "assets/circuits/ana-04-opamp-noninverting/01-同相比例放大4倍.png?v=32f6b632",
+      "pdsprjFile": "opamp_noninverting_lm741.pdsprj",
+      "pdsprjUrl": "downloads/ana-04-opamp-noninverting.pdsprj",
+      "pdsprjSize": "14.2 KB",
+      "zipUrl": "downloads/ana-04-opamp-noninverting.zip",
+      "zipSize": "175.0 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "ana-05-opamp-adder",
+      "title": "LM741 反相求和运算电路（加权模拟加法器）",
+      "subtitle": "模电信号运算必考题 · Vo = -(2V1 + V2) 虚地法验证",
+      "category": "analog-555",
+      "difficulty": "中级",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/ana-05-opamp-adder/demo.webp?v=aee27960",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "高校《模拟电子技术》运算电路高频考题：利用运放反相端虚地特性，令 R1=10kΩ、R2=20kΩ、Rf=20kΩ，实现精确加权求和 Vo = -(2V1 + V2)；通过 SW1 切换 V1 在 1V / 2V 之间变化（V2=2V），输出电压表实时验证 -4.00V 与 -6.00V。",
+      "highlights": [
+        "直观演示不同权重的模拟量线性叠加（比例系数分别为 -2 与 -1）",
+        "实操动图切换输入即刻看到输出在 -4.00V 与 -6.00V 间精确跳变"
+      ],
+      "components": [
+        "LM741",
+        "R1=10kΩ",
+        "R2=20kΩ",
+        "Rf=20kΩ",
+        "SW-SPDT",
+        "DC VOLTMETER"
+      ],
+      "tags": [
+        "LM741",
+        "求和电路",
+        "模拟加法器",
+        "虚地",
+        "高校考题"
+      ],
+      "usageNote": "运行后点击 SW1 切换 V1（1V / 2V），验证输出 Vo = -(2V1 + V2)。",
+      "images": [
+        {
+          "src": "assets/circuits/ana-05-opamp-adder/demo.webp?v=aee27960",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/ana-05-opamp-adder/01-反相求和运算.png?v=3f08836a",
+          "label": "反相求和电路输出电压实测"
+        }
+      ],
+      "cover": "assets/circuits/ana-05-opamp-adder/01-反相求和运算.png?v=3f08836a",
+      "pdsprjFile": "opamp_inverting_adder.pdsprj",
+      "pdsprjUrl": "downloads/ana-05-opamp-adder.pdsprj",
+      "pdsprjSize": "14.2 KB",
+      "zipUrl": "downloads/ana-05-opamp-adder.zip",
+      "zipSize": "174.0 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "ana-06-opamp-subtractor",
+      "title": "LM741 差分减法运算电路（Vo = V2 - V1）",
+      "subtitle": "模电传感器电桥调理核心考题 · 四等阻对称差分放大",
+      "category": "analog-555",
+      "difficulty": "中级",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/ana-06-opamp-subtractor/demo.webp?v=78a7aa44",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "高校《模拟电子技术》减法电路与传感器电桥放大必考拓扑：采用四只 10kΩ 匹配电阻构成对称差分放大器（Vo = V2 - V1），固定 V1 = 3V，通过 SW1 切换 V2 在 5V 与 1V 之间变化，电压表直观呈现 +2.00V 与 -2.00V 双极性差分输出。",
+      "highlights": [
+        "精准验证电阻平衡条件 R1/Rf = R2/R3 下的共模抑制与纯净差模相减",
+        "实操动图切换 V2=5V / 1V，电压表在 +2.00V 与 -2.00V 间精确翻转极性"
+      ],
+      "components": [
+        "LM741",
+        "10kΩ ×4",
+        "SW-SPDT",
+        "DC VOLTMETER"
+      ],
+      "tags": [
+        "LM741",
+        "减法电路",
+        "差分放大",
+        "电桥调理",
+        "高校考题"
+      ],
+      "usageNote": "运行后点击 SW1 切换 V2（5V 或 1V），观察 VOUT 在 +2.00V 与 -2.00V 间切换。",
+      "images": [
+        {
+          "src": "assets/circuits/ana-06-opamp-subtractor/demo.webp?v=78a7aa44",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/ana-06-opamp-subtractor/01-差分减法运算.png?v=d21bd238",
+          "label": "四等阻差分减法器输出电压实测"
+        }
+      ],
+      "cover": "assets/circuits/ana-06-opamp-subtractor/01-差分减法运算.png?v=d21bd238",
+      "pdsprjFile": "opamp_diff_subtractor.pdsprj",
+      "pdsprjUrl": "downloads/ana-06-opamp-subtractor.pdsprj",
+      "pdsprjSize": "14.2 KB",
+      "zipUrl": "downloads/ana-06-opamp-subtractor.zip",
+      "zipSize": "174.0 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "ana-07-opamp-comparator",
+      "title": "LM741 单门限过压电压比较器（红灯报警）",
+      "subtitle": "模电运放非线性应用高频考题 · Vref = 3.0V 阈值判别",
+      "category": "analog-555",
+      "difficulty": "入门",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/ana-07-opamp-comparator/demo.webp?v=50ce3150",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "高校《模拟电子技术》电压比较器基础必考题：LM741 工作于开环非线性区，反相端接 3.0V 基准电压 Vref，同相端通过 SW1 切换 5V（过压）与 1V（正常）；当 VIN > 3V 时输出饱和至 +10.8V 点亮红色报警灯，低于阈值则翻负熄灭。",
+      "highlights": [
+        "直观看懂运放开环饱和区输出特性（±10.8V 轨压）与单门限过压报警应用",
+        "实操动图切换 5V / 1V 实时触发红灯亮灭与输出正负饱和翻转"
+      ],
+      "components": [
+        "LM741",
+        "SW-SPDT",
+        "LED-RED",
+        "1kΩ",
+        "DC VOLTMETER ×2"
+      ],
+      "tags": [
+        "LM741",
+        "电压比较器",
+        "过压报警",
+        "非线性区",
+        "高校考题"
+      ],
+      "usageNote": "运行后点击 SW1 在 5V（过压报警）与 1V（正常）之间切换，观察红灯与 VOUT 跳变。",
+      "images": [
+        {
+          "src": "assets/circuits/ana-07-opamp-comparator/demo.webp?v=50ce3150",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/ana-07-opamp-comparator/01-过压比较报警.png?v=d6ca0813",
+          "label": "过压比较器阈值判别实测"
+        }
+      ],
+      "cover": "assets/circuits/ana-07-opamp-comparator/01-过压比较报警.png?v=d6ca0813",
+      "pdsprjFile": "opamp_voltage_comparator.pdsprj",
+      "pdsprjUrl": "downloads/ana-07-opamp-comparator.pdsprj",
+      "pdsprjSize": "14.7 KB",
+      "zipUrl": "downloads/ana-07-opamp-comparator.zip",
+      "zipSize": "171.9 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "ana-08-opamp-hysteresis",
+      "title": "LM741 反相滞回比较器（双门限施密特触发器）",
+      "subtitle": "模电考研高频压轴考点 · 正反馈双门限 Ut = ±R1/(R1+R2)·Uz",
+      "category": "analog-555",
+      "difficulty": "进阶",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/ana-08-opamp-hysteresis/demo.webp?v=b4cd9252",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "高校《模拟电子技术》期末与考研必考的滞回电压比较器：在 LM741 同相端引入由 R1=10kΩ、R2=20kΩ 组成的正反馈网络，产生对称双门限电压 Ut± ≈ ±3.6V（回差 ΔUt ≈ 7.2V），具备极强抗噪声抖动能力；切换 +5V / -5V 输入即可实时验证反相翻转与绿灯状态。",
+      "highlights": [
+        "正反馈滞回拓扑标准教科书电路，清晰验证反相传输特性（VIN>+Ut 输出负饱和，VIN<-Ut 输出正饱和）",
+        "实操动图切换 ±5V 输入实时呈现输出正负翻转与绿灯亮灭"
+      ],
+      "components": [
+        "LM741",
+        "R1=10kΩ",
+        "R2=20kΩ",
+        "SW-SPDT",
+        "LED-GREEN",
+        "DC VOLTMETER ×2"
+      ],
+      "tags": [
+        "LM741",
+        "滞回比较器",
+        "施密特触发器",
+        "正反馈",
+        "考研高频"
+      ],
+      "usageNote": "运行后点击 SW1 在 +5V 与 -5V 间切换，观察反相滞回翻转与 VOUT 电压表。",
+      "images": [
+        {
+          "src": "assets/circuits/ana-08-opamp-hysteresis/demo.webp?v=b4cd9252",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/ana-08-opamp-hysteresis/01-滞回比较器翻转.png?v=2d543b20",
+          "label": "滞回比较器正反馈双门限实测"
+        }
+      ],
+      "cover": "assets/circuits/ana-08-opamp-hysteresis/01-滞回比较器翻转.png?v=2d543b20",
+      "pdsprjFile": "opamp_hysteresis_schmitt.pdsprj",
+      "pdsprjUrl": "downloads/ana-08-opamp-hysteresis.pdsprj",
+      "pdsprjSize": "14.9 KB",
+      "zipUrl": "downloads/ana-08-opamp-hysteresis.zip",
+      "zipSize": "178.0 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "ana-09-555-schmitt",
+      "title": "NE555 施密特触发器（双阈值波形整形电路）",
+      "subtitle": "数电 555 三大经典应用全补齐 · Vt+ = 3.33V / Vt- = 1.67V",
+      "category": "analog-555",
+      "difficulty": "入门",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/ana-09-555-schmitt/demo.webp?v=cde5a812",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "高校《数字电子技术》555 定时器三大必考应用（多谐/单稳态/施密特）收官之作：将 NE555 的 2 脚（TR）与 6 脚（TH）短接作为输入端，天然形成正向阈值 2/3 VCC（3.33V）与负向阈值 1/3 VCC（1.67V）的回差滞回特性；通过 SW1 切换 1V / 4V 输入即可实时验证反相施密特翻转。",
+      "highlights": [
+        "至此本库集齐 NE555 多谐振荡器 + 单稳态触发器 + 施密特触发器全部三大教材母题",
+        "双电压表直读 VIN 与 VOUT，切换 1V（<1.67V 绿灯亮）与 4V（>3.33V 绿灯灭）清晰直观"
+      ],
+      "components": [
+        "NE555",
+        "C1=10nF",
+        "SW-SPDT",
+        "LED-GREEN",
+        "330Ω",
+        "DC VOLTMETER ×2"
+      ],
+      "tags": [
+        "NE555",
+        "施密特触发器",
+        "波形整形",
+        "回差电压",
+        "高校考题"
+      ],
+      "usageNote": "运行后点击 SW1 在 1V 与 4V 间切换，验证 555 施密特触发器的双阈值反相输出。",
+      "images": [
+        {
+          "src": "assets/circuits/ana-09-555-schmitt/demo.webp?v=cde5a812",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/ana-09-555-schmitt/01-555施密特触发器.png?v=7948b8f8",
+          "label": "NE555 施密特触发器输入输出实测"
+        }
+      ],
+      "cover": "assets/circuits/ana-09-555-schmitt/01-555施密特触发器.png?v=7948b8f8",
+      "pdsprjFile": "ne555_schmitt_trigger.pdsprj",
+      "pdsprjUrl": "downloads/ana-09-555-schmitt.pdsprj",
+      "pdsprjSize": "15.3 KB",
+      "zipUrl": "downloads/ana-09-555-schmitt.zip",
+      "zipSize": "179.5 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "ana-10-bjt-ce-bias",
+      "title": "2N2222 共射极分压式偏置放大电路（静态工作点 Q 实测）",
+      "subtitle": "模电三极管章节必考母题 · 三路 DC 电压表直读 VB / VE / VC",
+      "category": "analog-555",
+      "difficulty": "入门",
+      "hasFirmware": false,
+      "hasAnimation": false,
+      "animation": null,
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "高校《模拟电子技术》双极型三极管静态分析必考母题：以 2N2222 搭建典型分压式射极偏置电路（VCC=12V, RB1=33kΩ, RB2=10kΩ, RC=2.2kΩ, RE=1kΩ），接入三只 DC 电压表分别直读基极 VB、发射极 VE、集电极 VC，一目了然验证 VBE ≈ 0.7V 且 VCE > 1V 的放大区静态工作点。",
+      "highlights": [
+        "三路电压表直接对应期末计算题的三大必求量：VB、VE、VC（进而得 IE、IC、VCE）",
+        "可任意修改 RB1/RB2/RC/RE 观察晶体管从放大区进入饱和区或截止区的边界变化"
+      ],
+      "components": [
+        "2N2222",
+        "33kΩ",
+        "10kΩ",
+        "2.2kΩ",
+        "1kΩ",
+        "12V CELL",
+        "DC VOLTMETER ×3"
+      ],
+      "tags": [
+        "2N2222",
+        "共射极放大",
+        "静态工作点",
+        "分压偏置",
+        "高校考题"
+      ],
+      "usageNote": "纯硬件静态实测电路，运行后直接读取三只电压表的 VB、VE、VC 数值即可对照手算结果。",
+      "images": [
+        {
+          "src": "assets/circuits/ana-10-bjt-ce-bias/01-共射极静态工作点实测.png?v=d01bb636",
+          "label": "三路电压表实时读取放大区静态工作点 VB / VE / VC"
+        }
+      ],
+      "cover": "assets/circuits/ana-10-bjt-ce-bias/01-共射极静态工作点实测.png?v=d01bb636",
+      "pdsprjFile": "bjt_ce_divider_bias.pdsprj",
+      "pdsprjUrl": "downloads/ana-10-bjt-ce-bias.pdsprj",
+      "pdsprjSize": "13.4 KB",
+      "zipUrl": "downloads/ana-10-bjt-ce-bias.zip",
+      "zipSize": "141.7 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "ana-11-rc-charge-discharge",
+      "title": "一阶 RC 充放电动态响应电路（τ = RC = 1.0s）",
+      "subtitle": "电路原理/考研一阶动态电路必考母题 · 零状态与零输入响应实测",
+      "category": "analog-555",
+      "difficulty": "入门",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/ana-11-rc-charge-discharge/demo.webp?v=b3b0efd3",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "高校《电路原理》一阶动态电路三要素法经典必考模型：10V 直流源经 R=100kΩ 对 C=10µF 充放电（时间常数 τ = RC = 1.00s），通过单刀双掷开关 SW1 在 10V 充电（零状态响应）与接地放电（零输入响应）间切换，电压表实时展现 1τ≈6.32V、2τ≈8.65V 与指数衰减全过程。",
+      "highlights": [
+        "精准对应考研“三要素法”公式 Vc(t) = 10(1 - e^-t) 与 Vc(t) = V0·e^-t",
+        "实操动图完整录制电容指数攀升充电 + 拨动 SW1 后指数衰减放电的动态读数"
+      ],
+      "components": [
+        "10V CELL",
+        "SW-SPDT",
+        "R1=100kΩ",
+        "C1=10µF",
+        "DC VOLTMETER"
+      ],
+      "tags": [
+        "RC充放电",
+        "时间常数",
+        "一阶电路",
+        "电路原理",
+        "高校考题"
+      ],
+      "usageNote": "运行后默认开始 10V 充电，点击 SW1 切换至接地端即可实时观察电容指数放电过程。",
+      "images": [
+        {
+          "src": "assets/circuits/ana-11-rc-charge-discharge/demo.webp?v=b3b0efd3",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/ana-11-rc-charge-discharge/01-RC充电过程.png?v=0908dd8c",
+          "label": "一阶 RC 充放电电压实时读数（τ=1.0s）"
+        }
+      ],
+      "cover": "assets/circuits/ana-11-rc-charge-discharge/01-RC充电过程.png?v=0908dd8c",
+      "pdsprjFile": "rc_first_order_transient.pdsprj",
+      "pdsprjUrl": "downloads/ana-11-rc-charge-discharge.pdsprj",
+      "pdsprjSize": "13.8 KB",
+      "zipUrl": "downloads/ana-11-rc-charge-discharge.zip",
+      "zipSize": "160.5 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -606,6 +1022,528 @@
       "sourceCode": null
     },
     {
+      "id": "dig-08-half-full-adder",
+      "title": "经典一位二进制全加器（双半加器级联）",
+      "subtitle": "数电算术电路入门母题 · 74LS86 + 74LS08 + 74LS32",
+      "category": "digital-logic",
+      "difficulty": "入门",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/dig-08-half-full-adder/demo.webp?v=7cbbc902",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "高校《数字电子技术》组合逻辑与计算机组成原理开篇必考电路：由两级半加器与或门构成标准一位全加器，实现 S = A ⊕ B ⊕ Cin 与 Cout = AB + Cin(A ⊕ B)，配备三路交互开关与和/进位探针实时验证 8 组真值表。",
+      "highlights": [
+        "严格呈现“双半加器 + 或门进位”经典教材拓扑结构",
+        "实操动图遍历 1+1+0、1+1+1、1+0+1、0+0+1、0+0+0 关键状态",
+        "全正交布线零斜线，可直接作为多位串行进位加法器子模块"
+      ],
+      "components": [
+        "74LS86 ×2",
+        "74LS08 ×2",
+        "74LS32",
+        "LOGICSTATE ×3",
+        "LOGICPROBE ×2"
+      ],
+      "tags": [
+        "全加器",
+        "74LS86",
+        "组合逻辑",
+        "算术电路",
+        "高校考题"
+      ],
+      "usageNote": "纯硬件交互仿真，点击左侧 A、B、Cin 开关即可实时验证和数 SUM 与进位 COUT。",
+      "images": [
+        {
+          "src": "assets/circuits/dig-08-half-full-adder/demo.webp?v=7cbbc902",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/dig-08-half-full-adder/01-全加器仿真_1加1进位.png?v=6abb3e0e",
+          "label": "A=1, B=1, Cin=0：SUM=0, COUT=1"
+        }
+      ],
+      "cover": "assets/circuits/dig-08-half-full-adder/01-全加器仿真_1加1进位.png?v=6abb3e0e",
+      "pdsprjFile": "full_adder_1bit.pdsprj",
+      "pdsprjUrl": "downloads/dig-08-half-full-adder.pdsprj",
+      "pdsprjSize": "13.7 KB",
+      "zipUrl": "downloads/dig-08-half-full-adder.zip",
+      "zipSize": "199.3 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "dig-09-bcd-7seg-74ls48",
+      "title": "74LS48 BCD-七段显示译码驱动电路",
+      "subtitle": "数电显示译码必考题 · 8421 BCD 驱动共阴数码管",
+      "category": "digital-logic",
+      "difficulty": "入门",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/dig-09-bcd-7seg-74ls48/demo.webp?v=1e14dad1",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "高校《数字电子技术》译码器经典实验电路：采用 74LS48 七段显示译码器将四位 8421 BCD 码（D/C/B/A）直接转换为共阴极数码管（7SEG-COM-CAT-GRN）的 a~g 段驱动信号，并将试灯 LT、灭零输入 RBI、灭灯 BI/RBO 规范接高电平。",
+      "highlights": [
+        "7 路平行零弯折总线直连共阴数码管，原理图清爽直观",
+        "交互拨动 A(1)/B(2)/C(4)/D(8) 实时显示 0~9 十进制数字",
+        "完整展现 LT / RBI / BI 控制引脚在正常译码时的接法（期末填空高频考点）"
+      ],
+      "components": [
+        "74LS48",
+        "7SEG-COM-CAT-GRN",
+        "LOGICSTATE ×4"
+      ],
+      "tags": [
+        "74LS48",
+        "七段译码器",
+        "BCD",
+        "数码管",
+        "高校考题"
+      ],
+      "usageNote": "纯硬件仿真，运行后点击左侧 A(1)/B(2)/C(4)/D(8) 开关组合 0000~1001 观察数码管显示。",
+      "images": [
+        {
+          "src": "assets/circuits/dig-09-bcd-7seg-74ls48/demo.webp?v=1e14dad1",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/dig-09-bcd-7seg-74ls48/01-74LS48译码显示5.png?v=6076071b",
+          "label": "输入 0101（8421 BCD）译码显示数字 5"
+        }
+      ],
+      "cover": "assets/circuits/dig-09-bcd-7seg-74ls48/01-74LS48译码显示5.png?v=6076071b",
+      "pdsprjFile": "bcd_7seg_74ls48.pdsprj",
+      "pdsprjUrl": "downloads/dig-09-bcd-7seg-74ls48.pdsprj",
+      "pdsprjSize": "13.8 KB",
+      "zipUrl": "downloads/dig-09-bcd-7seg-74ls48.zip",
+      "zipSize": "196.3 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "dig-10-comparator-74ls85",
+      "title": "74LS85 四位二进制数值比较器",
+      "subtitle": "数电 MSI 组合逻辑高频考题 · 红黄绿三灯判别大小",
+      "category": "digital-logic",
+      "difficulty": "入门",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/dig-10-comparator-74ls85/demo.webp?v=728a90a2",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "高校《数字电子技术》数值比较器经典题：以 74LS85 为核心，规范配置级联输入端（I(A=B)=1, I(A>B)=I(A<B)=0），通过交互开关实时比较两组二进制数 A 与 B，分别以红（A<B）、黄（A=B）、绿（A>B）三色 LED 与探针给出直观判别结果。",
+      "highlights": [
+        "清晰演示单片 74LS85 级联输入端 (A=B)=1 的必考接法",
+        "动图实机切换 A>B（绿灯）→ A<B（红灯）→ A=B（黄灯）三种状态",
+        "可扩展为 8 位/12 位级联数值比较器课程设计"
+      ],
+      "components": [
+        "74LS85",
+        "LOGICSTATE ×4",
+        "LOGICPROBE ×3",
+        "LED (红/黄/绿)",
+        "330Ω ×3"
+      ],
+      "tags": [
+        "74LS85",
+        "数值比较器",
+        "组合逻辑",
+        "三色指示",
+        "高校考题"
+      ],
+      "usageNote": "运行后点击左侧 A0/A1 与 B0/B1 开关，实时观察右侧 A<B、A=B、A>B 三色 LED 切换。",
+      "images": [
+        {
+          "src": "assets/circuits/dig-10-comparator-74ls85/demo.webp?v=728a90a2",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/dig-10-comparator-74ls85/01-数值比较A大于B.png?v=c0dfec02",
+          "label": "A=10₂(2) > B=01₂(1)：绿灯点亮"
+        }
+      ],
+      "cover": "assets/circuits/dig-10-comparator-74ls85/01-数值比较A大于B.png?v=c0dfec02",
+      "pdsprjFile": "comparator_74ls85.pdsprj",
+      "pdsprjUrl": "downloads/dig-10-comparator-74ls85.pdsprj",
+      "pdsprjSize": "15.2 KB",
+      "zipUrl": "downloads/dig-10-comparator-74ls85.zip",
+      "zipSize": "196.4 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "dig-11-counter-74ls160-mod24",
+      "title": "双片 74LS160 二十四进制电子钟小时计数器",
+      "subtitle": "清华/西电/东南数电考研压轴母题 · 同步级联 + 00~23 反馈置数",
+      "category": "digital-logic",
+      "difficulty": "进阶",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/dig-11-counter-74ls160-mod24/demo.webp?v=3c55429a",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "高校《数字电子技术》数字钟课程设计与考研综合大题核心电路：两片十进制同步计数器 74LS160 通过个位进位输出 RCO 驱动十位使能端 ENP/ENT 实现同步十进制级联，并由三输入与非门 74LS10 译码状态 23（十位 Q1=1 且个位 Q1=Q0=1）同步置零，实现无毛刺 00→23→00 24 进制循环。",
+      "highlights": [
+        "采用同步级联（共享时钟 + RCO 接 ENP/ENT）与同步置数法（译码 23 而非 24），标准考研满分答案写法",
+        "双位绿色 7SEG-BCD 数码管从左到右清晰显示 00~23 完整走时",
+        "与本库 60 进制计数器组合即可拼出完整纯硬件数字电子钟"
+      ],
+      "components": [
+        "74LS160 ×2",
+        "74LS10",
+        "7SEG-BCD-GRN ×2",
+        "CLOCK (5Hz)"
+      ],
+      "tags": [
+        "74LS160",
+        "24进制",
+        "数字钟",
+        "同步置数",
+        "考研大题"
+      ],
+      "usageNote": "纯硬件电路，运行后自动以 5Hz 节拍连续计数 00→23→00。",
+      "images": [
+        {
+          "src": "assets/circuits/dig-11-counter-74ls160-mod24/demo.webp?v=3c55429a",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/dig-11-counter-74ls160-mod24/01-24进制计数器运行.png?v=1a1d699d",
+          "label": "双片 74LS160 同步级联计数中"
+        },
+        {
+          "src": "assets/circuits/dig-11-counter-74ls160-mod24/02-23归00进位验证.png?v=46c9d902",
+          "label": "23→00 同步置零回绕验证"
+        }
+      ],
+      "cover": "assets/circuits/dig-11-counter-74ls160-mod24/01-24进制计数器运行.png?v=1a1d699d",
+      "pdsprjFile": "counter_74ls160_mod24.pdsprj",
+      "pdsprjUrl": "downloads/dig-11-counter-74ls160-mod24.pdsprj",
+      "pdsprjSize": "14.8 KB",
+      "zipUrl": "downloads/dig-11-counter-74ls160-mod24.zip",
+      "zipSize": "438.4 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "dig-12-jk-div4-74ls76",
+      "title": "74LS76 双 JK 触发器四分频异步计数器",
+      "subtitle": "数电触发器与时序分析必考题 · 下降沿级联 T' 触发器",
+      "category": "digital-logic",
+      "difficulty": "入门",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/dig-12-jk-div4-74ls76/demo.webp?v=da32d2fb",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "高校《数字电子技术》触发器章节最经典分频电路：将两级下降沿触发的 JK 触发器（74LS76）的 J、K、置位 S、复位 R 全部接高电平构成翻转（T'）触发器，前级 Q0 直连后级时钟 CLK，实现精确二分频（f/2）与四分频（f/4）异步二进制递增计数。",
+      "highlights": [
+        "同时配备 CLK、Q0(f/2)、Q1(f/4) 三路逻辑探针，直观对照时序波形与 00→01→10→11 状态表",
+        "清晰体现下降沿触发器用 Q 端（而非 ~Q 端）作下级时钟实现加法计数的经典考题结论"
+      ],
+      "components": [
+        "74LS76 ×2",
+        "CLOCK (4Hz)",
+        "LOGICPROBE ×3"
+      ],
+      "tags": [
+        "74LS76",
+        "JK触发器",
+        "分频器",
+        "异步计数器",
+        "高校考题"
+      ],
+      "usageNote": "纯硬件仿真，运行后直接观察 CLK、Q0(f/2)、Q1(f/4) 探针按 00→01→10→11 循环翻转。",
+      "images": [
+        {
+          "src": "assets/circuits/dig-12-jk-div4-74ls76/demo.webp?v=da32d2fb",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/dig-12-jk-div4-74ls76/01-JK触发器四分频.png?v=e36c80da",
+          "label": "JK 触发器二级异步四分频运行"
+        }
+      ],
+      "cover": "assets/circuits/dig-12-jk-div4-74ls76/01-JK触发器四分频.png?v=e36c80da",
+      "pdsprjFile": "jk_div4_74ls76.pdsprj",
+      "pdsprjUrl": "downloads/dig-12-jk-div4-74ls76.pdsprj",
+      "pdsprjSize": "13.3 KB",
+      "zipUrl": "downloads/dig-12-jk-div4-74ls76.zip",
+      "zipSize": "195.4 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "dig-13-ring-counter-74ls74",
+      "title": "74LS74 四位自启动环形计数器（节拍分配器）",
+      "subtitle": "北邮/哈工大/华科数电考研高频题 · 自启动反馈逻辑设计",
+      "category": "digital-logic",
+      "difficulty": "进阶",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/dig-13-ring-counter-74ls74/demo.webp?v=4d66b567",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "高校《数字电子技术》“自启动环形计数器”经典设计题：四级 74LS74 D 触发器级联移位，并在反馈回路引入 D0 = (~Q0)·(~Q1)·(~Q2)（由 74LS10 + 74LS04 实现），彻底解决普通环形计数器全零死锁问题，上电即自动进入 1000→0100→0010→0001 四拍独热循环。",
+      "highlights": [
+        "无需手动预置初值，上电从 0000 自动注入 '1' 进入 4 拍独热（One-Hot）有效循环",
+        "四路逻辑探针 Q0~Q3 依次轮流点亮，直观演示 CPU/控制器节拍分配器原理"
+      ],
+      "components": [
+        "74LS74 ×4",
+        "74LS10",
+        "74LS04",
+        "CLOCK (3Hz)",
+        "LOGICPROBE ×4"
+      ],
+      "tags": [
+        "74LS74",
+        "D触发器",
+        "环形计数器",
+        "自启动",
+        "高校考题"
+      ],
+      "usageNote": "纯硬件电路，运行后自动从 0000 自启动并循环输出 1000→0100→0010→0001。",
+      "images": [
+        {
+          "src": "assets/circuits/dig-13-ring-counter-74ls74/demo.webp?v=4d66b567",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/dig-13-ring-counter-74ls74/01-四位自启动环形计数器.png?v=60a35408",
+          "label": "四位独热节拍依次右移循环"
+        }
+      ],
+      "cover": "assets/circuits/dig-13-ring-counter-74ls74/01-四位自启动环形计数器.png?v=60a35408",
+      "pdsprjFile": "ring_counter_74ls74.pdsprj",
+      "pdsprjUrl": "downloads/dig-13-ring-counter-74ls74.pdsprj",
+      "pdsprjSize": "14.4 KB",
+      "zipUrl": "downloads/dig-13-ring-counter-74ls74.zip",
+      "zipSize": "215.2 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "dig-14-priority-enc-74ls148",
+      "title": "74LS148 八线-三线优先编码器（中断优先级）",
+      "subtitle": "数电编码器必考题 · 低电平有效 + 高位抢占优先权演示",
+      "category": "digital-logic",
+      "difficulty": "中级",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/dig-14-priority-enc-74ls148/demo.webp?v=1d33ff0e",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "高校《数字电子技术》优先编码器（病房呼叫系统/CPU 中断优先排队）核心电路：74LS148 使能端 EI 接地，交互模拟 I1/I3/I5/I7 四级呼叫请求（低电平有效），实时输出反码 ~A2~A1~A0、工作标志 ~GS 与扩展端 ~EO，直观演示高位请求自动抢占低位请求。",
+      "highlights": [
+        "实操动图完整演示“I3 有效 → I1 同时按下被屏蔽 → I5/I7 高位抢占 → 释放后回退”全过程",
+        "完整引出 ~GS（选通输出）与 ~EO（使能输出）探针，助力理解 16-4 线级联扩展考点"
+      ],
+      "components": [
+        "74LS148",
+        "LOGICSTATE ×4",
+        "LOGICPROBE ×5"
+      ],
+      "tags": [
+        "74LS148",
+        "优先编码器",
+        "中断优先级",
+        "组合逻辑",
+        "高校考题"
+      ],
+      "usageNote": "运行后点击左侧 I1/I3/I5/I7（0 表示有效请求），观察高位优先覆盖低位的反码输出。",
+      "images": [
+        {
+          "src": "assets/circuits/dig-14-priority-enc-74ls148/demo.webp?v=1d33ff0e",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/dig-14-priority-enc-74ls148/01-74LS148优先编码_I3有效.png?v=c039663e",
+          "label": "I3 有效（低电平）：输出 ~A2~A1~A0 = 100（~3），~GS=0"
+        }
+      ],
+      "cover": "assets/circuits/dig-14-priority-enc-74ls148/01-74LS148优先编码_I3有效.png?v=c039663e",
+      "pdsprjFile": "priority_encoder_74ls148.pdsprj",
+      "pdsprjUrl": "downloads/dig-14-priority-enc-74ls148.pdsprj",
+      "pdsprjSize": "13.4 KB",
+      "zipUrl": "downloads/dig-14-priority-enc-74ls148.zip",
+      "zipSize": "198.4 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "dig-15-adder-74ls283",
+      "title": "74LS283 四位超前进位二进制加法器",
+      "subtitle": "数电与计组核心算术器件 · 并行求和直驱十六进制数码管",
+      "category": "digital-logic",
+      "difficulty": "入门",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/dig-15-adder-74ls283/demo.webp?v=9168df77",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "高校《数字电子技术》与《计算机组成原理》算术逻辑单元（ALU）基础电路：采用四位超前进位加法器 74LS283，通过交互开关实时输入两组二进制加数 A 与 B，计算结果直接驱动绿色 7SEG-BCD 十六进制数码管（0~F）并附带最高位进位探针 C4。",
+      "highlights": [
+        "超前进位并行运算无逐位传播延迟，直观验证 5+3=8、5+7=C、7+7=E、3+3=6",
+        "可在此基础上直接扩展为 4 位补码加减法器（B 端加异或门反相 + C0=1）"
+      ],
+      "components": [
+        "74LS283",
+        "7SEG-BCD-GRN",
+        "LOGICSTATE ×6",
+        "LOGICPROBE"
+      ],
+      "tags": [
+        "74LS283",
+        "四位加法器",
+        "超前进位",
+        "ALU",
+        "高校考题"
+      ],
+      "usageNote": "运行后点击左侧 A0~A2 与 B0~B2 开关，右侧绿色数码管实时显示二进制加法和（0~E）。",
+      "images": [
+        {
+          "src": "assets/circuits/dig-15-adder-74ls283/demo.webp?v=9168df77",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/dig-15-adder-74ls283/01-四位加法器_5加3等于8.png?v=d47bf91e",
+          "label": "A=101₂(5) + B=011₂(3) = 8"
+        }
+      ],
+      "cover": "assets/circuits/dig-15-adder-74ls283/01-四位加法器_5加3等于8.png?v=d47bf91e",
+      "pdsprjFile": "adder_4bit_74ls283.pdsprj",
+      "pdsprjUrl": "downloads/dig-15-adder-74ls283.pdsprj",
+      "pdsprjSize": "14.3 KB",
+      "zipUrl": "downloads/dig-15-adder-74ls283.zip",
+      "zipSize": "196.2 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "dig-16-updown-74ls192",
+      "title": "74LS192 十进制可逆（加/减）计数器",
+      "subtitle": "数电倒计时/双向计数高频考题 · 单刀双掷切换加减方向",
+      "category": "digital-logic",
+      "difficulty": "中级",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/dig-16-updown-74ls192/demo.webp?v=78fcd8f8",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "高校《数字电子技术》可逆计数器（倒计时秒表/停车场车位统计）经典核心电路：利用双时钟十进制同步可逆计数器 74LS192，通过单刀双掷开关 SW1 配合双 4.7kΩ 上拉电阻将 3Hz 时钟切换至加计数端 UP 或减计数端 DN，实时驱动数码管正数与倒数并引出进位 TCU / 借位 TCD 探针。",
+      "highlights": [
+        "精准示范 74LS192 双时钟防悬空规范：未接时钟的 UP/DN 端必须上拉高电平才能正常计数",
+        "实操动图先加计数递增，随后实机拨动 SW1 立刻反转为倒计时递减"
+      ],
+      "components": [
+        "74LS192",
+        "7SEG-BCD-GRN",
+        "SW-SPDT",
+        "CLOCK (3Hz)",
+        "4.7kΩ ×2",
+        "LOGICPROBE ×2"
+      ],
+      "tags": [
+        "74LS192",
+        "可逆计数器",
+        "加减计数",
+        "倒计时",
+        "高校考题"
+      ],
+      "usageNote": "运行后默认加计数递增，点击左侧 SW1 开关即可随时切换为减计数倒数。",
+      "images": [
+        {
+          "src": "assets/circuits/dig-16-updown-74ls192/demo.webp?v=78fcd8f8",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/dig-16-updown-74ls192/01-74LS192加计数运行.png?v=3e453fc8",
+          "label": "74LS192 可逆计数器加计数运行状态"
+        }
+      ],
+      "cover": "assets/circuits/dig-16-updown-74ls192/01-74LS192加计数运行.png?v=3e453fc8",
+      "pdsprjFile": "updown_counter_74ls192.pdsprj",
+      "pdsprjUrl": "downloads/dig-16-updown-74ls192.pdsprj",
+      "pdsprjSize": "15.0 KB",
+      "zipUrl": "downloads/dig-16-updown-74ls192.zip",
+      "zipSize": "202.2 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "dig-17-seq-gen-74ls161-mux",
+      "title": "74LS161 + 74LS151 序列信号发生器（10110010）",
+      "subtitle": "西电/成电/华科数电考研经典大题 · 计数器 + 数据选择器联合设计",
+      "category": "digital-logic",
+      "difficulty": "进阶",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/dig-17-seq-gen-74ls161-mux/demo.webp?v=0ae817de",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "高校《数字电子技术》考研高频综合设计题：用同步计数器 74LS161 的低三位 Q2Q1Q0 作为地址线顺序扫描 8 选 1 数据选择器 74LS151，将目标 8 位二进制序列 1-0-1-1-0-0-1-0 直接固化在数据端 X0~X7，无需卡诺图化简即可循环输出任意指定序列，并同步驱动输出探针与绿灯。",
+      "highlights": [
+        "标准“计数器 + MUX”通用序列发生器架构，只需改接 X0~X7 高低电平即可产生任意 8 位序列",
+        "实操动图完整呈现 8 拍循环序列 1→0→1→1→0→0→1→0 对应的电平与绿灯节拍"
+      ],
+      "components": [
+        "74LS161",
+        "74LS151 (74151)",
+        "CLOCK (3Hz)",
+        "LOGICPROBE",
+        "LED-GREEN",
+        "330Ω"
+      ],
+      "tags": [
+        "序列信号发生器",
+        "74LS161",
+        "74LS151",
+        "考研综合题",
+        "高校考题"
+      ],
+      "usageNote": "纯硬件仿真，运行后自动以 3Hz 节拍循环输出 10110010 序列信号。",
+      "images": [
+        {
+          "src": "assets/circuits/dig-17-seq-gen-74ls161-mux/demo.webp?v=0ae817de",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/dig-17-seq-gen-74ls161-mux/01-序列信号发生器运行.png?v=c6837571",
+          "label": "74LS161 扫描 74LS151 循环输出 10110010 序列"
+        }
+      ],
+      "cover": "assets/circuits/dig-17-seq-gen-74ls161-mux/01-序列信号发生器运行.png?v=c6837571",
+      "pdsprjFile": "seq_gen_74ls161_74151.pdsprj",
+      "pdsprjUrl": "downloads/dig-17-seq-gen-74ls161-mux.pdsprj",
+      "pdsprjSize": "14.7 KB",
+      "zipUrl": "downloads/dig-17-seq-gen-74ls161-mux.zip",
+      "zipSize": "244.0 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
       "id": "ifc-01-l293d-dc-motor",
       "title": "L293D H 桥直流电机正反转与制动驱动",
       "subtitle": "L293D 集成双 H 桥 + 12V 直流电机 + 逻辑/功率双电源 + 交互换向开关",
@@ -658,6 +1596,166 @@
       "pdsprjSize": "14.2 KB",
       "zipUrl": "downloads/ifc-01-l293d-dc-motor.zip",
       "zipSize": "358.3 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "ifc-02-bjt-relay-driver",
+      "title": "NPN 三极管 + 12V 继电器驱动与续流保护电路",
+      "subtitle": "单片机弱电控强电必考接口 · 2N2222 + 1N4007 续流 + NC/NO 切换",
+      "category": "motor-interface",
+      "difficulty": "入门",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/ifc-02-bjt-relay-driver/demo.webp?v=7444898e",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "高校《单片机接口技术》与嵌入式硬件面试必考经典电路：5V 逻辑控制信号经 1kΩ 基极电阻驱动 2N2222 饱和导通，激励 12V 电磁继电器吸合，线圈两端反并联 1N4007 续流二极管吸收关断反向电动势；触点在常闭 NC（红灯）与常开 NO（绿灯）间清晰切换。",
+      "highlights": [
+        "精准呈现“限流基极电阻 + NPN 饱和开关 + 线圈反并联续流二极管”黄金三要素",
+        "实操动图实机切换 CTRL=0/1，直观看到继电器衔铁动作与红/绿双路负载切换"
+      ],
+      "components": [
+        "2N2222",
+        "RELAY (12V)",
+        "1N4007",
+        "LOGICSTATE",
+        "LED-RED / LED-GREEN",
+        "1kΩ / 330Ω"
+      ],
+      "tags": [
+        "继电器驱动",
+        "2N2222",
+        "续流二极管",
+        "弱电控强电",
+        "硬件面试"
+      ],
+      "usageNote": "运行后点击左侧 CTRL 开关切换 0/1，观察继电器吸合释放与红/绿灯交替切换。",
+      "images": [
+        {
+          "src": "assets/circuits/ifc-02-bjt-relay-driver/demo.webp?v=7444898e",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/ifc-02-bjt-relay-driver/01-继电器常态NC红灯.png?v=df4e4a3f",
+          "label": "常态 CTRL=0 时继电器常闭触点 NC 导通（红灯亮）"
+        }
+      ],
+      "cover": "assets/circuits/ifc-02-bjt-relay-driver/01-继电器常态NC红灯.png?v=df4e4a3f",
+      "pdsprjFile": "bjt_relay_driver.pdsprj",
+      "pdsprjUrl": "downloads/ifc-02-bjt-relay-driver.pdsprj",
+      "pdsprjSize": "15.2 KB",
+      "zipUrl": "downloads/ifc-02-bjt-relay-driver.zip",
+      "zipSize": "172.2 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "ifc-03-optocoupler-pc817",
+      "title": "PC817 光电耦合器 5V→12V 电气隔离驱动电路",
+      "subtitle": "工控/嵌入式高低压隔离经典电路 · 红外光耦隔离 + VCE 实时监测",
+      "category": "motor-interface",
+      "difficulty": "入门",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/ifc-03-optocoupler-pc817/demo.webp?v=d9fcc794",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "工业控制与单片机抗干扰设计核心接口电路：输入侧 5V 逻辑信号经 330Ω 限流驱动 PC817 内部红外 LED，光敏三极管侧受光导通驱动 12V 负载支路点亮绿色指示灯，同时接入 DC 电压表直读光耦集射压降 VCE 在 12V（截止）与 ~0.1V（饱和）间的切换。",
+      "highlights": [
+        "通过“电→光→电”隔离信号传输，有效阻断 12V/24V 工业侧浪涌反灌损坏 5V 单片机",
+        "实操动图切换 5V 逻辑开关，实时观察 12V 负载绿灯亮灭与 VCE 电压表翻转"
+      ],
+      "components": [
+        "PC817",
+        "LOGICSTATE",
+        "12V CELL",
+        "330Ω",
+        "1kΩ",
+        "LED-GREEN",
+        "DC VOLTMETER"
+      ],
+      "tags": [
+        "PC817",
+        "光电耦合器",
+        "电气隔离",
+        "电平转换",
+        "工控接口"
+      ],
+      "usageNote": "运行后点击左侧 IN_5V 开关切换 1/0，观察右侧 12V 隔离负载绿灯与 VCE 读数。",
+      "images": [
+        {
+          "src": "assets/circuits/ifc-03-optocoupler-pc817/demo.webp?v=d9fcc794",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/ifc-03-optocoupler-pc817/01-光耦PC817隔离导通.png?v=b52a270a",
+          "label": "IN_5V=1 时 PC817 导通驱动 12V 侧绿灯点亮"
+        }
+      ],
+      "cover": "assets/circuits/ifc-03-optocoupler-pc817/01-光耦PC817隔离导通.png?v=b52a270a",
+      "pdsprjFile": "optocoupler_pc817_iso.pdsprj",
+      "pdsprjUrl": "downloads/ifc-03-optocoupler-pc817.pdsprj",
+      "pdsprjSize": "14.2 KB",
+      "zipUrl": "downloads/ifc-03-optocoupler-pc817.zip",
+      "zipSize": "162.0 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "ifc-04-mosfet-switch",
+      "title": "IRLZ44N 逻辑电平功率 MOSFET 低边电机开关",
+      "subtitle": "电力电子/嵌入式大电流开关经典电路 · 5V 栅极直驱 12V 直流电机",
+      "category": "motor-interface",
+      "difficulty": "入门",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/ifc-04-mosfet-switch/demo.webp?v=c9e30c30",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "现代单片机/嵌入式系统驱动大电流感性负载的首选方案：采用逻辑电平 N 沟道功率 MOSFET（IRLZ44N）作为低边电子开关，5V 逻辑信号经 100Ω 栅极阻尼电阻即可低导通电阻驱动 12V 直流电机，并反并联 1N4007 续流二极管保护漏极免受关断尖峰击穿。",
+      "highlights": [
+        "压控型栅极几乎零静态驱动电流，比传统三极管更适合 3.3V/5V 单片机大电流 PWM 驱动",
+        "实操动图开关 GATE 实时观察电机高速运转 → 惯性减速 → 重新加速的 RPM 变化"
+      ],
+      "components": [
+        "IRLZ44N",
+        "MOTOR-DC (12V)",
+        "1N4007",
+        "100Ω",
+        "LOGICSTATE",
+        "12V CELL"
+      ],
+      "tags": [
+        "IRLZ44N",
+        "MOSFET",
+        "低边开关",
+        "直流电机",
+        "续流保护"
+      ],
+      "usageNote": "运行后点击左侧 GATE 开关切换 1/0，实时观察 12V 直流电机启停与转速读数。",
+      "images": [
+        {
+          "src": "assets/circuits/ifc-04-mosfet-switch/demo.webp?v=c9e30c30",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/ifc-04-mosfet-switch/01-MOSFET低边驱动12V电机.png?v=a1796ac0",
+          "label": "GATE=1 时 IRLZ44N 饱和导通驱动 12V 电机高速运转"
+        }
+      ],
+      "cover": "assets/circuits/ifc-04-mosfet-switch/01-MOSFET低边驱动12V电机.png?v=a1796ac0",
+      "pdsprjFile": "mosfet_irlz44n_motor.pdsprj",
+      "pdsprjUrl": "downloads/ifc-04-mosfet-switch.pdsprj",
+      "pdsprjSize": "14.4 KB",
+      "zipUrl": "downloads/ifc-04-mosfet-switch.zip",
+      "zipSize": "169.6 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -1077,6 +2175,217 @@
       "sourceCode": "; =============================================================================\n; mcu-07-pwm-motor : AT89C51 Timer0 PWM 3-Gear DC Motor Speed Controller\n; University Course-Design Classic (11.0592 MHz Crystal)\n;\n; Hardware Mapping:\n;   P0.0..P0.6 : Common-Anode 7-Segment Display (shows gear 1 / 2 / 3)\n;   P1.0..P1.2 : Gear Indicator LEDs (D1=Green, D2=Yellow, D3=Red, active LOW)\n;   P2.0       : PWM Gate Drive -> IRLZ44N Logic-Level MOSFET -> 12V DC Motor\n;   P3.2       : Speed Gear Button K1 (active LOW, cycles Gear 1 -> 2 -> 3 -> 1)\n;\n; PWM Spec:\n;   Timer0 Mode 1 tick = 500 us (TH0=0FEh, TL0=033h @ 11.0592 MHz)\n;   10 ticks / period  = 5.0 ms (200 Hz PWM)\n;   Gear 1 = 30% duty (3/10), Gear 2 = 60% duty (6/10), Gear 3 = 100% (10/10)\n; =============================================================================\n\nPWM_CNT  EQU 30H\nPWM_DUTY EQU 31H\nGEAR_IDX EQU 32H\n\n         ORG 0000H\n         LJMP MAIN\n\n         ORG 000BH\n         LJMP T0_ISR\n\n         ORG 0030H\nMAIN:\n         MOV SP, #60H\n         MOV PWM_CNT, #00H\n         MOV GEAR_IDX, #00H       ; Start at Gear 1 (30% duty)\n         CLR P2.0\n         ACALL APPLY_GEAR\n\n         ; Configure Timer0 Mode 1 (16-bit), 500 us tick @ 11.0592 MHz\n         MOV TMOD, #01H\n         MOV TH0, #0FEH\n         MOV TL0, #033H\n         SETB ET0\n         SETB EA\n         SETB TR0\n\nLOOP:\n         JB P3.2, LOOP            ; Poll K1 (active LOW)\n         ACALL DELAY_15MS\n         JB P3.2, LOOP            ; Reject bounce\n\n         ; Advance gear: 0 -> 1 -> 2 -> 0\n         INC GEAR_IDX\n         MOV A, GEAR_IDX\n         CJNE A, #03H, GEAR_OK\n         MOV GEAR_IDX, #00H\nGEAR_OK:\n         ACALL APPLY_GEAR\n\nWAIT_REL:\n         JNB P3.2, WAIT_REL       ; Wait for key release\n         ACALL DELAY_15MS\n         SJMP LOOP\n\n; -----------------------------------------------------------------------------\n; Update PWM_DUTY, 7-Segment Display (P0), and Gear LEDs (P1) from GEAR_IDX\n; -----------------------------------------------------------------------------\nAPPLY_GEAR:\n         MOV A, GEAR_IDX\n         MOV DPTR, #DUTY_TAB\n         MOVC A, @A+DPTR\n         MOV PWM_DUTY, A\n\n         MOV A, GEAR_IDX\n         MOV DPTR, #SEG_TAB\n         MOVC A, @A+DPTR\n         MOV P0, A\n\n         MOV A, GEAR_IDX\n         MOV DPTR, #LED_TAB\n         MOVC A, @A+DPTR\n         MOV P1, A\n         RET\n\n; -----------------------------------------------------------------------------\n; Timer0 ISR: 200 Hz software PWM (10 slots x 500 us) on P2.0\n; -----------------------------------------------------------------------------\nT0_ISR:\n         PUSH ACC\n         PUSH PSW\n         MOV TH0, #0FEH\n         MOV TL0, #033H\n\n         INC PWM_CNT\n         MOV A, PWM_CNT\n         CJNE A, #0AH, PWM_CMP\n         MOV PWM_CNT, #00H\n         MOV A, #00H\nPWM_CMP:\n         CLR C\n         SUBB A, PWM_DUTY         ; CY=1 iff PWM_CNT < PWM_DUTY\n         JC PWM_HIGH\n         CLR P2.0\n         SJMP PWM_DONE\nPWM_HIGH:\n         SETB P2.0\nPWM_DONE:\n         POP PSW\n         POP ACC\n         RETI\n\n; -----------------------------------------------------------------------------\n; ~15 ms Software Debounce Delay @ 11.0592 MHz\n; -----------------------------------------------------------------------------\nDELAY_15MS:\n         MOV R6, #30\nD15_OUT:\n         MOV R7, #230\nD15_IN:\n         DJNZ R7, D15_IN\n         DJNZ R6, D15_OUT\n         RET\n\n; Lookup Tables (indexed by GEAR_IDX = 0, 1, 2)\nDUTY_TAB: DB 03H, 06H, 0AH        ; 30%, 60%, 100%\nSEG_TAB:  DB 0F9H, 0A4H, 0B0H     ; Common-Anode '1', '2', '3'\nLED_TAB:  DB 0FEH, 0FDH, 0FBH     ; Active-LOW P1.0, P1.1, P1.2\n\n         END\n"
     },
     {
+      "id": "mcu-08-keypad-7seg",
+      "title": "51 单片机 4×4 矩阵键盘扫描与数码管键值显示",
+      "subtitle": "高校单片机课设高频核心模块 · 逐行扫描 + 0~F 十六进制显示",
+      "category": "mcu-8051",
+      "difficulty": "中级",
+      "hasFirmware": true,
+      "hasAnimation": true,
+      "animation": "assets/circuits/mcu-08-keypad-7seg/demo.webp?v=d6f1694c",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "高校《单片机原理及应用》计算器/密码锁课程设计必考核心模块：AT89C51 仅用 8 根 P1 口线完成 4×4 矩阵键盘（16 个按键）逐行扫描与消抖解码，实时将按键键值（0~9, A~F）送至 P0 口共阳数码管显示，并同步点亮按键命中指示绿灯。",
+      "highlights": [
+        "标准 4 行 4 列逐行扫描汇编程序，附带完整 Keil A51 源码与相对路径 HEX（解压即跑）",
+        "实操动图实机依次按下矩阵键盘 1 / 5 / 9 / ÷(A)，数码管同步秒切对应字符"
+      ],
+      "components": [
+        "AT89C51",
+        "KEYPAD-SMALLCALC (4×4)",
+        "7SEG-COM-ANODE",
+        "LED-GREEN",
+        "11.0592MHz CRYSTAL"
+      ],
+      "tags": [
+        "AT89C51",
+        "矩阵键盘",
+        "数码管",
+        "逐行扫描",
+        "单片机课设"
+      ],
+      "usageNote": "解压后直接打开 keypad_4x4_7seg.pdsprj 点击运行，用鼠标点击左侧 4×4 键盘任意按键即可在数码管查看键值。",
+      "images": [
+        {
+          "src": "assets/circuits/mcu-08-keypad-7seg/demo.webp?v=d6f1694c",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/mcu-08-keypad-7seg/01-4x4矩阵键盘上电待机.png?v=fb6d513a",
+          "label": "4×4 矩阵键盘扫描电路原理与上电待机"
+        }
+      ],
+      "cover": "assets/circuits/mcu-08-keypad-7seg/01-4x4矩阵键盘上电待机.png?v=fb6d513a",
+      "pdsprjFile": "keypad_4x4_7seg.pdsprj",
+      "pdsprjUrl": "downloads/mcu-08-keypad-7seg.pdsprj",
+      "pdsprjSize": "18.7 KB",
+      "zipUrl": "downloads/mcu-08-keypad-7seg.zip",
+      "zipSize": "282.7 KB",
+      "hexFile": "keypad_7seg.hex",
+      "sourceFile": "keypad_7seg.A51",
+      "sourceCode": "; =============================================================================\n; mcu-08-keypad-7seg : AT89C51 4x4 Matrix Keypad Scanner + 7-Segment Display\n; University Course-Design Classic (11.0592 MHz Crystal)\n;\n; Hardware Mapping:\n;   P0.0..P0.6 : Common-Anode 7-Segment Display (shows pressed hex key 0..F)\n;   P1.0..P1.3 : Keypad Rows A, B, C, D (scanned active-LOW one row at a time)\n;   P1.4..P1.7 : Keypad Columns 1, 2, 3, 4 (read active-LOW)\n;   P2.0       : Key-Hit Indicator LED (active LOW)\n; =============================================================================\n\nLAST_KEY EQU 30H\n\n         ORG 0000H\n         LJMP MAIN\n\n         ORG 0030H\nMAIN:\n         MOV SP, #60H\n         MOV LAST_KEY, #00H       ; Boot displaying '0'\n         SETB P2.0\n         ACALL SHOW_DIGIT\n\nSCAN_LOOP:\n         ; Row A (P1.0 = 0): keys 7, 8, 9, A (idx 0..3)\n         MOV P1, #0FEH\n         ACALL SETTLE\n         MOV A, P1\n         ANL A, #0F0H\n         CJNE A, #0F0H, HIT_ROW0\n\n         ; Row B (P1.1 = 0): keys 4, 5, 6, B (idx 4..7)\n         MOV P1, #0FDH\n         ACALL SETTLE\n         MOV A, P1\n         ANL A, #0F0H\n         CJNE A, #0F0H, HIT_ROW1\n\n         ; Row C (P1.2 = 0): keys 1, 2, 3, C (idx 8..11)\n         MOV P1, #0FBH\n         ACALL SETTLE\n         MOV A, P1\n         ANL A, #0F0H\n         CJNE A, #0F0H, HIT_ROW2\n\n         ; Row D (P1.3 = 0): keys C, 0, E, F (idx 12..15)\n         MOV P1, #0F7H\n         ACALL SETTLE\n         MOV A, P1\n         ANL A, #0F0H\n         CJNE A, #0F0H, HIT_ROW3\n\n         SETB P2.0                ; No key pressed -> LED OFF\n         SJMP SCAN_LOOP\n\nHIT_ROW0:\n         MOV R2, #00H\n         SJMP DECODE_COL\nHIT_ROW1:\n         MOV R2, #04H\n         SJMP DECODE_COL\nHIT_ROW2:\n         MOV R2, #08H\n         SJMP DECODE_COL\nHIT_ROW3:\n         MOV R2, #0CH\n\nDECODE_COL:\n         CLR P2.0                 ; Key pressed -> LED ON\n         JNB ACC.4, COL_0\n         JNB ACC.5, COL_1\n         JNB ACC.6, COL_2\n         JNB ACC.7, COL_3\n         SJMP SCAN_LOOP\nCOL_0:   MOV A, #00H\n         SJMP GOT_IDX\nCOL_1:   MOV A, #01H\n         SJMP GOT_IDX\nCOL_2:   MOV A, #02H\n         SJMP GOT_IDX\nCOL_3:   MOV A, #03H\n\nGOT_IDX:\n         ADD A, R2\n         MOV DPTR, #KEY_VAL_TAB\n         MOVC A, @A+DPTR\n         MOV LAST_KEY, A\n         ACALL SHOW_DIGIT\n         ACALL DELAY_15MS\n         SJMP SCAN_LOOP\n\nSHOW_DIGIT:\n         MOV A, LAST_KEY\n         MOV DPTR, #SEG_HEX_TAB\n         MOVC A, @A+DPTR\n         MOV P0, A\n         RET\n\nSETTLE:\n         NOP\n         NOP\n         NOP\n         NOP\n         RET\n\nDELAY_15MS:\n         MOV R6, #25\nD15_O:   MOV R7, #220\nD15_I:   DJNZ R7, D15_I\n         DJNZ R6, D15_O\n         RET\n\n; KEYPAD-SMALLCALC layout (A..D rows x 1..4 cols) -> hex values 0..F\nKEY_VAL_TAB:\n         DB 07H, 08H, 09H, 0AH    ; Row A: 7, 8, 9, div(A)\n         DB 04H, 05H, 06H, 0BH    ; Row B: 4, 5, 6, mul(b)\n         DB 01H, 02H, 03H, 0CH    ; Row C: 1, 2, 3, sub(C)\n         DB 0DH, 00H, 0EH, 0FH    ; Row D: ON/C(d), 0, =(E), +(F)\n\n; Common-Anode 7-Segment codes for 0..9, A, b, C, d, E, F\nSEG_HEX_TAB:\n         DB 0C0H, 0F9H, 0A4H, 0B0H, 099H, 092H, 082H, 0F8H\n         DB 080H, 090H, 088H, 083H, 0C6H, 0A1H, 086H, 08EH\n\n         END\n"
+    },
+    {
+      "id": "mcu-09-adc0808-voltmeter",
+      "title": "51 单片机 + ADC0808 数字电压表（0.0~5.0V）",
+      "subtitle": "高校单片机 A/D 转换压轴必考题 · 8 位逐次逼近采样 + 小数点数码管",
+      "category": "mcu-8051",
+      "difficulty": "综合",
+      "hasFirmware": true,
+      "hasAnimation": true,
+      "animation": "assets/circuits/mcu-09-adc0808-voltmeter/demo.webp?v=994e0537",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "高校《单片机原理及应用》A/D 模数转换经典大作业：AT89C51 控制 8 位并行 ADC0808 完成 START/ALE 触发、EOC 判忙、OE 读数全时序，通过定点运算 (ADC×50+128)/256 将 0~255 量化值精确换算为 0.0~5.0V，在两位共阳数码管上动态刷新显示（带小数点）。",
+      "highlights": [
+        "完整展现 ADC0808 转换控制时序（START/ALE/EOC/OE/500kHz CLOCK）与 8051 定点标度变换算法",
+        "实操动图实机拨动 SW1 在 2.5V 与 4.5V 间切换，数码管实时精确跳变显示 2.5 ↔ 4.5"
+      ],
+      "components": [
+        "AT89C51",
+        "ADC0808",
+        "7SEG-MPX2-CA",
+        "SW-SPDT",
+        "CLOCK (500kHz)",
+        "11.0592MHz CRYSTAL"
+      ],
+      "tags": [
+        "AT89C51",
+        "ADC0808",
+        "数字电压表",
+        "模数转换",
+        "高校课设"
+      ],
+      "usageNote": "解压后直接打开 adc0808_digital_voltmeter.pdsprj 运行，点击左侧 SW1 切换 2.5V / 4.5V 模拟输入即可实时读数。",
+      "images": [
+        {
+          "src": "assets/circuits/mcu-09-adc0808-voltmeter/demo.webp?v=994e0537",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/mcu-09-adc0808-voltmeter/01-ADC0808数字电压表2V5.png?v=6c9868e6",
+          "label": "ADC0808 采集 2.5V 并在双位数码管精确显示 2.5"
+        }
+      ],
+      "cover": "assets/circuits/mcu-09-adc0808-voltmeter/01-ADC0808数字电压表2V5.png?v=6c9868e6",
+      "pdsprjFile": "adc0808_digital_voltmeter.pdsprj",
+      "pdsprjUrl": "downloads/mcu-09-adc0808-voltmeter.pdsprj",
+      "pdsprjSize": "19.5 KB",
+      "zipUrl": "downloads/mcu-09-adc0808-voltmeter.zip",
+      "zipSize": "277.8 KB",
+      "hexFile": "adc_voltmeter.hex",
+      "sourceFile": "adc_voltmeter.A51",
+      "sourceCode": "; =============================================================================\n; mcu-09-adc0808-voltmeter : AT89C51 + ADC0808 Digital Voltmeter (0.0 ~ 5.0 V)\n; University Course-Design Classic (11.0592 MHz Crystal)\n;\n; Hardware Mapping:\n;   P1.7..P1.0 : ADC0808 OUT1(MSB)..OUT8(LSB)\n;   P2.0       : ADC0808 START & ALE (tied together, pulse HIGH->LOW to convert)\n;   P2.1       : ADC0808 EOC (goes HIGH when conversion finishes)\n;   P2.2       : ADC0808 OE (HIGH enables tri-state data outputs)\n;   P0.0..P0.7 : 7SEG-MPX2-CA segments A..G + DP (bit7 = DP active LOW)\n;   P2.6, P2.7 : 7SEG-MPX2-CA digit 1 (ones + DP) & digit 2 (tenths), active HIGH\n; =============================================================================\n\nDIG_HI   EQU 30H\nDIG_LO   EQU 31H\n\n         ORG 0000H\n         LJMP MAIN\n\n         ORG 0030H\nMAIN:\n         MOV SP, #60H\n         MOV P1, #0FFH            ; Configure P1 as input\n         CLR P2.0                 ; START/ALE = 0\n         SETB P2.1                ; EOC input\n         CLR P2.2                 ; OE = 0\n         CLR P2.6\n         CLR P2.7\n         MOV DIG_HI, #00H\n         MOV DIG_LO, #00H\n\nMAIN_LOOP:\n         ; Trigger ADC0808 conversion on IN0\n         CLR P2.2\n         SETB P2.0\n         NOP\n         NOP\n         CLR P2.0\n\n         ; Wait for EOC to go LOW (conversion started) then HIGH (done)\n         MOV R5, #40\nWAIT_S:  JNB P2.1, WAIT_E\n         DJNZ R5, WAIT_S\nWAIT_E:  JNB P2.1, WAIT_E\n\n         ; Read 8-bit ADC result from P1\n         SETB P2.2\n         NOP\n         NOP\n         MOV A, P1\n         CLR P2.2\n\n         ; Convert 0..255 -> 0..50 tenths of a volt: (A * 50 + 128) / 256\n         MOV B, #50\n         MUL AB                   ; B:A = ADC * 50\n         ADD A, #128\n         MOV A, B\n         ADDC A, #00H             ; A = 0..50 (e.g. 25 -> 2.5V, 45 -> 4.5V)\n\n         MOV B, #10\n         DIV AB                   ; A = ones (0..5), B = tenths (0..9)\n         MOV DIG_HI, A\n         MOV DIG_LO, B\n\n         ; Refresh 2-digit multiplexed display 18 cycles (~36 ms) before next sample\n         MOV R4, #18\nDISP_LP:\n         ; Digit 1 (ones + decimal point ON -> clear bit7)\n         CLR P2.7\n         MOV A, DIG_HI\n         MOV DPTR, #SEG_TAB\n         MOVC A, @A+DPTR\n         ANL A, #7FH              ; Turn on decimal point (H)\n         MOV P0, A\n         SETB P2.6\n         ACALL DELAY_1MS\n         CLR P2.6\n\n         ; Digit 2 (tenths, no decimal point)\n         MOV A, DIG_LO\n         MOV DPTR, #SEG_TAB\n         MOVC A, @A+DPTR\n         MOV P0, A\n         SETB P2.7\n         ACALL DELAY_1MS\n         CLR P2.7\n\n         DJNZ R4, DISP_LP\n         SJMP MAIN_LOOP\n\nDELAY_1MS:\n         MOV R6, #4\nD1_O:    MOV R7, #115\nD1_I:    DJNZ R7, D1_I\n         DJNZ R6, D1_O\n         RET\n\nSEG_TAB:\n         DB 0C0H, 0F9H, 0A4H, 0B0H, 099H, 092H, 082H, 0F8H, 080H, 090H\n\n         END\n"
+    },
+    {
+      "id": "mcu-10-ext-int-counter",
+      "title": "51 单片机双外部中断（INT0/INT1）双向计数器",
+      "subtitle": "高校 51 单片机中断系统必考母题 · 下降沿触发 00~99 加减计数",
+      "category": "mcu-8051",
+      "difficulty": "中级",
+      "hasFirmware": true,
+      "hasAnimation": true,
+      "animation": "assets/circuits/mcu-10-ext-int-counter/demo.webp?v=01aca2e5",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "高校《单片机原理及应用》中断系统核心考题：配置 IT0=IT1=1、EX0=EX1=1 使能双下降沿外部中断，K1（INT0）触发加一中断、K2（INT1）触发减一中断（支持 00↔99 边界回绕），主循环无阻塞动态扫描两位共阳数码管并以绿/红 LED 指示最近增减方向。",
+      "highlights": [
+        "标准 0003H（INT0）与 0013H（INT1）双中断向量 + 现场保护 PUSH/POP 教科书范例",
+        "实操动图实机依次按下 K1(+1) 与 K2(-1)，清晰展示 05→06→07→06→05 与绿/红方向灯切换"
+      ],
+      "components": [
+        "AT89C51",
+        "7SEG-MPX2-CA",
+        "BUTTON ×2 (INT0/INT1)",
+        "LED-GREEN / LED-RED",
+        "11.0592MHz CRYSTAL"
+      ],
+      "tags": [
+        "AT89C51",
+        "外部中断",
+        "INT0",
+        "INT1",
+        "双向计数器",
+        "高校考题"
+      ],
+      "usageNote": "解压后直接打开 ext_int_updown_counter.pdsprj 运行，点击 K1(+1) 或 K2(-1) 触发外部中断加减计数。",
+      "images": [
+        {
+          "src": "assets/circuits/mcu-10-ext-int-counter/demo.webp?v=01aca2e5",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/mcu-10-ext-int-counter/01-外部中断双向计数05.png?v=c58bdc7b",
+          "label": "双外部中断计数器上电显示初始值 05"
+        }
+      ],
+      "cover": "assets/circuits/mcu-10-ext-int-counter/01-外部中断双向计数05.png?v=c58bdc7b",
+      "pdsprjFile": "ext_int_updown_counter.pdsprj",
+      "pdsprjUrl": "downloads/mcu-10-ext-int-counter.pdsprj",
+      "pdsprjSize": "18.9 KB",
+      "zipUrl": "downloads/mcu-10-ext-int-counter.zip",
+      "zipSize": "271.3 KB",
+      "hexFile": "ext_int_counter.hex",
+      "sourceFile": "ext_int_counter.A51",
+      "sourceCode": "; =============================================================================\n; mcu-10-ext-int-counter : AT89C51 Dual External Interrupt (INT0/INT1) Counter\n; University 8051 Exam Classic (11.0592 MHz Crystal)\n;\n; Hardware Mapping:\n;   P3.2 (INT0) : Button K1 (falling edge -> Count +1, wraps 99 -> 00)\n;   P3.3 (INT1) : Button K2 (falling edge -> Count -1, wraps 00 -> 99)\n;   P0.0..P0.6  : 7SEG-MPX2-CA segments A..G (active LOW)\n;   P2.0, P2.1  : 7SEG-MPX2-CA digit 1 (tens) & digit 2 (ones) (active HIGH)\n;   P1.0, P1.1  : D1 (Green = last INC) & D2 (Red = last DEC), active LOW\n; =============================================================================\n\nCNT_VAL  EQU 30H\n\n         ORG 0000H\n         LJMP MAIN\n\n         ORG 0003H                ; External Interrupt 0 (INT0 -> INC)\n         LJMP EXT0_ISR\n\n         ORG 0013H                ; External Interrupt 1 (INT1 -> DEC)\n         LJMP EXT1_ISR\n\n         ORG 0030H\nMAIN:\n         MOV SP, #60H\n         MOV CNT_VAL, #05H        ; Start at 05 so both INC and DEC are clear\n         MOV P1, #0FEH            ; Green LED ON initially\n\n         SETB IT0                 ; INT0 falling-edge triggered\n         SETB IT1                 ; INT1 falling-edge triggered\n         SETB EX0                 ; Enable INT0\n         SETB EX1                 ; Enable INT1\n         SETB EA                  ; Global interrupt enable\n\nREFRESH:\n         MOV A, CNT_VAL\n         MOV B, #10\n         DIV AB                   ; A = tens, B = ones\n         MOV R2, A\n         MOV R3, B\n\n         ; Show tens digit (Digit 1)\n         CLR P2.1\n         MOV A, R2\n         MOV DPTR, #SEG_TAB\n         MOVC A, @A+DPTR\n         MOV P0, A\n         SETB P2.0\n         ACALL DELAY_2MS\n         CLR P2.0\n\n         ; Show ones digit (Digit 2)\n         MOV A, R3\n         MOV DPTR, #SEG_TAB\n         MOVC A, @A+DPTR\n         MOV P0, A\n         SETB P2.1\n         ACALL DELAY_2MS\n         CLR P2.1\n\n         SJMP REFRESH\n\nEXT0_ISR:\n         PUSH ACC\n         PUSH PSW\n         INC CNT_VAL\n         MOV A, CNT_VAL\n         CJNE A, #100, E0_OK\n         MOV CNT_VAL, #00H\nE0_OK:\n         MOV P1, #0FEH            ; Green LED ON (INC)\n         POP PSW\n         POP ACC\n         RETI\n\nEXT1_ISR:\n         PUSH ACC\n         PUSH PSW\n         MOV A, CNT_VAL\n         JNZ E1_DEC\n         MOV CNT_VAL, #99\n         SJMP E1_OK\nE1_DEC:\n         DEC CNT_VAL\nE1_OK:\n         MOV P1, #0FDH            ; Red LED ON (DEC)\n         POP PSW\n         POP ACC\n         RETI\n\nDELAY_2MS:\n         MOV R6, #8\nD2_O:    MOV R7, #115\nD2_I:    DJNZ R7, D2_I\n         DJNZ R6, D2_O\n         RET\n\nSEG_TAB:\n         DB 0C0H, 0F9H, 0A4H, 0B0H, 099H, 092H, 082H, 0F8H, 080H, 090H\n\n         END\n"
+    },
+    {
+      "id": "mcu-11-water-light-modes",
+      "title": "51 单片机四模式彩色花样流水灯（带模式数码管）",
+      "subtitle": "高校 51 单片机入门第一课经典大实验 · 查表法驱动 8 路彩灯",
+      "category": "mcu-8051",
+      "difficulty": "入门",
+      "hasFirmware": true,
+      "hasAnimation": true,
+      "animation": "assets/circuits/mcu-11-water-light-modes/demo.webp?v=b76ec631",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "各大高校 51 单片机实验课最经典的 I/O 查表法综合实验：P1 口驱动 8 路四色 LED（绿/黄/红/蓝），内置单灯流水、双向奔赴、奇偶交替、渐进累积 4 套查表花样，按下 K1 按键即时切换并在右侧共阳数码管实时显示当前模式编号（1~4）。",
+      "highlights": [
+        "采用 MOVC 查表法管理 4×8=32 组灯光帧，代码精简工整，极易二次改编花样",
+        "实操动图实机依次按下 K1 完整遍历模式 1→2→3→4 四种酷炫彩灯效果"
+      ],
+      "components": [
+        "AT89C51",
+        "LED ×8 (绿/黄/红/蓝)",
+        "330Ω ×8",
+        "7SEG-COM-ANODE",
+        "BUTTON (K1)",
+        "11.0592MHz CRYSTAL"
+      ],
+      "tags": [
+        "AT89C51",
+        "流水灯",
+        "查表法",
+        "I/O控制",
+        "单片机入门"
+      ],
+      "usageNote": "解压后直接打开 water_light_4modes.pdsprj 运行，点击右下角 K1 按键随时在 4 种花样模式间切换。",
+      "images": [
+        {
+          "src": "assets/circuits/mcu-11-water-light-modes/demo.webp?v=b76ec631",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/mcu-11-water-light-modes/01-多花样流水灯模式1.png?v=d6892c79",
+          "label": "模式 1 单灯彩色流水运行状态"
+        }
+      ],
+      "cover": "assets/circuits/mcu-11-water-light-modes/01-多花样流水灯模式1.png?v=d6892c79",
+      "pdsprjFile": "water_light_4modes.pdsprj",
+      "pdsprjUrl": "downloads/mcu-11-water-light-modes.pdsprj",
+      "pdsprjSize": "19.9 KB",
+      "zipUrl": "downloads/mcu-11-water-light-modes.zip",
+      "zipSize": "368.5 KB",
+      "hexFile": "water_light_modes.hex",
+      "sourceFile": "water_light_modes.A51",
+      "sourceCode": "; =============================================================================\n; mcu-11-water-light-modes : AT89C51 4-Mode Fancy LED Chaser + Mode Display\n; University 8051 Intro Lab & Exam Classic (11.0592 MHz Crystal)\n;\n; Hardware Mapping:\n;   P1.0..P1.7 : 8 Active-LOW LEDs (2x Green, 2x Yellow, 2x Red, 2x Blue)\n;   P0.0..P0.6 : Common-Anode 7-Segment Display showing Mode 1 / 2 / 3 / 4\n;   P3.2       : Button K1 (active LOW, cycles Mode 1 -> 2 -> 3 -> 4 -> 1)\n; =============================================================================\n\nMODE_ID  EQU 30H\nSTEP_ID  EQU 31H\n\n         ORG 0000H\n         LJMP MAIN\n\n         ORG 0030H\nMAIN:\n         MOV SP, #60H\n         MOV MODE_ID, #00H        ; Mode 1: Single-LED chaser\n         MOV STEP_ID, #00H\n         ACALL SHOW_MODE\n\nRUN_LOOP:\n         ; Fetch LED pattern for (MODE_ID * 8 + STEP_ID)\n         MOV A, MODE_ID\n         RL A\n         RL A\n         RL A                     ; A = MODE_ID * 8\n         ADD A, STEP_ID\n         MOV DPTR, #PAT_TAB\n         MOVC A, @A+DPTR\n         MOV P1, A\n\n         ; Advance step 0..7\n         INC STEP_ID\n         MOV A, STEP_ID\n         ANL A, #07H\n         MOV STEP_ID, A\n\n         ; Delay ~180 ms while polling K1 every ~10 ms for instant response\n         MOV R5, #18\nPOLL_W:\n         ACALL DELAY_10MS\n         JB P3.2, POLL_NEXT\n         ACALL DELAY_10MS\n         JB P3.2, POLL_NEXT\n         ; Advance Mode 0..3\n         INC MODE_ID\n         MOV A, MODE_ID\n         ANL A, #03H\n         MOV MODE_ID, A\n         MOV STEP_ID, #00H\n         ACALL SHOW_MODE\nWAIT_UP:\n         JNB P3.2, WAIT_UP\n         ACALL DELAY_10MS\n         SJMP RUN_LOOP\nPOLL_NEXT:\n         DJNZ R5, POLL_W\n         SJMP RUN_LOOP\n\nSHOW_MODE:\n         MOV A, MODE_ID\n         MOV DPTR, #MODE_SEG\n         MOVC A, @A+DPTR\n         MOV P0, A\n         RET\n\nDELAY_10MS:\n         MOV R6, #20\nD10_O:   MOV R7, #230\nD10_I:   DJNZ R7, D10_I\n         DJNZ R6, D10_O\n         RET\n\nMODE_SEG:\n         DB 0F9H, 0A4H, 0B0H, 099H ; '1', '2', '3', '4'\n\n; 4 modes x 8 active-LOW LED bytes\nPAT_TAB:\n         ; Mode 1: Single-LED chaser\n         DB 0FEH, 0FDH, 0FBH, 0F7H, 0EFH, 0DFH, 0BFH, 07FH\n         ; Mode 2: Dual converge & diverge\n         DB 07EH, 0BDH, 0DBH, 0E7H, 0DBH, 0BDH, 07EH, 0FFH\n         ; Mode 3: Odd / Even alternating blink\n         DB 0AAH, 055H, 0AAH, 055H, 0F0H, 00FH, 0F0H, 00FH\n         ; Mode 4: Progressive bar fill\n         DB 0FEH, 0FCH, 0F8H, 0F0H, 0E0H, 0C0H, 080H, 000H\n\n         END\n"
+    },
+    {
       "id": "pwr-01-7805-regulator",
       "title": "7805 三端线性稳压 5V 直流电源",
       "subtitle": "12V 输入 → 5.00V 稳压输出 + 双 100µF 滤波 + 电源指示灯 + 双电压表",
@@ -1180,6 +2489,264 @@
       "pdsprjSize": "14.9 KB",
       "zipUrl": "downloads/pwr-02-bridge-rectifier.zip",
       "zipSize": "176.4 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "pwr-03-zener-regulator",
+      "title": "1N4733A 稳压二极管（5.1V）并联稳压电路",
+      "subtitle": "模电二极管应用必考母题 · 输入 9V/12V 波动 vs 输出稳压对比",
+      "category": "power-supply",
+      "difficulty": "入门",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/pwr-03-zener-regulator/demo.webp?v=65f5bd1d",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "高校《模拟电子技术》二极管章节必考并联稳压电路：由限流电阻 R1=220Ω 与反向击穿工作的 5.1V 稳压管 1N4733A 组成，配合 SW1 切换 9V 与 12V 未稳压输入，双 DC 电压表直观对比输入大幅波动时输出端如何牢牢钳位在 5.1V 附近。",
+      "highlights": [
+        "清晰验证稳压管反向击穿区动态电阻极小的稳压机理与限流电阻 R1 选型计算",
+        "实操动图切换 9.00V / 12.0V 输入，右侧 VOUT 几乎纹丝不动维持在 ~5.1V"
+      ],
+      "components": [
+        "1N4733A (5.1V)",
+        "R1=220Ω",
+        "RL=1kΩ",
+        "SW-SPDT",
+        "DC VOLTMETER ×2"
+      ],
+      "tags": [
+        "稳压二极管",
+        "1N4733A",
+        "并联稳压",
+        "电源电路",
+        "高校考题"
+      ],
+      "usageNote": "运行后点击 SW1 在 9V 与 12V 输入间切换，对比左侧 VIN 波动与右侧 VOUT 稳定读数。",
+      "images": [
+        {
+          "src": "assets/circuits/pwr-03-zener-regulator/demo.webp?v=65f5bd1d",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/pwr-03-zener-regulator/01-稳压管5V1钳位输出.png?v=90c5d15d",
+          "label": "输入波动与稳压管 5.1V 钳位输出双表对比"
+        }
+      ],
+      "cover": "assets/circuits/pwr-03-zener-regulator/01-稳压管5V1钳位输出.png?v=90c5d15d",
+      "pdsprjFile": "zener_5v1_regulator.pdsprj",
+      "pdsprjUrl": "downloads/pwr-03-zener-regulator.pdsprj",
+      "pdsprjSize": "13.6 KB",
+      "zipUrl": "downloads/pwr-03-zener-regulator.zip",
+      "zipSize": "161.3 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "pwr-04-dual-7812-7912",
+      "title": "7812 / 7912 正负双 12V 对称线性稳压电源",
+      "subtitle": "模电运放/功放双电源母板 · ±15V 输入 → ±12.0V 精准输出",
+      "category": "power-supply",
+      "difficulty": "入门",
+      "hasFirmware": false,
+      "hasAnimation": false,
+      "animation": null,
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "高校《模拟电子技术》实验箱与课程设计最常用双极性电源电路：正电源支路采用 7812、负电源支路采用 7912，配合四只 100µF 退耦滤波电容将 ±15V 稳压至对称 +12.0V / -12.0V，可直接为 LM741 运放与 OCL 功放供电。",
+      "highlights": [
+        "正负双支路对称布局，直读 +12.0V 与 -12.0V 双 DC 电压表",
+        "完整示范 79xx 负稳压芯片输入接负压（电池正极接地、负极接 VI）的标准接法"
+      ],
+      "components": [
+        "7812",
+        "7912",
+        "100µF ×4",
+        "15V CELL ×2",
+        "DC VOLTMETER ×2"
+      ],
+      "tags": [
+        "7812",
+        "7912",
+        "正负双电源",
+        "线性稳压",
+        "运放供电"
+      ],
+      "usageNote": "纯硬件直流双电源，运行后双电压表分别稳定显示 +12.0V 与 -12.0V。",
+      "images": [
+        {
+          "src": "assets/circuits/pwr-04-dual-7812-7912/01-正负12V对称双电源.png?v=6976f7c9",
+          "label": "7812 / 7912 对称输出 +12.0V 与 -12.0V 实测"
+        }
+      ],
+      "cover": "assets/circuits/pwr-04-dual-7812-7912/01-正负12V对称双电源.png?v=6976f7c9",
+      "pdsprjFile": "dual_7812_7912_psu.pdsprj",
+      "pdsprjUrl": "downloads/pwr-04-dual-7812-7912.pdsprj",
+      "pdsprjSize": "14.2 KB",
+      "zipUrl": "downloads/pwr-04-dual-7812-7912.zip",
+      "zipSize": "148.9 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "pwr-05-lm317-adjustable",
+      "title": "LM317T 可调直流稳压电源（5V / 9V 档位切换）",
+      "subtitle": "模电三端可调稳压器必考题 · Vo = 1.25(1 + R2/R1) 实测验证",
+      "category": "power-supply",
+      "difficulty": "中级",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/pwr-05-lm317-adjustable/demo.webp?v=54d79081",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "高校《模拟电子技术》与电子设计竞赛高频电源电路：采用经典三端可调正稳压器 LM317T，基准反馈电阻 R1=240Ω，通过交互开关 SW1 切换下偏电阻 R2=720Ω 与 R3=1.5kΩ，输出电压在 5.0V 与 9.1V 两档精准切换，完美印证教材公式 Vo ≈ 1.25(1 + R2/R1)。",
+      "highlights": [
+        "精准对应公式验证：1.25×(1+720/240)=5.00V，1.25×(1+1500/240)=9.06V",
+        "实操动图一键切换 5V / 9V 稳压档位，直观看到电压表实时跃迁"
+      ],
+      "components": [
+        "LM317T",
+        "R1=240Ω",
+        "R2=720Ω",
+        "R3=1.5kΩ",
+        "SW-SPDT",
+        "10µF / 100µF",
+        "DC VOLTMETER"
+      ],
+      "tags": [
+        "LM317",
+        "可调稳压电源",
+        "线性电源",
+        "模电考题",
+        "电赛基础"
+      ],
+      "usageNote": "运行后点击底部 SW1 开关即可在 5.0V 与 9.1V 两档稳压输出间实时切换。",
+      "images": [
+        {
+          "src": "assets/circuits/pwr-05-lm317-adjustable/demo.webp?v=54d79081",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/pwr-05-lm317-adjustable/01-LM317可调输出5V.png?v=6b9adc8e",
+          "label": "LM317T 稳压输出实测"
+        }
+      ],
+      "cover": "assets/circuits/pwr-05-lm317-adjustable/01-LM317可调输出5V.png?v=6b9adc8e",
+      "pdsprjFile": "lm317_adjustable_psu.pdsprj",
+      "pdsprjUrl": "downloads/pwr-05-lm317-adjustable.pdsprj",
+      "pdsprjSize": "14.6 KB",
+      "zipUrl": "downloads/pwr-05-lm317-adjustable.zip",
+      "zipSize": "170.2 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "pwr-06-halfwave-rectifier",
+      "title": "单相半波整流与电容滤波对比电路",
+      "subtitle": "模电整流滤波基础对照题 · 12Vrms 50Hz + 单二极管 1N4007",
+      "category": "power-supply",
+      "difficulty": "入门",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/pwr-06-halfwave-rectifier/demo.webp?v=226ac6de",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "与桥式整流形成经典期末对比的单相半波整流电路：12Vrms/50Hz 交流源经单只 1N4007 二极管实现半波整流（仅 1 个管压降 0.7V），并配交互开关 SW1 投切 470µF 滤波电容，直观对比半波整流与全波桥式整流在压降、纹波和效率上的差异。",
+      "highlights": [
+        "与本库 pwr-02 桥式整流采用完全一致的 12Vrms/50Hz/470µF/1kΩ 参数，方便教学横向对比",
+        "实操动图一键投切滤波电容，清晰呈现平滑直流与半波脉动差异"
+      ],
+      "components": [
+        "ALTERNATOR (12Vrms 50Hz)",
+        "1N4007",
+        "SW-SPDT",
+        "470µF",
+        "RL=1kΩ",
+        "DC VOLTMETER"
+      ],
+      "tags": [
+        "半波整流",
+        "电容滤波",
+        "1N4007",
+        "模电对比题",
+        "直流电源"
+      ],
+      "usageNote": "运行后默认接入 470µF 滤波电容，点击 SW1 可断开电容对比未滤波半波脉动。",
+      "images": [
+        {
+          "src": "assets/circuits/pwr-06-halfwave-rectifier/demo.webp?v=226ac6de",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/pwr-06-halfwave-rectifier/01-半波整流电容滤波.png?v=dcf87bff",
+          "label": "单相半波整流接 470µF 滤波输出"
+        }
+      ],
+      "cover": "assets/circuits/pwr-06-halfwave-rectifier/01-半波整流电容滤波.png?v=dcf87bff",
+      "pdsprjFile": "halfwave_rectifier_filter.pdsprj",
+      "pdsprjUrl": "downloads/pwr-06-halfwave-rectifier.pdsprj",
+      "pdsprjSize": "14.7 KB",
+      "zipUrl": "downloads/pwr-06-halfwave-rectifier.zip",
+      "zipSize": "174.0 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "pwr-07-voltage-doubler",
+      "title": "二倍压整流升压电路（Greinacher 电荷泵倍压器）",
+      "subtitle": "模电拓展高频考题 · 12Vrms 交流无电感升压至 ~31V DC",
+      "category": "power-supply",
+      "difficulty": "中级",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/pwr-07-voltage-doubler/demo.webp?v=700e4977",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2026-12-30",
+      "summary": "高校《模拟电子技术》特种整流拓展考题：由两只 1N4007 二极管与两只 470µF 电容构成的经典 Greinacher 半波二倍压整流器；负半周通过 D1 将 C1 充至峰值 U2m，正半周电源与 C1 电压串联叠加经 D2 向 C2 充电，将 12Vrms 交流直接升压至约 31V 直流输出。",
+      "highlights": [
+        "无需变压器升压或电感开关，仅用两管两容即可实现接近 2√2·U2 ≈ 32V 的直流升压",
+        "实操动图清晰记录上电后输出电压逐周期泵升并稳定在 ~31V 的建压过程"
+      ],
+      "components": [
+        "ALTERNATOR (12Vrms 50Hz)",
+        "1N4007 ×2",
+        "470µF ×2",
+        "RL=4.7kΩ",
+        "DC VOLTMETER"
+      ],
+      "tags": [
+        "倍压整流",
+        "二倍压",
+        "电荷泵",
+        "无电感升压",
+        "高校考题"
+      ],
+      "usageNote": "纯硬件仿真，运行后观察右侧 DC 电压表从 0V 泵升至约 +31V 稳定直流。",
+      "images": [
+        {
+          "src": "assets/circuits/pwr-07-voltage-doubler/demo.webp?v=700e4977",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
+          "src": "assets/circuits/pwr-07-voltage-doubler/01-二倍压整流升压31V.png?v=e2781080",
+          "label": "12Vrms 交流经二倍压整流升压至 ~31V DC"
+        }
+      ],
+      "cover": "assets/circuits/pwr-07-voltage-doubler/01-二倍压整流升压31V.png?v=e2781080",
+      "pdsprjFile": "voltage_doubler_greinacher.pdsprj",
+      "pdsprjUrl": "downloads/pwr-07-voltage-doubler.pdsprj",
+      "pdsprjSize": "14.5 KB",
+      "zipUrl": "downloads/pwr-07-voltage-doubler.zip",
+      "zipSize": "160.0 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null

@@ -1,0 +1,37 @@
+{
+  "id": "ifc-02-bjt-relay-driver",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "NPN 三极管 + 12V 继电器驱动与续流保护电路",
+  "subtitle": "单片机弱电控强电必考接口 · 2N2222 + 1N4007 续流 + NC/NO 切换",
+  "category": "motor-interface",
+  "difficulty": "入门",
+  "summary": "高校《单片机接口技术》与嵌入式硬件面试必考经典电路：5V 逻辑控制信号经 1kΩ 基极电阻驱动 2N2222 饱和导通，激励 12V 电磁继电器吸合，线圈两端反并联 1N4007 续流二极管吸收关断反向电动势；触点在常闭 NC（红灯）与常开 NO（绿灯）间清晰切换。",
+  "highlights": [
+    "精准呈现“限流基极电阻 + NPN 饱和开关 + 线圈反并联续流二极管”黄金三要素",
+    "实操动图实机切换 CTRL=0/1，直观看到继电器衔铁动作与红/绿双路负载切换"
+  ],
+  "components": [
+    "2N2222",
+    "RELAY (12V)",
+    "1N4007",
+    "LOGICSTATE",
+    "LED-RED / LED-GREEN",
+    "1kΩ / 330Ω"
+  ],
+  "tags": [
+    "继电器驱动",
+    "2N2222",
+    "续流二极管",
+    "弱电控强电",
+    "硬件面试"
+  ],
+  "usageNote": "运行后点击左侧 CTRL 开关切换 0/1，观察继电器吸合释放与红/绿灯交替切换。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-继电器常态NC红灯.png",
+      "label": "常态 CTRL=0 时继电器常闭触点 NC 导通（红灯亮）"
+    }
+  ]
+}
