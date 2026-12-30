@@ -25,8 +25,8 @@
     "定时器中断",
     "动态扫描"
   ],
-  "usageNote": "打开 digital_clock.pdsprj 后，将 U1 的 Program File 指向 exp09.hex 即可仿真运行。",
-  "coverIndex": 0,
+  "usageNote": "解压后直接打开 digital_clock.pdsprj 点击播放即可运行（已内置相对路径 exp09.hex），右下角四按键分别对应选择/加/减/确认调时。",
+  "coverIndex": 1,
   "images": [
     {
       "file": "01-原理图.png",

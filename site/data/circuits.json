@@ -803,8 +803,8 @@
       "category": "digital-logic",
       "difficulty": "综合",
       "hasFirmware": false,
-      "hasAnimation": false,
-      "animation": null,
+      "hasAnimation": true,
+      "animation": "assets/circuits/dig-04-quiz-buzzer/demo.webp?v=1f8e714d",
       "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
       "updated": "2026-12-29",
       "summary": "以 74LS175 四 D 触发器为核心锁存单元，配 74LS20 与非门反馈封锁时钟通道：主持人置 S=1 后首位按下按钮的选手对应 LED 点亮并立刻封锁其余三路按键，直到主持人置 S=0 清零开启下一轮。",
@@ -831,6 +831,11 @@
       "usageNote": "纯硬件电路，运行后先将 S 置 0 清零，再置 1 允许抢答，点击 K1~K4 测试封锁效果。",
       "images": [
         {
+          "src": "assets/circuits/dig-04-quiz-buzzer/demo.webp?v=1f8e714d",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
+        {
           "src": "assets/circuits/dig-04-quiz-buzzer/图4-1_智力竞赛抢答器_总图.png?v=7c52fff7",
           "label": "抢答器总图"
         },
@@ -848,7 +853,7 @@
       "pdsprjUrl": "downloads/dig-04-quiz-buzzer.pdsprj",
       "pdsprjSize": "15.8 KB",
       "zipUrl": "downloads/dig-04-quiz-buzzer.zip",
-      "zipSize": "93.7 KB",
+      "zipSize": "125.2 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -2056,7 +2061,7 @@
       "cover": "assets/circuits/mcu-05-uart-terminal/01-原理图.png?v=e09d0206",
       "pdsprjFile": "uart_terminal.pdsprj",
       "pdsprjUrl": "downloads/mcu-05-uart-terminal.pdsprj",
-      "pdsprjSize": "16.9 KB",
+      "pdsprjSize": "16.8 KB",
       "zipUrl": "downloads/mcu-05-uart-terminal.zip",
       "zipSize": "219.1 KB",
       "hexFile": "exp08.hex",
@@ -2070,8 +2075,8 @@
       "category": "mcu-8051",
       "difficulty": "综合",
       "hasFirmware": true,
-      "hasAnimation": false,
-      "animation": null,
+      "hasAnimation": true,
+      "animation": "assets/circuits/mcu-06-digital-clock/demo.webp?v=99f5cfa4",
       "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
       "updated": "2026-12-29",
       "summary": "完整的 24 小时制数字电子时钟：Timer0 定时中断计时与 0.5 s 秒点闪烁，6 位共阳数码管动态扫描显示 HH.MM.SS，配备选择/加/减/确认四按键实现选中位闪烁调时与边界回绕。",
@@ -2093,14 +2098,19 @@
         "定时器中断",
         "动态扫描"
       ],
-      "usageNote": "打开 digital_clock.pdsprj 后，将 U1 的 Program File 指向 exp09.hex 即可仿真运行。",
+      "usageNote": "解压后直接打开 digital_clock.pdsprj 点击播放即可运行（已内置相对路径 exp09.hex），右下角四按键分别对应选择/加/减/确认调时。",
       "images": [
+        {
+          "src": "assets/circuits/mcu-06-digital-clock/demo.webp?v=99f5cfa4",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
         {
           "src": "assets/circuits/mcu-06-digital-clock/01-原理图.png?v=7c40834c",
           "label": "原理图总览"
         },
         {
-          "src": "assets/circuits/mcu-06-digital-clock/02-上电显示.png?v=c4c15d64",
+          "src": "assets/circuits/mcu-06-digital-clock/02-上电显示.png?v=3599fb19",
           "label": "上电显示 12.00.02 走时"
         },
         {
@@ -2108,12 +2118,12 @@
           "label": "调时完成并正常进位走时"
         }
       ],
-      "cover": "assets/circuits/mcu-06-digital-clock/01-原理图.png?v=7c40834c",
+      "cover": "assets/circuits/mcu-06-digital-clock/02-上电显示.png?v=3599fb19",
       "pdsprjFile": "digital_clock.pdsprj",
       "pdsprjUrl": "downloads/mcu-06-digital-clock.pdsprj",
-      "pdsprjSize": "19.2 KB",
+      "pdsprjSize": "19.1 KB",
       "zipUrl": "downloads/mcu-06-digital-clock.zip",
-      "zipSize": "222.7 KB",
+      "zipSize": "518.3 KB",
       "hexFile": "exp09.hex",
       "sourceFile": "EXP09.A51",
       "sourceCode": ";=============================================================\n; 实验九  多功能数字时钟\n; 功能：① 六位数码管显示 时.分.秒，第 2、4 位带小数点，\n;          第 4 位的小数点每秒钟闪烁一次\n;       ② 四个按键——选择、加、减、确认，用来设定起始时间：\n;          选择键每按一次，被修改的两位依次右移并闪烁；\n;          加减键修改数值，确认键结束修改\n;       ③ 计时用 Timer0 方式 1 定时中断完成\n; 接法：P0.0~P0.7 接 7SEG-MPX6-CA 的段 A~H（共阳极，低电平点亮）\n;       P2.0~P2.5 接六位的公共端 1~6（高电平选中该位）\n;       P3.2 选择，P3.3 加，P3.4 减，P3.5 确认（按下接地，低有效）\n; 参数：晶振 11.0592MHz，12T 方式；定时 50ms，20 次为 1s\n;=============================================================\n        ORG     0000H\n        LJMP    MAIN\n        ORG     000BH\n        LJMP    T0ISR               ; Timer0 中断入口\n        ORG     0030H\n\nBLINK   BIT     20H.0               ; 每 0.5s 翻转一次，供小数点与调整位闪烁\n\nH1      EQU     30H                 ; 时十位\nH0      EQU     31H                 ; 时个位\nM1      EQU     32H                 ; 分十位\nM0      EQU     33H                 ; 分个位\nS1      EQU     34H                 ; 秒十位\nS0      EQU     35H                 ; 秒个位\nTICK    EQU     36H                 ; 50ms 计数（0~19）\nEDIT    EQU     37H                 ; 0 走时，1 调时，2 调分，3 调秒\nKCAND   EQU     38H                 ; 本次按键采样\nKLAST   EQU     39H                 ; 已确认的按键状态\nKCNT    EQU     3AH                 ; 采样稳定计数\n\n;------- 主程序 ----------------------------------------------\nMAIN:   MOV     SP, #5FH            ; 堆栈放在 60H 以上\n        MOV     TMOD, #01H          ; Timer0 方式 1：16 位定时\n        MOV     TH0, #4CH           ; 65536-46080=19456 → 50.00ms\n        MOV     TL0, #00H\n        MOV     TICK, #0\n        MOV     EDIT, #0\n        MOV     KLAST, #0\n        MOV     KCNT, #0\n        CLR     BLINK\n        MOV     H1, #1              ; 上电显示 12.00.00\n        MOV     H0, #2\n        MOV     M1, #0\n        MOV     M0, #0\n        MOV     S1, #0\n        MOV     S0, #0\n        SETB    ET0                 ; 允许 Timer0 中断\n        SETB    EA\n        SETB    TR0                 ; 启动定时器\n\nLOOP:   LCALL   SCAN                ; 扫描一遍六位数码管\n        LCALL   KEYS                ; 读一次按键\n        SJMP    LOOP\n;------- Timer0 中断：50ms 一次 -------------------------------\nT0ISR:  PUSH    ACC\n        MOV     TH0, #4CH           ; 重装初值\n        MOV     TL0, #00H\n        INC     TICK\n        MOV     A, TICK\n        CJNE    A, #10, T_NB\n        CPL     BLINK               ; 0.5s 到，闪烁标志翻转\nT_NB:   CJNE    A, #20, T_DONE\n        MOV     TICK, #0\n        MOV     A, EDIT\n        JNZ     T_DONE              ; 调整时间时暂停走时\n        LCALL   TICK1               ; 1s 到，时间加 1\nT_DONE: POP     ACC\n        RETI\n;------- 时间加 1s，逢 10 进 1、逢 6 进 1、逢 24 归零 --------\nTICK1:  INC     S0\n        MOV     A, S0\n        CJNE    A, #10, T_RET\n        MOV     S0, #0\n        INC     S1\n        MOV     A, S1\n        CJNE    A, #6, T_RET\n        MOV     S1, #0\n        INC     M0\n        MOV     A, M0\n        CJNE    A, #10, T_RET\n        MOV     M0, #0\n        INC     M1\n        MOV     A, M1\n        CJNE    A, #6, T_RET\n        MOV     M1, #0\n        INC     H0\n        MOV     A, H0\n        CJNE    A, #10, T_HOUR\n        MOV     H0, #0\n        INC     H1\nT_HOUR: MOV     A, H1\n        CJNE    A, #2, T_H3\n        MOV     A, H0\n        CJNE    A, #4, T_RET\n        SJMP    T_CLEAR\nT_H3:   MOV     A, H1\n        CJNE    A, #3, T_RET\nT_CLEAR: MOV    H1, #0\n        MOV     H0, #0\nT_RET:  RET\n;------- 扫描六位数码管 --------------------------------------\nSCAN:   MOV     DPTR, #SEGTAB\n        MOV     R0, #30H            ; R0 指向显示缓冲区\n        MOV     R1, #01H            ; R1 为位选码，先选第 1 位\n        MOV     R2, #0              ; R2 为当前位号 0~5\nSC_FRAME:\n        MOV     A, @R0\n        MOVC    A, @A+DPTR          ; 查表得段码\n        MOV     R3, A\n        CJNE    R2, #1, SC_DOT4\n        ANL     A, #7FH             ; 第 2 位小数点常亮\n        MOV     R3, A\n        SJMP    SC_EDIT\nSC_DOT4:CJNE    R2, #3, SC_EDIT\n        JNB     BLINK, SC_EDIT\n        ANL     A, #7FH             ; 第 4 位小数点按 1s 周期闪烁\n        MOV     R3, A\nSC_EDIT:MOV     A, EDIT\n        JZ      SC_SHOW\n        DEC     A\n        RL      A                   ; 选中两位的起始位号 0/2/4\n        MOV     R4, A\n        MOV     A, R2\n        CLR     C\n        SUBB    A, R4\n        JZ      SC_MAYBE\n        DEC     A\n        JNZ     SC_SHOW\nSC_MAYBE:\n        JB      BLINK, SC_SHOW\n        MOV     R3, #0FFH           ; 闪烁暗相：两位整位熄灭\nSC_SHOW:\n        MOV     P0, R3              ; 段码\n        MOV     P2, R1              ; 位选\n        LCALL   DLY1\n        MOV     P0, #0FFH           ; 消隐\n        MOV     P2, #00H\n        INC     R0\n        MOV     A, R1\n        RL      A\n        MOV     R1, A\n        INC     R2\n        CJNE    R2, #6, SC_FRAME\n        RET\n;------- 延时约 1ms ------------------------------------------\nDLY1:   MOV     R7, #2\nD1:     MOV     R6, #230\nD2:     DJNZ    R6, D2\n        DJNZ    R7, D1\n        RET\n;------- 按键扫描：三次采样一致才认这次变化 ------------------\nKEYS:   MOV     A, P3\n        CPL     A\n        ANL     A, #3CH             ; P3.2~P3.5，按下为 1\n        XRL     A, KCAND\n        JZ      KE_SAME\n        MOV     A, P3\n        CPL     A\n        ANL     A, #3CH\n        MOV     KCAND, A\n        MOV     KCNT, #0\n        RET\nKE_SAME:\n        INC     KCNT\n        MOV     A, KCNT\n        CJNE    A, #3, KE_RET\n        MOV     KCNT, #0\n        MOV     A, KCAND\n        XRL     A, KLAST\n        JZ      KE_RET              ; 状态没变\n        MOV     A, KLAST\n        CPL     A\n        ANL     A, KCAND            ; 只取新按下的键\n        MOV     KLAST, KCAND\n        JZ      KE_RET\n        JNB     ACC.2, KE_PLUS\n        LCALL   KEY_SEL\n        RET\nKE_PLUS:\n        JNB     ACC.3, KE_MINUS\n        LCALL   KEY_PLUS\n        RET\nKE_MINUS:\n        JNB     ACC.4, KE_CONF\n        LCALL   KEY_MINUS\n        RET\nKE_CONF:\n        MOV     EDIT, #0            ; 确认键结束修改\nKE_RET: RET\n;------- 选择键：调时→调分→调秒→调时 ------------------------\nKEY_SEL:\n        INC     EDIT\n        MOV     A, EDIT\n        CJNE    A, #4, KS_RET\n        MOV     EDIT, #1\nKS_RET: RET\n;------- 加键 ------------------------------------------------\nKEY_PLUS:\n        MOV     A, EDIT\n        JZ      KP_RET\n        CJNE    A, #1, KP_MIN\n        LCALL   INC_H\n        RET\nKP_MIN: CJNE    A, #2, KP_SEC\n        MOV     R0, #33H            ; 分个位\n        MOV     R1, #32H            ; 分十位\n        LCALL   INC_PAIR\n        RET\nKP_SEC: MOV     R0, #35H            ; 秒个位\n        MOV     R1, #34H            ; 秒十位\n        LCALL   INC_PAIR\nKP_RET: RET\n;------- 减键 ------------------------------------------------\nKEY_MINUS:\n        MOV     A, EDIT\n        JZ      KM_RET\n        CJNE    A, #1, KM_MIN\n        LCALL   DEC_H\n        RET\nKM_MIN: CJNE    A, #2, KM_SEC\n        MOV     R0, #33H\n        MOV     R1, #32H\n        LCALL   DEC_PAIR\n        RET\nKM_SEC: MOV     R0, #35H\n        MOV     R1, #34H\n        LCALL   DEC_PAIR\nKM_RET: RET\n;------- 时加 1，24 归零 ------------------------------------\nINC_H:  INC     H0\n        MOV     A, H0\n        CJNE    A, #10, IH_CHK\n        MOV     H0, #0\n        INC     H1\nIH_CHK: MOV     A, H1\n        CJNE    A, #2, IH_H3\n        MOV     A, H0\n        CJNE    A, #4, IH_RET\n        SJMP    IH_CLEAR\nIH_H3:  MOV     A, H1\n        CJNE    A, #3, IH_RET\nIH_CLEAR:\n        MOV     H1, #0\n        MOV     H0, #0\nIH_RET: RET\n;------- 时减 1，00 回绕到 23 --------------------------------\nDEC_H:  MOV     A, H0\n        JNZ     DH_ONE\n        MOV     A, H1\n        JNZ     DH_UP\n        MOV     H1, #2\n        MOV     H0, #3              ; 00 的前一秒是 23\n        RET\nDH_UP:  DEC     H1\n        MOV     H0, #9\n        RET\nDH_ONE: DEC     H0\n        RET\n;------- 分、秒加 1，59 归零（R0 个位，R1 十位）--------------\nINC_PAIR:\n        INC     @R0\n        MOV     A, @R0\n        CJNE    A, #10, IP_RET\n        MOV     @R0, #0\n        INC     @R1\n        MOV     A, @R1\n        CJNE    A, #6, IP_RET\n        MOV     @R1, #0\nIP_RET: RET\n;------- 分、秒减 1，00 回绕到 59 ----------------------------\nDEC_PAIR:\n        MOV     A, @R0\n        JNZ     DP_ONE\n        MOV     A, @R1\n        JNZ     DP_UP\n        MOV     @R1, #5\n        MOV     @R0, #9\n        RET\nDP_UP:  DEC     @R1\n        MOV     @R0, #9\n        RET\nDP_ONE: DEC     @R0\n        RET\n;------- 共阳极段码表 0~9 -----------------------------------\nSEGTAB: DB      0C0H,0F9H,0A4H,0B0H,99H,92H,82H,0F8H,80H,90H\n        END\n"
