@@ -2192,7 +2192,7 @@
       "difficulty": "中级",
       "hasFirmware": true,
       "hasAnimation": true,
-      "animation": "assets/circuits/mcu-08-keypad-7seg/demo.webp?v=d6f1694c",
+      "animation": "assets/circuits/mcu-08-keypad-7seg/demo.webp?v=74e3db34",
       "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
       "updated": "2026-12-30",
       "summary": "高校《单片机原理及应用》计算器/密码锁课程设计必考核心模块：AT89C51 仅用 8 根 P1 口线完成 4×4 矩阵键盘（16 个按键）逐行扫描与消抖解码，实时将按键键值（0~9, A~F）送至 P0 口共阳数码管显示，并同步点亮按键命中指示绿灯。",
@@ -2217,21 +2217,21 @@
       "usageNote": "解压后直接打开 keypad_4x4_7seg.pdsprj 点击运行，用鼠标点击左侧 4×4 键盘任意按键即可在数码管查看键值。",
       "images": [
         {
-          "src": "assets/circuits/mcu-08-keypad-7seg/demo.webp?v=d6f1694c",
+          "src": "assets/circuits/mcu-08-keypad-7seg/demo.webp?v=74e3db34",
           "label": "▶ 实机仿真动画 (LIVE)",
           "isAnimation": true
         },
         {
-          "src": "assets/circuits/mcu-08-keypad-7seg/01-4x4矩阵键盘上电待机.png?v=fb6d513a",
+          "src": "assets/circuits/mcu-08-keypad-7seg/01-4x4矩阵键盘上电待机.png?v=865784d8",
           "label": "4×4 矩阵键盘扫描电路原理与上电待机"
         }
       ],
-      "cover": "assets/circuits/mcu-08-keypad-7seg/01-4x4矩阵键盘上电待机.png?v=fb6d513a",
+      "cover": "assets/circuits/mcu-08-keypad-7seg/01-4x4矩阵键盘上电待机.png?v=865784d8",
       "pdsprjFile": "keypad_4x4_7seg.pdsprj",
       "pdsprjUrl": "downloads/mcu-08-keypad-7seg.pdsprj",
       "pdsprjSize": "18.7 KB",
       "zipUrl": "downloads/mcu-08-keypad-7seg.zip",
-      "zipSize": "282.7 KB",
+      "zipSize": "285.6 KB",
       "hexFile": "keypad_7seg.hex",
       "sourceFile": "keypad_7seg.A51",
       "sourceCode": "; =============================================================================\n; mcu-08-keypad-7seg : AT89C51 4x4 Matrix Keypad Scanner + 7-Segment Display\n; University Course-Design Classic (11.0592 MHz Crystal)\n;\n; Hardware Mapping:\n;   P0.0..P0.6 : Common-Anode 7-Segment Display (shows pressed hex key 0..F)\n;   P1.0..P1.3 : Keypad Rows A, B, C, D (scanned active-LOW one row at a time)\n;   P1.4..P1.7 : Keypad Columns 1, 2, 3, 4 (read active-LOW)\n;   P2.0       : Key-Hit Indicator LED (active LOW)\n; =============================================================================\n\nLAST_KEY EQU 30H\n\n         ORG 0000H\n         LJMP MAIN\n\n         ORG 0030H\nMAIN:\n         MOV SP, #60H\n         MOV LAST_KEY, #00H       ; Boot displaying '0'\n         SETB P2.0\n         ACALL SHOW_DIGIT\n\nSCAN_LOOP:\n         ; Row A (P1.0 = 0): keys 7, 8, 9, A (idx 0..3)\n         MOV P1, #0FEH\n         ACALL SETTLE\n         MOV A, P1\n         ANL A, #0F0H\n         CJNE A, #0F0H, HIT_ROW0\n\n         ; Row B (P1.1 = 0): keys 4, 5, 6, B (idx 4..7)\n         MOV P1, #0FDH\n         ACALL SETTLE\n         MOV A, P1\n         ANL A, #0F0H\n         CJNE A, #0F0H, HIT_ROW1\n\n         ; Row C (P1.2 = 0): keys 1, 2, 3, C (idx 8..11)\n         MOV P1, #0FBH\n         ACALL SETTLE\n         MOV A, P1\n         ANL A, #0F0H\n         CJNE A, #0F0H, HIT_ROW2\n\n         ; Row D (P1.3 = 0): keys C, 0, E, F (idx 12..15)\n         MOV P1, #0F7H\n         ACALL SETTLE\n         MOV A, P1\n         ANL A, #0F0H\n         CJNE A, #0F0H, HIT_ROW3\n\n         SETB P2.0                ; No key pressed -> LED OFF\n         SJMP SCAN_LOOP\n\nHIT_ROW0:\n         MOV R2, #00H\n         SJMP DECODE_COL\nHIT_ROW1:\n         MOV R2, #04H\n         SJMP DECODE_COL\nHIT_ROW2:\n         MOV R2, #08H\n         SJMP DECODE_COL\nHIT_ROW3:\n         MOV R2, #0CH\n\nDECODE_COL:\n         CLR P2.0                 ; Key pressed -> LED ON\n         JNB ACC.4, COL_0\n         JNB ACC.5, COL_1\n         JNB ACC.6, COL_2\n         JNB ACC.7, COL_3\n         SJMP SCAN_LOOP\nCOL_0:   MOV A, #00H\n         SJMP GOT_IDX\nCOL_1:   MOV A, #01H\n         SJMP GOT_IDX\nCOL_2:   MOV A, #02H\n         SJMP GOT_IDX\nCOL_3:   MOV A, #03H\n\nGOT_IDX:\n         ADD A, R2\n         MOV DPTR, #KEY_VAL_TAB\n         MOVC A, @A+DPTR\n         MOV LAST_KEY, A\n         ACALL SHOW_DIGIT\n         ACALL DELAY_15MS\n         SJMP SCAN_LOOP\n\nSHOW_DIGIT:\n         MOV A, LAST_KEY\n         MOV DPTR, #SEG_HEX_TAB\n         MOVC A, @A+DPTR\n         MOV P0, A\n         RET\n\nSETTLE:\n         NOP\n         NOP\n         NOP\n         NOP\n         RET\n\nDELAY_15MS:\n         MOV R6, #25\nD15_O:   MOV R7, #220\nD15_I:   DJNZ R7, D15_I\n         DJNZ R6, D15_O\n         RET\n\n; KEYPAD-SMALLCALC layout (A..D rows x 1..4 cols) -> hex values 0..F\nKEY_VAL_TAB:\n         DB 07H, 08H, 09H, 0AH    ; Row A: 7, 8, 9, div(A)\n         DB 04H, 05H, 06H, 0BH    ; Row B: 4, 5, 6, mul(b)\n         DB 01H, 02H, 03H, 0CH    ; Row C: 1, 2, 3, sub(C)\n         DB 0DH, 00H, 0EH, 0FH    ; Row D: ON/C(d), 0, =(E), +(F)\n\n; Common-Anode 7-Segment codes for 0..9, A, b, C, d, E, F\nSEG_HEX_TAB:\n         DB 0C0H, 0F9H, 0A4H, 0B0H, 099H, 092H, 082H, 0F8H\n         DB 080H, 090H, 088H, 083H, 0C6H, 0A1H, 086H, 08EH\n\n         END\n"

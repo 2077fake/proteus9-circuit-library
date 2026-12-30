@@ -1,6 +1,6 @@
 Interactive Simulation Log:
 PROSPICE 9.00.00 (Build 42422) (C) Labcenter Electronics 1993-2025.
-Loaded netlist '%TEMP%\LISA8468.SDF' for design 'keypad_4x4_7seg.pdsprj'
+Loaded netlist '%TEMP%\LISA9915.SDF' for design 'keypad_4x4_7seg.pdsprj'
 MCS8051 model version 8.05.01 (Build 39091). [U1]
 Loading HEX file 'keypad_7seg.hex'. [U1]
 Read total of 177 bytes from file 'keypad_7seg.hex'. [U1]

@@ -48,7 +48,9 @@ def build_mcu08_keypad(project: Path, *, blank: Path, master: Path) -> Path:
     board.mcu(mc51_board.MCU, "U1", at=(0.0, 0.0), hex_path=Path("keypad_7seg.hex"),
               clock=mc51_board.CLOCK, library="MCS8051")
     mc51_board._clock(board)
-    mc51_board._reset(board, x=-2750.0)
+    # Place reset circuit at x=-3700 so C3/R1 sit completely clear left of the 4x4 keypad,
+    # and the RST wire at y=-800 passes cleanly above the keypad top edge (y=-950)!
+    mc51_board._reset(board, x=-3700.0)
 
     # 7-Segment Display DS1 aligned straight-horizontal with P0.0..P0.6!
     board.part("7SEG-COM-ANODE", "DS1", "KEY", at=(2200.0, 100.0), labels={"COMPONENT ID": (200.0, 260.0)})
@@ -70,27 +72,27 @@ def build_mcu08_keypad(project: Path, *, blank: Path, master: Path) -> Path:
     # 4x4 Matrix Keypad on LEFT below clock/reset, connected cleanly to P1.0..P1.7!
     # KEYPAD-SMALLCALC tips: A(-200,-300), B(-200,-700), C(-200,-1100), D(-200,-1500),
     # 1(300,-2000), 2(700,-2000), 3(1100,-2000), 4(1500,-2000)
-    # Place KP1 at (-3000, -600) so all bottom bus wires stay comfortably inside the sheet border!
-    kp_at = (-3000.0, -600.0)
+    # Place KP1 at (-2500, -950): clear below RST(-800), clear right of C3/R1(-3700), clear above sheet bottom!
+    kp_at = (-2500.0, -950.0)
     board.part("KEYPAD-SMALLCALC", "KP1", "4x4 KEYPAD", at=kp_at, library="ACTIVE",
                labels={"COMPONENT ID": (500.0, 120.0)})
 
-    # Rows A..D -> P1.0..P1.3 via clean bottom lanes (y = -3320..-3080)
+    # Rows A..D -> P1.0..P1.3 via clean left/bottom lanes (x=-3040..-2830, y=-3430..-3250)
     for idx, (row_pin, p1_pin) in enumerate(zip(("A", "B", "C", "D"), mc51_board.P1_PINS[:4])):
         p0 = board.tip("KP1", row_pin)
         p1 = board.tip("U1", p1_pin)
-        xl = -3560.0 + 80.0 * idx
-        yb = -3320.0 + 80.0 * idx
-        xr = -400.0 - 80.0 * idx
+        xl = -3040.0 + 70.0 * idx
+        yb = -3430.0 + 60.0 * idx
+        xr = -380.0 - 60.0 * idx
         board.link(("KP1", row_pin), ("U1", p1_pin),
                    points=[p0, (xl, p0[1]), (xl, yb), (xr, yb), (xr, p1[1]), p1])
 
-    # Cols 1..4 -> P1.4..P1.7 via clean inner bottom lanes (y = -2980..-2740)
+    # Cols 1..4 -> P1.4..P1.7 via clean inner bottom lanes (y=-3190..-3010)
     for idx, (col_pin, p1_pin) in enumerate(zip(("1", "2", "3", "4"), mc51_board.P1_PINS[4:])):
         p0 = board.tip("KP1", col_pin)
         p1 = board.tip("U1", p1_pin)
-        yb = -2980.0 + 75.0 * idx
-        xr = -1040.0 + 80.0 * idx
+        yb = -3190.0 + 60.0 * idx
+        xr = -800.0 + 60.0 * idx
         board.link(("KP1", col_pin), ("U1", p1_pin),
                    points=[p0, (p0[0], yb), (xr, yb), (xr, p1[1]), p1])
 
@@ -113,7 +115,9 @@ def build_mcu09_adc_voltmeter(project: Path, *, blank: Path, master: Path) -> Pa
     board.mcu(mc51_board.MCU, "U1", at=(0.0, 0.0), hex_path=Path("adc_voltmeter.hex"),
               clock=mc51_board.CLOCK, library="MCS8051")
     mc51_board._clock(board)
-    mc51_board._reset(board, x=-2750.0)
+    # Place reset circuit at x=-3700 so C3/R1 sit completely clear left of the 4x4 keypad,
+    # and the RST wire at y=-800 passes cleanly above the keypad top edge (y=-950)!
+    mc51_board._reset(board, x=-3700.0)
 
     # 2-Digit Common-Anode Display DS1 on P0.0..P0.7 (A..H including decimal point!) & P2.6, P2.7
     ds_at = (2000.0, 1900.0)
@@ -208,7 +212,9 @@ def build_mcu10_ext_int(project: Path, *, blank: Path, master: Path) -> Path:
     board.mcu(mc51_board.MCU, "U1", at=(0.0, 0.0), hex_path=Path("ext_int_counter.hex"),
               clock=mc51_board.CLOCK, library="MCS8051")
     mc51_board._clock(board)
-    mc51_board._reset(board, x=-2750.0)
+    # Place reset circuit at x=-3700 so C3/R1 sit completely clear left of the 4x4 keypad,
+    # and the RST wire at y=-800 passes cleanly above the keypad top edge (y=-950)!
+    mc51_board._reset(board, x=-3700.0)
 
     # 2 Direction LEDs on P1.0 (Green = INC) & P1.1 (Red = DEC)
     _led_branch(board, device="LED-GREEN", lref="D1", rref="R2", pin="P1.0", row=-1300.0, turn_x=-350.0)
@@ -253,7 +259,9 @@ def build_mcu11_water_light(project: Path, *, blank: Path, master: Path) -> Path
     board.mcu(mc51_board.MCU, "U1", at=(0.0, 0.0), hex_path=Path("water_light_modes.hex"),
               clock=mc51_board.CLOCK, library="MCS8051")
     mc51_board._clock(board)
-    mc51_board._reset(board, x=-2750.0)
+    # Place reset circuit at x=-3700 so C3/R1 sit completely clear left of the 4x4 keypad,
+    # and the RST wire at y=-800 passes cleanly above the keypad top edge (y=-950)!
+    mc51_board._reset(board, x=-3700.0)
 
     # 8 colorful LEDs on P1.0..P1.7 (strictly non-crossing nested turn columns!)
     colors = ("LED-GREEN", "LED-GREEN", "LED-YELLOW", "LED-YELLOW", "LED-RED", "LED-RED", "LED-BLUE", "LED-BLUE")
@@ -295,13 +303,13 @@ SPECS = [
         "sim_shots": [("01-4x4矩阵键盘上电待机.png", 0.6)],
         "anim": {
             "mode": "interactive",
-            # KEYPAD-SMALLCALC at (-3000, -600): cols at x=-2700,-2300,-1900,-1500; rows at y=-900,-1300,-1700,-2100
+            # KEYPAD-SMALLCALC at (-2500, -950): cols at x=-2200,-1800,-1400,-1000; rows at y=-1250,-1650,-2050,-2450
             "actions": [
                 (None, 0.25, 900),                 # Boot '0'
-                ((-2700.0, -1700.0), 0.35, 950),   # Press '1' (Row C, Col 1) -> displays '1'!
-                ((-2300.0, -1300.0), 0.35, 950),   # Press '5' (Row B, Col 2) -> displays '5'!
-                ((-1900.0, -900.0), 0.35, 950),    # Press '9' (Row A, Col 3) -> displays '9'!
-                ((-1500.0, -900.0), 0.35, 950),    # Press '÷'(A) (Row A, Col 4) -> displays 'A'!
+                ((-2200.0, -2050.0), 0.35, 950),   # Press '1' (Row C, Col 1) -> displays '1'!
+                ((-1800.0, -1650.0), 0.35, 950),   # Press '5' (Row B, Col 2) -> displays '5'!
+                ((-1400.0, -1250.0), 0.35, 950),   # Press '9' (Row A, Col 3) -> displays '9'!
+                ((-1000.0, -1250.0), 0.35, 950),   # Press '÷'(A) (Row A, Col 4) -> displays 'A'!
             ],
         },
         "manifest": {
