@@ -26,7 +26,7 @@
     "虚拟终端",
     "9600bps"
   ],
-  "usageNote": "打开 uart_terminal.pdsprj 后，将 U1 的 Program File 指向 exp08.hex，运行后在 Virtual Terminal 窗口键入 1 / 0 / ?。",
+  "usageNote": "解压后直接打开 uart_terminal.pdsprj 点击播放即可运行（已内置相对路径 exp08.hex），在弹出的 Virtual Terminal 窗口键入 1 / 0 / ? 或任意字符即可实时交互。",
   "coverIndex": 0,
   "images": [
     {

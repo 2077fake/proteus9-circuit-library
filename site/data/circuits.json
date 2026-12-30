@@ -2019,8 +2019,8 @@
       "category": "mcu-8051",
       "difficulty": "进阶",
       "hasFirmware": true,
-      "hasAnimation": false,
-      "animation": null,
+      "hasAnimation": true,
+      "animation": "assets/circuits/mcu-05-uart-terminal/demo.webp?v=10020cd3",
       "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
       "updated": "2026-12-29",
       "summary": "Timer1 方式 2 波特率发生器（11.0592 MHz 晶振，9600 bit/s 零误差），AT89C51 与 Proteus 虚拟终端全双工通信，支持指令表帮助（?）、串口控制 LED 开关（1/0）与任意字符回显。",
@@ -2043,8 +2043,13 @@
         "虚拟终端",
         "9600bps"
       ],
-      "usageNote": "打开 uart_terminal.pdsprj 后，将 U1 的 Program File 指向 exp08.hex，运行后在 Virtual Terminal 窗口键入 1 / 0 / ?。",
+      "usageNote": "解压后直接打开 uart_terminal.pdsprj 点击播放即可运行（已内置相对路径 exp08.hex），在弹出的 Virtual Terminal 窗口键入 1 / 0 / ? 或任意字符即可实时交互。",
       "images": [
+        {
+          "src": "assets/circuits/mcu-05-uart-terminal/demo.webp?v=10020cd3",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        },
         {
           "src": "assets/circuits/mcu-05-uart-terminal/01-原理图.png?v=e09d0206",
           "label": "原理图总览"
@@ -2063,7 +2068,7 @@
       "pdsprjUrl": "downloads/mcu-05-uart-terminal.pdsprj",
       "pdsprjSize": "16.8 KB",
       "zipUrl": "downloads/mcu-05-uart-terminal.zip",
-      "zipSize": "219.1 KB",
+      "zipSize": "277.2 KB",
       "hexFile": "exp08.hex",
       "sourceFile": "EXP08.A51",
       "sourceCode": ";=============================================================\n; 实验八  串行口通讯\n; 功能：单片机与上位机（串口调试终端）双向通讯：\n;       ① 上电后主动发送欢迎信息；\n;       ② 收到任意字符后原样回送（回显）；\n;       ③ 收到 '1' 点亮 P1.0 的 LED，收到 '0' 熄灭，收到 '?' 返回命令表\n; 参数：9600 bit/s，8 位数据，无校验，1 位停止位，晶振 11.0592MHz，12T\n; 接线：P3.0(RXD)、P3.1(TXD) 经电平转换与上位机相连；P1.0 接 LED（低电平点亮）\n;=============================================================\n        ORG     0000H\n        LJMP    MAIN                ; 复位后转入主程序\n        ORG     0030H\nMAIN:   MOV     SP, #5FH            ; 堆栈放在 60H 以上\n        MOV     TMOD, #20H          ; 定时器 1 方式 2：8 位自动重装，作波特率发生器\n        MOV     TH1, #0FDH          ; 256-11059200/(12*32*9600)=253=FDH\n        MOV     TL1, #0FDH\n        MOV     SCON, #50H          ; 串口方式 1（8 位 UART），REN=1 允许接收\n        MOV     PCON, #00H          ; SMOD=0，波特率不倍增\n        SETB    TR1                 ; 启动定时器 1\n        SETB    TI                  ; 置位 TI，使第一个字节可以直接发送\n        SETB    P1.0                ; LED 先熄灭（低电平点亮）\n        MOV     DPTR, #BANNER       ; 上电先向上位机发送欢迎信息\n        LCALL   SEND_STR\nLOOP:   JNB     RI, LOOP            ; 等待上位机送来一个字节\n        CLR     RI\n        MOV     A, SBUF             ; 取出接收到的数据\n        CJNE    A, #'?', CHK_ON\n        MOV     DPTR, #HELP         ; '?'：返回命令表\n        LCALL   SEND_STR\n        SJMP    LOOP\nCHK_ON: CJNE    A, #'1', CHK_OFF\n        CLR     P1.0                ; '1'：点亮 LED\n        MOV     DPTR, #ON\n        LCALL   SEND_STR\n        SJMP    LOOP\nCHK_OFF:CJNE    A, #'0', CHK_CR\n        SETB    P1.0                ; '0'：熄灭 LED\n        MOV     DPTR, #OFF\n        LCALL   SEND_STR\n        SJMP    LOOP\nCHK_CR: CJNE    A, #0DH, ECHO       ; 回车：补发换行，便于终端换行显示\n        MOV     A, #0DH\n        LCALL   PUTBYTE\n        MOV     A, #0AH\n        LCALL   PUTBYTE\n        SJMP    LOOP\nECHO:   LCALL   PUTBYTE             ; 其余字符原样回送\n        SJMP    LOOP\n;------- 发送一个字节：先等上一个字节发送完毕 -----------------\nPUTBYTE:JNB     TI, $               ; TI=1 表示发送缓冲器已空\n        CLR     TI\n        MOV     SBUF, A\n        RET\n;------- 发送以 00H 结尾的字符串 ------------------------------\nSEND_STR:MOV    A, #0\n        MOVC    A, @A+DPTR\n        JZ      DONE\n        LCALL   PUTBYTE\n        INC     DPTR\n        SJMP    SEND_STR\nDONE:   RET\n;------- 提示信息（ASCII 字符） ------------------------------\nBANNER: DB      'AT89C51 UART READY', 0DH, 0AH\n        DB      '9600 8N1  ?=HELP', 0DH, 0AH, 0\nHELP:   DB      'CMD: 1=LED ON 0=LED OFF ?=HELP', 0DH, 0AH, 0\nON:     DB      'LED ON', 0DH, 0AH, 0\nOFF:    DB      'LED OFF', 0DH, 0AH, 0\n        END\n"

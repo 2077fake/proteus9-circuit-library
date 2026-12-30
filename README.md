@@ -4,7 +4,7 @@
 
 **在线浏览与下载站（GitHub Pages）：** https://2077fake.github.io/proteus9-circuit-library/
 
-## 收录门类（已收录 50 个实机仿真通过电路 · 45 个含 LIVE 实操动画）
+## 收录门类（已收录 50 个实机仿真通过电路 · 46 个含 LIVE 实操动画）
 
 | 分类 | 数量 | 代表电路 |
 | --- | --- | --- |

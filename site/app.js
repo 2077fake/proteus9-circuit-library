@@ -377,7 +377,7 @@
   });
 
   // Boot
-  fetch("data/circuits.json?v=93944631")
+  fetch("data/circuits.json?v=d56cd069")
     .then((res) => {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.json();
