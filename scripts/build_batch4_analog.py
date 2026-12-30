@@ -72,9 +72,9 @@ def build_ana04_noninverting(project: Path, *, blank: Path, master: Path) -> Pat
     board.link(("B1", "+"), ("SW1", top_pin), points=[board.tip("B1", "+"), (-2500.0, tp[1]), tp])
     board.link(("B2", "+"), ("SW1", bot_pin), points=[board.tip("B2", "+"), (-2500.0, bp[1]), bp])
 
-    # Feedback network: R1=10k to GND, R2=30k from OP to -IP, RL=10k
-    board.part("RESISTOR", "R1", "10k", at=(-1150.0, -850.0), rotation=270.0, library="ASIMMDLS",
-               labels={"COMPONENT ID": (-220.0, 40.0), "COMPONENT VALUE": (-220.0, -80.0)})
+    # Feedback network: R1=10k to GND (placed cleanly right of VM1!), R2=30k from OP to -IP, RL=10k
+    board.part("RESISTOR", "R1", "10k", at=(-950.0, -850.0), rotation=270.0, library="ASIMMDLS",
+               labels={"COMPONENT ID": (110.0, 40.0), "COMPONENT VALUE": (110.0, -80.0)})
     r1_2 = board.tip("R1", "2")
     board.link_to("R1", "2", board.ground((r1_2[0], r1_2[1] - 200.0)), points=[r1_2, (r1_2[0], r1_2[1] - 200.0)])
     board.part("RESISTOR", "R2", "30k", at=(200.0, -1400.0), library="ASIMMDLS",
@@ -84,11 +84,11 @@ def build_ana04_noninverting(project: Path, *, blank: Path, master: Path) -> Pat
     r3_2 = board.tip("R3", "2")
     board.link_to("R3", "2", board.ground((r3_2[0], r3_2[1] - 200.0)), points=[r3_2, (r3_2[0], r3_2[1] - 200.0)])
 
-    _vm_to_gnd(board, "VM1", "VIN", (-1300.0, -300.0))
+    _vm_to_gnd(board, "VM1", "VIN", (-1500.0, -350.0))
     _vm_to_gnd(board, "VM2", "VOUT", (2150.0, -550.0))
 
     # Nodes
-    in_pt = (-1300.0, 100.0)
+    in_pt = (-1500.0, 100.0)
     board.node(in_pt, [
         [board.tip("SW1", "COM"), in_pt],
         [board.tip("U1", "+IP"), in_pt],
@@ -98,7 +98,7 @@ def build_ana04_noninverting(project: Path, *, blank: Path, master: Path) -> Pat
     fb_pt = (-650.0, -100.0)
     board.node(fb_pt, [
         [board.tip("U1", "-IP"), fb_pt],
-        [board.tip("R1", "1"), (-1150.0, -100.0), fb_pt],
+        [board.tip("R1", "1"), (-950.0, -100.0), fb_pt],
         [board.tip("R2", "1"), (-650.0, -1400.0), fb_pt],
     ], [("U1", "-IP"), ("R1", "1"), ("R2", "1")])
 

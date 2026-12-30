@@ -186,23 +186,23 @@ def build_dig10_comparator_74ls85(project: Path, *, blank: Path, master: Path) -
         p0, p1 = board.tip(ref, "Q0"), board.tip("U1", pin)
         board.link((ref, "Q0"), ("U1", pin), points=[p0, (col, p0[1]), (col, p1[1]), p1])
 
-    # Tie upper bits A2, A3, B2, B3 to GND
+    # Tie upper bits A2, A3, B2, B3 to GND cleanly BELOW U1 (zero overlap with B0/B1 wires!)
     for idx, pin in enumerate(("A2", "A3", "B2", "B3")):
         pt = board.tip("U1", pin)
-        xd = -650.0 - 110.0 * idx
-        board.link_to("U1", pin, board.ground((xd, pt[1] - 100.0)),
-                      points=[pt, (xd, pt[1]), (xd, pt[1] - 100.0)])
+        xd = -480.0 - 110.0 * idx
+        board.link_to("U1", pin, board.ground((xd, -1100.0)),
+                      points=[pt, (xd, pt[1]), (xd, -1100.0)])
 
-    # Cascade inputs: A=B -> VCC, A<B -> GND, A>B -> GND
+    # Cascade inputs: A=B -> VCC, A<B -> GND, A>B -> GND (cleanly spaced left of A2..B3 GND bus)
     aeqb = board.tip("U1", "A=B")
-    board.link_to("U1", "A=B", board.power((-1150.0, -1000.0), "VCC"),
-                  points=[aeqb, (-1150.0, aeqb[1]), (-1150.0, -1000.0)])
+    board.link_to("U1", "A=B", board.power((-1150.0, -750.0), "VCC"),
+                  points=[aeqb, (-1150.0, aeqb[1]), (-1150.0, -750.0)])
     altb = board.tip("U1", "A<B")
     board.link_to("U1", "A<B", board.ground((-1450.0, -1100.0)),
                   points=[altb, (-1450.0, altb[1]), (-1450.0, -1100.0)])
     agtb = board.tip("U1", "A>B")
-    board.link_to("U1", "A>B", board.ground((-950.0, -1150.0)),
-                  points=[agtb, (-950.0, agtb[1]), (-950.0, -1150.0)])
+    board.link_to("U1", "A>B", board.ground((-1250.0, -1100.0)),
+                  points=[agtb, (-1250.0, agtb[1]), (-1250.0, -1100.0)])
 
     # Three output indicators: QA<B (Red), QA=B (Yellow), QA>B (Green)
     out_specs = [
@@ -532,44 +532,63 @@ def build_dig14_priority_74ls148(project: Path, *, blank: Path, master: Path) ->
 # dig-15-adder-74ls283
 # ---------------------------------------------------------------------------
 def build_dig15_adder_74ls283(project: Path, *, blank: Path, master: Path) -> Path:
-    """74LS283 4-bit binary adder with interactive A[2:0] + B[2:0] -> 7SEG-BCD + Carry C4."""
+    """74LS283 4-bit binary adder: clean A[2:0] + B[2:0] -> 7SEG-BCD (0..9) + S3..S0 probes + C4."""
     board, container = Board.on(project, blank=blank, template=master)
 
     board.part("74LS283", "U1", "74LS283", at=(0.0, 600.0), library="74LS",
                labels={"COMPONENT ID": (120.0, 120.0), "COMPONENT VALUE": (80.0, -1340.0)})
 
-    # Interactive lower 3 bits of A (A=0101=5) and B (B=0011=3) -> Sum = 8!
+    # Interactive lower 3 bits of A (A=101=5) and B (B=011=3) -> Sum = 8!
+    # Keep SW columns cleanly to the left of the GND bus (x = -450..-650)!
     sw_defs = [
-        ("SW_A0", "A0", "1", "A0", 500.0, -1050.0),
-        ("SW_A1", "A1", "0", "A1", 200.0, -950.0),
-        ("SW_A2", "A2", "1", "A2", -100.0, -850.0),
+        ("SW_A0", "A0", "1", "A0", 500.0, -1350.0),
+        ("SW_A1", "A1", "0", "A1", 200.0, -1250.0),
+        ("SW_A2", "A2", "1", "A2", -100.0, -1150.0),
         ("SW_B0", "B0", "1", "B0", -500.0, -1050.0),
         ("SW_B1", "B1", "1", "B1", -800.0, -950.0),
         ("SW_B2", "B2", "0", "B2", -1100.0, -850.0),
     ]
     for sref, sval, st, pin, sy, col in sw_defs:
-        _logic_sw(board, sref, sval, st, (-2000.0, sy))
+        _logic_sw(board, sref, sval, st, (-2100.0, sy))
         p0, p1 = board.tip(sref, "Q0"), board.tip("U1", pin)
         board.link((sref, "Q0"), ("U1", pin), points=[p0, (col, p0[1]), (col, p1[1]), p1])
 
-    # Tie A3, B3, C0 -> GND
+    # Tie A3, B3, C0 cleanly down BELOW U1 (y = -850) so NO GND symbol ever crosses any wire!
     for idx, pin in enumerate(("A3", "B3", "C0")):
         pt = board.tip("U1", pin)
-        xd = -500.0 - 110.0 * idx
-        board.link_to("U1", pin, board.ground((xd, pt[1] - 120.0)),
-                      points=[pt, (xd, pt[1]), (xd, pt[1] - 120.0)])
+        xd = -450.0 - 120.0 * idx
+        board.link_to("U1", pin, board.ground((xd, -850.0)),
+                      points=[pt, (xd, pt[1]), (xd, -850.0)])
 
-    # Output: 7SEG-BCD-GRN displaying S3..S0 + Carry probe C4
-    board.part("7SEG-BCD-GRN", "DS1", "SUM", at=(1650.0, 1450.0),
+    # Output: 7SEG-BCD-GRN (0..9) + 4 binary probes S0..S3 (full 0..15) + Carry probe C4!
+    board.part("7SEG-BCD-GRN", "DS1", "SUM", at=(1500.0, 1450.0),
                labels={"COMPONENT ID": (150.0, 120.0)})
-    for spin, dpin, col in [("S0", "D0", 1300.0), ("S1", "D1", 1200.0), ("S2", "D2", 1100.0), ("S3", "D3", 1000.0)]:
-        p0, p1 = board.tip("U1", spin), board.tip("DS1", dpin)
-        board.link(("U1", spin), ("DS1", dpin),
-                   points=[p0, (col, p0[1]), (col, 250.0 - (1300.0 - col) * 0.5), (p1[0], 250.0 - (1300.0 - col) * 0.5), p1])
-
-    board.part("LOGICPROBE", "P_C4", "CARRY", at=(1950.0, -500.0), library="ACTIVE",
+    for pname, py in [("S0", 300.0), ("S1", 0.0), ("S2", -300.0), ("S3", -600.0)]:
+        board.part("LOGICPROBE", f"P_{pname}", pname, at=(2750.0, py), library="ACTIVE",
+                   labels={"COMPONENT ID": (80.0, 90.0)})
+    board.part("LOGICPROBE", "P_C4", "C4", at=(2750.0, -900.0), library="ACTIVE",
                labels={"COMPONENT ID": (80.0, 90.0)})
-    board.link(("U1", "C4"), ("P_C4", "D0"))
+
+    c4_t = board.tip("U1", "C4")
+    board.link(("U1", "C4"), ("P_C4", "D0"), points=[c4_t, (2300.0, c4_t[1]), (2300.0, -900.0), board.tip("P_C4", "D0")])
+
+    # Nodes (always last!): tap each S0..S3 to BOTH DS1 and binary probe P_S0..P_S3!
+    tap_defs = [
+        ("S0", "D0", "P_S0", 300.0, 2150.0, 2350.0),
+        ("S1", "D1", "P_S1", 0.0,   2000.0, 2350.0),
+        ("S2", "D2", "P_S2", -300.0, 1850.0, 2250.0),
+        ("S3", "D3", "P_S3", -600.0, 1700.0, 2150.0),
+    ]
+    for spin, dpin, pref, py, ds_x, p_col in tap_defs:
+        stip = board.tip("U1", spin)
+        dtip = board.tip("DS1", dpin)
+        ptip = board.tip(pref, "D0")
+        npt = (dtip[0], stip[1])
+        board.node(npt, [
+            [stip, npt],
+            [dtip, npt],
+            [ptip, (p_col, py), (p_col, stip[1]), npt],
+        ], [("U1", spin), ("DS1", dpin), (pref, "D0")])
 
     board.sync()
     board.save(container)
@@ -585,35 +604,35 @@ def build_dig16_updown_74ls192(project: Path, *, blank: Path, master: Path) -> P
 
     board.part("74LS192", "U1", "74LS192", at=(0.0, 100.0), library="74LS",
                labels={"COMPONENT ID": (120.0, 120.0), "COMPONENT VALUE": (80.0, -1140.0)})
-    _clock(board, "CLK1", "3Hz", (-2300.0, -550.0))
+    _clock(board, "CLK1", "3Hz", (-2950.0, -750.0))
 
-    # SPDT switch directs 3Hz clock to UP (default NC) or DN (toggled NO)!
-    # Unused clock pin is pulled HIGH via 4.7k resistor so 74LS192 triggers cleanly!
-    board.part("SW-SPDT", "SW1", "UP/DN", at=(-1450.0, -550.0), library="ACTIVE",
+    # Place SPDT SW1 + pull-ups cleanly far left of D0..D3 GND zone!
+    board.part("SW-SPDT", "SW1", "UP/DN", at=(-2050.0, -750.0), library="ACTIVE",
                labels={"COMPONENT ID": (-80.0, 220.0), "COMPONENT VALUE": (-100.0, -240.0)})
     board.link(("CLK1", "*"), ("SW1", "COM"))
 
-    board.part("RESISTOR", "R1", "4.7k", at=(-850.0, -200.0), rotation=270.0, library="ASIMMDLS",
+    board.part("RESISTOR", "R1", "4.7k", at=(-1400.0, -200.0), rotation=270.0, library="ASIMMDLS",
+               labels={"COMPONENT ID": (-220.0, 40.0), "COMPONENT VALUE": (-220.0, -80.0)})
+    board.link_to("R1", "1", board.power((-1400.0, 150.0), "VCC"),
+                  points=[board.tip("R1", "1"), (-1400.0, 150.0)])
+    board.part("RESISTOR", "R2", "4.7k", at=(-1400.0, -1250.0), rotation=270.0, library="ASIMMDLS",
                labels={"COMPONENT ID": (110.0, 40.0), "COMPONENT VALUE": (110.0, -80.0)})
-    board.link_to("R1", "1", board.power((-850.0, 150.0), "VCC"),
-                  points=[board.tip("R1", "1"), (-850.0, 150.0)])
-    board.part("RESISTOR", "R2", "4.7k", at=(-850.0, -1050.0), rotation=270.0, library="ASIMMDLS",
-               labels={"COMPONENT ID": (110.0, 40.0), "COMPONENT VALUE": (110.0, -80.0)})
-    board.link_to("R2", "1", board.power((-1050.0, -800.0), "VCC"),
-                  points=[board.tip("R2", "1"), (-1050.0, board.tip("R2", "1")[1]), (-1050.0, -800.0)])
+    r2_2 = board.tip("R2", "2")
+    board.link_to("R2", "2", board.power((-1800.0, -1350.0), "VCC"),
+                  points=[r2_2, (-1800.0, r2_2[1]), (-1800.0, -1350.0)])
 
-    # D0..D3 -> GND, MR -> GND, PL -> VCC
+    # D0..D3 -> GND cleanly above UP/DN wire lane (x = -450..-840, y = -360, completely clear!)
     for idx, pin in enumerate(("D0", "D1", "D2", "D3")):
         pt = board.tip("U1", pin)
-        xd = -400.0 - 90.0 * idx
-        board.link_to("U1", pin, board.ground((xd, -350.0)),
-                      points=[pt, (xd, pt[1]), (xd, -350.0)])
+        xd = -450.0 - 130.0 * idx
+        board.link_to("U1", pin, board.ground((xd, -360.0)),
+                      points=[pt, (xd, pt[1]), (xd, -360.0)])
     pl_t = board.tip("U1", "PL")
-    board.link_to("U1", "PL", board.power((-450.0, -680.0), "VCC"),
-                  points=[pl_t, (-450.0, pl_t[1]), (-450.0, -680.0)])
+    board.link_to("U1", "PL", board.power((-500.0, -900.0), "VCC"),
+                  points=[pl_t, (-500.0, pl_t[1]), (-500.0, -900.0)])
     mr_t = board.tip("U1", "MR")
-    board.link_to("U1", "MR", board.ground((-450.0, -1000.0)),
-                  points=[mr_t, (-450.0, mr_t[1]), (-450.0, -1000.0)])
+    board.link_to("U1", "MR", board.ground((-800.0, -1050.0)),
+                  points=[mr_t, (-800.0, mr_t[1]), (-800.0, -1050.0)])
 
     # Display DS1 (7SEG-BCD-GRN) + Carry/Borrow probes TCU, TCD
     board.part("7SEG-BCD-GRN", "DS1", "CNT", at=(1550.0, 1250.0),
@@ -632,19 +651,19 @@ def build_dig16_updown_74ls192(project: Path, *, blank: Path, master: Path) -> P
     board.link(("U1", "TCD"), ("P_DN", "D0"), points=[tcd, (1200.0, tcd[1]), (1200.0, -800.0), board.tip("P_DN", "D0")])
 
     # Nodes (always last!)
-    nup = (-850.0, -500.0)
+    nup = (-1400.0, -500.0)
     board.node(nup, [
-        [board.tip("SW1", "NC"), (-1050.0, -450.0), (-1050.0, -500.0), nup],
+        [board.tip("SW1", "NC"), (-1600.0, -650.0), (-1600.0, -500.0), nup],
         [board.tip("R1", "2"), nup],
         [board.tip("U1", "UP"), nup],
     ], [("SW1", "NC"), ("R1", "2"), ("U1", "UP")])
 
-    ndn = (-850.0, -600.0)
+    ndn = (-1400.0, -600.0)
     board.node(ndn, [
-        [board.tip("SW1", "NO"), (-1050.0, -650.0), (-1050.0, -600.0), ndn],
-        [board.tip("R2", "2"), (-650.0, board.tip("R2", "2")[1]), (-650.0, -600.0), ndn],
+        [board.tip("SW1", "NO"), (-1600.0, -850.0), (-1600.0, -600.0), ndn],
+        [board.tip("R2", "1"), ndn],
         [board.tip("U1", "DN"), ndn],
-    ], [("SW1", "NO"), ("R2", "2"), ("U1", "DN")])
+    ], [("SW1", "NO"), ("R2", "1"), ("U1", "DN")])
 
     board.sync()
     board.save(container)
@@ -961,12 +980,14 @@ SPECS = [
         "sim_shots": [("01-四位加法器_5加3等于8.png", 0.3)],
         "anim": {
             "mode": "interactive",
+            # Keep every animated sum strictly within valid BCD 0..9 so 7SEG-BCD AND S3..S0 probes agree 100%!
             "actions": [
-                (None, 0.25, 950),                # 5 + 3 = 8
-                ((-2000.0, -1100.0), 0.30, 950),  # B2=1 -> 5 + 7 = 12 (C)
-                ((-2000.0, 200.0), 0.30, 950),    # A1=1 -> 7 + 7 = 14 (E)
-                ((-2000.0, -100.0), 0.30, 950),   # A2=0 -> 3 + 7 = 10 (A)
-                ((-2000.0, -1100.0), 0.30, 950),  # B2=0 -> 3 + 3 = 6
+                (None, 0.25, 950),                # 5 + 3 = 8 (1000)
+                ((-2100.0, 500.0), 0.30, 950),    # A0=0 -> 4 + 3 = 7 (0111)
+                ((-2100.0, -800.0), 0.30, 950),   # B1=0 -> 4 + 1 = 5 (0101)
+                ((-2100.0, -1100.0), 0.30, 950),  # B2=1 -> 4 + 5 = 9 (1001)
+                ((-2100.0, -100.0), 0.30, 950),   # A2=0 -> 0 + 5 = 5 (0101)
+                ((-2100.0, 200.0), 0.30, 950),    # A1=1 -> 2 + 5 = 7 (0111)
             ],
         },
         "manifest": {
@@ -974,19 +995,19 @@ SPECS = [
             "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
             "updated": "2026-12-30",
             "title": "74LS283 四位超前进位二进制加法器",
-            "subtitle": "数电与计组核心算术器件 · 并行求和直驱十六进制数码管",
+            "subtitle": "数电与计组核心算术器件 · 并行求和 + BCD 数码管 + 四位探针",
             "category": "digital-logic",
             "difficulty": "入门",
-            "summary": "高校《数字电子技术》与《计算机组成原理》算术逻辑单元（ALU）基础电路：采用四位超前进位加法器 74LS283，通过交互开关实时输入两组二进制加数 A 与 B，计算结果直接驱动绿色 7SEG-BCD 十六进制数码管（0~F）并附带最高位进位探针 C4。",
+            "summary": "高校《数字电子技术》与《计算机组成原理》算术逻辑单元（ALU）基础电路：采用四位超前进位加法器 74LS283，通过交互开关实时输入两组二进制加数 A 与 B，和数同时驱动绿色 7SEG-BCD 数码管（0~9 十进制直读）与四位二进制探针 S3~S0（0~15 全范围）及进位探针 C4。",
             "highlights": [
-                "超前进位并行运算无逐位传播延迟，直观验证 5+3=8、5+7=C、7+7=E、3+3=6",
-                "可在此基础上直接扩展为 4 位补码加减法器（B 端加异或门反相 + C0=1）"
+                "超前进位并行运算无逐位传播延迟，实操动图精准演示 5+3=8、4+3=7、4+1=5、4+5=9、0+5=5、2+5=7",
+                "同时配备 7SEG-BCD 数码管与 S3~S0 二进制探针及 C4 进位输出，直观对照十进制与二进制和数"
             ],
-            "components": ["74LS283", "7SEG-BCD-GRN", "LOGICSTATE ×6", "LOGICPROBE"],
+            "components": ["74LS283", "7SEG-BCD-GRN", "LOGICSTATE ×6", "LOGICPROBE ×5"],
             "tags": ["74LS283", "四位加法器", "超前进位", "ALU", "高校考题"],
-            "usageNote": "运行后点击左侧 A0~A2 与 B0~B2 开关，右侧绿色数码管实时显示二进制加法和（0~E）。",
+            "usageNote": "运行后点击左侧 A0~A2 与 B0~B2 开关，0~9 和数由数码管与探针同步显示，10~15 由 S3~S0 二进制探针完整读取。",
             "coverIndex": 0,
-            "images": [{"file": "01-四位加法器_5加3等于8.png", "label": "A=101₂(5) + B=011₂(3) = 8"}],
+            "images": [{"file": "01-四位加法器_5加3等于8.png", "label": "A=101₂(5) + B=011₂(3) = 8（1000₂）"}],
         },
     },
     {
@@ -1000,7 +1021,7 @@ SPECS = [
                 (None, 0.35, 380),
                 (None, 0.35, 380),
                 (None, 0.35, 380),
-                ((-1450.0, -550.0), 0.35, 420),   # Flip SW1 -> switch to DOWN counting!
+                ((-2050.0, -750.0), 0.35, 420),   # Flip SW1 -> switch to DOWN counting!
                 (None, 0.35, 380),
                 (None, 0.35, 380),
                 (None, 0.35, 380),

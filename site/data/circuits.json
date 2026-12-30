@@ -217,7 +217,7 @@
       "difficulty": "入门",
       "hasFirmware": false,
       "hasAnimation": true,
-      "animation": "assets/circuits/ana-04-opamp-noninverting/demo.webp?v=93f91506",
+      "animation": "assets/circuits/ana-04-opamp-noninverting/demo.webp?v=1a643b28",
       "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
       "updated": "2026-12-30",
       "summary": "高校《模拟电子技术》运放基础必考电路：以 LM741 搭建同相比例放大器（R1=10kΩ, Rf=30kΩ, Av = 1 + Rf/R1 = +4.0），配备单刀双掷切换开关在 1V 与 2V 输入之间实时切换，双 DC 电压表直读验证 +4.00V 与 +8.00V 线性放大。",
@@ -243,21 +243,21 @@
       "usageNote": "运行后点击左侧 SW1 开关可在 1V / 2V 输入间切换，观察 VOUT 精确放大 4 倍。",
       "images": [
         {
-          "src": "assets/circuits/ana-04-opamp-noninverting/demo.webp?v=93f91506",
+          "src": "assets/circuits/ana-04-opamp-noninverting/demo.webp?v=1a643b28",
           "label": "▶ 实机仿真动画 (LIVE)",
           "isAnimation": true
         },
         {
-          "src": "assets/circuits/ana-04-opamp-noninverting/01-同相比例放大4倍.png?v=32f6b632",
+          "src": "assets/circuits/ana-04-opamp-noninverting/01-同相比例放大4倍.png?v=85bff423",
           "label": "同相比例放大器实时双电压表读数"
         }
       ],
-      "cover": "assets/circuits/ana-04-opamp-noninverting/01-同相比例放大4倍.png?v=32f6b632",
+      "cover": "assets/circuits/ana-04-opamp-noninverting/01-同相比例放大4倍.png?v=85bff423",
       "pdsprjFile": "opamp_noninverting_lm741.pdsprj",
       "pdsprjUrl": "downloads/ana-04-opamp-noninverting.pdsprj",
       "pdsprjSize": "14.2 KB",
       "zipUrl": "downloads/ana-04-opamp-noninverting.zip",
-      "zipSize": "175.0 KB",
+      "zipSize": "172.2 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -1133,7 +1133,7 @@
       "difficulty": "入门",
       "hasFirmware": false,
       "hasAnimation": true,
-      "animation": "assets/circuits/dig-10-comparator-74ls85/demo.webp?v=728a90a2",
+      "animation": "assets/circuits/dig-10-comparator-74ls85/demo.webp?v=a7809aff",
       "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
       "updated": "2026-12-30",
       "summary": "高校《数字电子技术》数值比较器经典题：以 74LS85 为核心，规范配置级联输入端（I(A=B)=1, I(A>B)=I(A<B)=0），通过交互开关实时比较两组二进制数 A 与 B，分别以红（A<B）、黄（A=B）、绿（A>B）三色 LED 与探针给出直观判别结果。",
@@ -1159,21 +1159,21 @@
       "usageNote": "运行后点击左侧 A0/A1 与 B0/B1 开关，实时观察右侧 A<B、A=B、A>B 三色 LED 切换。",
       "images": [
         {
-          "src": "assets/circuits/dig-10-comparator-74ls85/demo.webp?v=728a90a2",
+          "src": "assets/circuits/dig-10-comparator-74ls85/demo.webp?v=a7809aff",
           "label": "▶ 实机仿真动画 (LIVE)",
           "isAnimation": true
         },
         {
-          "src": "assets/circuits/dig-10-comparator-74ls85/01-数值比较A大于B.png?v=c0dfec02",
+          "src": "assets/circuits/dig-10-comparator-74ls85/01-数值比较A大于B.png?v=663877f0",
           "label": "A=10₂(2) > B=01₂(1)：绿灯点亮"
         }
       ],
-      "cover": "assets/circuits/dig-10-comparator-74ls85/01-数值比较A大于B.png?v=c0dfec02",
+      "cover": "assets/circuits/dig-10-comparator-74ls85/01-数值比较A大于B.png?v=663877f0",
       "pdsprjFile": "comparator_74ls85.pdsprj",
       "pdsprjUrl": "downloads/dig-10-comparator-74ls85.pdsprj",
       "pdsprjSize": "15.2 KB",
       "zipUrl": "downloads/dig-10-comparator-74ls85.zip",
-      "zipSize": "196.4 KB",
+      "zipSize": "200.4 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -1389,24 +1389,24 @@
     {
       "id": "dig-15-adder-74ls283",
       "title": "74LS283 四位超前进位二进制加法器",
-      "subtitle": "数电与计组核心算术器件 · 并行求和直驱十六进制数码管",
+      "subtitle": "数电与计组核心算术器件 · 并行求和 + BCD 数码管 + 四位探针",
       "category": "digital-logic",
       "difficulty": "入门",
       "hasFirmware": false,
       "hasAnimation": true,
-      "animation": "assets/circuits/dig-15-adder-74ls283/demo.webp?v=9168df77",
+      "animation": "assets/circuits/dig-15-adder-74ls283/demo.webp?v=a3c22637",
       "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
       "updated": "2026-12-30",
-      "summary": "高校《数字电子技术》与《计算机组成原理》算术逻辑单元（ALU）基础电路：采用四位超前进位加法器 74LS283，通过交互开关实时输入两组二进制加数 A 与 B，计算结果直接驱动绿色 7SEG-BCD 十六进制数码管（0~F）并附带最高位进位探针 C4。",
+      "summary": "高校《数字电子技术》与《计算机组成原理》算术逻辑单元（ALU）基础电路：采用四位超前进位加法器 74LS283，通过交互开关实时输入两组二进制加数 A 与 B，和数同时驱动绿色 7SEG-BCD 数码管（0~9 十进制直读）与四位二进制探针 S3~S0（0~15 全范围）及进位探针 C4。",
       "highlights": [
-        "超前进位并行运算无逐位传播延迟，直观验证 5+3=8、5+7=C、7+7=E、3+3=6",
-        "可在此基础上直接扩展为 4 位补码加减法器（B 端加异或门反相 + C0=1）"
+        "超前进位并行运算无逐位传播延迟，实操动图精准演示 5+3=8、4+3=7、4+1=5、4+5=9、0+5=5、2+5=7",
+        "同时配备 7SEG-BCD 数码管与 S3~S0 二进制探针及 C4 进位输出，直观对照十进制与二进制和数"
       ],
       "components": [
         "74LS283",
         "7SEG-BCD-GRN",
         "LOGICSTATE ×6",
-        "LOGICPROBE"
+        "LOGICPROBE ×5"
       ],
       "tags": [
         "74LS283",
@@ -1415,24 +1415,24 @@
         "ALU",
         "高校考题"
       ],
-      "usageNote": "运行后点击左侧 A0~A2 与 B0~B2 开关，右侧绿色数码管实时显示二进制加法和（0~E）。",
+      "usageNote": "运行后点击左侧 A0~A2 与 B0~B2 开关，0~9 和数由数码管与探针同步显示，10~15 由 S3~S0 二进制探针完整读取。",
       "images": [
         {
-          "src": "assets/circuits/dig-15-adder-74ls283/demo.webp?v=9168df77",
+          "src": "assets/circuits/dig-15-adder-74ls283/demo.webp?v=a3c22637",
           "label": "▶ 实机仿真动画 (LIVE)",
           "isAnimation": true
         },
         {
-          "src": "assets/circuits/dig-15-adder-74ls283/01-四位加法器_5加3等于8.png?v=d47bf91e",
-          "label": "A=101₂(5) + B=011₂(3) = 8"
+          "src": "assets/circuits/dig-15-adder-74ls283/01-四位加法器_5加3等于8.png?v=70064069",
+          "label": "A=101₂(5) + B=011₂(3) = 8（1000₂）"
         }
       ],
-      "cover": "assets/circuits/dig-15-adder-74ls283/01-四位加法器_5加3等于8.png?v=d47bf91e",
+      "cover": "assets/circuits/dig-15-adder-74ls283/01-四位加法器_5加3等于8.png?v=70064069",
       "pdsprjFile": "adder_4bit_74ls283.pdsprj",
       "pdsprjUrl": "downloads/dig-15-adder-74ls283.pdsprj",
-      "pdsprjSize": "14.3 KB",
+      "pdsprjSize": "14.6 KB",
       "zipUrl": "downloads/dig-15-adder-74ls283.zip",
-      "zipSize": "196.2 KB",
+      "zipSize": "207.1 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -1445,7 +1445,7 @@
       "difficulty": "中级",
       "hasFirmware": false,
       "hasAnimation": true,
-      "animation": "assets/circuits/dig-16-updown-74ls192/demo.webp?v=78fcd8f8",
+      "animation": "assets/circuits/dig-16-updown-74ls192/demo.webp?v=16904d1c",
       "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
       "updated": "2026-12-30",
       "summary": "高校《数字电子技术》可逆计数器（倒计时秒表/停车场车位统计）经典核心电路：利用双时钟十进制同步可逆计数器 74LS192，通过单刀双掷开关 SW1 配合双 4.7kΩ 上拉电阻将 3Hz 时钟切换至加计数端 UP 或减计数端 DN，实时驱动数码管正数与倒数并引出进位 TCU / 借位 TCD 探针。",
@@ -1471,21 +1471,21 @@
       "usageNote": "运行后默认加计数递增，点击左侧 SW1 开关即可随时切换为减计数倒数。",
       "images": [
         {
-          "src": "assets/circuits/dig-16-updown-74ls192/demo.webp?v=78fcd8f8",
+          "src": "assets/circuits/dig-16-updown-74ls192/demo.webp?v=16904d1c",
           "label": "▶ 实机仿真动画 (LIVE)",
           "isAnimation": true
         },
         {
-          "src": "assets/circuits/dig-16-updown-74ls192/01-74LS192加计数运行.png?v=3e453fc8",
+          "src": "assets/circuits/dig-16-updown-74ls192/01-74LS192加计数运行.png?v=0abeda2a",
           "label": "74LS192 可逆计数器加计数运行状态"
         }
       ],
-      "cover": "assets/circuits/dig-16-updown-74ls192/01-74LS192加计数运行.png?v=3e453fc8",
+      "cover": "assets/circuits/dig-16-updown-74ls192/01-74LS192加计数运行.png?v=0abeda2a",
       "pdsprjFile": "updown_counter_74ls192.pdsprj",
       "pdsprjUrl": "downloads/dig-16-updown-74ls192.pdsprj",
       "pdsprjSize": "15.0 KB",
       "zipUrl": "downloads/dig-16-updown-74ls192.zip",
-      "zipSize": "202.2 KB",
+      "zipSize": "203.5 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
