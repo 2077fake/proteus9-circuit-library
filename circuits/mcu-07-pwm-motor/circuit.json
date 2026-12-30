@@ -1,0 +1,40 @@
+{
+  "id": "mcu-07-pwm-motor",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "51 单片机定时器 PWM 三档直流电机调速",
+  "subtitle": "高校单片机课程设计经典题 · AT89C51 + IRLZ44N MOSFET + 档位数码管",
+  "category": "mcu-8051",
+  "difficulty": "综合",
+  "summary": "高校《单片机原理及应用》期末大作业高频经典题：AT89C51 利用 Timer0 定时中断生成 200 Hz 软件 PWM 信号（30% / 60% / 100% 三档占空比），驱动逻辑电平功率 MOSFET IRLZ44N 与续流二极管 1N4007 控制 12V 直流电机无级平滑调速，并同步通过共阳数码管与绿/黄/红三色 LED 指示当前档位。",
+  "highlights": [
+    "Timer0 500µs 精确节拍产生 10 级分辨率 200Hz PWM，完整附带可编译 Keil A51 汇编源码与 HEX",
+    "采用逻辑电平 MOSFET IRLZ44N 低边开关 + 1N4007 续流二极管，真实还原工程级感性负载保护电路",
+    "按下按键 K1（P3.2）即可在 1 档（低速）→ 2 档（中速）→ 3 档（全速）之间实时切换，直观看到电机转速爬升"
+  ],
+  "components": [
+    "AT89C51",
+    "IRLZ44N",
+    "1N4007",
+    "MOTOR (12V DC)",
+    "7SEG-COM-ANODE",
+    "LED ×3",
+    "BUTTON (K1)"
+  ],
+  "tags": [
+    "AT89C51",
+    "PWM调速",
+    "直流电机",
+    "MOSFET",
+    "单片机课设",
+    "高校考题"
+  ],
+  "usageNote": "打开 pwm_dc_motor.pdsprj 后如路径不同，将 U1 的 Program File 指向 pwm_motor.hex，运行后点击 K1 按键切换 1/2/3 档转速。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-一档低速PWM调速.png",
+      "label": "上电默认 1 档（30% 占空比）平稳低速运行"
+    }
+  ]
+}

@@ -274,6 +274,67 @@ RECIPES: dict[str, dict] = {
         "steps": [0.0] + [0.16] * 15,
         "frame_ms": 180,
     },
+    # ---- Batch #2: University Exam Classics ----
+    "dig-05-counter-74ls161-mod12": {
+        "mode": "series",
+        # 4Hz clock -> 0.25s per state; 14 frames @ 0.25s shows complete 0..b -> 0 synchronous Mod-12 loop!
+        "steps": [0.0] + [0.25] * 13,
+        "frame_ms": 260,
+    },
+    "dig-06-johnson-74ls194": {
+        "mode": "series",
+        # 3Hz clock -> 0.333s per state; 10 frames @ 0.34s shows full 8-state Johnson wave fill & empty!
+        "steps": [0.0] + [0.34] * 9,
+        "frame_ms": 280,
+    },
+    "dig-07-mux-74ls151-majority": {
+        "mode": "interactive",
+        # Toggle A, B, C across 6 vote combinations: 110(PASS) -> 100(FAIL) -> 000(FAIL) -> 001(FAIL) -> 011(PASS) -> 111(PASS)
+        "actions": [
+            (None, 0.25, 950),
+            ((-1700.0, -900.0), 0.30, 950),    # B: 1->0 => 100 (FAIL)
+            ((-1700.0, -600.0), 0.30, 950),    # A: 1->0 => 000 (FAIL)
+            ((-1700.0, -1200.0), 0.30, 950),   # C: 0->1 => 001 (FAIL)
+            ((-1700.0, -900.0), 0.30, 950),    # B: 0->1 => 011 (PASS!)
+            ((-1700.0, -600.0), 0.30, 950),    # A: 0->1 => 111 (PASS!)
+        ],
+    },
+    "ana-03-555-monostable": {
+        "mode": "interactive",
+        # Standby (0V, LED off) -> click TRIG K1(-1700,-750) -> LED ON (+5V) during 1.1s pulse -> auto-reset back to 0V!
+        "actions": [
+            (None, 0.25, 900),
+            ((-1700.0, -750.0), 0.15, 450),
+            (None, 0.35, 450),
+            (None, 0.35, 450),
+            (None, 0.45, 900),
+        ],
+    },
+    "pwr-02-bridge-rectifier": {
+        "mode": "interactive",
+        # Filtered steady +15.2V -> click SW1(550,200) to disconnect 470uF cap -> unfiltered pulsing -> reconnect!
+        "actions": [
+            (None, 0.35, 900),
+            ((550.0, 200.0), 0.30, 500),
+            (None, 0.08, 450),
+            (None, 0.08, 450),
+            ((550.0, 200.0), 0.35, 900),
+        ],
+    },
+    "mcu-07-pwm-motor": {
+        "mode": "interactive",
+        # Gear 1 (30% PWM, D1 green) -> click K1 -> Gear 2 (60% PWM, D2 yellow) -> click K1 -> Gear 3 (100%, D3 red)!
+        "actions": [
+            (None, 0.40, 420),
+            (None, 0.35, 420),
+            ((1850.0, -2400.0), 0.45, 420),    # Click K1 -> Gear 2
+            (None, 0.40, 420),
+            (None, 0.40, 420),
+            ((1850.0, -2400.0), 0.45, 420),    # Click K1 -> Gear 3
+            (None, 0.40, 420),
+            (None, 0.40, 420),
+        ],
+    },
 }
 
 

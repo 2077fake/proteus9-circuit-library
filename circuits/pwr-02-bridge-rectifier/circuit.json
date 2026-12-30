@@ -1,0 +1,39 @@
+{
+  "id": "pwr-02-bridge-rectifier",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2026-12-30",
+  "title": "单相桥式整流与电容滤波切换实验",
+  "subtitle": "同济/华科/交大模电直流电源必考母题 · 12Vrms 50Hz",
+  "category": "power-supply",
+  "difficulty": "入门",
+  "summary": "高校《模拟电子技术》直流稳压电源开篇必考电路：12Vrms（峰值 16.97V）/ 50Hz 正弦交流电源经单相整流桥堆转换为脉动直流，配备交互式滤波切换开关 SW1 与 470µF 滤波电容，可实时对比接入/断开电容滤波时输出电压（约 15.2V 平滑直流 vs 脉动直流）的显著差异。",
+  "highlights": [
+    "集成交互开关 SW1 一键投切 470µF 滤波电容，动态演示电容滤波“抬升均值 + 抑制纹波”核心考点",
+    "完整展现二极管压降（2×0.7V ≈ 1.4V）与电容峰值充电公式 Uo ≈ 1.2~1.4 U2",
+    "配有 DC 电压表与负载指示灯，开箱即测无需繁琐配置示波器"
+  ],
+  "components": [
+    "ALTERNATOR (12Vrms 50Hz)",
+    "BRIDGE",
+    "SW-SPDT",
+    "CAPACITOR (470uF)",
+    "RL=1kΩ",
+    "DC VOLTMETER",
+    "LED-GREEN"
+  ],
+  "tags": [
+    "桥式整流",
+    "电容滤波",
+    "模拟电子技术",
+    "直流电源",
+    "高校考题"
+  ],
+  "usageNote": "运行后默认接入 470µF 滤波电容（稳定输出约 15V），点击 SW1 开关可实时断开电容对比未滤波状态。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-电容滤波直流输出.png",
+      "label": "接入 470µF 滤波电容后的平滑直流输出"
+    }
+  ]
+}
