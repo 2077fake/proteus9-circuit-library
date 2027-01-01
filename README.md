@@ -16,19 +16,58 @@
 | **电源与稳压 (`power-supply`)** | 30 | 78xx 全系（7805/06/08/09/12/15/18/24）与 79xx 负压（7905/08/09/12/15）、78xx/79xx 正负对称双电源、LM317T 可调稳压、1N4728A–1N4744A 稳压管并联稳压、桥式/半波整流滤波对比、Greinacher 二倍压升压 |
 | **电机与驱动接口 (`motor-interface`)** | 20 | L293D H 桥（含 EN1 使能三态控制）、2N2222/2N3904 三极管与 TIP122 达林顿管驱动电机/灯泡/蜂鸣器/继电器/LED 阵列、IRLZ44N 逻辑电平 MOSFET 低边开关、4N25/PC817 光耦隔离（12V/24V/级联 NPN/驱动 MOSFET 电机） |
 
+## 新手快速上手（两条路径任选）
+
+### 路径 A：零配置直接玩（不需要装 Python 依赖）
+
+1. 打开在线站点 https://2077fake.github.io/proteus9-circuit-library/ ，挑一个电路下载 ZIP。
+2. 解压 ZIP，用 **Proteus 9.1 SP2 (9.1.42460)** 双击里面的 `.pdsprj`。
+3. 点左下角绿色 ▶ 运行；含单片机的工程若提示找不到程序，双击 `U1` 把 `Program File` 指到同目录的 `.hex` 即可。
+
+### 路径 B：全自动化脚本链路（自动部署 + 打开 Proteus + 实战改参）
+
+前置条件：**Windows 10/11**、**Proteus 9.1 SP2（PDS build 9.1.42460）**、**Python 3.10+**。`atelier-51` 自动化引擎与空白母版模板都不需要你另外下载配置。
+
+```powershell
+# 1. 克隆仓库并安装 2 个轻量 Python 依赖
+git clone https://github.com/2077fake/proteus9-circuit-library.git
+cd proteus9-circuit-library
+pip install pillow numpy
+
+# 2. 一键体检 + 自动部署（自动下载公开引擎到 .cache/atelier-51，并开启注册表 ProPilot MCP）
+python scripts/pipeline.py doctor --fix
+
+# 3. 打开 Proteus 9.1 把 7806 稳压电路跑起来（窗口最大化留在桌面，随便改随便保存，不动仓库原文件）
+python scripts/pipeline.py play pwr-08-7806-regulator
+
+# 4. 实战调整：连续修改 BAT1 输入电压，实机跑 3 遍并自动读出电压表数值、生成对比截图
+python scripts/pipeline.py adjust pwr-08-7806-regulator --sweep BAT1=12V,8V,6V
+
+# 5. 试一下自动点击逻辑开关（脚本自动点画布上的 LOGICSTATE，观察逻辑探针翻转）
+python scripts/pipeline.py play dig-20-nand-to-or --actions --close-after 3
+```
+
+**关于 ProPilot MCP（脚本控制 Proteus 的通道）：** Proteus 9.1 默认可能未开启 ProPilot MCP，`doctor --fix` 会写入当前用户注册表 `HKCU\Software\Labcenter Electronics\Proteus 9 Professional\PROPILOT\MCP Configuration`（`enabled=1, port=8001`）帮你开启。MCP 端口只归**第一个**启动的 Proteus 进程占用，所以跑实机脚本前请先关掉多余的旧 Proteus 窗口（`doctor` 会自动检查端口占用并提醒）。若你的 Proteus 不是默认安装路径，设置环境变量 `PROTEUS_PDS=C:\...\PDS.exe` 即可。
+
 ## 全自动化链路
 
-「电路规格 → 原理图 → 实机仿真 → 证据归档 → 站点打包 → 质量门禁」收敛到唯一入口 `scripts/pipeline.py`，本地与 GitHub Actions 共用同一道门禁：
+「环境体检 → 实机运行 / 改参 → 电路规格 → 原理图 → 实机仿真 → 证据归档 → 站点打包 → 质量门禁」全部收敛到唯一入口 `scripts/pipeline.py`，本地与 GitHub Actions 共用同一道门禁：
 
 | 阶段 | 命令 | 作用 |
 | --- | --- | --- |
+| 环境体检 | `python scripts/pipeline.py doctor [--fix]` | 检查 Windows/Python 依赖、Proteus 安装路径与 9.1.42460 版本、ProPilot MCP 开关与端口占用、引擎与模板；`--fix` 自动拉引擎并开启 MCP |
+| 打开试玩 | `python scripts/pipeline.py play <id或.pdsprj或.zip> [--actions] [--close-after 秒]` | 在 Proteus 9.1 中最大化运行电路；默认把窗口留在桌面交给你实操；`--actions` 自动执行该规格的点击演示；按电路 id 运行时自动复制到 `out/play/` 隔离运行 |
+| 实战改参 | `python scripts/pipeline.py adjust <id> --sweep REF=v1,v2,v3` 或 `--set REF=VAL [--set REF2=VAL2]` | 在 `out/adjust/` 隔离副本上同时改写工程 DSN 与 CDB 里的器件值，逐档在实机 Proteus 跑稳后读取真实电压表与工作点电压，输出对比表格、`adjust_report.json` 和各档 `live.png` |
 | 离线门禁 | `python scripts/pipeline.py gate` | 逐电路校验 `circuit.json`、`.pdsprj` 容器与 0 斜线、`simulation.log` / `.sdf` 证据、PNG 截图与 LIVE 动画（960×600、多帧、确有画面变化），约 25 秒 |
-| 站点同步门禁 | `python scripts/pipeline.py gate --with-site` | 追加核对 `site/data/circuits.json`、站点预览资源与 200 个 ZIP 下载包是否与 `circuits/` 逐成员一致（PNG / WebP / `.pdsprj` 逐字节，SDF / 日志 / 源码统一换行后比对） |
-| 规格预览 | `python scripts/pipeline.py render --all` | 不启动 Proteus，把 186 条构建规格重建到临时目录并校验 0 斜线，不改动仓库文件 |
-| 实机流水线 | `python scripts/pipeline.py simulate <id> [--force]` | 生成原理图 → Proteus 9.1 归一化 → 实机仿真 → 截图 / LIVE 动画 → 日志 / SDF / `circuit.json` |
-| 补录证据 | `python scripts/pipeline.py evidence <id>` | 不重建原理图，只对已有工程打开 Proteus 跑一小段仿真并补录 `simulation.log` 与 `.sdf` |
+| 站点同步门禁 | `python scripts/pipeline.py gate --with-site` | 追加核对 `site/data/circuits.json`、站点预览资源与 200 个 ZIP 下载包是否与 `circuits/` 逐成员一致（PNG / WebP / `.pdsprj` 逐字节，SDF / 日志 / 源码去 CR 换行后比对） |
+| 规格预览 | `python scripts/pipeline.py render [id ...] [--all]` | 不启动 Proteus，把指定或全部 186 条构建规格重建到临时目录并校验 0 斜线，不改动仓库文件 |
+| 实机流水线 | `python scripts/pipeline.py simulate [id ...] [--out-dir 目录] [--force] [--keep-open]` | 生成原理图 → Proteus 9.1 归一化 → 实机仿真 → 截图 / LIVE 动画 → 日志 / SDF / `circuit.json`；默认跳过已完整的工件，加 `--out-dir out/try` 可在隔离目录试跑而不改动 `circuits/` |
+| 补录证据 | `python scripts/pipeline.py evidence <id> [--all]` | 不重建原理图，只对已有工程打开 Proteus 跑一小段仿真并补录 `simulation.log` 与 `.sdf`（支持全部 200 个电路） |
+| 规格清单 | `python scripts/pipeline.py list` | 查看全部 200 个电路的工件状态与 `BLD` 列（186 个有构建规格可用 `render`/`simulate`；其余 14 个精选电路可直接 `play`/`adjust`/`evidence`） |
 | 打包发布 | `python scripts/pipeline.py catalog` | 重建站点数据、16:10 纯电路预览、内容哈希与 ZIP 下载包；ZIP 使用固定时间戳与 LF 文本换行（`.gitattributes` 同步约定），内容不变时在 Windows / Linux 上重复构建逐字节一致 |
 | 一条龙 | `python scripts/pipeline.py all` | `gate` → `catalog` → `gate --with-site` |
+
+所有实机脚本对引擎的查找顺序为：环境变量 `ATELIER51_ROOT` → 同级目录 `../atelier-51` → 本仓库 `.cache/atelier-51`（缺失时自动从公开 [`2077fake/atelier-51`](https://github.com/2077fake/atelier-51) 下载 ZIP 解压）→ 作者本机开发目录（兼容用）。`.cache/` 与 `out/` 均已加入 `.gitignore`，试跑不会在 `git status` 里留下垃圾。
 
 推送 `main` 或提交 PR 时，`.github/workflows/pages.yml` 先在 `windows-latest` 上检出公开的 [`atelier-51`](https://github.com/2077fake/atelier-51) 引擎并运行 `gate --with-site`；只有门禁通过才会打包并部署 GitHub Pages。
 

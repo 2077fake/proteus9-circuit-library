@@ -17,9 +17,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
 
-ENGINE_ROOT = Path(
-    os.environ.get("ATELIER51_ROOT", r"F:\相关项目\数字IC设计\keil-proteus-8051-lab")
-)
+import repo_env
+
+ENGINE_ROOT = repo_env.ensure_engine(fetch=False)
 if str(ENGINE_ROOT) not in sys.path:
     sys.path.insert(0, str(ENGINE_ROOT))
 if str(ENGINE_ROOT / "scripts") not in sys.path:
@@ -33,21 +33,20 @@ from pds9_automatic_api.project import ProjectContainer, Schematic
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CIRCUITS_DIR = REPO_ROOT / "circuits"
-MASTER_DIR = Path(
-    os.environ.get("MC51_MASTER_DIR", r"F:\相关项目\数字IC设计\单片机实验作业\_母版")
-)
-BLANK = MASTER_DIR / "空白工程.pdsprj"
-DONOR = MASTER_DIR / "模板.pdsprj"
-MASTER = MASTER_DIR / "母版.pdsprj"
+BLANK, MASTER = repo_env.templates()
+DONOR = MASTER
 
 ANIM_SIZE = (960, 600)
 TARGET_ASPECT = ANIM_SIZE[0] / ANIM_SIZE[1]
 
 
 def ensure_master() -> Path:
-    if not MASTER.is_file():
-        mc51_board.make_master(MASTER, blank=BLANK, donor=DONOR)
-    return MASTER
+    if MASTER.is_file():
+        return MASTER
+    blank, donor = repo_env.templates()
+    master = Path(os.environ.get("MC51_MASTER_DIR", str(MASTER.parent))) / "母版.pdsprj"
+    mc51_board.make_master(master, blank=blank, donor=donor)
+    return master
 
 
 def set_prop(props: str, key: str, value: str) -> str:
@@ -172,9 +171,11 @@ def run_spec(
     master: Path,
     dry_run: bool = False,
     skip_existing: bool = False,
+    out_dir: Path | None = None,
+    keep_open: bool = False,
 ) -> None:
     cid = spec["id"]
-    folder = CIRCUITS_DIR / cid
+    folder = (Path(out_dir) if out_dir is not None else CIRCUITS_DIR) / cid
     img_dir = folder / "images"
     img_dir.mkdir(parents=True, exist_ok=True)
     pdsprj = folder / spec["filename"]
@@ -198,9 +199,10 @@ def run_spec(
     print(f"[{cid}] normalizing + live simulating...", flush=True)
     for attempt in (1, 2):
         session = None
+        detach = False
         try:
             mc51_run.normalise(pdsprj)
-            session = Session(pdsprj)
+            session = repo_env.open_session(pdsprj)
             time.sleep(0.9)
             session.start()
             time.sleep(0.5)
@@ -266,6 +268,14 @@ def run_spec(
             except Exception as exc:
                 print(f"  note: netlist skipped ({exc})", flush=True)
             session.save()
+            if keep_open:
+                session.run()
+                detach = True
+                print(
+                    f"[{cid}] Proteus 9.1 left open & running for hands-on tweaking "
+                    f"(PID {session.process.pid})",
+                    flush=True,
+                )
             break
         except win32.UiBlocked as exc:
             if session is not None:
@@ -289,7 +299,7 @@ def run_spec(
                 raise
             print(f"  transient UiBlocked ({exc}); retrying {cid} (attempt 2/2)...", flush=True)
         finally:
-            if session is not None:
+            if session is not None and not detach:
                 session.close()
 
     (folder / "circuit.json").write_text(

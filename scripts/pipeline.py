@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Proteus 9.1 Circuit Library —— 全自动化链路统一入口。
 
-把「电路规格 → 离线生成原理图 → 实机 Proteus 9.1 仿真取证 → 站点打包 → 质量门禁」
+把「体检配置 → 打开 Proteus 9.1 运行 → 实战改参数/按按键 → 原理图构建 → 实机仿真取证 → 打包发布 → 质量门禁」
 串成一条可重复执行的流水线：
 
+    doctor     环境体检（Proteus 路径/版本、ProPilot MCP 开关与端口、模板、引擎）；--fix 自动补齐
+    play       打开 Proteus 9.1 运行指定电路（支持 ID / .pdsprj / 网站 ZIP）并留在桌面给你实操
+    adjust     实战参数调整：基准 + 新值在实机各跑一遍，读出真实电压并输出对比截图与报告
     list       列出全部可重建规格（186 条）与每条电路的工件状态
     render     离线重建指定/全部原理图到临时目录，校验 0 斜线（不启动 Proteus，不改仓库文件）
     simulate   实机流水线：生成原理图 → 归一化 → 实机仿真 → 截图/LIVE 动画 → 日志/SDF/manifest
@@ -12,26 +15,26 @@
     catalog    重建站点数据、预览资源与 ZIP 下载包（等价 build_catalog.py）
     all        gate → catalog → gate --with-site
 
-示例::
+新手推荐顺序（拉下仓库后）::
 
-    python scripts/pipeline.py list
+    pip install pillow numpy
+    python scripts/pipeline.py doctor --fix
+    python scripts/pipeline.py play pwr-08-7806-regulator
+    python scripts/pipeline.py adjust pwr-08-7806-regulator --sweep BAT1=12V,8V,6V
+    python scripts/pipeline.py simulate pwr-08-7806-regulator --out-dir out/try --force
     python scripts/pipeline.py gate
-    python scripts/pipeline.py gate --with-site
-    python scripts/pipeline.py render --all
-    python scripts/pipeline.py simulate pwr-08-7806-regulator
-    python scripts/pipeline.py evidence dig-04-quiz-buzzer
-    python scripts/pipeline.py catalog
-    python scripts/pipeline.py all
 
-依赖：Python 3.11+、pillow、numpy；DSN 解析与实机步骤另需
-`ATELIER51_ROOT`（默认同级仓库 keil-proteus-8051-lab）与 Windows 上的 Proteus 9.1。
+依赖：Windows 10/11、Python 3.10+、pillow、numpy、Proteus 9.1 SP2（PDS build 9.1.42460）。
+`atelier-51` 引擎与空白母版会自动下载/随仓库附带，无需手动配置。
 """
 
 from __future__ import annotations
 
 import argparse
+import difflib
 import hashlib
 import importlib
+import platform
 import json
 import os
 import re
@@ -52,14 +55,13 @@ SCRIPTS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPTS_DIR.parent
 CIRCUITS_DIR = REPO_ROOT / "circuits"
 SITE_DIR = REPO_ROOT / "site"
-ENGINE_ROOT = Path(
-    os.environ.get("ATELIER51_ROOT", r"F:\相关项目\数字IC设计\keil-proteus-8051-lab")
-)
-for _entry in (str(SCRIPTS_DIR), str(ENGINE_ROOT)):
+OUT_DIR = REPO_ROOT / "out"
+for _entry in (str(SCRIPTS_DIR),):
     if _entry not in sys.path:
         sys.path.insert(0, _entry)
 
 import numpy as np
+import repo_env
 from PIL import Image
 
 #: 批量构建脚本（每个模块导出 ``SPECS``: id / filename / builder / sim_shots / anim? / manifest）。
@@ -137,6 +139,7 @@ def registry() -> dict[str, dict]:
     """Load every builder spec declared by the batch scripts, keyed by circuit id."""
     global _REGISTRY
     if _REGISTRY is None:
+        repo_env.ensure_engine(fetch=True)
         reg: dict[str, dict] = {}
         for name in BATCH_MODULES:
             module = importlib.import_module(name)
@@ -207,11 +210,13 @@ class Gate:
     # -- engine ------------------------------------------------------------
     def load_engine(self):
         try:
+            root = repo_env.ensure_engine(fetch=False)
+            sys.path.insert(0, str(root))
             from pds9_automatic_api.project import ProjectContainer, Schematic
 
             return ProjectContainer, Schematic
         except Exception as exc:  # pragma: no cover - depends on host
-            message = f"cannot import pds9_automatic_api from {ENGINE_ROOT}: {exc}"
+            message = f"cannot import pds9_automatic_api: {exc}"
             if self.require_engine:
                 self.error("(engine)", "engine", message + " (set ATELIER51_ROOT or pass --no-engine)")
             else:
@@ -613,11 +618,9 @@ def _capture_evidence(folder: Path, *, sim_seconds: float = 1.0) -> None:
 
     The schematic is never rewritten (the session closes without saving).
     """
-    engine_scripts = str(ENGINE_ROOT / "scripts")
-    if engine_scripts not in sys.path:
-        sys.path.insert(0, engine_scripts)
+    repo_env.ensure_engine(fetch=False)
     import mc51_run
-    from pds9_automatic_api import Session, win32
+    from pds9_automatic_api import win32
 
     cid = folder.name
     pdsprj_files = sorted(folder.glob("*.pdsprj"))
@@ -629,7 +632,7 @@ def _capture_evidence(folder: Path, *, sim_seconds: float = 1.0) -> None:
         session = None
         try:
             print(f"[evidence] {cid}: opening {pdsprj.name} in Proteus 9.1 ...", flush=True)
-            session = Session(pdsprj)
+            session = repo_env.open_session(pdsprj)
             time.sleep(0.9)
             session.start()
             time.sleep(0.4)
@@ -705,6 +708,7 @@ def cmd_gate(args: argparse.Namespace) -> int:
 def cmd_render(args: argparse.Namespace) -> int:
     import tempfile
 
+    repo_env.ensure_engine(fetch=True)
     import circuit_runner as cr
 
     master = cr.ensure_master()
@@ -725,15 +729,26 @@ def cmd_render(args: argparse.Namespace) -> int:
 
 
 def cmd_simulate(args: argparse.Namespace) -> int:
+    repo_env.ensure_engine(fetch=True)
     import circuit_runner as cr
 
     master = cr.ensure_master()
     specs = _select_specs(args.ids, args.all)
-    skip_existing = (not args.force) and not args.ids
+    skip_existing = not args.force
+    out_dir = Path(args.out_dir).resolve() if args.out_dir else None
+    if out_dir is not None:
+        print(f"[simulate] isolated output directory: {out_dir} (repository circuits/ untouched)", flush=True)
     failed: list[str] = []
     for spec in specs:
         try:
-            cr.run_spec(spec, master=master, dry_run=False, skip_existing=skip_existing)
+            cr.run_spec(
+                spec,
+                master=master,
+                dry_run=False,
+                skip_existing=skip_existing,
+                out_dir=out_dir,
+                keep_open=bool(args.keep_open),
+            )
         except Exception as exc:
             print(f"[simulate] FAILED {spec['id']}: {exc}", flush=True)
             failed.append(spec["id"])
@@ -773,6 +788,449 @@ def cmd_all(args: argparse.Namespace) -> int:
     return run_gate(with_site=True, require_engine=not args.no_engine)
 
 
+# ---------------------------------------------------------------------------
+# 新手体验：doctor / play / adjust
+# ---------------------------------------------------------------------------
+
+
+def cmd_doctor(args: argparse.Namespace) -> int:
+    """Check (and optionally fix) every local prerequisite for Proteus 9.1 automation."""
+    checks: list[tuple[str, str, str]] = []  # (status, label, detail)
+
+    def ok(label: str, detail: str = "") -> None:
+        checks.append(("OK", label, detail))
+
+    def fixed(label: str, detail: str = "") -> None:
+        checks.append(("FIXED", label, detail))
+
+    def warn(label: str, detail: str) -> None:
+        checks.append(("WARN", label, detail))
+
+    def fail(label: str, detail: str) -> None:
+        checks.append(("FAIL", label, detail))
+
+    if sys.platform == "win32":
+        ok("Windows 平台", platform.platform())
+    else:
+        fail("Windows 平台", f"Proteus 9.1 桌面自动化仅支持 Windows，当前为 {sys.platform}")
+
+    if sys.version_info >= (3, 10):
+        ok("Python 版本", f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}")
+    else:
+        fail("Python 版本", "需要 Python 3.10+")
+
+    missing_pkgs = []
+    for pkg in ("PIL", "numpy"):
+        try:
+            __import__(pkg)
+        except ImportError:
+            missing_pkgs.append("pillow" if pkg == "PIL" else "numpy")
+    if not missing_pkgs:
+        ok("Python 依赖", "pillow、numpy 已就绪")
+    else:
+        fail("Python 依赖", f"缺少 {missing_pkgs} → 执行: pip install pillow numpy")
+
+    blank, master = repo_env.templates()
+    if blank.is_file() and master.is_file():
+        ok("工程模板", f"随仓库附带：{blank.relative_to(REPO_ROOT)} / {master.name}")
+    else:
+        fail("工程模板", f"缺失 {blank} 或 {master}")
+
+    pds = repo_env.find_proteus_pds()
+    if pds is None:
+        fail("Proteus 9.1 主程序", "未找到 PDS.exe；若装在其他目录请设置 PROTEUS_PDS=<PDS.exe 路径>")
+    else:
+        try:
+            root = repo_env.ensure_engine(fetch=bool(args.fix))
+            if str(root) not in sys.path:
+                sys.path.insert(0, str(root))
+            from pds9_automatic_api.version import product_version
+
+            ver = product_version(pds)
+            if tuple(ver[:3]) == (9, 1, 42460):
+                ok("Proteus 版本", f"{pds} (build {ver[0]}.{ver[1]}.{ver[2]})")
+            else:
+                fail(
+                    "Proteus 版本",
+                    f"{pds} 为 {'.'.join(map(str, ver))}；引擎已验证版本为 9.1.42460（其他小版本可能被引擎拒绝）",
+                )
+        except Exception as exc:
+            warn("Proteus 版本读取", f"{pds}（版本检测跳过: {exc}）")
+
+    # Engine (pds9_automatic_api + mc51_run / mc51_board)
+    try:
+        root = repo_env.ensure_engine(fetch=bool(args.fix))
+        import mc51_board  # noqa: F401
+        import mc51_run  # noqa: F401
+        ok("自动化引擎 atelier-51", str(root))
+    except Exception as exc:
+        hint = " → 重新执行: python scripts/pipeline.py doctor --fix"
+        if not args.fix:
+            hint = " → 执行: python scripts/pipeline.py doctor --fix 自动下载公开引擎"
+        fail("自动化引擎 atelier-51", f"{exc}{hint}")
+
+    # ProPilot MCP registry setting + port
+    enabled, port = repo_env.mcp_settings()
+    if not enabled and args.fix:
+        try:
+            repo_env.enable_mcp(port)
+            enabled, port = repo_env.mcp_settings()
+            if enabled:
+                fixed("ProPilot MCP 开关", f"已在 HKCU 注册表启用（端口 {port}），下次启动 Proteus 生效")
+            else:
+                fail("ProPilot MCP 开关", "写入注册表后仍未生效")
+        except Exception as exc:
+            fail("ProPilot MCP 开关", f"开启失败: {exc}")
+    elif enabled:
+        ok("ProPilot MCP 开关", f"enabled=true，port={port}")
+    else:
+        warn(
+            "ProPilot MCP 开关",
+            "当前未开启 MCP（脚本与 Proteus 通信依赖它）→ 执行: python scripts/pipeline.py doctor --fix 一键开启",
+        )
+
+    import socket
+
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+        sock.settimeout(0.3)
+        if sock.connect_ex(("127.0.0.1", port)) == 0:
+            warn(
+                f"ProPilot MCP 端口 {port}",
+                "已有进程占用该端口（通常是已经打开的 Proteus）→ 跑实机脚本前请先关闭多余的 Proteus 窗口",
+            )
+        else:
+            ok(f"ProPilot MCP 端口 {port}", "空闲可用（脚本启动 Proteus 时会自动接管）")
+
+    counts = {"OK": 0, "FIXED": 0, "WARN": 0, "FAIL": 0}
+    for status, label, detail in checks:
+        counts[status] += 1
+        suffix = f"  —  {detail}" if detail else ""
+        print(f"  [{status:5}] {label}{suffix}")
+    print(
+        f"[doctor] {counts['OK']} ok, {counts['FIXED']} fixed, "
+        f"{counts['WARN']} warning(s), {counts['FAIL']} error(s)"
+    )
+    if not enabled and not args.fix and counts["FAIL"] == 0:
+        print("[doctor] 提示：加 --fix 可自动开启 ProPilot MCP 并拉取缺失的自动化引擎。")
+    return 1 if counts["FAIL"] else 0
+
+
+def _port_in_use(port: int) -> bool:
+    import socket
+
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+        sock.settimeout(0.3)
+        return sock.connect_ex(("127.0.0.1", port)) == 0
+
+
+def _resolve_pdsprj_target(target: str) -> tuple[Path, str, Path]:
+    """Resolve a circuit id / .pdsprj path / downloaded site .zip into a project path.
+
+    Returns ``(pdsprj_path, slug, companion_dir)``. ZIP files are extracted into
+    ``out/play/`` so Proteus can access companion ``.hex`` files cleanly.
+    """
+    import difflib
+    import shutil
+
+    p = Path(target)
+    if p.is_file() and p.suffix.lower() == ".pdsprj":
+        rp = p.resolve()
+        return rp, rp.stem, rp.parent
+    if p.is_file() and p.suffix.lower() == ".zip":
+        dest = OUT_DIR / "play" / f"zip_{p.stem}"
+        if dest.exists():
+            shutil.rmtree(dest)
+        dest.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(p.resolve()) as zf:
+            zf.extractall(dest)
+        matches = [q for q in dest.rglob("*.pdsprj") if "Project Backups" not in q.parts]
+        if len(matches) != 1:
+            raise SystemExit(f"ZIP {p} 中应有 1 个 .pdsprj，实际找到 {len(matches)} 个")
+        return matches[0], p.stem, matches[0].parent
+    folder = CIRCUITS_DIR / target
+    if folder.is_dir():
+        pds = [q for q in folder.glob("*.pdsprj") if "Project Backups" not in q.parts]
+        if len(pds) == 1:
+            return pds[0], target, folder
+    all_ids = [q.name for q in circuit_dirs()]
+    suggestions = difflib.get_close_matches(target, all_ids, n=3, cutoff=0.4)
+    extra = f"；你是不是想找: {', '.join(suggestions)}" if suggestions else ""
+    raise SystemExit(
+        f"找不到电路目标: {target}（请传 circuit id，如 pwr-08-7806-regulator，或 .pdsprj / .zip 路径）{extra}"
+    )
+
+
+def _parse_assign(text: str) -> tuple[str, str]:
+    if "=" not in text:
+        raise argparse.ArgumentTypeError(f"参数格式应为 REF=VALUE，例如 BAT1=8V，收到: {text}")
+    ref, val = text.split("=", 1)
+    ref, val = ref.strip(), val.strip()
+    if not ref or not val:
+        raise argparse.ArgumentTypeError(f"REF 与 VALUE 均不能为空: {text}")
+    return ref, val
+
+
+def _summarize_columns(steps: list[dict]) -> list[tuple[str, str, str]]:
+    """Pick readable ``(kind, key, header)`` columns for the adjust summary table."""
+    import re
+
+    top_ref = re.compile(r"^[A-Za-z]+\d+$")
+    meters: list[str] = []
+    ic_pins: dict[str, list[str]] = {}
+    for s in steps:
+        v = s["voltages"]
+        for m in sorted(v.get("meters", {})):
+            if m not in meters:
+                meters.append(m)
+        for ref, pins in v.get("parts", {}).items():
+            if ref.startswith("U") and top_ref.match(ref):
+                ic_pins.setdefault(ref, [])
+                for pin in pins:
+                    if pin.upper() == "GND" or pin in ic_pins[ref]:
+                        continue
+                    ic_pins[ref].append(pin)
+    cols: list[tuple[str, str, str]] = [("m", m, m) for m in sorted(meters)]
+    for ref in sorted(ic_pins):
+        for pin in ic_pins[ref][:4]:
+            cols.append(("p", f"{ref}|{pin}", f"{ref}.{pin}"))
+    return cols[:8]
+
+
+def _lookup_col(step: dict, kind: str, key: str) -> str:
+    v = step["voltages"]
+    if kind == "m":
+        return v.get("meters", {}).get(key, "-")
+    ref, pin = key.split("|", 1)
+    return v.get("parts", {}).get(ref, {}).get(pin, "-")
+
+
+def _print_adjust_table(steps: list[dict]) -> None:
+    cols = _summarize_columns(steps)
+    if not cols:
+        print("[adjust] (no terminal voltage readings returned by Proteus)")
+        return
+    header = ["Step"] + [h for _, _, h in cols]
+    rows: list[list[str]] = []
+    for s in steps:
+        rows.append([s["label"]] + [_lookup_col(s, k, key) for k, key, _ in cols])
+    widths = [max(len(r[i]) for r in [header] + rows) for i in range(len(header))]
+    line = "  ".join(h.ljust(widths[i]) for i, h in enumerate(header))
+    print("\n" + line)
+    print("  ".join("-" * w for w in widths))
+    for r in rows:
+        print("  ".join(r[i].ljust(widths[i]) for i in range(len(header))))
+    print()
+
+
+def cmd_play(args: argparse.Namespace) -> int:
+    """Open a project in Proteus 9.1 on the user's desktop and leave it running (by default)."""
+    repo_env.ensure_engine(fetch=True)
+    from pds9_automatic_api import win32
+
+    import mc51_run
+    from project_edit import read_voltages
+
+    pdsprj, slug, comp_dir = _resolve_pdsprj_target(args.target)
+    out_dir = (Path(args.out_dir).resolve() if args.out_dir else OUT_DIR / "play" / slug)
+    # For in-repo circuit ids, open an isolated copy so even Ctrl+S inside Proteus never dirties circuits/.
+    try:
+        pdsprj.resolve().relative_to(CIRCUITS_DIR.resolve())
+        pdsprj = _copy_project_for_step(pdsprj, out_dir)
+    except ValueError:
+        out_dir.mkdir(parents=True, exist_ok=True)
+    port = repo_env.mcp_port()
+    if _port_in_use(port):
+        raise SystemExit(
+            f"ProPilot MCP 端口 {port} 正被另一个已打开的 Proteus 占用。请先关闭桌面上的旧 Proteus 窗口再运行 play。"
+        )
+
+    shot_path = out_dir / "live.png"
+
+    print(f"[play] opening {pdsprj} in Proteus 9.1 ...", flush=True)
+    session = repo_env.open_session(pdsprj)
+    detach = False
+    try:
+        session.window.maximize()
+        win32.focus(session.window.hwnd)
+        session.start()
+        mc51_run.fit_view(session)
+        t0 = mc51_run.sim_now(session)
+        mc51_run.wait_sim(session, t0 + max(args.sim_seconds, 0.5), timeout=30.0)
+
+        actions_report: list[dict] = []
+        if args.actions:
+            spec = registry().get(slug)
+            actions = (spec or {}).get("anim", {}).get("actions") or []
+            if not actions:
+                print(f"[play] {slug} 没有预设按键动作（不是动作交互类规格），改为纯运行观察", flush=True)
+            else:
+                page = mc51_run.page_map(session)
+                for idx, item in enumerate(actions[: args.max_actions or len(actions)], start=1):
+                    click_pt, settle_s, hold_ms = item[0], float(item[1]), int(item[2])
+                    session.run()
+                    if click_pt is not None:
+                        px, py = page.to_pixel(*click_pt)
+                        session.window.click(px, py, hold=0.14)
+                        time.sleep(0.12)
+                    if settle_s > 0:
+                        now = mc51_run.sim_now(session)
+                        mc51_run.wait_sim(session, now + settle_s, timeout=30.0)
+                    session.capture(shot_path, crop_top=win32.PROTEUS_TITLEBAR_PX)
+                    fpath = out_dir / f"action_{idx:02d}.png"
+                    session.capture(fpath, crop_top=win32.PROTEUS_TITLEBAR_PX)
+                    actions_report.append({"step": idx, "click_page": click_pt, "screenshot": str(fpath)})
+                    print(f"[play] action {idx}/{min(len(actions), args.max_actions or len(actions))} done -> {fpath.name}", flush=True)
+
+        # Brief pause to read live voltages, then run again and grab screenshot.
+        session.pause()
+        try:
+            volts = read_voltages(session)
+        except Exception as exc:
+            volts = {"meters": {}, "parts": {}, "error": str(exc)}
+        session.run()
+        time.sleep(0.4)
+        session.capture(shot_path, crop_top=win32.PROTEUS_TITLEBAR_PX)
+        win32.focus(session.window.hwnd)
+
+        report = {
+            "project": str(pdsprj),
+            "pid": session.process.pid,
+            "simTimeSeconds": round(mc51_run.sim_now(session), 4),
+            "voltages": volts,
+            "screenshot": str(shot_path),
+            "actions": actions_report,
+        }
+        (out_dir / "play_report.json").write_text(
+            json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+        print(f"[play] screenshot: {shot_path}")
+        if volts.get("meters"):
+            print(f"[play] live voltmeters: {volts['meters']}")
+
+        if args.close_after > 0:
+            now = mc51_run.sim_now(session)
+            mc51_run.wait_sim(session, now + args.close_after, timeout=60.0)
+            session.close()
+            print(f"[play] closed Proteus after --close-after {args.close_after}s (project files unmodified)")
+        else:
+            session.run()
+            detach = True
+            print(
+                f"\n[play] Proteus 9.1 已最大化并正在运行（PID {session.process.pid}），窗口留在桌面上交给你实操：\n"
+                "  - 可以直接点击开关/电位器/探针，随便改随便保存——运行的是隔离副本，仓库 circuits/ 原文件绝不被改写。\n"
+                "  - 玩完直接关闭该 Proteus 窗口（若提示保存可选择不保存）即可。"
+            )
+        return 0
+    finally:
+        if not detach:
+            try:
+                session.close()
+            except Exception:
+                pass
+
+
+def _copy_project_for_step(src_pdsprj: Path, dst_dir: Path) -> Path:
+    import shutil
+
+    if dst_dir.exists():
+        shutil.rmtree(dst_dir)
+    dst_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src_pdsprj, dst_dir / src_pdsprj.name)
+    for pattern in ("*.hex", "*.bin", "*.elf", "*.lst"):
+        for extra in src_pdsprj.parent.glob(pattern):
+            if extra.is_file():
+                shutil.copy2(extra, dst_dir / extra.name)
+    return dst_dir / src_pdsprj.name
+
+
+def cmd_adjust(args: argparse.Namespace) -> int:
+    """Run baseline vs modified component values in real Proteus 9.1 and compare voltages."""
+    repo_env.ensure_engine(fetch=True)
+    from pds9_automatic_api import win32
+
+    import mc51_run
+    from project_edit import read_voltages, set_part_value
+
+    if args.sweep and len(args.sweep) != 1:
+        raise SystemExit("一次只支持一个 --sweep REF=v1,v2,...；如需改多个器件请用多个 --set REF=VAL")
+    steps_plan: list[tuple[str, list[tuple[str, str]]]] = [("baseline", [])]
+    if args.sweep:
+        ref, raw_vals = args.sweep[0]
+        values = [v.strip() for v in raw_vals.split(",") if v.strip()]
+        if len(values) < 2:
+            raise SystemExit("--sweep 至少需要 2 个逗号分隔的值，例如 --sweep BAT1=12V,8V,6V")
+        for v in values:
+            steps_plan.append((f"{ref}={v}", [(ref, v)]))
+    else:
+        merged: list[tuple[str, str]] = []
+        for pair in args.set_values:
+            merged.append(pair)
+        label = ", ".join(f"{r}={v}" for r, v in merged)
+        steps_plan.append((label, merged))
+
+    pdsprj, slug, _comp = _resolve_pdsprj_target(args.target)
+    port = repo_env.mcp_port()
+    if _port_in_use(port):
+        raise SystemExit(
+            f"ProPilot MCP 端口 {port} 正被另一个已打开的 Proteus 占用。请先关闭桌面上的旧 Proteus 窗口再运行 adjust。"
+        )
+
+    work_root = (Path(args.out_dir).resolve() if args.out_dir else OUT_DIR / "adjust" / slug)
+    work_root.mkdir(parents=True, exist_ok=True)
+    print(f"[adjust] target = {pdsprj}\n[adjust] isolated work folder = {work_root}", flush=True)
+
+    results: list[dict] = []
+    for idx, (label, changes) in enumerate(steps_plan):
+        safe_label = "".join(ch if ch.isalnum() or ch in "-_=." else "_" for ch in label)
+        step_dir = work_root / f"{idx:02d}_{safe_label}"
+        step_pds = _copy_project_for_step(pdsprj, step_dir)
+        applied = []
+        for ref, val in changes:
+            info = set_part_value(step_pds, ref, val)
+            applied.append(info)
+            print(f"[adjust] {label}: set {ref}: {info['old']} -> {info['new']}", flush=True)
+
+        session = None
+        try:
+            session = repo_env.open_session(step_pds)
+            session.window.maximize()
+            win32.focus(session.window.hwnd)
+            session.start()
+            mc51_run.fit_view(session)
+            now = mc51_run.sim_now(session)
+            mc51_run.wait_sim(session, now + max(args.sim_seconds, 0.3), timeout=30.0)
+            session.pause()
+            volts = read_voltages(session)
+            session.run()
+            time.sleep(0.35)
+            shot = step_dir / "live.png"
+            session.capture(shot, crop_top=win32.PROTEUS_TITLEBAR_PX)
+        finally:
+            if session is not None:
+                session.close()
+
+        results.append(
+            {
+                "label": label,
+                "changes": applied,
+                "voltages": volts,
+                "screenshot": str(shot),
+                "project": str(step_pds),
+            }
+        )
+        print(f"[adjust] {label}: meters={volts.get('meters', {})} screenshot={shot.name}", flush=True)
+
+    report_path = work_root / "adjust_report.json"
+    report_path.write_text(
+        json.dumps({"target": str(pdsprj), "steps": results}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    _print_adjust_table(results)
+    print(f"[adjust] report: {report_path}")
+    print("[adjust] 每一步的可独立打开的 .pdsprj 与全屏运行截图都在上述目录中，仓库原文件未被改动。")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="pipeline.py",
@@ -785,6 +1243,28 @@ def build_parser() -> argparse.ArgumentParser:
     p_list = sub.add_parser("list", help="列出全部电路规格与工件状态")
     p_list.add_argument("--json", action="store_true", help="输出 JSON")
     p_list.set_defaults(func=cmd_list)
+
+    p_doc = sub.add_parser("doctor", help="环境体检：Proteus 路径/版本、ProPilot MCP、引擎、模板")
+    p_doc.add_argument("--fix", action="store_true", help="自动拉取缺失引擎到 .cache/ 并开启注册表 ProPilot MCP")
+    p_doc.set_defaults(func=cmd_doctor)
+
+    p_play = sub.add_parser("play", help="在 Proteus 9.1 中打开并运行电路（默认保持窗口打开交给你玩）")
+    p_play.add_argument("target", help="电路 id、.pdsprj 路径或网站下载的 .zip 路径")
+    p_play.add_argument("--sim-seconds", type=float, default=2.0, help="截图前仿真运行的秒数（默认 2.0）")
+    p_play.add_argument("--actions", action="store_true", help="若该规格带交互动作，自动按顺序点击画布按键并截图")
+    p_play.add_argument("--max-actions", type=int, default=0, help="配合 --actions 限制最多演示多少步（0=全部）")
+    p_play.add_argument("--close-after", type=float, default=0.0, help=">0 时仿真再运行指定秒数后自动关闭 Proteus（默认 0=留在桌面）")
+    p_play.add_argument("--out-dir", type=str, default=None, help="截图与报告输出目录（默认 out/play/<id>）")
+    p_play.set_defaults(func=cmd_play)
+
+    p_adj = sub.add_parser("adjust", help="实战改参：在隔离副本上改器件值并在实机读取电压对比")
+    p_adj.add_argument("target", help="电路 id、.pdsprj 路径或 .zip 路径（如 pwr-08-7806-regulator）")
+    group = p_adj.add_mutually_exclusive_group(required=True)
+    group.add_argument("--set", dest="set_values", action="append", type=_parse_assign, metavar="REF=VAL", help="修改器件值（可重复传入多个 REF=VAL 一起改）")
+    group.add_argument("--sweep", action="append", type=_parse_assign, metavar="REF=v1,v2,v3", help="对单个器件连续扫多个值")
+    p_adj.add_argument("--sim-seconds", type=float, default=1.5, help="每档参数仿真稳定时间（默认 1.5s）")
+    p_adj.add_argument("--out-dir", type=str, default=None, help="输出目录（默认 out/adjust/<id>）")
+    p_adj.set_defaults(func=cmd_adjust)
 
     p_gate = sub.add_parser("gate", help="离线质检（CI 同款门禁）")
     p_gate.add_argument("--with-site", action="store_true", help="同时校验 site/ 站点数据与 circuits/ 同步")
@@ -801,6 +1281,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_sim.add_argument("ids", nargs="*", help="电路 id（省略则配合 --all 批量处理）")
     p_sim.add_argument("--all", action="store_true", help="处理全部注册规格（默认跳过已完整工件）")
     p_sim.add_argument("--force", action="store_true", help="忽略已有工件，强制重跑")
+    p_sim.add_argument("--out-dir", type=str, default=None, help="输出到指定隔离目录（不污染 circuits/ 仓库目录）")
+    p_sim.add_argument("--keep-open", action="store_true", help="仿真结束后保持 Proteus 窗口打开（留给用户调整）")
     p_sim.set_defaults(func=cmd_simulate)
 
     p_ev = sub.add_parser("evidence", help="对已有工程补录 simulation.log 与 .sdf（不重建原理图）")

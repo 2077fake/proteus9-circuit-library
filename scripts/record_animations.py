@@ -17,9 +17,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
 
-ENGINE_ROOT = Path(
-    os.environ.get("ATELIER51_ROOT", r"F:\相关项目\数字IC设计\keil-proteus-8051-lab")
-)
+import repo_env
+
+ENGINE_ROOT = repo_env.ensure_engine(fetch=False)
 sys.path.insert(0, str(ENGINE_ROOT))
 sys.path.insert(0, str(ENGINE_ROOT / "scripts"))
 
@@ -344,7 +344,7 @@ def record_one(cid: str) -> None:
     pdsprj = sorted(folder.glob("*.pdsprj"))[0]
     print(f"[{cid}] recording from {pdsprj.name}...", flush=True)
 
-    session = Session(pdsprj)
+    session = repo_env.open_session(pdsprj)
     try:
         time.sleep(1.5)
         session.start()
