@@ -165,6 +165,18 @@ def _package_readme(meta: dict, pdsprj_name: str, hex_name: str | None) -> str:
     return "\n".join(lines)
 
 
+ZIP_FIXED_TIME = (2026, 1, 1, 0, 0, 0)
+
+
+def _write_zip_member(zf: zipfile.ZipFile, name: str, data: bytes) -> None:
+    """Write a member with a fixed timestamp/attributes so rebuilt bundles are byte-identical."""
+    info = zipfile.ZipInfo(name, date_time=ZIP_FIXED_TIME)
+    info.compress_type = zipfile.ZIP_DEFLATED
+    info.create_system = 3
+    info.external_attr = 0o644 << 16
+    zf.writestr(info, data)
+
+
 def build_catalog() -> dict:
     if ASSETS_DIR.exists():
         shutil.rmtree(ASSETS_DIR)
@@ -251,7 +263,11 @@ def build_catalog() -> dict:
 
         zip_path = DOWNLOADS_DIR / f"{cid}.zip"
         with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
-            zf.writestr(f"{cid}/README.txt", _package_readme(meta, pdsprj.name, hex_name))
+            _write_zip_member(
+                zf,
+                f"{cid}/README.txt",
+                _package_readme(meta, pdsprj.name, hex_name).encode("utf-8"),
+            )
             for item in sorted(folder.rglob("*")):
                 if not item.is_file():
                     continue
@@ -260,7 +276,7 @@ def build_catalog() -> dict:
                 if "Project Backups" in item.parts:
                     continue
                 rel = item.relative_to(folder).as_posix()
-                zf.write(item, f"{cid}/{rel}")
+                _write_zip_member(zf, f"{cid}/{rel}", item.read_bytes())
 
         raw_cover_idx = meta.get("coverIndex", len(meta.get("images", [])) - 1)
         cover_offset = 1 if animation_url else 0

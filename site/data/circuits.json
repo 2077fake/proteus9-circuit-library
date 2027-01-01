@@ -1,7 +1,7 @@
 {
   "siteTitle": "Proteus 9.1 Circuit Library",
   "siteSubtitle": "开箱即用的 Proteus 9.1 实机仿真电路库",
-  "generatedAt": "2026-12-30",
+  "generatedAt": "2027-01-02",
   "totalCircuits": 200,
   "categories": [
     {
@@ -2569,7 +2569,7 @@
       "pdsprjUrl": "downloads/dig-04-quiz-buzzer.pdsprj",
       "pdsprjSize": "15.8 KB",
       "zipUrl": "downloads/dig-04-quiz-buzzer.zip",
-      "zipSize": "125.2 KB",
+      "zipSize": "126.4 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
