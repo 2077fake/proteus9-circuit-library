@@ -5,8 +5,15 @@
     firmware: "all",
     difficulty: "all",
     query: "",
-    animateCards: true,
+    animateCards: !window.matchMedia("(max-width: 768px)").matches,
+    pageSize: window.matchMedia("(max-width: 768px)").matches ? 12 : 60,
+    shownCount: window.matchMedia("(max-width: 768px)").matches ? 12 : 60,
   };
+
+  const loadMoreWrap = document.createElement("div");
+  loadMoreWrap.className = "load-more-wrap hidden";
+  loadMoreWrap.innerHTML = '<button id="loadMoreBtn" class="btn" type="button">加载更多</button>';
+  document.getElementById("circuitGrid").insertAdjacentElement("afterend", loadMoreWrap);
 
   const els = {
     themeToggle: document.getElementById("themeToggle"),
@@ -31,9 +38,13 @@
     modalContent: document.getElementById("modalContent"),
     lightbox: document.getElementById("lightbox"),
     lightboxClose: document.getElementById("lightboxClose"),
+    lightboxZoom: document.getElementById("lightboxZoom"),
+    lightboxViewport: document.getElementById("lightboxViewport"),
     lightboxImg: document.getElementById("lightboxImg"),
     lightboxCaption: document.getElementById("lightboxCaption"),
   };
+
+  const loadMoreBtn = loadMoreWrap.querySelector("#loadMoreBtn");
 
   // Theme setup
   const savedTheme = localStorage.getItem("p9lib_theme") || "dark";
@@ -86,7 +97,7 @@
     });
   }
 
-  function renderCategories() {
+  function renderCategories(scrollActive = false) {
     const circuits = state.catalog.circuits;
     const counts = { all: circuits.length };
     for (const c of circuits) {
@@ -104,37 +115,31 @@
     els.categoryTabs.querySelectorAll(".cat-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.category = btn.dataset.cat;
-        renderCategories();
+        renderCategories(true);
         renderGrid();
       });
     });
+    if (scrollActive) {
+      const activeBtn = els.categoryTabs.querySelector(".cat-tab.active");
+      if (activeBtn && els.categoryTabs.scrollWidth > els.categoryTabs.clientWidth) {
+        const targetLeft = activeBtn.offsetLeft - els.categoryTabs.clientWidth / 2 + activeBtn.clientWidth / 2;
+        els.categoryTabs.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+      }
+    }
   }
 
-  function renderGrid() {
-    const items = filteredCircuits();
-    els.resultCount.textContent = `显示 ${items.length} / ${state.catalog.circuits.length} 个电路`;
-
-    if (items.length === 0) {
-      els.circuitGrid.innerHTML = "";
-      els.emptyState.classList.remove("hidden");
-      return;
-    }
-    els.emptyState.classList.add("hidden");
-
-    els.circuitGrid.innerHTML = items
-      .map(
-        (item) => {
-          const previewSrc =
-            state.animateCards && item.hasAnimation && item.animation
-              ? item.animation
-              : item.cover;
-          const liveBadge = item.hasAnimation
-            ? `<span class="badge badge-live"><span class="live-dot"></span>LIVE 实操</span>`
-            : "";
-          return `
+  function cardHtml(item) {
+    const previewSrc =
+      state.animateCards && item.hasAnimation && item.animation
+        ? item.animation
+        : item.cover;
+    const liveBadge = item.hasAnimation
+      ? `<span class="badge badge-live"><span class="live-dot"></span>LIVE</span>`
+      : "";
+    return `
         <article class="circuit-card" data-id="${escapeHtml(item.id)}">
           <div class="card-thumb" data-open="${escapeHtml(item.id)}">
-            <img src="${escapeHtml(previewSrc)}" alt="${escapeHtml(item.title)}" loading="lazy" />
+            <img src="${escapeHtml(previewSrc)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" />
           </div>
           <div class="card-body">
             <div class="card-meta-row">
@@ -166,20 +171,71 @@
             </div>
           </div>
         </article>`;
-        }
-      )
-      .join("");
+  }
 
-    els.circuitGrid.querySelectorAll("[data-open]").forEach((node) => {
+  function bindGridClicks() {
+    els.circuitGrid.querySelectorAll("[data-open]:not([data-bound])").forEach((node) => {
+      node.dataset.bound = "1";
       node.addEventListener("click", () => openDetail(node.dataset.open));
     });
   }
 
-  function openDetail(id) {
+  function updateLoadMore(totalFiltered) {
+    const visible = Math.min(state.shownCount, totalFiltered);
+    els.resultCount.textContent = `显示 ${visible} / ${totalFiltered} 个电路`;
+    const remaining = totalFiltered - visible;
+    if (remaining > 0 && totalFiltered > 0) {
+      loadMoreWrap.classList.remove("hidden");
+      loadMoreBtn.textContent = `加载更多（剩余 ${remaining} 个）`;
+    } else {
+      loadMoreWrap.classList.add("hidden");
+    }
+  }
+
+  function renderGrid() {
+    const items = filteredCircuits();
+    state.shownCount = state.pageSize;
+
+    if (items.length === 0) {
+      els.circuitGrid.innerHTML = "";
+      els.emptyState.classList.remove("hidden");
+      updateLoadMore(0);
+      return;
+    }
+    els.emptyState.classList.add("hidden");
+
+    const slice = items.slice(0, state.shownCount);
+    els.circuitGrid.innerHTML = slice.map(cardHtml).join("");
+    bindGridClicks();
+    updateLoadMore(items.length);
+  }
+
+  loadMoreBtn.addEventListener("click", () => {
+    const items = filteredCircuits();
+    const start = Math.min(state.shownCount, items.length);
+    state.shownCount = Math.min(state.shownCount + state.pageSize, items.length);
+    const html = items.slice(start, state.shownCount).map(cardHtml).join("");
+    els.circuitGrid.insertAdjacentHTML("beforeend", html);
+    bindGridClicks();
+    updateLoadMore(items.length);
+  });
+
+  function hideModalDom() {
+    els.detailModal.classList.add("hidden");
+    if (els.lightbox.classList.contains("hidden")) {
+      document.body.style.overflow = "";
+    }
+    if (location.hash && !history.state?.p9modal) {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+  }
+
+  function openDetail(id, pushHistory = true) {
     const item = state.catalog.circuits.find((c) => c.id === id);
     if (!item) return;
 
     const initialIdx = item.hasAnimation ? 0 : (item.images.length > 1 ? 1 : 0);
+    let activeIdx = initialIdx;
     const activeImg = item.images[initialIdx];
 
     const codeSection = item.sourceCode
@@ -195,13 +251,12 @@
 
     els.modalContent.innerHTML = `
       <div class="modal-header">
-        <div class="card-meta-row" style="justify-content:flex-start; gap:10px;">
+        <div class="card-meta-row" style="justify-content:flex-start; gap:8px;">
           <span class="badge badge-cat">${escapeHtml(categoryName(item.category))}</span>
           <span class="badge ${item.hasFirmware ? "badge-fw" : "badge-hw"}">
-            ${item.hasFirmware ? "AT89C51 + 汇编固件" : "纯硬件免代码"}
+            ${item.hasFirmware ? "AT89C51 + 固件" : "纯硬件免代码"}
           </span>
           <span class="diff-pill">${escapeHtml(item.difficulty)}</span>
-          <span>${escapeHtml(item.proteusVersion)}</span>
         </div>
         <h2 id="modalTitle">${escapeHtml(item.title)}</h2>
         <p>${escapeHtml(item.subtitle)}</p>
@@ -211,7 +266,7 @@
         <img id="stageImg" src="${escapeHtml(activeImg.src)}" alt="${escapeHtml(activeImg.label)}" />
         <div class="gallery-caption">
           <span id="stageLabel">${escapeHtml(activeImg.label)}</span>
-          <span>点击图片可全屏放大</span>
+          <span>左右滑动切图 · 点图放大</span>
         </div>
       </div>
 
@@ -258,25 +313,53 @@
       ${codeSection}
     `;
 
-    // Bind gallery switching
     const stageImg = document.getElementById("stageImg");
     const stageLabel = document.getElementById("stageLabel");
-    document.querySelectorAll("#galleryThumbs .g-thumb").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.idx);
-        const chosen = item.images[idx];
-        stageImg.src = chosen.src;
-        stageImg.alt = chosen.label;
-        stageLabel.textContent = chosen.label;
-        document.querySelectorAll("#galleryThumbs .g-thumb").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
+    const thumbsEl = document.getElementById("galleryThumbs");
+
+    function showGalleryImage(idx) {
+      activeIdx = (idx + item.images.length) % item.images.length;
+      const chosen = item.images[activeIdx];
+      stageImg.src = chosen.src;
+      stageImg.alt = chosen.label;
+      stageLabel.textContent = chosen.label;
+      thumbsEl.querySelectorAll(".g-thumb").forEach((b, bi) => {
+        b.classList.toggle("active", bi === activeIdx);
       });
+      const activeThumb = thumbsEl.querySelectorAll(".g-thumb")[activeIdx];
+      if (activeThumb && thumbsEl.scrollWidth > thumbsEl.clientWidth) {
+        const left = activeThumb.offsetLeft - thumbsEl.clientWidth / 2 + activeThumb.clientWidth / 2;
+        thumbsEl.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+      }
+    }
+
+    thumbsEl.querySelectorAll(".g-thumb").forEach((btn) => {
+      btn.addEventListener("click", () => showGalleryImage(Number(btn.dataset.idx)));
     });
 
-    document.getElementById("galleryStage").addEventListener("click", () => {
-      els.lightboxImg.src = stageImg.src;
-      els.lightboxCaption.textContent = `${item.title} — ${stageLabel.textContent}`;
-      els.lightbox.classList.remove("hidden");
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let swipedAt = 0;
+    const stage = document.getElementById("galleryStage");
+    stage.addEventListener("touchstart", (e) => {
+      if (e.touches.length === 1) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+    stage.addEventListener("touchend", (e) => {
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        swipedAt = Date.now();
+        showGalleryImage(activeIdx + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+
+    stage.addEventListener("click", () => {
+      if (Date.now() - swipedAt < 350) return;
+      openLightbox(stageImg.src, `${item.title} — ${stageLabel.textContent}`);
     });
 
     const copyBtn = document.getElementById("copyCodeBtn");
@@ -292,29 +375,70 @@
       });
     }
 
+    els.detailModal.querySelector(".modal-panel").scrollTop = 0;
     els.detailModal.classList.remove("hidden");
     document.body.style.overflow = "hidden";
-    history.replaceState(null, "", `#${encodeURIComponent(item.id)}`);
+    if (pushHistory) {
+      history.pushState({ p9modal: true, id: item.id }, "", `#${encodeURIComponent(item.id)}`);
+    } else {
+      history.replaceState(null, "", `#${encodeURIComponent(item.id)}`);
+    }
   }
 
   function closeModal() {
-    els.detailModal.classList.add("hidden");
-    document.body.style.overflow = "";
-    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    hideModalDom();
+    if (history.state && history.state.p9modal) {
+      history.back();
+    }
+  }
+
+  function setLightboxZoom(zoomed) {
+    els.lightbox.classList.toggle("zoomed", zoomed);
+    if (els.lightboxZoom) {
+      els.lightboxZoom.textContent = zoomed ? "适应屏幕" : "放大看细节";
+    }
+    if (els.lightboxViewport) {
+      els.lightboxViewport.scrollTop = 0;
+      if (zoomed) {
+        requestAnimationFrame(() => {
+          const overflowX = els.lightboxImg.clientWidth - els.lightboxViewport.clientWidth;
+          els.lightboxViewport.scrollLeft = Math.max(0, Math.round(overflowX / 2));
+        });
+      } else {
+        els.lightboxViewport.scrollLeft = 0;
+      }
+    }
+  }
+
+  function openLightbox(src, caption) {
+    els.lightboxImg.src = src;
+    els.lightboxCaption.textContent = `${caption}（点图或上方按钮切换放大拖动）`;
+    setLightboxZoom(false);
+    els.lightbox.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
   }
 
   function closeLightbox() {
     els.lightbox.classList.add("hidden");
+    els.lightboxImg.src = "";
+    if (els.detailModal.classList.contains("hidden")) {
+      document.body.style.overflow = "";
+    }
   }
 
-  // Filter event bindings
+  // Filter event bindings (debounced search keeps low-end phones responsive)
+  let searchTimer = null;
   els.searchInput.addEventListener("input", () => {
-    state.query = els.searchInput.value;
-    els.clearSearch.classList.toggle("hidden", !state.query);
-    renderGrid();
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      state.query = els.searchInput.value;
+      els.clearSearch.classList.toggle("hidden", !state.query);
+      renderGrid();
+    }, 160);
   });
 
   els.clearSearch.addEventListener("click", () => {
+    clearTimeout(searchTimer);
     state.query = "";
     els.searchInput.value = "";
     els.clearSearch.classList.add("hidden");
@@ -340,10 +464,14 @@
   });
 
   if (els.animToggle) {
-    els.animToggle.addEventListener("click", () => {
-      state.animateCards = !state.animateCards;
+    const syncAnimLabel = () => {
       els.animToggle.classList.toggle("active", state.animateCards);
       els.animToggleLabel.textContent = state.animateCards ? "实操动画：开" : "实操动画：关";
+    };
+    syncAnimLabel();
+    els.animToggle.addEventListener("click", () => {
+      state.animateCards = !state.animateCards;
+      syncAnimLabel();
       renderGrid();
     });
   }
@@ -357,7 +485,7 @@
     els.clearSearch.classList.add("hidden");
     els.firmwareFilters.querySelectorAll(".chip").forEach((b) => b.classList.toggle("active", b.dataset.fw === "all"));
     els.difficultyFilters.querySelectorAll(".chip").forEach((b) => b.classList.toggle("active", b.dataset.diff === "all"));
-    renderCategories();
+    renderCategories(false);
     renderGrid();
   });
 
@@ -366,8 +494,18 @@
     if (e.target === els.detailModal) closeModal();
   });
   els.lightboxClose.addEventListener("click", closeLightbox);
+  if (els.lightboxZoom) {
+    els.lightboxZoom.addEventListener("click", () => setLightboxZoom(!els.lightbox.classList.contains("zoomed")));
+  }
+  if (els.lightboxImg) {
+    els.lightboxImg.addEventListener("click", () => setLightboxZoom(!els.lightbox.classList.contains("zoomed")));
+  }
   els.lightbox.addEventListener("click", (e) => {
-    if (e.target === els.lightbox) closeLightbox();
+    if (e.target === els.lightbox || e.target === els.lightboxViewport) closeLightbox();
+  });
+  window.addEventListener("popstate", () => {
+    if (!els.lightbox.classList.contains("hidden")) closeLightbox();
+    if (!els.detailModal.classList.contains("hidden")) hideModalDom();
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
@@ -389,12 +527,12 @@
       els.statCategories.textContent = String(data.categories.length - 1);
       els.statPureHw.textContent = String(pureHw);
       els.statUpdated.textContent = data.generatedAt;
-      renderCategories();
+      renderCategories(false);
       renderGrid();
 
       const hashId = decodeURIComponent(location.hash.replace(/^#/, ""));
       if (hashId && data.circuits.some((c) => c.id === hashId)) {
-        openDetail(hashId);
+        openDetail(hashId, false);
       }
     })
     .catch((err) => {
