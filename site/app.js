@@ -1,541 +1,780 @@
 (() => {
+  "use strict";
+
+  const icon = (name, cls = "icon") => `<svg class="${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+
+  const FAMILIES = {
+    "digital-logic": [
+      { id: "flipflop", name: "触发器与锁存", match: (s) => /触发|74LS112|74LS76|74LS74|JK|抢答/i.test(s) },
+      { id: "register-shift", name: "移位寄存器", match: (s) => /移位|寄存器|74LS194|74LS175/i.test(s) },
+      { id: "counter", name: "计数器与分频", match: (s) => /计数|分频|74LS160|74LS161|74LS163|74LS192|74LS193|74LS90/i.test(s) },
+      { id: "arith-compare", name: "加法器与数值比较", match: (s) => /283|加法|半加|全加|加一|减法|比较|85\b|280|校验/i.test(s) },
+      { id: "mux-decoder", name: "数据选择器", match: (s) => /151|157|选择器|数据选择|mux/i.test(s) },
+      { id: "decoder", name: "译码器与编码器", match: (s) => /138|139|译码|148|编码/i.test(s) },
+      { id: "logic-gate", name: "基础逻辑门与码制变换", match: () => true },
+    ],
+    "analog-555": [
+      { id: "ne555", name: "NE555 振荡与定时", match: (s) => /555/i.test(s) },
+      { id: "bjt-amp", name: "三极管放大与偏置", match: (s) => /2N2222|共射|射极跟随|三极管/i.test(s) },
+      { id: "opamp-comp", name: "电压比较器与滞回", match: (s) => /比较|滞回|施密特/i.test(s) },
+      { id: "opamp-sum", name: "求和与差分减法运算", match: (s) => /求和|加法|减法|差分|均值|相加/i.test(s) },
+      { id: "opamp-linear", name: "运放比例放大与跟随", match: (s) => /741|比例|跟随|增益|放大/i.test(s) },
+      { id: "passive-rc", name: "RC 充放电与无源网络", match: () => true },
+    ],
+    "power-supply": [
+      { id: "dual-rail", name: "正负对称双电源", match: (s) => /双电源|对称/i.test(s) },
+      { id: "lm317", name: "LM317 可调稳压", match: (s) => /317/i.test(s) },
+      { id: "reg-78xx", name: "78xx 正压稳压", match: (s, item) => /780[5689]|781[258]|7824/.test(item.title) },
+      { id: "reg-79xx", name: "79xx 负压稳压", match: (s, item) => /790[589]|791[25]/.test(item.title) },
+      { id: "zener-rect", name: "稳压管与整流滤波", match: () => true },
+    ],
+    "motor-interface": [
+      { id: "l293d", name: "L293D H 桥驱动", match: (s) => /L293D|H 桥/i.test(s) },
+      { id: "opto", name: "光耦隔离接口", match: (s) => /光耦|4N25|PC817/i.test(s) },
+      { id: "mosfet", name: "MOSFET 功率开关", match: (s) => /MOSFET|IRLZ44N|场效应/i.test(s) },
+      { id: "tip122", name: "TIP122 达林顿驱动", match: (s) => /TIP122|达林顿/i.test(s) },
+      { id: "relay", name: "继电器控制", match: (s) => /继电器/i.test(s) },
+      { id: "bjt-drive", name: "三极管开关与负载驱动", match: () => true },
+    ],
+    "mcu-8051": [
+      { id: "lcd-seg", name: "LCD 与数码管显示", match: (s) => /LCD|1602|数码管/i.test(s) },
+      { id: "uart", name: "串口通信与终端", match: (s) => /串口|UART|9600/i.test(s) },
+      { id: "motor-pwm", name: "步进电机与 PWM 调速", match: (s) => /步进|PWM|电机|调速/i.test(s) },
+      { id: "key-matrix", name: "键盘矩阵与外部中断", match: (s) => /键盘|矩阵|中断|按键/i.test(s) },
+      { id: "adc-meter", name: "ADC 采集与测量", match: (s) => /ADC|电压表|测量/i.test(s) },
+      { id: "clock-timer", name: "时钟与定时控制", match: (s) => /时钟|数字钟|定时|交通灯/i.test(s) },
+      { id: "led-pattern", name: "LED 花样与流水灯", match: () => true },
+    ],
+  };
+
+  const FAM_MAP = {};
+  Object.values(FAMILIES).flat().forEach((f) => { FAM_MAP[f.id] = f.name; });
+
+  const PRESETS = {
+    ne555: { category: "analog-555", family: "ne555" },
+    opamp: { category: "analog-555", family: "opamp-linear" },
+    adder: { category: "digital-logic", family: "arith-compare" },
+    lm317: { category: "power-supply", family: "lm317" },
+    mcu: { category: "mcu-8051", family: "all" },
+  };
+
+  const DIFF_RANK = { "入门": 1, "中级": 2, "进阶": 3, "综合": 4 };
+  const isMobile = window.matchMedia("(max-width: 768px)").matches;
+
   const state = {
     catalog: null,
     category: "all",
+    family: "all",
     firmware: "all",
     difficulty: "all",
+    liveOnly: false,
     query: "",
-    animateCards: !window.matchMedia("(max-width: 768px)").matches,
-    pageSize: window.matchMedia("(max-width: 768px)").matches ? 12 : 60,
-    shownCount: window.matchMedia("(max-width: 768px)").matches ? 12 : 60,
+    sort: "default",
+    view: localStorage.getItem("p9lib_view") || "grid",
+    animateCards: !isMobile,
+    pageSize: isMobile ? 12 : 48,
+    shownCount: isMobile ? 12 : 48,
+    preset: "",
   };
 
-  const loadMoreWrap = document.createElement("div");
-  loadMoreWrap.className = "load-more-wrap hidden";
-  loadMoreWrap.innerHTML = '<button id="loadMoreBtn" class="btn" type="button">加载更多</button>';
-  document.getElementById("circuitGrid").insertAdjacentElement("afterend", loadMoreWrap);
-
+  const $ = (id) => document.getElementById(id);
   const els = {
-    themeToggle: document.getElementById("themeToggle"),
-    themeIcon: document.getElementById("themeIcon"),
-    searchInput: document.getElementById("searchInput"),
-    clearSearch: document.getElementById("clearSearch"),
-    categoryTabs: document.getElementById("categoryTabs"),
-    firmwareFilters: document.getElementById("firmwareFilters"),
-    difficultyFilters: document.getElementById("difficultyFilters"),
-    animToggle: document.getElementById("animToggle"),
-    animToggleLabel: document.getElementById("animToggleLabel"),
-    resultCount: document.getElementById("resultCount"),
-    circuitGrid: document.getElementById("circuitGrid"),
-    emptyState: document.getElementById("emptyState"),
-    resetFilters: document.getElementById("resetFilters"),
-    statTotal: document.getElementById("statTotal"),
-    statCategories: document.getElementById("statCategories"),
-    statPureHw: document.getElementById("statPureHw"),
-    statUpdated: document.getElementById("statUpdated"),
-    detailModal: document.getElementById("detailModal"),
-    modalClose: document.getElementById("modalClose"),
-    modalContent: document.getElementById("modalContent"),
-    lightbox: document.getElementById("lightbox"),
-    lightboxClose: document.getElementById("lightboxClose"),
-    lightboxZoom: document.getElementById("lightboxZoom"),
-    lightboxViewport: document.getElementById("lightboxViewport"),
-    lightboxImg: document.getElementById("lightboxImg"),
-    lightboxCaption: document.getElementById("lightboxCaption"),
+    searchInput: $("searchInput"), clearSearch: $("clearSearch"),
+    categoryTabs: $("categoryTabs"), categoryCards: $("categoryCards"),
+    familySelect: $("familySelect"), sortSelect: $("sortSelect"),
+    difficultyFilters: $("difficultyFilters"), firmwareFilters: $("firmwareFilters"),
+    liveOnlyBtn: $("liveOnlyBtn"), liveOnlyState: $("liveOnlyState"),
+    animToggle: $("animToggle"), animToggleLabel: $("animToggleLabel"),
+    activeBar: $("activeBar"), activeChips: $("activeChips"),
+    circuitGrid: $("circuitGrid"), loadMoreWrap: $("loadMoreWrap"), loadMoreBtn: $("loadMoreBtn"),
+    emptyState: $("emptyState"), resultCount: $("resultCount"), resetFilters: $("resetFilters"),
+    detailModal: $("detailModal"), modalContent: $("modalContent"), modalClose: $("modalClose"),
+    lightbox: $("lightbox"), lightboxImg: $("lightboxImg"), lightboxViewport: $("lightboxViewport"),
+    lightboxZoom: $("lightboxZoom"), lightboxClose: $("lightboxClose"), lightboxCaption: $("lightboxCaption"),
+    themeIcon: $("themeIcon"),
   };
 
-  const loadMoreBtn = loadMoreWrap.querySelector("#loadMoreBtn");
+  const esc = (str) => String(str == null ? "" : str)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
-  // Theme setup
-  const savedTheme = localStorage.getItem("p9lib_theme") || "dark";
-  applyTheme(savedTheme);
-  els.themeToggle.addEventListener("click", () => {
-    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    applyTheme(next);
-    localStorage.setItem("p9lib_theme", next);
-  });
+  function familyOf(item) {
+    const defs = FAMILIES[item.category] || [];
+    const s = [item.title, item.subtitle, (item.tags || []).join(" "), (item.components || []).join(" ")].join(" ");
+    for (const f of defs) if (f.match(s, item)) return f.id;
+    return "logic-gate";
+  }
+
+  function familyName(id) { return FAM_MAP[id] || "全部系列"; }
+  function catMeta(id) {
+    if (!state.catalog) return { name: id, accent: "#38bdf8", icon: "grid" };
+    return state.catalog.categories.find((c) => c.id === id) || { name: id, accent: "#38bdf8", icon: "grid" };
+  }
+  function catColor(id) { return catMeta(id).accent || "#38bdf8"; }
 
   function applyTheme(theme) {
-    document.documentElement.dataset.theme = theme;
-    els.themeIcon.textContent = theme === "dark" ? "☀" : "☾";
+    document.documentElement.setAttribute("data-theme", theme);
+    els.themeIcon.innerHTML = `<use href="#i-${theme === "dark" ? "sun" : "moon"}"/>`;
+    try { localStorage.setItem("p9lib_theme", theme); } catch (_) {}
   }
 
-  function escapeHtml(text) {
-    return String(text)
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;")
-      .replaceAll('"', "&quot;");
+  function copyText(text, btn) {
+    const done = () => {
+      if (!btn) return;
+      const old = btn.textContent;
+      btn.textContent = "已复制 ✓";
+      setTimeout(() => { btn.textContent = old; }, 1600);
+    };
+    const fallback = () => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+      done();
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
   }
 
-  function categoryName(id) {
-    const found = (state.catalog?.categories || []).find((c) => c.id === id);
-    return found ? found.name : id;
+  function resetPageSize() { state.shownCount = state.pageSize; }
+
+  function searchMatch(item) {
+    if (!state.query) return true;
+    const hay = [
+      item.id, item.title, item.subtitle, item.summary,
+      (item.tags || []).join(" "), (item.components || []).join(" "),
+      familyName(familyOf(item)),
+    ].join(" ").toLowerCase();
+    return state.query.toLowerCase().split(/\s+/).filter(Boolean).every((tok) => hay.includes(tok));
   }
 
   function filteredCircuits() {
-    const q = state.query.trim().toLowerCase();
-    return (state.catalog?.circuits || []).filter((item) => {
+    if (!state.catalog) return [];
+    const list = state.catalog.circuits.filter((item) => {
       if (state.category !== "all" && item.category !== state.category) return false;
+      if (state.family !== "all" && familyOf(item) !== state.family) return false;
       if (state.firmware === "hardware" && item.hasFirmware) return false;
       if (state.firmware === "firmware" && !item.hasFirmware) return false;
       if (state.difficulty !== "all" && item.difficulty !== state.difficulty) return false;
-      if (q) {
-        const haystack = [
-          item.id,
-          item.title,
-          item.subtitle,
-          item.summary,
-          ...(item.components || []),
-          ...(item.tags || []),
-        ]
-          .join(" ")
-          .toLowerCase();
-        if (!haystack.includes(q)) return false;
-      }
-      return true;
+      if (state.liveOnly && !item.hasAnimation) return false;
+      return searchMatch(item);
     });
+    if (state.sort !== "default") {
+      list.sort((a, b) => {
+        if (state.sort === "diff-asc") return (DIFF_RANK[a.difficulty] || 5) - (DIFF_RANK[b.difficulty] || 5) || a._idx - b._idx;
+        if (state.sort === "diff-desc") return (DIFF_RANK[b.difficulty] || 0) - (DIFF_RANK[a.difficulty] || 0) || a._idx - b._idx;
+        return a.id.localeCompare(b.id, "en", { numeric: true });
+      });
+    } else {
+      list.sort((a, b) => a._idx - b._idx);
+    }
+    return list;
+  }
+
+  function hasActiveFilters() {
+    return state.category !== "all" || state.family !== "all" || state.firmware !== "all"
+      || state.difficulty !== "all" || state.liveOnly || !!state.query || state.sort !== "default";
   }
 
   function renderCategories(scrollActive = false) {
-    const circuits = state.catalog.circuits;
-    const counts = { all: circuits.length };
-    for (const c of circuits) {
-      counts[c.category] = (counts[c.category] || 0) + 1;
-    }
-    els.categoryTabs.innerHTML = state.catalog.categories
-      .map(
-        (cat) => `
-        <button class="cat-tab ${state.category === cat.id ? "active" : ""}" data-cat="${cat.id}" type="button" role="tab">
-          <span>${escapeHtml(cat.name)}</span>
-          <span class="cat-count">${counts[cat.id] || 0}</span>
-        </button>`
-      )
-      .join("");
-    els.categoryTabs.querySelectorAll(".cat-tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.category = btn.dataset.cat;
-        renderCategories(true);
-        renderGrid();
-      });
+    const cats = state.catalog.categories;
+    els.categoryTabs.innerHTML = cats.map((c) => {
+      const count = c.id === "all" ? state.catalog.circuits.length : state.catalog.circuits.filter((i) => i.category === c.id).length;
+      const active = state.category === c.id;
+      return `<button type="button" role="tab" aria-selected="${active}" class="cat-tab${active ? " active" : ""}" data-cat="${esc(c.id)}" style="--cat-color:${c.accent || "#38bdf8"}">
+        ${icon(c.icon || "grid")}<span>${esc(c.name)}</span><span class="tab-n">${count}</span>
+      </button>`;
+    }).join("");
+
+    els.categoryCards.querySelectorAll(".cat-guide-card").forEach((card) => {
+      card.classList.toggle("active", card.dataset.cat === state.category);
     });
+
     if (scrollActive) {
-      const activeBtn = els.categoryTabs.querySelector(".cat-tab.active");
-      if (activeBtn && els.categoryTabs.scrollWidth > els.categoryTabs.clientWidth) {
-        const targetLeft = activeBtn.offsetLeft - els.categoryTabs.clientWidth / 2 + activeBtn.clientWidth / 2;
-        els.categoryTabs.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+      const activeEl = els.categoryTabs.querySelector(".cat-tab.active");
+      if (activeEl) {
+        const wrap = els.categoryTabs;
+        wrap.scrollTo({ left: Math.max(0, activeEl.offsetLeft - wrap.clientWidth / 2 + activeEl.clientWidth / 2), behavior: "smooth" });
       }
     }
   }
 
-  function cardHtml(item) {
-    const previewSrc =
-      state.animateCards && item.hasAnimation && item.animation
-        ? item.animation
-        : item.cover;
-    const liveBadge = item.hasAnimation
-      ? `<span class="badge badge-live"><span class="live-dot"></span>LIVE</span>`
-      : "";
-    return `
-        <article class="circuit-card" data-id="${escapeHtml(item.id)}">
-          <div class="card-thumb" data-open="${escapeHtml(item.id)}">
-            <img src="${escapeHtml(previewSrc)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" />
-          </div>
-          <div class="card-body">
-            <div class="card-meta-row">
-              <div class="card-pills">
-                <span class="badge badge-cat">${escapeHtml(categoryName(item.category))}</span>
-                <span class="badge ${item.hasFirmware ? "badge-fw" : "badge-hw"}">
-                  ${item.hasFirmware ? "含汇编固件" : "纯硬件免代码"}
-                </span>
-                ${liveBadge}
-              </div>
-              <span class="diff-pill">${escapeHtml(item.difficulty)}</span>
-            </div>
-            <h3 class="card-title" data-open="${escapeHtml(item.id)}">${escapeHtml(item.title)}</h3>
-            <p class="card-sub">${escapeHtml(item.subtitle)}</p>
-            <div class="tag-row">
-              ${(item.tags || [])
-                .slice(0, 4)
-                .map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`)
-                .join("")}
-            </div>
-            <div class="card-actions">
-              <button class="btn" type="button" data-open="${escapeHtml(item.id)}">查看详情与演示</button>
-              <a class="btn btn-dl" href="${escapeHtml(item.pdsprjUrl)}" download="${escapeHtml(item.pdsprjFile)}" title="直接下载 Proteus 9.1 .pdsprj 工程文件">
-                .pdsprj
-              </a>
-              <a class="btn btn-dl" href="${escapeHtml(item.zipUrl)}" download="${escapeHtml(item.id)}.zip" title="下载完整压缩包（含 .pdsprj / 源码 / HEX / 网表 / 截图）">
-                ZIP (${escapeHtml(item.zipSize)})
-              </a>
-            </div>
-          </div>
-        </article>`;
+  function renderCategoryCards() {
+    const cats = state.catalog.categories.filter((c) => c.id !== "all");
+    els.categoryCards.innerHTML = cats.map((c) => {
+      const items = state.catalog.circuits.filter((i) => i.category === c.id);
+      const anim = items.filter((i) => i.hasAnimation).length;
+      const chips = (c.chips || []).slice(0, 4).map((ch) => `<span class="cgc-chip">${esc(ch)}</span>`).join("");
+      return `<button type="button" class="cat-guide-card" data-cat="${esc(c.id)}" style="--cat-color:${c.accent || "#38bdf8"}">
+        <div class="cgc-head"><span class="cgc-icon">${icon(c.icon || "grid")}</span><span class="cgc-count">${items.length}</span></div>
+        <h3>${esc(c.name)}</h3>
+        <p class="cgc-desc">${esc(c.desc)}</p>
+        <div class="cgc-chips">${chips}</div>
+        <div class="cgc-foot"><span>进入分类 ${icon("arrow-right")}</span><span>${anim} 个 LIVE</span></div>
+      </button>`;
+    }).join("");
   }
 
-  function bindGridClicks() {
-    els.circuitGrid.querySelectorAll("[data-open]:not([data-bound])").forEach((node) => {
-      node.dataset.bound = "1";
-      node.addEventListener("click", () => openDetail(node.dataset.open));
+  function renderFamilySelect() {
+    const counts = {};
+    state.catalog.circuits.forEach((item) => {
+      if (state.category !== "all" && item.category !== state.category) return;
+      const fid = familyOf(item);
+      counts[fid] = (counts[fid] || 0) + 1;
+    });
+
+    let opts = "";
+    if (state.category === "all") {
+      opts += `<option value="all">全部器件 / 功能系列（也可按下方分组挑选）</option>`;
+      state.catalog.categories.filter((c) => c.id !== "all").forEach((c) => {
+        const group = (FAMILIES[c.id] || [])
+          .filter((f) => counts[f.id] > 0)
+          .map((f) => `<option value="${f.id}">${esc(f.name)}（${counts[f.id]}）</option>`).join("");
+        opts += `<optgroup label="${esc(c.name)}">${group}</optgroup>`;
+      });
+    } else {
+      const total = Object.values(counts).reduce((a, b) => a + b, 0);
+      opts += `<option value="all">全部 ${esc(catMeta(state.category).name)} 系列（${total}）</option>`;
+      opts += (FAMILIES[state.category] || [])
+        .filter((f) => counts[f.id] > 0)
+        .map((f) => `<option value="${f.id}">${esc(f.name)}（${counts[f.id]}）</option>`).join("");
+    }
+    els.familySelect.innerHTML = opts;
+    els.familySelect.value = state.family;
+  }
+
+  function cardHtml(item) {
+    const fid = familyOf(item);
+    const famLabel = familyName(fid);
+    const tags = (item.tags || []).filter((t) => t !== famLabel && t !== catMeta(item.category).name).slice(0, 3).map((t) => `<span class="tag">${esc(t)}</span>`).join("");
+    const imgSrc = state.animateCards && item.hasAnimation && item.animation ? item.animation : item.cover;
+    const liveBadge = item.hasAnimation
+      ? `<span class="thumb-live"><i></i>LIVE 实测</span>`
+      : `<span class="thumb-live is-static">静态直流</span>`;
+    return `<article class="circuit-card" data-id="${esc(item.id)}" style="--cat-color:${catColor(item.category)}">
+      <div class="card-thumb" data-open title="点击查看详情与实机演示">
+        <img src="${esc(imgSrc)}" alt="${esc(item.title)}" loading="lazy" decoding="async" />
+        <div class="thumb-top-left">
+          <span class="thumb-pill ${item.hasFirmware ? "mcu" : "fw"}">${item.hasFirmware ? "含固件源码" : "纯硬件免代码"}</span>
+        </div>
+        ${liveBadge}
+      </div>
+      <div class="card-body">
+        <div class="card-topline">
+          <span class="cat-chip">${esc(catMeta(item.category).name)}</span>
+          <span class="diff-pill diff-${esc(item.difficulty)}">${esc(item.difficulty)}</span>
+        </div>
+        <h3 class="card-title" data-open title="${esc(item.title)}">${esc(item.title)}</h3>
+        <p class="card-sub">${esc(item.subtitle || item.summary)}</p>
+        <div class="card-tags">
+          <span class="fam-chip">${esc(famLabel)}</span>
+          ${tags}
+        </div>
+      </div>
+      <div class="card-actions">
+        <button type="button" class="btn btn-main" data-open>详情与演示</button>
+        <div class="list-dl-row">
+          <a class="btn btn-dl" href="${esc(item.pdsprjUrl)}" title="下载 Proteus 工程文件 .pdsprj">.pdsprj</a>
+          <a class="btn btn-dl" href="${esc(item.zipUrl)}" title="下载完整 ZIP 工程包（${esc(item.zipSize)}）">ZIP</a>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function updateActiveBar() {
+    const chips = [];
+    const pushChip = (key, label) => chips.push(`<span class="af-chip">${esc(label)}<button type="button" data-clear="${key}" aria-label="移除筛选 ${esc(label)}">×</button></span>`);
+    if (state.category !== "all") pushChip("category", `门类：${catMeta(state.category).name}`);
+    if (state.family !== "all") pushChip("family", `系列：${familyName(state.family)}`);
+    if (state.firmware !== "all") pushChip("firmware", state.firmware === "hardware" ? "纯硬件免代码" : "含单片机固件");
+    if (state.difficulty !== "all") pushChip("difficulty", `难度：${state.difficulty}`);
+    if (state.liveOnly) pushChip("liveOnly", "只看 LIVE 动画电路");
+    if (state.sort !== "default") pushChip("sort", `排序：${els.sortSelect.options[els.sortSelect.selectedIndex].textContent}`);
+    if (state.query) pushChip("query", `搜索：“${state.query}”`);
+
+    els.activeBar.classList.toggle("hidden", chips.length === 0);
+    els.activeChips.innerHTML = chips.join("");
+    els.resetFilters.classList.toggle("is-active", hasActiveFilters());
+
+    document.querySelectorAll(".preset-chip").forEach((btn) => {
+      btn.classList.toggle("active", state.preset === btn.dataset.preset);
     });
   }
 
-  function updateLoadMore(totalFiltered) {
-    const visible = Math.min(state.shownCount, totalFiltered);
-    els.resultCount.textContent = `显示 ${visible} / ${totalFiltered} 个电路`;
-    const remaining = totalFiltered - visible;
-    if (remaining > 0 && totalFiltered > 0) {
-      loadMoreWrap.classList.remove("hidden");
-      loadMoreBtn.textContent = `加载更多（剩余 ${remaining} 个）`;
-    } else {
-      loadMoreWrap.classList.add("hidden");
-    }
+  function syncControls() {
+    els.difficultyFilters.querySelectorAll("[data-diff]").forEach((b) => b.classList.toggle("active", b.dataset.diff === state.difficulty));
+    els.firmwareFilters.querySelectorAll("[data-fw]").forEach((b) => b.classList.toggle("active", b.dataset.fw === state.firmware));
+    els.liveOnlyBtn.classList.toggle("active", state.liveOnly);
+    els.liveOnlyBtn.setAttribute("aria-pressed", String(state.liveOnly));
+    els.liveOnlyState.textContent = state.liveOnly ? "开" : "关";
+    els.animToggle.classList.toggle("active", state.animateCards);
+    els.animToggle.setAttribute("aria-pressed", String(state.animateCards));
+    els.animToggleLabel.textContent = state.animateCards ? "开" : "关";
+    els.sortSelect.value = state.sort;
+    if (els.searchInput.value !== state.query) els.searchInput.value = state.query;
+    els.clearSearch.classList.toggle("show", !!state.query);
+    document.querySelectorAll("#viewSwitch .view-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === state.view));
   }
 
   function renderGrid() {
-    const items = filteredCircuits();
-    state.shownCount = state.pageSize;
-
-    if (items.length === 0) {
-      els.circuitGrid.innerHTML = "";
-      els.emptyState.classList.remove("hidden");
-      updateLoadMore(0);
-      return;
-    }
-    els.emptyState.classList.add("hidden");
-
-    const slice = items.slice(0, state.shownCount);
+    const filtered = filteredCircuits();
+    const slice = filtered.slice(0, state.shownCount);
+    els.circuitGrid.classList.toggle("list-view", state.view === "list");
     els.circuitGrid.innerHTML = slice.map(cardHtml).join("");
-    bindGridClicks();
-    updateLoadMore(items.length);
+    els.emptyState.classList.toggle("hidden", filtered.length > 0);
+    els.resultCount.textContent = `共找到 ${filtered.length} / ${state.catalog.totalCircuits} 个电路`;
+
+    const remaining = filtered.length - slice.length;
+    els.loadMoreWrap.classList.toggle("hidden", remaining <= 0);
+    if (remaining > 0) {
+      els.loadMoreBtn.textContent = `加载更多（还有 ${remaining} 个未显示）`;
+    }
+
+    syncControls();
+    updateActiveBar();
   }
 
-  loadMoreBtn.addEventListener("click", () => {
-    const items = filteredCircuits();
-    const start = Math.min(state.shownCount, items.length);
-    state.shownCount = Math.min(state.shownCount + state.pageSize, items.length);
-    const html = items.slice(start, state.shownCount).map(cardHtml).join("");
-    els.circuitGrid.insertAdjacentHTML("beforeend", html);
-    bindGridClicks();
-    updateLoadMore(items.length);
-  });
-
-  function hideModalDom() {
-    els.detailModal.classList.add("hidden");
-    if (els.lightbox.classList.contains("hidden")) {
-      document.body.style.overflow = "";
-    }
-    if (location.hash && !history.state?.p9modal) {
-      history.replaceState(null, "", location.pathname + location.search);
-    }
+  function resetFiltersAll() {
+    Object.assign(state, { category: "all", family: "all", firmware: "all", difficulty: "all", liveOnly: false, query: "", sort: "default", preset: "" });
+    resetPageSize();
+    renderCategories(true);
+    renderFamilySelect();
+    renderGrid();
   }
+
+  function selectCategory(catId, scrollToCatalog = false) {
+    state.category = catId;
+    state.family = "all";
+    state.preset = "";
+    resetPageSize();
+    renderCategories(true);
+    renderFamilySelect();
+    renderGrid();
+    if (scrollToCatalog) $("catalog").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  /* ---------------- 详情弹窗与画廊 ---------------- */
+  let galleryState = { images: [], idx: 0, show: null, swipedAt: 0 };
 
   function openDetail(id, pushHistory = true) {
     const item = state.catalog.circuits.find((c) => c.id === id);
     if (!item) return;
 
-    const initialIdx = item.hasAnimation ? 0 : (item.images.length > 1 ? 1 : 0);
-    let activeIdx = initialIdx;
-    const activeImg = item.images[initialIdx];
+    const images = (item.images && item.images.length) ? item.images : [{ src: item.cover, label: "静态全图" }];
+    const cat = catMeta(item.category);
+    const fid = familyOf(item);
+    const playCmd = `python scripts/pipeline.py play ${item.id}`;
 
-    const codeSection = item.sourceCode
-      ? `
-        <div class="code-panel">
-          <div class="code-header">
-            <span>固件源码：${escapeHtml(item.sourceFile)}</span>
-            <button class="chip" id="copyCodeBtn" type="button">复制源码</button>
-          </div>
-          <pre><code>${escapeHtml(item.sourceCode)}</code></pre>
-        </div>`
-      : "";
+    const thumbs = images.map((im, idx) => `<button type="button" class="g-thumb${idx === 0 ? " active" : ""}" data-idx="${idx}" aria-label="查看第 ${idx + 1} 张图：${esc(im.label)}"><img src="${esc(im.src)}" alt="" loading="lazy" /></button>`).join("");
 
     els.modalContent.innerHTML = `
-      <div class="modal-header">
-        <div class="card-meta-row" style="justify-content:flex-start; gap:8px;">
-          <span class="badge badge-cat">${escapeHtml(categoryName(item.category))}</span>
-          <span class="badge ${item.hasFirmware ? "badge-fw" : "badge-hw"}">
-            ${item.hasFirmware ? "AT89C51 + 固件" : "纯硬件免代码"}
-          </span>
-          <span class="diff-pill">${escapeHtml(item.difficulty)}</span>
+      <div class="modal-header" style="--cat-color:${cat.accent}">
+        <div class="breadcrumb">
+          <span class="crumb-cat">${esc(cat.name)}</span><span>/</span>
+          <span>${esc(familyName(fid))}</span><span>/</span>
+          <span style="font-family:var(--font-mono)">${esc(item.id)}</span>
         </div>
-        <h2 id="modalTitle">${escapeHtml(item.title)}</h2>
-        <p>${escapeHtml(item.subtitle)}</p>
-      </div>
-
-      <div class="gallery-stage" id="galleryStage">
-        <img id="stageImg" src="${escapeHtml(activeImg.src)}" alt="${escapeHtml(activeImg.label)}" />
-        <div class="gallery-caption">
-          <span id="stageLabel">${escapeHtml(activeImg.label)}</span>
-          <span>左右滑动切图 · 点图放大</span>
+        <div class="modal-pills">
+          <span class="diff-pill diff-${esc(item.difficulty)}">${esc(item.difficulty)}</span>
+          <span class="modal-pill">${item.hasFirmware ? "含 51 固件源码与 HEX" : "纯硬件免代码"}</span>
+          <span class="modal-pill">${item.hasAnimation ? "含 LIVE 实操动画" : "静态电压实测"}</span>
+          <span class="modal-pill">Proteus 9.1 SP2 验证</span>
         </div>
+        <h2 id="modalTitle">${esc(item.title)}</h2>
+        <p class="modal-sub">${esc(item.subtitle || "")}</p>
       </div>
-
-      <div class="gallery-thumbs" id="galleryThumbs">
-        ${item.images
-          .map(
-            (img, idx) => `
-            <button class="g-thumb ${idx === initialIdx ? "active" : ""}" data-idx="${idx}" type="button">
-              ${escapeHtml(img.label)}
-            </button>`
-          )
-          .join("")}
+      <div class="gallery">
+        <div class="gallery-stage">
+          <div class="gallery-img-wrap" id="galleryStage" title="点击放大查看元件与电压表细节">
+            <img id="stageImg" src="${esc(images[0].src)}" alt="${esc(item.title)}" />
+          </div>
+          ${images.length > 1 ? `<button type="button" class="g-nav prev" id="gPrev" aria-label="上一张">${icon("chev-l")}</button>
+          <button type="button" class="g-nav next" id="gNext" aria-label="下一张">${icon("chev-r")}</button>` : ""}
+          <div class="gallery-caption"><span id="stageLabel">${esc(images[0].label)}</span><span class="g-idx" id="stageIdx">1 / ${images.length}</span></div>
+        </div>
+        ${images.length > 1 ? `<div class="gallery-thumbs" id="galleryThumbs">${thumbs}</div>` : ""}
       </div>
-
       <div class="modal-dl-bar">
-        <a class="primary-btn" href="${escapeHtml(item.zipUrl)}" download="${escapeHtml(item.id)}.zip">
-          下载完整工程包 .zip（${escapeHtml(item.zipSize)}）
+        <a class="dl-card primary" href="${esc(item.zipUrl)}">
+          <div class="dl-text"><span class="dl-title">下载完整 ZIP 工程包（推荐）</span><span class="dl-meta">含 .pdsprj、SDF 网表、日志截图${item.hasFirmware ? "、HEX 与源码" : ""} · ${esc(item.zipSize)}</span></div>
+          <span class="dl-icon">${icon("download")}</span>
         </a>
-        <a class="btn btn-dl" href="${escapeHtml(item.pdsprjUrl)}" download="${escapeHtml(item.pdsprjFile)}">
-          直接下载 ${escapeHtml(item.pdsprjFile)}（${escapeHtml(item.pdsprjSize)}）
+        <a class="dl-card" href="${esc(item.pdsprjUrl)}">
+          <div class="dl-text"><span class="dl-title">仅下载 .pdsprj 工程</span><span class="dl-meta">Proteus 9.1 直接双击打开 · ${esc(item.pdsprjSize)}</span></div>
+          <span class="dl-icon">${icon("arrow-right")}</span>
         </a>
       </div>
-
-      <div class="usage-banner">
-        <strong>快速上手：</strong>${escapeHtml(item.usageNote || "使用 Proteus 9.1 打开即可直接仿真。")}
+      <div class="cmd-repro">
+        <div class="cmd-left"><span style="color:#34d399">${icon("terminal")}</span><code id="reproCmd">${esc(playCmd)}</code></div>
+        <button type="button" class="mini-copy" data-copy-cmd="${esc(playCmd)}">复制命令</button>
       </div>
-
+      <div class="usage-banner"><strong>上机提示</strong>${esc(item.usageNote || "在 Proteus 9.1 中打开工程后，点击左下角运行按钮即可开始仿真。")}</div>
       <div class="detail-grid">
         <div class="detail-box">
-          <h3>电路简介与仿真亮点</h3>
-          <p style="margin:0 0 10px; font-size:0.89rem; color:var(--text);">${escapeHtml(item.summary)}</p>
-          <ul>
-            ${(item.highlights || []).map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
-          </ul>
+          <h4>功能原理与实验亮点</h4>
+          <p>${esc(item.summary)}</p>
+          ${(item.highlights && item.highlights.length) ? `<ul class="hl-list">${item.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
         </div>
         <div class="detail-box">
-          <h3>核心器件清单 (BOM)</h3>
-          <div class="bom-list">
-            ${(item.components || []).map((c) => `<span class="bom-chip">${escapeHtml(c)}</span>`).join("")}
-          </div>
+          <h4>核心元器件清单（BOM）</h4>
+          <div class="bom-chips">${(item.components || []).map((c) => `<span class="bom-chip">${esc(c)}</span>`).join("")}</div>
         </div>
       </div>
-
-      ${codeSection}
+      ${item.sourceCode ? `<div class="code-panel">
+        <div class="code-head"><span>51 单片机固件源码（${esc(item.sourceFile || "main.c / main.asm")}）</span><button type="button" class="copy-code-btn" id="copyCodeBtn">复制源码</button></div>
+        <pre><code id="codeBlock">${esc(item.sourceCode)}</code></pre>
+      </div>` : ""}
     `;
 
-    const stageImg = document.getElementById("stageImg");
-    const stageLabel = document.getElementById("stageLabel");
-    const thumbsEl = document.getElementById("galleryThumbs");
-
-    function showGalleryImage(idx) {
-      activeIdx = (idx + item.images.length) % item.images.length;
-      const chosen = item.images[activeIdx];
-      stageImg.src = chosen.src;
-      stageImg.alt = chosen.label;
-      stageLabel.textContent = chosen.label;
-      thumbsEl.querySelectorAll(".g-thumb").forEach((b, bi) => {
-        b.classList.toggle("active", bi === activeIdx);
-      });
-      const activeThumb = thumbsEl.querySelectorAll(".g-thumb")[activeIdx];
-      if (activeThumb && thumbsEl.scrollWidth > thumbsEl.clientWidth) {
-        const left = activeThumb.offsetLeft - thumbsEl.clientWidth / 2 + activeThumb.clientWidth / 2;
-        thumbsEl.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+    let activeIdx = 0;
+    const panel = els.detailModal.querySelector(".modal-panel");
+    const showGalleryImage = (idx) => {
+      const len = images.length;
+      activeIdx = (idx + len) % len;
+      const im = images[activeIdx];
+      const stageImg = $("stageImg");
+      stageImg.src = im.src;
+      stageImg.dataset.isAnim = im.isAnimation ? "1" : "0";
+      $("stageLabel").textContent = im.label;
+      $("stageIdx").textContent = `${activeIdx + 1} / ${len}`;
+      els.modalContent.querySelectorAll(".g-thumb").forEach((t) => t.classList.toggle("active", Number(t.dataset.idx) === activeIdx));
+      const activeThumb = els.modalContent.querySelector(".g-thumb.active");
+      const strip = $("galleryThumbs");
+      if (activeThumb && strip) {
+        strip.scrollTo({ left: activeThumb.offsetLeft - strip.clientWidth / 2 + activeThumb.clientWidth / 2, behavior: "smooth" });
       }
+    };
+    galleryState = { images, get idx() { return activeIdx; }, show: showGalleryImage, swipedAt: 0 };
+
+    if (images.length > 1) {
+      $("gPrev").addEventListener("click", (e) => { e.stopPropagation(); showGalleryImage(activeIdx - 1); });
+      $("gNext").addEventListener("click", (e) => { e.stopPropagation(); showGalleryImage(activeIdx + 1); });
+      els.modalContent.querySelectorAll(".g-thumb").forEach((t) => {
+        t.addEventListener("click", () => showGalleryImage(Number(t.dataset.idx)));
+      });
     }
 
-    thumbsEl.querySelectorAll(".g-thumb").forEach((btn) => {
-      btn.addEventListener("click", () => showGalleryImage(Number(btn.dataset.idx)));
+    const stage = $("galleryStage");
+    stage.addEventListener("click", () => {
+      if (Date.now() - galleryState.swipedAt < 260) return;
+      openLightbox(images[activeIdx].src, images[activeIdx].label);
     });
-
-    let touchStartX = 0;
-    let touchStartY = 0;
-    let swipedAt = 0;
-    const stage = document.getElementById("galleryStage");
-    stage.addEventListener("touchstart", (e) => {
-      if (e.touches.length === 1) {
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-      }
-    }, { passive: true });
+    let touchX = 0, touchY = 0;
+    stage.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; }, { passive: true });
     stage.addEventListener("touchend", (e) => {
-      if (!e.changedTouches.length) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      const dy = e.changedTouches[0].clientY - touchStartY;
+      const dx = e.changedTouches[0].clientX - touchX;
+      const dy = e.changedTouches[0].clientY - touchY;
       if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
-        swipedAt = Date.now();
+        galleryState.swipedAt = Date.now();
         showGalleryImage(activeIdx + (dx < 0 ? 1 : -1));
       }
     }, { passive: true });
 
-    stage.addEventListener("click", () => {
-      if (Date.now() - swipedAt < 350) return;
-      openLightbox(stageImg.src, `${item.title} — ${stageLabel.textContent}`);
-    });
+    els.modalContent.querySelectorAll("[data-copy-cmd]").forEach((b) => b.addEventListener("click", () => copyText(b.dataset.copyCmd, b)));
+    const codeBtn = $("copyCodeBtn");
+    if (codeBtn) codeBtn.addEventListener("click", () => copyText(item.sourceCode, codeBtn));
 
-    const copyBtn = document.getElementById("copyCodeBtn");
-    if (copyBtn && item.sourceCode) {
-      copyBtn.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(item.sourceCode);
-          copyBtn.textContent = "已复制 ✓";
-          setTimeout(() => (copyBtn.textContent = "复制源码"), 1600);
-        } catch {
-          copyBtn.textContent = "复制失败";
-        }
-      });
-    }
-
-    els.detailModal.querySelector(".modal-panel").scrollTop = 0;
     els.detailModal.classList.remove("hidden");
     document.body.style.overflow = "hidden";
+    panel.scrollTop = 0;
+
     if (pushHistory) {
-      history.pushState({ p9modal: true, id: item.id }, "", `#${encodeURIComponent(item.id)}`);
-    } else {
-      history.replaceState(null, "", `#${encodeURIComponent(item.id)}`);
+      try { history.pushState({ p9modal: true, id: item.id }, "", "#" + encodeURIComponent(item.id)); } catch (_) {}
+    } else if (location.hash !== "#" + encodeURIComponent(item.id)) {
+      try { history.replaceState({ p9modal: true, id: item.id }, "", "#" + encodeURIComponent(item.id)); } catch (_) {}
     }
+  }
+
+  function hideModalDom() {
+    els.detailModal.classList.add("hidden");
+    document.body.style.overflow = "";
   }
 
   function closeModal() {
     hideModalDom();
     if (history.state && history.state.p9modal) {
-      history.back();
+      try { history.back(); } catch (_) {}
+    } else if (location.hash && location.hash.length > 1) {
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {}
     }
   }
 
-  function setLightboxZoom(zoomed) {
-    els.lightbox.classList.toggle("zoomed", zoomed);
-    if (els.lightboxZoom) {
-      els.lightboxZoom.textContent = zoomed ? "适应屏幕" : "放大看细节";
-    }
-    if (els.lightboxViewport) {
-      els.lightboxViewport.scrollTop = 0;
-      if (zoomed) {
-        requestAnimationFrame(() => {
-          const overflowX = els.lightboxImg.clientWidth - els.lightboxViewport.clientWidth;
-          els.lightboxViewport.scrollLeft = Math.max(0, Math.round(overflowX / 2));
-        });
-      } else {
-        els.lightboxViewport.scrollLeft = 0;
-      }
-    }
-  }
-
-  function openLightbox(src, caption) {
+  /* ---------------- Lightbox ---------------- */
+  function openLightbox(src, label) {
     els.lightboxImg.src = src;
-    els.lightboxCaption.textContent = `${caption}（点图或上方按钮切换放大拖动）`;
-    setLightboxZoom(false);
+    els.lightboxCaption.textContent = `${label}（点击图片或右上角按钮可放大查看元件引脚与电压表读数）`;
+    els.lightboxViewport.classList.remove("zoomed");
+    els.lightboxZoom.textContent = "放大看细节";
     els.lightbox.classList.remove("hidden");
     document.body.style.overflow = "hidden";
   }
 
   function closeLightbox() {
     els.lightbox.classList.add("hidden");
-    els.lightboxImg.src = "";
-    if (els.detailModal.classList.contains("hidden")) {
-      document.body.style.overflow = "";
-    }
+    if (els.detailModal.classList.contains("hidden")) document.body.style.overflow = "";
   }
 
-  // Filter event bindings (debounced search keeps low-end phones responsive)
+  /* ---------------- 事件绑定 ---------------- */
+  els.themeToggleInit = true;
+  applyTheme(document.documentElement.getAttribute("data-theme") || "dark");
+  try {
+    const saved = localStorage.getItem("p9lib_theme");
+    if (saved === "dark" || saved === "light") applyTheme(saved);
+  } catch (_) {}
+  $("themeToggle").addEventListener("click", () => {
+    applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+
+  document.addEventListener("click", (e) => {
+    const copyBtn = e.target.closest("[data-copy-target]");
+    if (copyBtn) {
+      const target = $(copyBtn.dataset.copyTarget);
+      if (target) copyText(target.textContent, copyBtn);
+    }
+  });
+
+  els.circuitGrid.addEventListener("click", (e) => {
+    const openTrigger = e.target.closest("[data-open]");
+    if (!openTrigger) return;
+    const card = e.target.closest(".circuit-card");
+    if (card) openDetail(card.dataset.id);
+  });
+
+  els.categoryTabs.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-cat]");
+    if (btn) selectCategory(btn.dataset.cat, false);
+  });
+
+  els.categoryCards.addEventListener("click", (e) => {
+    const card = e.target.closest("[data-cat]");
+    if (card) selectCategory(card.dataset.cat, true);
+  });
+
+  els.familySelect.addEventListener("change", () => {
+    state.family = els.familySelect.value;
+    state.preset = "";
+    resetPageSize();
+    renderGrid();
+  });
+
+  els.sortSelect.addEventListener("change", () => {
+    state.sort = els.sortSelect.value;
+    resetPageSize();
+    renderGrid();
+  });
+
+  els.difficultyFilters.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-diff]");
+    if (!b) return;
+    state.difficulty = b.dataset.diff;
+    resetPageSize();
+    renderGrid();
+  });
+
+  els.firmwareFilters.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-fw]");
+    if (!b) return;
+    state.firmware = b.dataset.fw;
+    resetPageSize();
+    renderGrid();
+  });
+
+  els.liveOnlyBtn.addEventListener("click", () => {
+    state.liveOnly = !state.liveOnly;
+    resetPageSize();
+    renderGrid();
+  });
+
+  els.animToggle.addEventListener("click", () => {
+    state.animateCards = !state.animateCards;
+    renderGrid();
+  });
+
+  document.querySelectorAll(".preset-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.preset;
+      if (state.preset === key) { resetFiltersAll(); return; }
+      const p = PRESETS[key];
+      Object.assign(state, { firmware: "all", difficulty: "all", liveOnly: false, query: "", sort: "default" });
+      state.category = p.category;
+      state.family = p.family;
+      state.preset = key;
+      resetPageSize();
+      renderCategories(true);
+      renderFamilySelect();
+      renderGrid();
+    });
+  });
+
+  $("viewSwitch").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-view]");
+    if (!b) return;
+    state.view = b.dataset.view;
+    try { localStorage.setItem("p9lib_view", state.view); } catch (_) {}
+    els.circuitGrid.classList.toggle("list-view", state.view === "list");
+    document.querySelectorAll("#viewSwitch .view-btn").forEach((x) => x.classList.toggle("active", x.dataset.view === state.view));
+  });
+
   let searchTimer = null;
   els.searchInput.addEventListener("input", () => {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => {
-      state.query = els.searchInput.value;
-      els.clearSearch.classList.toggle("hidden", !state.query);
+      state.query = els.searchInput.value.trim();
+      resetPageSize();
       renderGrid();
-    }, 160);
+    }, 150);
   });
 
   els.clearSearch.addEventListener("click", () => {
     clearTimeout(searchTimer);
     state.query = "";
     els.searchInput.value = "";
-    els.clearSearch.classList.add("hidden");
+    resetPageSize();
     renderGrid();
+    els.searchInput.focus();
   });
 
-  els.firmwareFilters.querySelectorAll(".chip").forEach((btn) => {
+  document.querySelectorAll(".hot-tag").forEach((btn) => {
     btn.addEventListener("click", () => {
-      state.firmware = btn.dataset.fw;
-      els.firmwareFilters.querySelectorAll(".chip").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
+      clearTimeout(searchTimer);
+      state.query = btn.dataset.q;
+      els.searchInput.value = btn.dataset.q;
+      state.category = "all";
+      state.family = "all";
+      state.preset = "";
+      resetPageSize();
+      renderCategories(false);
+      renderFamilySelect();
       renderGrid();
+      $("catalog").scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
 
-  els.difficultyFilters.querySelectorAll(".chip").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.difficulty = btn.dataset.diff;
-      els.difficultyFilters.querySelectorAll(".chip").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderGrid();
-    });
+  $("browseBtn").addEventListener("click", () => $("catalog").scrollIntoView({ behavior: "smooth", block: "start" }));
+
+  $("randomBtn").addEventListener("click", () => {
+    if (!state.catalog) return;
+    const pool = state.catalog.circuits;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    openDetail(pick.id);
   });
 
-  if (els.animToggle) {
-    const syncAnimLabel = () => {
-      els.animToggle.classList.toggle("active", state.animateCards);
-      els.animToggleLabel.textContent = state.animateCards ? "实操动画：开" : "实操动画：关";
-    };
-    syncAnimLabel();
-    els.animToggle.addEventListener("click", () => {
-      state.animateCards = !state.animateCards;
-      syncAnimLabel();
-      renderGrid();
-    });
-  }
+  els.resetFilters.addEventListener("click", resetFiltersAll);
+  $("emptyResetBtn").addEventListener("click", resetFiltersAll);
 
-  els.resetFilters.addEventListener("click", () => {
-    state.category = "all";
-    state.firmware = "all";
-    state.difficulty = "all";
-    state.query = "";
-    els.searchInput.value = "";
-    els.clearSearch.classList.add("hidden");
-    els.firmwareFilters.querySelectorAll(".chip").forEach((b) => b.classList.toggle("active", b.dataset.fw === "all"));
-    els.difficultyFilters.querySelectorAll(".chip").forEach((b) => b.classList.toggle("active", b.dataset.diff === "all"));
+  els.activeChips.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-clear]");
+    if (!b) return;
+    const key = b.dataset.clear;
+    switch (key) {
+      case "liveOnly": state.liveOnly = false; break;
+      case "category": state.category = "all"; state.preset = ""; break;
+      case "family": state.family = "all"; state.preset = ""; break;
+      case "firmware": state.firmware = "all"; break;
+      case "difficulty": state.difficulty = "all"; break;
+      case "sort": state.sort = "default"; break;
+      case "query": state.query = ""; break;
+      default: return;
+    }
+    resetPageSize();
     renderCategories(false);
+    renderFamilySelect();
     renderGrid();
+  });
+
+  els.loadMoreBtn.addEventListener("click", () => {
+    const filtered = filteredCircuits();
+    const oldCount = state.shownCount;
+    state.shownCount = Math.min(filtered.length, oldCount + state.pageSize);
+    const html = filtered.slice(oldCount, state.shownCount).map(cardHtml).join("");
+    els.circuitGrid.insertAdjacentHTML("beforeend", html);
+
+    const remaining = filtered.length - state.shownCount;
+    els.loadMoreWrap.classList.toggle("hidden", remaining <= 0);
+    if (remaining > 0) els.loadMoreBtn.textContent = `加载更多（还有 ${remaining} 个未显示）`;
+    els.resultCount.textContent = `已显示 ${state.shownCount} / ${filtered.length} 个电路`;
   });
 
   els.modalClose.addEventListener("click", closeModal);
-  els.detailModal.addEventListener("click", (e) => {
-    if (e.target === els.detailModal) closeModal();
-  });
+  els.detailModal.addEventListener("click", (e) => { if (e.target === els.detailModal) closeModal(); });
+
   els.lightboxClose.addEventListener("click", closeLightbox);
-  if (els.lightboxZoom) {
-    els.lightboxZoom.addEventListener("click", () => setLightboxZoom(!els.lightbox.classList.contains("zoomed")));
-  }
-  if (els.lightboxImg) {
-    els.lightboxImg.addEventListener("click", () => setLightboxZoom(!els.lightbox.classList.contains("zoomed")));
-  }
-  els.lightbox.addEventListener("click", (e) => {
-    if (e.target === els.lightbox || e.target === els.lightboxViewport) closeLightbox();
+  els.lightboxZoom.addEventListener("click", () => {
+    const zoomed = els.lightboxViewport.classList.toggle("zoomed");
+    els.lightboxZoom.textContent = zoomed ? "适应屏幕" : "放大看细节";
+    if (zoomed) {
+      requestAnimationFrame(() => {
+        const vp = els.lightboxViewport;
+        vp.scrollLeft = Math.max(0, (vp.scrollWidth - vp.clientWidth) / 2);
+        vp.scrollTop = Math.max(0, (vp.scrollHeight - vp.clientHeight) / 4);
+      });
+    } else {
+      els.lightboxViewport.scrollTop = 0;
+      els.lightboxViewport.scrollLeft = 0;
+    }
   });
+
   window.addEventListener("popstate", () => {
     if (!els.lightbox.classList.contains("hidden")) closeLightbox();
     if (!els.detailModal.classList.contains("hidden")) hideModalDom();
   });
+
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (!els.lightbox.classList.contains("hidden")) closeLightbox();
       else if (!els.detailModal.classList.contains("hidden")) closeModal();
+      return;
+    }
+    if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && !els.detailModal.classList.contains("hidden") && els.lightbox.classList.contains("hidden")) {
+      if (galleryState.show && galleryState.images.length > 1) {
+        galleryState.show(galleryState.idx + (e.key === "ArrowRight" ? 1 : -1));
+      }
+    }
+    if ((e.key === "Enter" || e.key === "/") && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "SELECT" && document.activeElement.tagName !== "TEXTAREA" && e.key === "/") {
+      if (els.detailModal.classList.contains("hidden")) {
+        e.preventDefault();
+        els.searchInput.focus();
+      }
     }
   });
 
-  // Boot
-  fetch("data/circuits.json?v=8ab8c988")
-    .then((res) => {
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.json();
+  /* ---------------- 启动 ---------------- */
+  fetch("data/circuits.json?v=73339f60")
+    .then((r) => {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
     })
     .then((data) => {
+      data.circuits.forEach((item, idx) => { item._idx = idx; });
       state.catalog = data;
-      const pureHw = data.circuits.filter((c) => !c.hasFirmware).length;
-      els.statTotal.textContent = String(data.totalCircuits);
-      els.statCategories.textContent = String(data.categories.length - 1);
-      els.statPureHw.textContent = String(pureHw);
-      els.statUpdated.textContent = data.generatedAt;
+      $("statTotal").textContent = data.totalCircuits;
+      $("statAnim").textContent = data.circuits.filter((c) => c.hasAnimation).length;
+      $("statPureHw").textContent = data.circuits.filter((c) => !c.hasFirmware).length;
+      const catCount = data.categories.filter((c) => c.id !== "all").length;
+      $("statCategories").textContent = catCount;
+      $("catSummaryTag").textContent = `共 ${data.totalCircuits} 个电路 · ${catCount} 大门类`;
+      $("statUpdated").textContent = `数据更新：${data.generatedAt || "2027-01-02"}`;
+
+      renderCategoryCards();
       renderCategories(false);
+      renderFamilySelect();
       renderGrid();
 
-      const hashId = decodeURIComponent(location.hash.replace(/^#/, ""));
+      const hashId = decodeURIComponent((location.hash || "").replace(/^#/, ""));
       if (hashId && data.circuits.some((c) => c.id === hashId)) {
         openDetail(hashId, false);
       }
     })
     .catch((err) => {
-      els.circuitGrid.innerHTML = `<div class="empty-state"><p>加载电路目录失败：${escapeHtml(err.message)}</p></div>`;
+      console.error(err);
+      els.resultCount.textContent = "数据加载失败";
+      els.emptyState.classList.remove("hidden");
     });
 })();
