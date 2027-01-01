@@ -20,6 +20,8 @@ Groups:
 from __future__ import annotations
 
 import argparse
+import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -33,10 +35,12 @@ KEIL_BIN = Path(r"C:\Keil_v5\C51\BIN")
 
 
 def _assemble_a51(folder: Path, stem: str, source: str) -> Path:
-    """Write .A51 source and compile with Keil A51/BL51/OH51 to <stem>.hex."""
+    """Write .A51 source (LF) and compile with Keil A51/BL51/OH51 to <stem>.hex."""
+    if not (KEIL_BIN / "A51.EXE").is_file():
+        raise RuntimeError(f"Keil C51 not found at {KEIL_BIN} (set MC51_REBUILD_FIRMWARE=1 only when Keil is installed)")
     folder.mkdir(parents=True, exist_ok=True)
     a51 = folder / f"{stem}.A51"
-    a51.write_text(source, encoding="ascii")
+    a51.write_bytes(source.replace("\r\n", "\n").replace("\r", "\n").encode("ascii"))
     for cmd in (
         [str(KEIL_BIN / "A51.EXE"), f"{stem}.A51"],
         [str(KEIL_BIN / "BL51.EXE"), f"{stem}.OBJ", "TO", f"{stem}.OMF"],
@@ -51,6 +55,35 @@ def _assemble_a51(folder: Path, stem: str, source: str) -> Path:
     if not hex_path.is_file():
         raise FileNotFoundError(f"Missing {hex_path}")
     return hex_path
+
+
+def _make_firmware_builder(cid: str, stem: str, asm_src: str, sch_fn, hex_name: str, sch_kw: dict):
+    """Wrap schematic builder so firmware arrives beside the target .pdsprj on demand.
+
+    Importing this module never writes into ``circuits/`` and never invokes Keil:
+    precompiled ``.hex`` / ``.A51`` shipped in the repository are reused by default
+    (so users without Keil C51 can still run render/simulate). Set
+    ``MC51_REBUILD_FIRMWARE=1`` to force reassembling with local Keil C51.
+    """
+    inner = sch_fn(hex_name, **sch_kw)
+
+    def build(project: Path, *, blank: Path, master: Path):
+        dest_dir = Path(project).resolve().parent
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        repo_dir = cr.CIRCUITS_DIR / cid
+        repo_hex = repo_dir / hex_name
+        repo_a51 = repo_dir / f"{stem}.A51"
+        if os.environ.get("MC51_REBUILD_FIRMWARE") == "1" or not repo_hex.is_file():
+            _assemble_a51(dest_dir, stem, asm_src)
+        else:
+            for src in (repo_hex, repo_a51):
+                if src.is_file():
+                    dst = dest_dir / src.name
+                    if src.resolve() != dst.resolve():
+                        shutil.copy2(src, dst)
+        return inner(project, blank=blank, master=master)
+
+    return build
 
 
 # ---------------------------------------------------------------------------
@@ -908,14 +941,12 @@ def _build_all() -> list[dict]:
 
     specs = []
     for cid, stem, asm_src, sch_fn, sch_kw, title, sub, diff, summary, anim, target_t in defs:
-        folder = cr.CIRCUITS_DIR / cid
-        _assemble_a51(folder, stem, asm_src)
         hex_name = f"{stem}.hex"
         shot = f"01-{cid}.png"
         specs.append({
             "id": cid,
             "filename": f"{stem}.pdsprj",
-            "builder": sch_fn(hex_name, **sch_kw),
+            "builder": _make_firmware_builder(cid, stem, asm_src, sch_fn, hex_name, sch_kw),
             "sim_shots": [(shot, target_t)],
             "anim": anim,
             "manifest": {

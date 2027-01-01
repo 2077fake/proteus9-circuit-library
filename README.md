@@ -67,7 +67,7 @@ python scripts/pipeline.py play dig-20-nand-to-or --actions --close-after 3
 | 打包发布 | `python scripts/pipeline.py catalog` | 重建站点数据、16:10 纯电路预览、内容哈希与 ZIP 下载包；ZIP 使用固定时间戳与 LF 文本换行（`.gitattributes` 同步约定），内容不变时在 Windows / Linux 上重复构建逐字节一致 |
 | 一条龙 | `python scripts/pipeline.py all` | `gate` → `catalog` → `gate --with-site` |
 
-所有实机脚本对引擎的查找顺序为：环境变量 `ATELIER51_ROOT` → 同级目录 `../atelier-51` → 本仓库 `.cache/atelier-51`（缺失时自动从公开 [`2077fake/atelier-51`](https://github.com/2077fake/atelier-51) 下载 ZIP 解压）→ 作者本机开发目录（兼容用）。`.cache/` 与 `out/` 均已加入 `.gitignore`，试跑不会在 `git status` 里留下垃圾。
+所有实机脚本对引擎的查找顺序为：环境变量 `ATELIER51_ROOT` → 同级目录 `../atelier-51` → 本仓库 `.cache/atelier-51`（缺失时自动从公开 [`2077fake/atelier-51`](https://github.com/2077fake/atelier-51) 下载 ZIP 解压）→ 作者本机开发目录（兼容用）。`.cache/` 与 `out/` 均已加入 `.gitignore`，试跑不会在 `git status` 里留下垃圾。51 单片机电路默认复用仓库随附的预编译 `.hex` 与 `.A51` 源码并自动复制到目标目录，因此**没安装 Keil C51 的电脑也能正常 `render` / `simulate` / `play`**；需要重新汇编时设置环境变量 `MC51_REBUILD_FIRMWARE=1`（要求 Keil 安装在 `C:\Keil_v5\C51`）。
 
 推送 `main` 或提交 PR 时，`.github/workflows/pages.yml` 先在 `windows-latest` 上检出公开的 [`atelier-51`](https://github.com/2077fake/atelier-51) 引擎并运行 `gate --with-site`；只有门禁通过才会打包并部署 GitHub Pages。
 

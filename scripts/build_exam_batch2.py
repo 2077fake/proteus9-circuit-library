@@ -615,6 +615,12 @@ def build_mcu07_pwm_motor(project: Path, *, blank: Path, master: Path) -> Path:
     hex_path = CIRCUITS_DIR / "mcu-07-pwm-motor" / "pwm_motor.hex"
     if not hex_path.is_file():
         raise FileNotFoundError(f"Missing compiled HEX: {hex_path}")
+    local_hex = Path(project).resolve().parent / "pwm_motor.hex"
+    local_hex.parent.mkdir(parents=True, exist_ok=True)
+    if local_hex.resolve() != hex_path.resolve():
+        import shutil
+
+        shutil.copy2(hex_path, local_hex)
 
     board, container = Board.on(project, blank=blank, template=master)
 
