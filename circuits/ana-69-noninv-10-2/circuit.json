@@ -1,0 +1,34 @@
+{
+  "id": "ana-69-noninv-10-2",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "LM741 同相比例放大器（Av = +2）",
+  "subtitle": "R1=47k, Rf=47k · 输入 3V/4.8V 切换 · 输出 6.00V / 9.60V",
+  "category": "analog-555",
+  "difficulty": "入门",
+  "summary": "LM741 同相比例放大器（Av = +2），同相增益 Av = 1+Rf/R1 = +2，切换 3V/4.8V 输入验证输出 6.00V / 9.60V 同相跟随关系。",
+  "highlights": [
+    "R1=47k, Rf=47k · 输入 3V/4.8V 切换 · 输出 6.00V / 9.60V",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "LM741",
+    "R1=47k",
+    "Rf=47k",
+    "SW-SPDT",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "LM741",
+    "同相放大",
+    "Av=+2"
+  ],
+  "usageNote": "点击 SW1 在 3V 与 4.8V 间切换观察输出。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-ana-69-noninv-10-2.png",
+      "label": "LM741 同相比例放大器（Av = +2）"
+    }
+  ]
+}

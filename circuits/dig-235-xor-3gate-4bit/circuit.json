@@ -1,0 +1,32 @@
+{
+  "id": "dig-235-xor-3gate-4bit",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "四位奇校验产生器（74LS86 异或树 A⊕B⊕C⊕D）",
+  "subtitle": "多门组合逻辑经典结构 · 全正交实测验证",
+  "category": "digital-logic",
+  "difficulty": "中级",
+  "summary": "三片 74LS86 构成两级 XOR 树实现四位数据奇校验位生成，输出 Y=1 表示输入含奇数个 1。",
+  "highlights": [
+    "多门组合逻辑经典结构 · 全正交实测验证",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "74LS86 ×3",
+    "LOGICSTATE ×4",
+    "LOGICPROBE"
+  ],
+  "tags": [
+    "组合逻辑",
+    "74LS",
+    "门电路"
+  ],
+  "usageNote": "拨动输入开关验证输出逻辑真值表。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-dig-235-xor-3gate-4bit.png",
+      "label": "四位奇校验产生器（74LS86 异或树 A⊕B⊕C⊕D）"
+    }
+  ]
+}

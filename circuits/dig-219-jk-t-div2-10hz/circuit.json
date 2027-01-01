@@ -1,0 +1,33 @@
+{
+  "id": "dig-219-jk-t-div2-10hz",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "74LS112 JK 触发器二分频器（10Hz 时钟 T' 接法）",
+  "subtitle": "J=K=1 翻转态 · S/R 接高 · 输出 10Hz 二分频",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "将 74LS112 的 J、K 端同接高电平构成 T' 翻转触发器，在时钟下降沿对 10Hz 信号进行二分频，Q 与 ~Q 互补探针直观展示分频状态。",
+  "highlights": [
+    "J=K=1 翻转态 · S/R 接高 · 输出 10Hz 二分频",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "74LS112",
+    "CLOCK (10Hz)",
+    "LOGICPROBE ×3"
+  ],
+  "tags": [
+    "74LS112",
+    "JK触发器",
+    "二分频",
+    "T'触发器"
+  ],
+  "usageNote": "运行仿真观察 Q 与 ~Q 探针以时钟一半频率交替翻转。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-dig-219-jk-t-div2-10hz.png",
+      "label": "74LS112 JK 触发器二分频器（10Hz 时钟 T' 接法）"
+    }
+  ]
+}

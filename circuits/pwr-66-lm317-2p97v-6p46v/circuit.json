@@ -1,0 +1,35 @@
+{
+  "id": "pwr-66-lm317-2p97v-6p46v",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "LM317T 可调稳压电源（2.97V ↔ 6.46V）",
+  "subtitle": "输入 15V · R1=240Ω 固定，R2=330Ω / R3=1kΩ 切换",
+  "category": "power-supply",
+  "difficulty": "中级",
+  "summary": "LM317T 三端可调正稳压器遵循 Vo ≈ 1.25(1 + R_adj/R1)，通过 SW1 切换反馈下电阻 330Ω 与 1kΩ 在 2.97V ↔ 6.46V 两档间精确切换。",
+  "highlights": [
+    "输入 15V · R1=240Ω 固定，R2=330Ω / R3=1kΩ 切换",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "LM317T",
+    "R1=240Ω",
+    "R2=330Ω",
+    "R3=1kΩ",
+    "SW-SPDT",
+    "DC VOLTMETER"
+  ],
+  "tags": [
+    "LM317",
+    "可调稳压",
+    "2.97V ↔ 6.46V"
+  ],
+  "usageNote": "点击底部 SW1 在 2.97V ↔ 6.46V 两档预设电压间切换，观察输出电压表读数变化。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-pwr-66-lm317-2p97v-6p46v.png",
+      "label": "LM317T 可调稳压电源（2.97V ↔ 6.46V）"
+    }
+  ]
+}

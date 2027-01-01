@@ -1,0 +1,33 @@
+{
+  "id": "ifc-40-opto-4n25-mosfet-motor-12v",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "4N25 光耦反相驱动 IRLZ44N 隔离电机（12V 侧）",
+  "subtitle": "电气隔离 · 负载侧电源 12V · 光耦-MOS 电机",
+  "category": "motor-interface",
+  "difficulty": "中级",
+  "summary": "4N25 光耦反相驱动 IRLZ44N 隔离电机：输入 5V 侧与 12V 功率侧仅通过 4N25 光信号耦合无电气直连。光耦集电极开路上拉驱动 IRLZ44N 栅极，实现输入输出反相逻辑隔离控制电机。",
+  "highlights": [
+    "电气隔离 · 负载侧电源 12V · 光耦-MOS 电机",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "4N25",
+    "电源 12V",
+    "LED/电机负载",
+    "LOGICSTATE"
+  ],
+  "tags": [
+    "4N25",
+    "光电隔离",
+    "强弱电隔离"
+  ],
+  "usageNote": "点击 IN_5V 开关切换输入逻辑电平，观察隔离侧负载状态与电压表读数。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-ifc-40-opto-4n25-mosfet-motor-12v.png",
+      "label": "4N25 光耦反相驱动 IRLZ44N 隔离电机（12V 侧）"
+    }
+  ]
+}

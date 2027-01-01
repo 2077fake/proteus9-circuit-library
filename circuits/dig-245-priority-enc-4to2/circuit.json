@@ -1,0 +1,34 @@
+{
+  "id": "dig-245-priority-enc-4to2",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "4 线-2 线优先编码器（I3 最高优先级）",
+  "subtitle": "多门组合逻辑经典结构 · 全正交防短路实测",
+  "category": "digital-logic",
+  "difficulty": "中级",
+  "summary": "当多个输入同时有效时只对最高优先级编码：Y1 = I3+I2，Y0 = I3+~I2·I1，实现 I3 > I2 > I1 的优先仲裁，是中断控制器核心逻辑。",
+  "highlights": [
+    "多门组合逻辑经典结构 · 全正交防短路实测",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "74LS32 ×2",
+    "74LS08",
+    "74LS04",
+    "LOGICSTATE ×3",
+    "LOGICPROBE ×2"
+  ],
+  "tags": [
+    "组合逻辑",
+    "数电综合",
+    "74LS"
+  ],
+  "usageNote": "拨动左侧逻辑开关验证真值表与功能。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-dig-245-priority-enc-4to2.png",
+      "label": "4 线-2 线优先编码器（I3 最高优先级）"
+    }
+  ]
+}

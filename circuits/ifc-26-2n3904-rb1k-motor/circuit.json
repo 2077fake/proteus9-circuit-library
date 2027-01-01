@@ -1,0 +1,33 @@
+{
+  "id": "ifc-26-2n3904-rb1k-motor",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "2N3904 低边驱动启停电机电路（Rb=1kΩ）",
+  "subtitle": "2N3904 小功率电机 · 5V 逻辑控 12V 直流电机负载（含续流二极管）",
+  "category": "motor-interface",
+  "difficulty": "入门",
+  "summary": "以 2N3904 作为低边开关，基极串联 R1=1kΩ 限流电阻，驱动 直流电机负载（含续流二极管）。2N3904 小功率电机展示不同基极驱动能力与负载电流的匹配关系。",
+  "highlights": [
+    "2N3904 小功率电机 · 5V 逻辑控 12V 直流电机负载（含续流二极管）",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "2N3904",
+    "MOTOR-DC + 1N4007 续流保护",
+    "Rb=1kΩ",
+    "LOGICSTATE"
+  ],
+  "tags": [
+    "2N3904",
+    "低边开关",
+    "功率接口"
+  ],
+  "usageNote": "点击 CTRL 开关（点击 LOGICSTATE）验证 2N3904 对启停电机的控制。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-ifc-26-2n3904-rb1k-motor.png",
+      "label": "2N3904 低边驱动启停电机电路（Rb=1kΩ）"
+    }
+  ]
+}

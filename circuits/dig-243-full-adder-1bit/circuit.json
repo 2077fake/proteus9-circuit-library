@@ -1,0 +1,34 @@
+{
+  "id": "dig-243-full-adder-1bit",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "一位全加器（S = A⊕B⊕Cin, Cout = AB+(A⊕B)Cin）",
+  "subtitle": "多门组合逻辑经典结构 · 全正交防短路实测",
+  "category": "digital-logic",
+  "difficulty": "中级",
+  "summary": "含低位进位 Cin 的完整一位二进制加法器：两片 74LS86 计算本位和 S，两片 74LS08 与一片 74LS32 生成向高位进位 Cout，可级联扩展任意位宽。",
+  "highlights": [
+    "多门组合逻辑经典结构 · 全正交防短路实测",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "74LS86 ×2",
+    "74LS08 ×2",
+    "74LS32",
+    "LOGICSTATE ×3",
+    "LOGICPROBE ×2"
+  ],
+  "tags": [
+    "组合逻辑",
+    "数电综合",
+    "74LS"
+  ],
+  "usageNote": "拨动左侧逻辑开关验证真值表与功能。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-dig-243-full-adder-1bit.png",
+      "label": "一位全加器（S = A⊕B⊕Cin, Cout = AB+(A⊕B)Cin）"
+    }
+  ]
+}

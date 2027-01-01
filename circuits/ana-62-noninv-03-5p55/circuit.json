@@ -1,0 +1,34 @@
+{
+  "id": "ana-62-noninv-03-5p55",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "LM741 同相比例放大器（Av = +5.55）",
+  "subtitle": "R1=2.2k, Rf=10k · 输入 1V/1.5V 切换 · 输出 5.55V / 8.32V",
+  "category": "analog-555",
+  "difficulty": "入门",
+  "summary": "LM741 同相比例放大器（Av = +5.55），同相增益 Av = 1+Rf/R1 = +5.55，切换 1V/1.5V 输入验证输出 5.55V / 8.32V 同相跟随关系。",
+  "highlights": [
+    "R1=2.2k, Rf=10k · 输入 1V/1.5V 切换 · 输出 5.55V / 8.32V",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "LM741",
+    "R1=2.2k",
+    "Rf=10k",
+    "SW-SPDT",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "LM741",
+    "同相放大",
+    "Av=+5.55"
+  ],
+  "usageNote": "点击 SW1 在 1V 与 1.5V 间切换观察输出。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-ana-62-noninv-03-5p55.png",
+      "label": "LM741 同相比例放大器（Av = +5.55）"
+    }
+  ]
+}

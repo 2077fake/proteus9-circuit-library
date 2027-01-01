@@ -1,0 +1,35 @@
+{
+  "id": "dig-153-74ls163-2to10-mod9",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "74LS163 计数器（2~10 循环 / 9 进制）",
+  "subtitle": "预置初值 2 · 译码 10（Q1·Q3）同步置数无毛刺切换",
+  "category": "digital-logic",
+  "difficulty": "进阶",
+  "summary": "74LS163 同步置数法实现自定义计数范围 2~10（共 9 个有效状态），配 7SEG-BCD 数码管与四路二进制探针同步显示。预置 D0~D3 接为 2（0010₂），译码终止态 10（Q1·Q3）触发同步 LOAD 低电平装载预置值，实现 2→10 严格 9 状态循环。",
+  "highlights": [
+    "预置初值 2 · 译码 10（Q1·Q3）同步置数无毛刺切换",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "74LS163",
+    "74LS00",
+    "CLOCK (4Hz)",
+    "7SEG-BCD-GRN",
+    "LOGICPROBE ×4"
+  ],
+  "tags": [
+    "74LS163",
+    "9进制",
+    "2-10循环",
+    "同步置数"
+  ],
+  "usageNote": "纯硬件仿真，运行后自动以 4Hz 时钟按 2→10→2 循环计数。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-dig-153-74ls163-2to10-mod9.png",
+      "label": "74LS163 计数器（2~10 循环 / 9 进制）"
+    }
+  ]
+}

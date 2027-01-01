@@ -1,0 +1,35 @@
+{
+  "id": "dig-143-74ls161-5to14-mod10",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "74LS161 计数器（5~14 循环 / 10 进制）",
+  "subtitle": "预置初值 5 · 译码 14（Q1·Q2·Q3）同步置数无毛刺切换",
+  "category": "digital-logic",
+  "difficulty": "进阶",
+  "summary": "74LS161 同步置数法实现自定义计数范围 5~14（共 10 个有效状态），配 7SEG-BCD 数码管与四路二进制探针同步显示。预置 D0~D3 接为 5（0101₂），译码终止态 14（Q1·Q2·Q3）触发同步 LOAD 低电平装载预置值，实现 5→14 严格 10 状态循环。",
+  "highlights": [
+    "预置初值 5 · 译码 14（Q1·Q2·Q3）同步置数无毛刺切换",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "74LS161",
+    "74LS10",
+    "CLOCK (4Hz)",
+    "7SEG-BCD-GRN",
+    "LOGICPROBE ×4"
+  ],
+  "tags": [
+    "74LS161",
+    "10进制",
+    "5-14循环",
+    "同步置数"
+  ],
+  "usageNote": "纯硬件仿真，运行后自动以 4Hz 时钟按 5→14→5 循环计数。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-dig-143-74ls161-5to14-mod10.png",
+      "label": "74LS161 计数器（5~14 循环 / 10 进制）"
+    }
+  ]
+}

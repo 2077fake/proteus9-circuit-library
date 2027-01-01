@@ -1,0 +1,33 @@
+{
+  "id": "ifc-23-2n3904-rb1k-lamp",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "2N3904 低边驱动开关灯电路（Rb=1kΩ）",
+  "subtitle": "小信号 NPN 灯控 · 5V 逻辑控 12V 灯泡负载",
+  "category": "motor-interface",
+  "difficulty": "入门",
+  "summary": "以 2N3904 作为低边开关，基极串联 R1=1kΩ 限流电阻，驱动 灯泡负载。小信号 NPN 灯控展示不同基极驱动能力与负载电流的匹配关系。",
+  "highlights": [
+    "小信号 NPN 灯控 · 5V 逻辑控 12V 灯泡负载",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "2N3904",
+    "LAMP 12V 指示灯",
+    "Rb=1kΩ",
+    "LOGICSTATE"
+  ],
+  "tags": [
+    "2N3904",
+    "低边开关",
+    "功率接口"
+  ],
+  "usageNote": "点击 CTRL 开关（点击 LOGICSTATE）验证 2N3904 对开关灯的控制。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-ifc-23-2n3904-rb1k-lamp.png",
+      "label": "2N3904 低边驱动开关灯电路（Rb=1kΩ）"
+    }
+  ]
+}

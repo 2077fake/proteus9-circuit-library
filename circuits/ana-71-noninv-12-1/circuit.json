@@ -1,0 +1,32 @@
+{
+  "id": "ana-71-noninv-12-1",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "LM741 电压跟随器（Av = +1，缓冲隔离）",
+  "subtitle": "输入 0.5V/9V 切换 · 输出 0.50V / 9.00V",
+  "category": "analog-555",
+  "difficulty": "入门",
+  "summary": "LM741 电压跟随器（Av = +1，缓冲隔离），同相增益 Av = 1+Rf/R1 = +1，切换 0.5V/9V 输入验证输出 0.50V / 9.00V 同相跟随关系。",
+  "highlights": [
+    "输入 0.5V/9V 切换 · 输出 0.50V / 9.00V",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "LM741",
+    "SW-SPDT",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "LM741",
+    "电压跟随器",
+    "Av=+1"
+  ],
+  "usageNote": "点击 SW1 在 0.5V 与 9V 间切换观察输出。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-ana-71-noninv-12-1.png",
+      "label": "LM741 电压跟随器（Av = +1，缓冲隔离）"
+    }
+  ]
+}

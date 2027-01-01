@@ -1,0 +1,32 @@
+{
+  "id": "dig-240-and4-tree",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "四输入与门级联逻辑（三片 74LS08 两级树）",
+  "subtitle": "多门组合逻辑经典结构 · 全正交防短路实测",
+  "category": "digital-logic",
+  "difficulty": "中级",
+  "summary": "使用三片二输入与门 74LS08 构成平衡二叉树实现 Y = A·B·C·D，四路独立开关遍历 16 组输入验证全 1 出 1。",
+  "highlights": [
+    "多门组合逻辑经典结构 · 全正交防短路实测",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "74LS08 ×3",
+    "LOGICSTATE ×4",
+    "LOGICPROBE"
+  ],
+  "tags": [
+    "组合逻辑",
+    "数电综合",
+    "74LS"
+  ],
+  "usageNote": "拨动左侧逻辑开关验证真值表与功能。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-dig-240-and4-tree.png",
+      "label": "四输入与门级联逻辑（三片 74LS08 两级树）"
+    }
+  ]
+}

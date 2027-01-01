@@ -1,0 +1,34 @@
+{
+  "id": "pwr-45-7818-21v-in",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "7818 正稳压电路（21V → +18.0V）",
+  "subtitle": "输入 21V · 标称输出 +18.0V · 线性稳压电源",
+  "category": "power-supply",
+  "difficulty": "入门",
+  "summary": "经典 7818 三端正稳压器配输入/输出 100µF 滤波电容与 1.5kΩ 限流电源指示灯，输入 21V 稳压输出 +18.0V。",
+  "highlights": [
+    "输入 21V · 标称输出 +18.0V · 线性稳压电源",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "7818",
+    "100µF ×2",
+    "LED-GREEN",
+    "1.5kΩ",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "7818",
+    "线性稳压",
+    "线性稳压电源"
+  ],
+  "usageNote": "运行后左侧电压表显示 21V，右侧稳定输出 +18.0V。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-pwr-45-7818-21v-in.png",
+      "label": "7818 正稳压电路（21V → +18.0V）"
+    }
+  ]
+}

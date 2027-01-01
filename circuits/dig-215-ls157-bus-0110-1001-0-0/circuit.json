@@ -1,0 +1,33 @@
+{
+  "id": "dig-215-ls157-bus-0110-1001-0-0",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "74LS157 四路二选一总线选择器（0110与1001互补选择）",
+  "subtitle": "默认 SEL=0、~E=0 · 四位 A/B 输入均可独立拨动",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "四路 2:1 数据选择器 74LS157 通过公共选择端同时切换四组数据通道。默认 A 总线 0110₂、B 总线 1001₂、SEL=0、低有效使能 ~E=0，全部输入位均可独立翻转。",
+  "highlights": [
+    "默认 SEL=0、~E=0 · 四位 A/B 输入均可独立拨动",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "74LS157",
+    "LOGICSTATE ×10",
+    "LOGICPROBE ×4"
+  ],
+  "tags": [
+    "74LS157",
+    "数据选择器",
+    "总线切换",
+    "2选1"
+  ],
+  "usageNote": "点击 SEL 开关切换 A/B 两组四位数据通道；拨动 SW_E 验证使能禁止（输出全 0）。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-dig-215-ls157-bus-0110-1001-0-0.png",
+      "label": "74LS157 四路二选一总线选择器（0110与1001互补选择）"
+    }
+  ]
+}

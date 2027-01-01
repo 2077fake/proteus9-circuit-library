@@ -1,0 +1,36 @@
+{
+  "id": "ana-102-555-astable-2p93hz",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "NE555 多谐振荡器（≈ 2.93Hz 双色闪烁）",
+  "subtitle": "R1=5.1k, R2=22k, C=10uF · 周期约 341ms",
+  "category": "analog-555",
+  "difficulty": "入门",
+  "summary": "NE555 经典无稳态振荡拓扑，由 R1=5.1k、R2=22k、定时电容 C=10uF 决定振荡频率 f ≈ 1.44/((R1+2R2)C) ≈ 2.93Hz，驱动红绿 LED 交替闪烁。",
+  "highlights": [
+    "R1=5.1k, R2=22k, C=10uF · 周期约 341ms",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "NE555",
+    "R1=5.1k",
+    "R2=22k",
+    "C=10uF",
+    "LED-RED",
+    "LED-GREEN"
+  ],
+  "tags": [
+    "NE555",
+    "多谐振荡器",
+    "2.93Hz",
+    "定时电路"
+  ],
+  "usageNote": "运行仿真观察红绿双色 LED 按理论频率交替亮灭，LIVE 动图展示完整闪烁周期。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-ana-102-555-astable-2p93hz.png",
+      "label": "NE555 多谐振荡器（≈ 2.93Hz 双色闪烁）"
+    }
+  ]
+}

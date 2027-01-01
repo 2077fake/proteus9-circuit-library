@@ -1,0 +1,33 @@
+{
+  "id": "dig-222-d-div2-6hz",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "74LS74 D 触发器二分频电路（~Q 反馈法 6Hz）",
+  "subtitle": "边沿触发器动作特性 · Q 与 ~Q 互补探针观测",
+  "category": "digital-logic",
+  "difficulty": "中级",
+  "summary": "高速 D 触发器分频实例：D = ~Q 自反馈环路在 6Hz 时钟激励下输出稳定的 3Hz 方波状态序列。",
+  "highlights": [
+    "边沿触发器动作特性 · Q 与 ~Q 互补探针观测",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "触发器芯片",
+    "CLOCK",
+    "LOGICSTATE",
+    "LOGICPROBE"
+  ],
+  "tags": [
+    "触发器",
+    "时序逻辑",
+    "分频"
+  ],
+  "usageNote": "运行后观察探针翻转规律，按说明拨动对应交互开关。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-dig-222-d-div2-6hz.png",
+      "label": "74LS74 D 触发器二分频电路（~Q 反馈法 6Hz）"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "pwr-59-zener-3v3-220",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "1N4728A 并联稳压（3.3V，Rs=220Ω 限流优化）",
+  "subtitle": "输入 5V/8V 波动 vs 输出钳位 3.3V · RL=1kΩ",
+  "category": "power-supply",
+  "difficulty": "入门",
+  "summary": "以 1N4728A（稳压 3.3V）配合 Rs=220Ω 限流电阻与 RL=1kΩ 负载构成并联稳压器，拨动 SW1 切换 5V/8V 输入观察钳位能力与稳压裕度。",
+  "highlights": [
+    "输入 5V/8V 波动 vs 输出钳位 3.3V · RL=1kΩ",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "1N4728A",
+    "Rs=220Ω",
+    "RL=1kΩ",
+    "SW-SPDT",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "1N4728A",
+    "稳压二极管",
+    "3.3V",
+    "并联稳压"
+  ],
+  "usageNote": "点击 SW1 切换 5V/8V 输入电压，对比右侧输出电压保持在 3.3V 附近的稳定度。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-pwr-59-zener-3v3-220.png",
+      "label": "1N4728A 并联稳压（3.3V，Rs=220Ω 限流优化）"
+    }
+  ]
+}

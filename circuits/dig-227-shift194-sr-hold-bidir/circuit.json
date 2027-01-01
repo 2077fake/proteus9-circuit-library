@@ -1,0 +1,34 @@
+{
+  "id": "dig-227-shift194-sr-hold-bidir",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "74LS194 并行装载转右移双向控制实验",
+  "subtitle": "默认 S1=S0=1 装载 1010 · 拨动 S0/S1 切模式",
+  "category": "digital-logic",
+  "difficulty": "中级",
+  "summary": "74LS194 四位双向通用移位寄存器实验：S0=1、S1=1 及串行输入 SR=1、SL=0 均由开关控制，并行预置位 D3~D0=1010₂，MR 接高电平，Q0~Q3 由逻辑探针显示。",
+  "highlights": [
+    "默认 S1=S0=1 装载 1010 · 拨动 S0/S1 切模式",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "74LS194",
+    "CLOCK (2Hz)",
+    "LOGICSTATE ×4",
+    "LOGICPROBE ×4"
+  ],
+  "tags": [
+    "74LS194",
+    "移位寄存器",
+    "串行移位",
+    "双向移位"
+  ],
+  "usageNote": "观察当前模式下每个时钟沿 Q 状态变化；切换 S0/S1 可验证保持(00)、右移(01)、左移(10)、并行装载(11)四种模式。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-dig-227-shift194-sr-hold-bidir.png",
+      "label": "74LS194 并行装载转右移双向控制实验"
+    }
+  ]
+}

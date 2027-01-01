@@ -1,0 +1,33 @@
+{
+  "id": "dig-233-ls90-mod6",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "74LS90 反馈清零六进制计数器（0~5 循环）",
+  "subtitle": "R0(1)←Q2、R0(2)←Q1 异步清零译码状态 6",
+  "category": "digital-logic",
+  "difficulty": "中级",
+  "summary": "将 Q2、Q1 分别接回高电平有效的异步清零端 R0(1)、R0(2)：计数到 6（0110）瞬间 Q1、Q2 同时为高触发立即清零，实现 0→5→0 六进制循环（经典反馈清零法）。",
+  "highlights": [
+    "R0(1)←Q2、R0(2)←Q1 异步清零译码状态 6",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "74LS90",
+    "CLOCK (3Hz)",
+    "LOGICPROBE"
+  ],
+  "tags": [
+    "74LS90",
+    "异步计数器",
+    "分频",
+    "模N"
+  ],
+  "usageNote": "纯硬件运行，观察探针按计数序列循环变化。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-dig-233-ls90-mod6.png",
+      "label": "74LS90 反馈清零六进制计数器（0~5 循环）"
+    }
+  ]
+}

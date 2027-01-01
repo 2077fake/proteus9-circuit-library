@@ -1,0 +1,33 @@
+{
+  "id": "ifc-45-l293d-init-brake-in",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "L293D 同向刹车输入初始态演示",
+  "subtitle": "初始 EN1=1/IN1=1/IN2=1 刹车态，拨动方向验证",
+  "category": "motor-interface",
+  "difficulty": "中级",
+  "summary": "L293D 同向刹车输入初始态演示：基于 L293D H 桥电路（初始开关状态 EN1=1, IN1=1, IN2=1），驱动 12V 直流电机，LIVE 动画依次演示“初始 EN1=1/IN1=1/IN2=1 刹车态，拨动方向验证”控制序列。",
+  "highlights": [
+    "初始 EN1=1/IN1=1/IN2=1 刹车态，拨动方向验证",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "L293D",
+    "MOTOR-DC 12V",
+    "LOGICSTATE ×3",
+    "12V 电源"
+  ],
+  "tags": [
+    "L293D",
+    "H桥电机驱动",
+    "正反转控制"
+  ],
+  "usageNote": "运行中可点击 EN1（使能）、IN1、IN2（方向）开关切换电机转向、刹车与自由滑行状态。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-ifc-45-l293d-init-brake-in.png",
+      "label": "L293D 同向刹车输入初始态演示"
+    }
+  ]
+}

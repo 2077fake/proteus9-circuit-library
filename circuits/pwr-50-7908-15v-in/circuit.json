@@ -1,0 +1,32 @@
+{
+  "id": "pwr-50-7908-15v-in",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "7908 负稳压电源（输入 -15V → 输出 -8.0V）",
+  "subtitle": "负电源轨 · 输入幅值 15V · 输出 -8.0V",
+  "category": "power-supply",
+  "difficulty": "入门",
+  "summary": "经典 7908 三端线性负稳压电路，演示电池正极接地、负极供电的标准负压拓扑与双电容滤波，双电压表显示输入 -15V 与输出 -8.0V。",
+  "highlights": [
+    "负电源轨 · 输入幅值 15V · 输出 -8.0V",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "7908",
+    "100µF ×2",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "7908",
+    "负稳压",
+    "双极性电源"
+  ],
+  "usageNote": "运行后读取左侧输入负压表与右侧 -8.0V 输出表。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-pwr-50-7908-15v-in.png",
+      "label": "7908 负稳压电源（输入 -15V → 输出 -8.0V）"
+    }
+  ]
+}

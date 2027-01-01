@@ -1,0 +1,35 @@
+{
+  "id": "ana-55-inv-0p5-20k-10k",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "LM741 反相比例放大器（Av = -0.5）",
+  "subtitle": "Rin=20k, Rf=10k · 3V/8V 输入切换 · 输出 -1.50V/-4.00V",
+  "category": "analog-555",
+  "difficulty": "入门",
+  "summary": "经典反相闭环放大电路，Av = -Rf/Rin = -0.5，拨动 SW1 切换输入 3V 与 8V，双直流电压表验证输出 -1.50V 与 -4.00V。",
+  "highlights": [
+    "Rin=20k, Rf=10k · 3V/8V 输入切换 · 输出 -1.50V/-4.00V",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "LM741",
+    "Rin=20k",
+    "Rf=10k",
+    "SW-SPDT",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "LM741",
+    "反相放大",
+    "Av=-0.5",
+    "信号调理"
+  ],
+  "usageNote": "点击 SW1 在 3V/8V 间切换，观察输出在 -1.50V 与 -4.00V 间翻转。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-ana-55-inv-0p5-20k-10k.png",
+      "label": "LM741 反相比例放大器（Av = -0.5）"
+    }
+  ]
+}

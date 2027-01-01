@@ -1,0 +1,33 @@
+{
+  "id": "dig-242-majority3-tree",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "三人多数表决器（A·B + C·(A+B) 与或组合）",
+  "subtitle": "多门组合逻辑经典结构 · 全正交防短路实测",
+  "category": "digital-logic",
+  "difficulty": "中级",
+  "summary": "三人多数表决核心逻辑 M = AB + C(A+B)（等价于 AB+BC+CA）：由 74LS32 计算 A+B、74LS08 计算 A·B 与 C·(A+B)，再经 74LS32 或门合成多数表决输出。",
+  "highlights": [
+    "多门组合逻辑经典结构 · 全正交防短路实测",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "74LS32 ×2",
+    "74LS08 ×2",
+    "LOGICSTATE ×3",
+    "LOGICPROBE"
+  ],
+  "tags": [
+    "组合逻辑",
+    "数电综合",
+    "74LS"
+  ],
+  "usageNote": "拨动左侧逻辑开关验证真值表与功能。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-dig-242-majority3-tree.png",
+      "label": "三人多数表决器（A·B + C·(A+B) 与或组合）"
+    }
+  ]
+}

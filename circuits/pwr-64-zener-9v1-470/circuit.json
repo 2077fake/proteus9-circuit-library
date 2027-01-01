@@ -1,0 +1,35 @@
+{
+  "id": "pwr-64-zener-9v1-470",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "1N4739A 并联稳压（9.1V，Rs=470Ω 限流优化）",
+  "subtitle": "输入 15V/20V 波动 vs 输出钳位 9.1V · RL=4.7kΩ",
+  "category": "power-supply",
+  "difficulty": "入门",
+  "summary": "以 1N4739A（稳压 9.1V）配合 Rs=470Ω 限流电阻与 RL=4.7kΩ 负载构成并联稳压器，拨动 SW1 切换 15V/20V 输入观察钳位能力与稳压裕度。",
+  "highlights": [
+    "输入 15V/20V 波动 vs 输出钳位 9.1V · RL=4.7kΩ",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "1N4739A",
+    "Rs=470Ω",
+    "RL=4.7kΩ",
+    "SW-SPDT",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "1N4739A",
+    "稳压二极管",
+    "9.1V",
+    "并联稳压"
+  ],
+  "usageNote": "点击 SW1 切换 15V/20V 输入电压，对比右侧输出电压保持在 9.1V 附近的稳定度。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-pwr-64-zener-9v1-470.png",
+      "label": "1N4739A 并联稳压（9.1V，Rs=470Ω 限流优化）"
+    }
+  ]
+}

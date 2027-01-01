@@ -1,0 +1,33 @@
+{
+  "id": "dig-223-d-func-async",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "74LS74 D 触发器含异步清零功能演示",
+  "subtitle": "边沿触发器动作特性 · Q 与 ~Q 互补探针观测",
+  "category": "digital-logic",
+  "difficulty": "中级",
+  "summary": "D 触发器数据端 D 与低有效异步清零 ~CLR(R) 联合演示：异步清零不受时钟控制立即生效，释放为高电平后 Q 在时钟有效沿采样 D。",
+  "highlights": [
+    "边沿触发器动作特性 · Q 与 ~Q 互补探针观测",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "触发器芯片",
+    "CLOCK",
+    "LOGICSTATE",
+    "LOGICPROBE"
+  ],
+  "tags": [
+    "触发器",
+    "时序逻辑",
+    "分频"
+  ],
+  "usageNote": "运行后观察探针翻转规律，按说明拨动对应交互开关。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-dig-223-d-func-async.png",
+      "label": "74LS74 D 触发器含异步清零功能演示"
+    }
+  ]
+}

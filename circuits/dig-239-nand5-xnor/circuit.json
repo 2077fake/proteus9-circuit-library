@@ -1,0 +1,32 @@
+{
+  "id": "dig-239-nand5-xnor",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "纯与非门同或电路（五片 74LS00 构建 XNOR）",
+  "subtitle": "多门组合逻辑经典结构 · 全正交实测验证",
+  "category": "digital-logic",
+  "difficulty": "中级",
+  "summary": "在四与非 XOR 结构末级增加一级与非反相器，构成五与非门同或电路 Y = ~(A⊕B)。",
+  "highlights": [
+    "多门组合逻辑经典结构 · 全正交实测验证",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "74LS00 ×5",
+    "LOGICSTATE ×2",
+    "LOGICPROBE"
+  ],
+  "tags": [
+    "组合逻辑",
+    "74LS",
+    "门电路"
+  ],
+  "usageNote": "拨动输入开关验证输出逻辑真值表。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-dig-239-nand5-xnor.png",
+      "label": "纯与非门同或电路（五片 74LS00 构建 XNOR）"
+    }
+  ]
+}

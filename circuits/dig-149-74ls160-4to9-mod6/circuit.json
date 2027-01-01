@@ -1,0 +1,35 @@
+{
+  "id": "dig-149-74ls160-4to9-mod6",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "74LS160 计数器（4~9 循环 / 6 进制）",
+  "subtitle": "预置初值 4 · 译码 9（Q0·Q3）同步置数无毛刺切换",
+  "category": "digital-logic",
+  "difficulty": "进阶",
+  "summary": "74LS160 同步置数法实现自定义计数范围 4~9（共 6 个有效状态），配 7SEG-BCD 数码管与四路二进制探针同步显示。预置 D0~D3 接为 4（0100₂），译码终止态 9（Q0·Q3）触发同步 LOAD 低电平装载预置值，实现 4→9 严格 6 状态循环。",
+  "highlights": [
+    "预置初值 4 · 译码 9（Q0·Q3）同步置数无毛刺切换",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "74LS160",
+    "74LS00",
+    "CLOCK (4Hz)",
+    "7SEG-BCD-GRN",
+    "LOGICPROBE ×4"
+  ],
+  "tags": [
+    "74LS160",
+    "6进制",
+    "4-9循环",
+    "同步置数"
+  ],
+  "usageNote": "纯硬件仿真，运行后自动以 4Hz 时钟按 4→9→4 循环计数。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-dig-149-74ls160-4to9-mod6.png",
+      "label": "74LS160 计数器（4~9 循环 / 6 进制）"
+    }
+  ]
+}

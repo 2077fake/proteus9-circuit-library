@@ -6,15 +6,15 @@
 
 **在线浏览与下载站（GitHub Pages）：** https://2077fake.github.io/proteus9-circuit-library/
 
-## 收录门类（已收录 200 个实机仿真通过电路 · 180 个含 LIVE 实操动画）
+## 收录门类（已收录 500 个实机仿真通过电路 · 452 个含 LIVE 实操动画）
 
 | 分类 | 数量 | 代表电路 |
 | --- | --- | --- |
-| **数字逻辑 IC (`digital-logic`)** | 70 | 基础门与与非/或非转换（74LS00/02/11/27/266）、半加/全加/半减/加一器、二进制↔格雷码转换、可控反相器、74LS48/85/138/139/148/151/157/280/283 译码比较校验、74LS151 组合函数发生器（10 例）、74LS160/161/163/192/193/194/74/76/90/112 全系模数/预置/可逆/环形计数器、序列信号发生器、四路智力抢答器 |
-| **模拟与定时电路 (`analog-555`)** | 45 | NE555 多谐振荡（多频段）、单稳态延时（多脉宽）、施密特触发；LM741 反相/同相多增益比例放大、电压跟随器、等权/均值加法器、差分减法器、多阈值/反相/同相滞回比较器；2N2222 共射与射极跟随器、电阻分压对比、惠斯通电桥、二极管或门、一阶 RC 充放电 |
+| **数字逻辑 IC (`digital-logic`)** | 245 | 基础门与与非/或非转换（74LS00/02/11/27/266）、半加/全加/半减/加一器、二进制↔格雷码转换、可控反相器、74LS48/85/138/139/148/151/157/280/283 译码比较校验、74LS283 常数加法/带进位加法/补码减法器（10 例，数码管+探针双显）、74LS151 组合函数发生器（多例）、74LS138 译码最小项输出、74LS157 总线切换、4 位门级逻辑树（与/或/异或）、74LS160/161/163/192/193/194/74/76/90/112 全系模数/预置/可逆/环形计数与移位、JK 触发器功能演示、序列信号发生器、四路智力抢答器 |
+| **模拟与定时电路 (`analog-555`)** | 105 | NE555 多谐振荡（多频段 1Hz–kHz 参数梯度）、单稳态延时（多脉宽）、施密特触发；LM741 反相/同相多增益比例放大（26 组电阻增益梯度）、电压跟随器、等权/均值加法器与多组电阻比例（18 例）、差分减法器、多阈值/反相/同相滞回比较器（10 例）；2N2222 共射与射极跟随器、电阻分压对比、惠斯通电桥、二极管或门、一阶 RC 充放电 |
 | **51 单片机应用 (`mcu-8051`)** | 35 | 十字路口交通灯、LCD1602 双页显示、CD4094 串转并扩展与二进制计灯、四相步进电机（正反转/双速）、9600bps 串口通讯、六位数字时钟、PWM 三档调速、4×4 矩阵键盘、ADC0808 电压表、外部中断计数与报警锁存、8 种 LED 花样（二进制/格雷码/Knight Rider/VU/SOS/双灯追逐/中心扩散/按键移位）、单/双位数码管计数与启停控制 |
-| **电源与稳压 (`power-supply`)** | 30 | 78xx 全系（7805/06/08/09/12/15/18/24）与 79xx 负压（7905/08/09/12/15）、78xx/79xx 正负对称双电源、LM317T 可调稳压、1N4728A–1N4744A 稳压管并联稳压、桥式/半波整流滤波对比、Greinacher 二倍压升压 |
-| **电机与驱动接口 (`motor-interface`)** | 20 | L293D H 桥（含 EN1 使能三态控制）、2N2222/2N3904 三极管与 TIP122 达林顿管驱动电机/灯泡/蜂鸣器/继电器/LED 阵列、IRLZ44N 逻辑电平 MOSFET 低边开关、4N25/PC817 光耦隔离（12V/24V/级联 NPN/驱动 MOSFET 电机） |
+| **电源与稳压 (`power-supply`)** | 70 | 78xx 全系（7805/06/08/09/12/15/18/24）与 79xx 负压（7905/08/09/12/15）及多档输入电压梯度、78xx/79xx 正负对称双电源、LM317T 可调稳压（多组目标电压输出梯度）、1N4728A–1N4744A 稳压管并联稳压、桥式/半波整流滤波对比、Greinacher 二倍压升压 |
+| **电机与驱动接口 (`motor-interface`)** | 45 | L293D H 桥（含 EN1 使能三态控制与正反转/停止状态组合）、2N2222/2N3904 三极管与 TIP122 达林顿管驱动电机/灯泡/蜂鸣器/继电器/LED 阵列、继电器隔离驱动、IRLZ44N 逻辑电平 MOSFET 低边开关、4N25/PC817 光耦隔离（12V/24V/级联 NPN/驱动 MOSFET 电机） |
 
 ## 新手快速上手（两条路径任选）
 
@@ -59,11 +59,11 @@ python scripts/pipeline.py play dig-20-nand-to-or --actions --close-after 3
 | 打开试玩 | `python scripts/pipeline.py play <id或.pdsprj或.zip> [--actions] [--close-after 秒]` | 在 Proteus 9.1 中最大化运行电路；默认把窗口留在桌面交给你实操；`--actions` 自动执行该规格的点击演示；按电路 id 运行时自动复制到 `out/play/` 隔离运行 |
 | 实战改参 | `python scripts/pipeline.py adjust <id> --sweep REF=v1,v2,v3` 或 `--set REF=VAL [--set REF2=VAL2]` | 在 `out/adjust/` 隔离副本上同时改写工程 DSN 与 CDB 里的器件值，逐档在实机 Proteus 跑稳后读取真实电压表与工作点电压，输出对比表格、`adjust_report.json` 和各档 `live.png` |
 | 离线门禁 | `python scripts/pipeline.py gate` | 逐电路校验 `circuit.json`、`.pdsprj` 容器与 0 斜线、`simulation.log` / `.sdf` 证据、PNG 截图与 LIVE 动画（960×600、多帧、确有画面变化），约 25 秒 |
-| 站点同步门禁 | `python scripts/pipeline.py gate --with-site` | 追加核对 `site/data/circuits.json`、站点预览资源与 200 个 ZIP 下载包是否与 `circuits/` 逐成员一致（PNG / WebP / `.pdsprj` 逐字节，SDF / 日志 / 源码去 CR 换行后比对） |
-| 规格预览 | `python scripts/pipeline.py render [id ...] [--all]` | 不启动 Proteus，把指定或全部 186 条构建规格重建到临时目录并校验 0 斜线，不改动仓库文件 |
+| 站点同步门禁 | `python scripts/pipeline.py gate --with-site` | 追加核对 `site/data/circuits.json`、站点预览资源与 500 个 ZIP 下载包是否与 `circuits/` 逐成员一致（PNG / WebP / `.pdsprj` 逐字节，SDF / 日志 / 源码去 CR 换行后比对） |
+| 规格预览 | `python scripts/pipeline.py render [id ...] [--all]` | 不启动 Proteus，把指定或全部 486 条构建规格重建到临时目录并校验 0 斜线，不改动仓库文件 |
 | 实机流水线 | `python scripts/pipeline.py simulate [id ...] [--out-dir 目录] [--force] [--keep-open]` | 生成原理图 → Proteus 9.1 归一化 → 实机仿真 → 截图 / LIVE 动画 → 日志 / SDF / `circuit.json`；默认跳过已完整的工件，加 `--out-dir out/try` 可在隔离目录试跑而不改动 `circuits/` |
-| 补录证据 | `python scripts/pipeline.py evidence <id> [--all]` | 不重建原理图，只对已有工程打开 Proteus 跑一小段仿真并补录 `simulation.log` 与 `.sdf`（支持全部 200 个电路） |
-| 规格清单 | `python scripts/pipeline.py list` | 查看全部 200 个电路的工件状态与 `BLD` 列（186 个有构建规格可用 `render`/`simulate`；其余 14 个精选电路可直接 `play`/`adjust`/`evidence`） |
+| 补录证据 | `python scripts/pipeline.py evidence <id> [--all]` | 不重建原理图，只对已有工程打开 Proteus 跑一小段仿真并补录 `simulation.log` 与 `.sdf`（支持全部 500 个电路） |
+| 规格清单 | `python scripts/pipeline.py list` | 查看全部 500 个电路的工件状态与 `BLD` 列（486 个有构建规格可用 `render`/`simulate`；其余 14 个精选电路可直接 `play`/`adjust`/`evidence`） |
 | 打包发布 | `python scripts/pipeline.py catalog` | 重建站点数据、16:10 纯电路预览、内容哈希与 ZIP 下载包；ZIP 使用固定时间戳与 LF 文本换行（`.gitattributes` 同步约定），内容不变时在 Windows / Linux 上重复构建逐字节一致 |
 | 一条龙 | `python scripts/pipeline.py all` | `gate` → `catalog` → `gate --with-site` |
 
@@ -71,7 +71,7 @@ python scripts/pipeline.py play dig-20-nand-to-or --actions --close-after 3
 
 推送 `main` 或提交 PR 时，`.github/workflows/pages.yml` 先在 `windows-latest` 上检出公开的 [`atelier-51`](https://github.com/2077fake/atelier-51) 引擎并运行 `gate --with-site`；只有门禁通过才会打包并部署 GitHub Pages。
 
-当前门禁基线（2027-01-01）：`circuits=200 components=1894 wires=3989 images=226 animated=180 static=20 sdf_nets=2898`，0 error / 0 warning。20 个没有 LIVE 动画的电路全部是纯直流稳态电路（78xx/79xx 线性稳压、电阻分压、运放/三极管静态工作点），没有随时间变化的观测量，因此保留静态原理图。
+当前门禁基线（2027-01-02）：`circuits=500 components=4604 wires=9291 images=526 animated=452 static=48 sdf_nets=5746`，0 error / 0 warning。48 个没有 LIVE 动画的电路全部是纯直流稳态电路（43 个 78xx/79xx/LM317/稳压管直流稳压、5 个电阻分压/运放/三极管静态工作点），没有随时间变化的观测量，因此保留静态原理图。
 
 ## 后续持续扩展电路的流程
 
@@ -88,7 +88,7 @@ python scripts/pipeline.py play dig-20-nand-to-or --actions --close-after 3
    ```
 4. 运行离线门禁确认通过（`python scripts/pipeline.py gate --with-site`），再提交并推送至 `main`，GitHub Actions（`.github/workflows/pages.yml`）会先跑同一道门禁、通过后自动部署最新站点至 GitHub Pages。
 
-带构建规格的批量电路（`scripts/build_batch*.py`、`scripts/build_exp_*.py` 导出的 186 条 `SPECS`）可以直接走统一入口：`pipeline.py render --all` 离线验规格，`pipeline.py simulate --all` 增量补跑缺失工件，`pipeline.py evidence <id>` 给已有工程补录日志与网表。
+带构建规格的批量电路（`scripts/build_batch*.py`、`scripts/build_exp_*.py` 导出的 486 条 `SPECS`）可以直接走统一入口：`pipeline.py render --all` 离线验规格，`pipeline.py simulate --all` 增量补跑缺失工件，`pipeline.py evidence <id>` 给已有工程补录日志与网表。
 
 ## 说明
 

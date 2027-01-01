@@ -1,0 +1,33 @@
+{
+  "id": "ifc-28-tip122-rb2p2k-buzzer",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "TIP122 低边驱动启停蜂鸣器电路（Rb=2.2kΩ）",
+  "subtitle": "达林顿管蜂鸣器驱动 · 5V 逻辑控 12V 蜂鸣器负载",
+  "category": "motor-interface",
+  "difficulty": "入门",
+  "summary": "以 TIP122 作为低边开关，基极串联 R1=2.2kΩ 限流电阻，驱动 蜂鸣器负载。达林顿管蜂鸣器驱动展示不同基极驱动能力与负载电流的匹配关系。",
+  "highlights": [
+    "达林顿管蜂鸣器驱动 · 5V 逻辑控 12V 蜂鸣器负载",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "TIP122",
+    "BUZZER 有源蜂鸣器",
+    "Rb=2.2kΩ",
+    "LOGICSTATE"
+  ],
+  "tags": [
+    "TIP122",
+    "低边开关",
+    "功率接口"
+  ],
+  "usageNote": "点击 CTRL 开关（点击 LOGICSTATE）验证 TIP122 对启停蜂鸣器的控制。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-ifc-28-tip122-rb2p2k-buzzer.png",
+      "label": "TIP122 低边驱动启停蜂鸣器电路（Rb=2.2kΩ）"
+    }
+  ]
+}

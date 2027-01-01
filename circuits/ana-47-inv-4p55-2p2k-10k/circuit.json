@@ -1,0 +1,35 @@
+{
+  "id": "ana-47-inv-4p55-2p2k-10k",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "LM741 反相比例放大器（Av = -4.55）",
+  "subtitle": "Rin=2.2k, Rf=10k · 0.5V/1V 输入切换 · 输出 -2.27V/-4.55V",
+  "category": "analog-555",
+  "difficulty": "入门",
+  "summary": "经典反相闭环放大电路，Av = -Rf/Rin = -4.55，拨动 SW1 切换输入 0.5V 与 1V，双直流电压表验证输出 -2.27V 与 -4.55V。",
+  "highlights": [
+    "Rin=2.2k, Rf=10k · 0.5V/1V 输入切换 · 输出 -2.27V/-4.55V",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "LM741",
+    "Rin=2.2k",
+    "Rf=10k",
+    "SW-SPDT",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "LM741",
+    "反相放大",
+    "Av=-4.55",
+    "信号调理"
+  ],
+  "usageNote": "点击 SW1 在 0.5V/1V 间切换，观察输出在 -2.27V 与 -4.55V 间翻转。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-ana-47-inv-4p55-2p2k-10k.png",
+      "label": "LM741 反相比例放大器（Av = -4.55）"
+    }
+  ]
+}

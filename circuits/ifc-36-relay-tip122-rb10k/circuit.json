@@ -1,0 +1,35 @@
+{
+  "id": "ifc-36-relay-tip122-rb10k",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "TIP122 继电器开关接口（Rb=10kΩ，含续流保护）",
+  "subtitle": "达林顿管微弱电流驱动继电器 · NC/NO 双触点红绿灯互锁指示",
+  "category": "motor-interface",
+  "difficulty": "入门",
+  "summary": "达林顿管微弱电流驱动继电器：5V 逻辑经 R1=10kΩ 驱动 TIP122 吸放 12V 继电器线圈，线圈两端并联 1N4007 续流二极管吸收反向感生电压，COM 切换 NC 红灯与 NO 绿灯。",
+  "highlights": [
+    "达林顿管微弱电流驱动继电器 · NC/NO 双触点红绿灯互锁指示",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "TIP122",
+    "RELAY 12V",
+    "1N4007",
+    "R1=10kΩ",
+    "LED-RED",
+    "LED-GREEN"
+  ],
+  "tags": [
+    "TIP122",
+    "继电器驱动",
+    "续流保护"
+  ],
+  "usageNote": "点击 CTRL 切换继电器吸合/释放，观察 NC 红灯与 NO 绿灯交替点亮。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-ifc-36-relay-tip122-rb10k.png",
+      "label": "TIP122 继电器开关接口（Rb=10kΩ，含续流保护）"
+    }
+  ]
+}

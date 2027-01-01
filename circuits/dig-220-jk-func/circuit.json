@@ -1,0 +1,33 @@
+{
+  "id": "dig-220-jk-func",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "74LS112 JK 触发器功能表验证（J/K 交互输入）",
+  "subtitle": "边沿触发器动作特性 · Q 与 ~Q 互补探针观测",
+  "category": "digital-logic",
+  "difficulty": "中级",
+  "summary": "J、K 由交互开关独立设定，在 2Hz 时钟下降沿演示保持、置 0、置 1、翻转四种状态，S/R 端接高电平保持异步端无效。",
+  "highlights": [
+    "边沿触发器动作特性 · Q 与 ~Q 互补探针观测",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "触发器芯片",
+    "CLOCK",
+    "LOGICSTATE",
+    "LOGICPROBE"
+  ],
+  "tags": [
+    "触发器",
+    "时序逻辑",
+    "分频"
+  ],
+  "usageNote": "运行后观察探针翻转规律，按说明拨动对应交互开关。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-dig-220-jk-func.png",
+      "label": "74LS112 JK 触发器功能表验证（J/K 交互输入）"
+    }
+  ]
+}

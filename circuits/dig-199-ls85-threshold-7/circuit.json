@@ -1,0 +1,35 @@
+{
+  "id": "dig-199-ls85-threshold-7",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "74LS85 四位数值比较器（阈值判别 A ≷ 7）",
+  "subtitle": "交互输入 A(0~15) 与固定阈值 7 比较 · 红/黄/绿三色 LED 指示",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "4 位数值比较器 74LS85 将拨码开关设定的 4 位二进制数 A 与固定阈值 B=7（0111₂）实时比较：红灯亮 A<7、黄灯亮 A=7、绿灯亮 A>7，级联端按单片标准模式配置。",
+  "highlights": [
+    "交互输入 A(0~15) 与固定阈值 7 比较 · 红/黄/绿三色 LED 指示",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "74LS85",
+    "LOGICSTATE ×4",
+    "LOGICPROBE ×3",
+    "LED ×3",
+    "330Ω ×3"
+  ],
+  "tags": [
+    "74LS85",
+    "数值比较器",
+    "阈值7",
+    "三路指示"
+  ],
+  "usageNote": "拨动 A0~A3 四个开关改变 A 的值，观察三色 LED 与探针状态。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-dig-199-ls85-threshold-7.png",
+      "label": "74LS85 四位数值比较器（阈值判别 A ≷ 7）"
+    }
+  ]
+}

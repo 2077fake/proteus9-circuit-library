@@ -1,0 +1,33 @@
+{
+  "id": "dig-192-decoder-138-2",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "74LS138 3-8 线译码器（固定使能默认地址4）",
+  "subtitle": "8 路低有效独热输出 ~Y0~Y7 探针直读 · 地址/使能逻辑验证",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "summary": "完整引出 74LS138 八路译码输出 ~Y0~Y7 至逻辑探针。默认地址 A=1、B=0、C=0。E1(脚6) 接高、E2/E3(脚4/5) 接地保持正常译码。",
+  "highlights": [
+    "8 路低有效独热输出 ~Y0~Y7 探针直读 · 地址/使能逻辑验证",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "74LS138",
+    "LOGICSTATE",
+    "LOGICPROBE ×8"
+  ],
+  "tags": [
+    "74LS138",
+    "3-8译码器",
+    "地址译码",
+    "独热码"
+  ],
+  "usageNote": "拨动 A/B/C 开关改变三位地址，观察八路探针中唯一拉低通道的移动。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-dig-192-decoder-138-2.png",
+      "label": "74LS138 3-8 线译码器（固定使能默认地址4）"
+    }
+  ]
+}

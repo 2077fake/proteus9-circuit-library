@@ -1,0 +1,36 @@
+{
+  "id": "dig-181-ls138-f-0-4-5-6",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 4, 5, 6)",
+  "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = A' + B' + C'（含使能开关）",
+  "category": "digital-logic",
+  "difficulty": "中级",
+  "summary": "利用 74LS138 低电平有效译码输出 ~Y0~Y7 中的指定通道送入 74LS20（4 输入与非门），由德摩根定律合成 Z = Σm(0, 4, 5, 6)（化简 F = A' + B' + C'）。E1(脚6) 接使能开关，E2/E3(脚4/5) 接地。",
+  "highlights": [
+    "3-8 译码器最小项扩展法 + 74LS20 · F = A' + B' + C'（含使能开关）",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "74LS138",
+    "74LS20",
+    "LOGICSTATE ×4",
+    "LOGICPROBE",
+    "LED-GREEN",
+    "330Ω"
+  ],
+  "tags": [
+    "74LS138",
+    "74LS20",
+    "最小项之和",
+    "译码器综合"
+  ],
+  "usageNote": "默认 EN=1 译码使能，拨动 A/B/C 开关遍历输入组合，观察输出探针与绿灯。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-dig-181-ls138-f-0-4-5-6.png",
+      "label": "74LS138 + 74LS20 实现组合函数 Σm(0, 4, 5, 6)"
+    }
+  ]
+}

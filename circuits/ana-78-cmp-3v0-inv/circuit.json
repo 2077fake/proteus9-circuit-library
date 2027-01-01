@@ -1,0 +1,34 @@
+{
+  "id": "ana-78-cmp-3v0-inv",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "LM741 反相过压/欠压比较器（Vref = 3.0V）",
+  "subtitle": "基准 3.0V · 输入 1V/6V 两档切换 · LED-YELLOW",
+  "category": "analog-555",
+  "difficulty": "入门",
+  "summary": "LM741 开环工作在 3.0V 阈值比较模式（反相端输入，高于阈值输出翻低），输入 1V/6V 切换驱动 LED-YELLOW 指示。",
+  "highlights": [
+    "基准 3.0V · 输入 1V/6V 两档切换 · LED-YELLOW",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "LM741",
+    "Vref=3.0V",
+    "LED-YELLOW",
+    "1kΩ",
+    "SW-SPDT"
+  ],
+  "tags": [
+    "LM741",
+    "电压比较器",
+    "Vref=3.0V"
+  ],
+  "usageNote": "点击 SW1 切换 1V 与 6V，观察比较器输出与指示灯状态翻转。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-ana-78-cmp-3v0-inv.png",
+      "label": "LM741 反相过压/欠压比较器（Vref = 3.0V）"
+    }
+  ]
+}

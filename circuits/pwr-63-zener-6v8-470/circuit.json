@@ -1,0 +1,35 @@
+{
+  "id": "pwr-63-zener-6v8-470",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "1N4736A 并联稳压（6.8V，Rs=470Ω 限流优化）",
+  "subtitle": "输入 12V/18V 波动 vs 输出钳位 6.8V · RL=3.3kΩ",
+  "category": "power-supply",
+  "difficulty": "入门",
+  "summary": "以 1N4736A（稳压 6.8V）配合 Rs=470Ω 限流电阻与 RL=3.3kΩ 负载构成并联稳压器，拨动 SW1 切换 12V/18V 输入观察钳位能力与稳压裕度。",
+  "highlights": [
+    "输入 12V/18V 波动 vs 输出钳位 6.8V · RL=3.3kΩ",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "1N4736A",
+    "Rs=470Ω",
+    "RL=3.3kΩ",
+    "SW-SPDT",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "1N4736A",
+    "稳压二极管",
+    "6.8V",
+    "并联稳压"
+  ],
+  "usageNote": "点击 SW1 切换 12V/18V 输入电压，对比右侧输出电压保持在 6.8V 附近的稳定度。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-pwr-63-zener-6v8-470.png",
+      "label": "1N4736A 并联稳压（6.8V，Rs=470Ω 限流优化）"
+    }
+  ]
+}

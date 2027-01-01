@@ -1,0 +1,35 @@
+{
+  "id": "ana-59-inv-2-15k-30k",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "LM741 反相比例放大器（Av = -2）",
+  "subtitle": "Rin=15k, Rf=30k · 2.5V/4.5V 输入切换 · 输出 -5.00V/-9.00V",
+  "category": "analog-555",
+  "difficulty": "入门",
+  "summary": "经典反相闭环放大电路，Av = -Rf/Rin = -2，拨动 SW1 切换输入 2.5V 与 4.5V，双直流电压表验证输出 -5.00V 与 -9.00V。",
+  "highlights": [
+    "Rin=15k, Rf=30k · 2.5V/4.5V 输入切换 · 输出 -5.00V/-9.00V",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "LM741",
+    "Rin=15k",
+    "Rf=30k",
+    "SW-SPDT",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "LM741",
+    "反相放大",
+    "Av=-2",
+    "信号调理"
+  ],
+  "usageNote": "点击 SW1 在 2.5V/4.5V 间切换，观察输出在 -5.00V 与 -9.00V 间翻转。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-ana-59-inv-2-15k-30k.png",
+      "label": "LM741 反相比例放大器（Av = -2）"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "ana-99-sub-15k-30k",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "title": "LM741 差分减法器（Av = +2）",
+  "subtitle": "Rin=15k, Rf=30k · V1=2V · V2=4.5V/3.5V · Vo=5.00V/3.00V",
+  "category": "analog-555",
+  "difficulty": "中级",
+  "summary": "对称差分减法器 Vo = (Rf/Rin)(V2-V1) = +2(V2-2V)，切换 V2 在 4.5V/3.5V 验证 5.00V 与 3.00V 输出。",
+  "highlights": [
+    "Rin=15k, Rf=30k · V1=2V · V2=4.5V/3.5V · Vo=5.00V/3.00V",
+    "全正交 90° 零斜线规范布线，经几何防短路校验与 PROSPICE 实机验证"
+  ],
+  "components": [
+    "LM741",
+    "15k ×2",
+    "30k ×2",
+    "SW-SPDT",
+    "DC VOLTMETER"
+  ],
+  "tags": [
+    "LM741",
+    "差分放大",
+    "减法器"
+  ],
+  "usageNote": "点击 SW1 切换 V2（4.5V/3.5V）观察差分输出极性与幅值变化。",
+  "coverIndex": 0,
+  "images": [
+    {
+      "file": "01-ana-99-sub-15k-30k.png",
+      "label": "LM741 差分减法器（Av = +2）"
+    }
+  ]
+}
