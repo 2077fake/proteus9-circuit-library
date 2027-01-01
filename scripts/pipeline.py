@@ -102,14 +102,14 @@ MIN_IMAGE_STD = 3.0
 
 _SHA_CACHE: dict[Path, str] = {}
 
-#: 文本工件在比较前统一换行（CRLF / CR → LF）：git 检出时 Windows 与 Linux 的换行不同，
-#: 但 SDF、仿真日志、汇编/HEX 源码的语义必须一致。
+#: 文本工件在比较前统一去掉全部 CR 字节：CRLF、LF、孤立的 CR，以及 Proteus 日志里的
+#: "\r\r\n" 混写，在 Windows / Linux 检出后都能落到同一份 LF 形态再比对。
 TEXT_MEMBER_SUFFIXES = {".sdf", ".log", ".a51", ".asm", ".hex", ".inc", ".txt"}
 
 
 def canonical_member_bytes(name: str, data: bytes) -> bytes:
     if Path(name).suffix.lower() in TEXT_MEMBER_SUFFIXES:
-        return data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+        return data.replace(b"\r", b"")
     return data
 
 

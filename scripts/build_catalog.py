@@ -172,7 +172,7 @@ TEXT_MEMBER_SUFFIXES = {".sdf", ".log", ".a51", ".asm", ".hex", ".inc", ".txt"}
 
 def _canonical_member_bytes(name: str, data: bytes) -> bytes:
     if Path(name).suffix.lower() in TEXT_MEMBER_SUFFIXES:
-        return data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+        return data.replace(b"\r", b"")
     return data
 
 

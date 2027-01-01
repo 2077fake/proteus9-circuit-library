@@ -3800,7 +3800,7 @@
       "pdsprjUrl": "downloads/dig-28-mod3-74ls161.pdsprj",
       "pdsprjSize": "14.7 KB",
       "zipUrl": "downloads/dig-28-mod3-74ls161.zip",
-      "zipSize": "196.5 KB",
+      "zipSize": "196.4 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -4255,7 +4255,7 @@
       "pdsprjUrl": "downloads/dig-37-mod15-74ls161.pdsprj",
       "pdsprjSize": "13.8 KB",
       "zipUrl": "downloads/dig-37-mod15-74ls161.zip",
-      "zipSize": "255.4 KB",
+      "zipSize": "255.3 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -7168,7 +7168,7 @@
       "pdsprjUrl": "downloads/mcu-04-stepper-motor.pdsprj",
       "pdsprjSize": "20.0 KB",
       "zipUrl": "downloads/mcu-04-stepper-motor.zip",
-      "zipSize": "901.5 KB",
+      "zipSize": "901.4 KB",
       "hexFile": "stepper.hex",
       "sourceFile": "STEPPER.A51",
       "sourceCode": ";==============================================================================\n; 实例 04：四相八拍步进电机驱动（AT89C51 + ULN2003A + MOTOR-STEPPER）\n;   P2.0~P2.3 : 经 ULN2003A 驱动步进电机四相绕组（A1/B1/A2/B2，高电平励磁）\n;   P1.0~P1.3 : 四相励磁状态指示 LED（低电平点亮）\n;   P3.2      : 正反转切换按键 K1（低电平有效）\n;==============================================================================\n        STEP_IX EQU 30H         ; 当前拍序 0~7\n        DIR     EQU 31H         ; 0=顺时针 1=逆时针\n\n        ORG     0000H\n        LJMP    MAIN\n\n        ORG     0100H\nMAIN:\n        MOV     SP, #60H\n        MOV     STEP_IX, #0\n        MOV     DIR, #0\n\nLOOP:\n        ; 检测正反转按键 P3.2\n        JB      P3.2, DO_STEP\n        ACALL   DELAY_20MS\n        JB      P3.2, DO_STEP\n        MOV     A, DIR\n        XRL     A, #01H\n        MOV     DIR, A\nWAIT_REL:\n        JNB     P3.2, WAIT_REL\n        ACALL   DELAY_20MS\n\nDO_STEP:\n        MOV     A, STEP_IX\n        MOV     DPTR, #STEP_TAB\n        MOVC    A, @A+DPTR\n        MOV     P2, A           ; 高电平驱动 ULN2003A\n        CPL     A               ; 取反点亮 P1 口低有效相序 LED\n        ORL     A, #0F0H\n        MOV     P1, A\n\n        ACALL   DELAY_150MS\n\n        MOV     A, DIR\n        JNZ     REV_STEP\n        INC     STEP_IX\n        SJMP    WRAP_IX\nREV_STEP:\n        DEC     STEP_IX\nWRAP_IX:\n        ANL     STEP_IX, #07H\n        SJMP    LOOP\n\nDELAY_20MS:\n        MOV     R6, #40\nD20_1:  MOV     R7, #230\nD20_2:  DJNZ    R7, D20_2\n        DJNZ    R6, D20_1\n        RET\n\nDELAY_150MS:\n        MOV     R3, #3\nD150_0: MOV     R6, #100\nD150_1: MOV     R7, #230\nD150_2: DJNZ    R7, D150_2\n        DJNZ    R6, D150_1\n        DJNZ    R3, D150_0\n        RET\n\n; 四相八拍励磁表：A -> AB -> B -> BC -> C -> CD -> D -> DA\nSTEP_TAB:\n        DB      01H, 03H, 02H, 06H, 04H, 0CH, 08H, 09H\n\n        END\n"
