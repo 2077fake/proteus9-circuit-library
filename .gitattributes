@@ -1,0 +1,23 @@
+# Canonical line endings so that the byte-exact ZIP bundles checked by
+# scripts/pipeline.py gate reproduce identically on Windows, Linux and CI checkouts.
+*.sdf    text eol=lf
+*.log    text eol=lf
+*.a51    text eol=lf
+*.A51    text eol=lf
+*.hex    text eol=lf
+*.inc    text eol=lf
+*.json   text eol=lf
+*.py     text eol=lf
+*.md     text eol=lf
+*.yml    text eol=lf
+*.js     text eol=lf
+*.css    text eol=lf
+*.html   text eol=lf
+*.txt    text eol=lf
+.gitignore text eol=lf
+
+# Binary artifacts: never convert
+*.pdsprj binary
+*.png    binary
+*.webp   binary
+*.zip    binary

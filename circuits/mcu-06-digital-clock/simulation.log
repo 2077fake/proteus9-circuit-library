@@ -1,6 +1,6 @@
 Interactive Simulation Log:
-PROSPICE 9.00.00 (Build 42422) (C) Labcenter Electronics 1993-2025.
-Loaded netlist '%TEMP%\LISA9379.SDF' for design '实验九.pdsprj'
-MCS8051 model version 8.05.01 (Build 39091). [U1]
-Loading HEX file 'C:/51hex/exp09.hex'. [U1]
-Read total of 497 bytes from file 'C:/51hex/exp09.hex'. [U1]
+PROSPICE 9.00.00 (Build 42422) (C) Labcenter Electronics 1993-2025.
+Loaded netlist '%TEMP%\LISA9379.SDF' for design '实验九.pdsprj'
+MCS8051 model version 8.05.01 (Build 39091). [U1]
+Loading HEX file 'C:/51hex/exp09.hex'. [U1]
+Read total of 497 bytes from file 'C:/51hex/exp09.hex'. [U1]
