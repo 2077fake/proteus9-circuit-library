@@ -166,6 +166,14 @@ def _package_readme(meta: dict, pdsprj_name: str, hex_name: str | None) -> str:
 
 
 ZIP_FIXED_TIME = (2026, 1, 1, 0, 0, 0)
+#: Text artifacts are stored with LF endings so bundles are identical on Windows / Linux checkouts.
+TEXT_MEMBER_SUFFIXES = {".sdf", ".log", ".a51", ".asm", ".hex", ".inc", ".txt"}
+
+
+def _canonical_member_bytes(name: str, data: bytes) -> bytes:
+    if Path(name).suffix.lower() in TEXT_MEMBER_SUFFIXES:
+        return data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return data
 
 
 def _write_zip_member(zf: zipfile.ZipFile, name: str, data: bytes) -> None:
@@ -276,7 +284,11 @@ def build_catalog() -> dict:
                 if "Project Backups" in item.parts:
                     continue
                 rel = item.relative_to(folder).as_posix()
-                _write_zip_member(zf, f"{cid}/{rel}", item.read_bytes())
+                _write_zip_member(
+                    zf,
+                    f"{cid}/{rel}",
+                    _canonical_member_bytes(rel, item.read_bytes()),
+                )
 
         raw_cover_idx = meta.get("coverIndex", len(meta.get("images", [])) - 1)
         cover_offset = 1 if animation_url else 0

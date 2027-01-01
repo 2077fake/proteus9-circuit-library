@@ -620,7 +620,7 @@
       "pdsprjUrl": "downloads/ana-11-rc-charge-discharge.pdsprj",
       "pdsprjSize": "13.8 KB",
       "zipUrl": "downloads/ana-11-rc-charge-discharge.zip",
-      "zipSize": "160.5 KB",
+      "zipSize": "160.4 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -671,7 +671,7 @@
       "pdsprjUrl": "downloads/ana-12-inv-amp-g1.pdsprj",
       "pdsprjSize": "14.2 KB",
       "zipUrl": "downloads/ana-12-inv-amp-g1.zip",
-      "zipSize": "171.1 KB",
+      "zipSize": "171.0 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -975,7 +975,7 @@
       "pdsprjUrl": "downloads/ana-18-noninv-amp-g3.pdsprj",
       "pdsprjSize": "14.2 KB",
       "zipUrl": "downloads/ana-18-noninv-amp-g3.zip",
-      "zipSize": "170.6 KB",
+      "zipSize": "170.5 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -1384,7 +1384,7 @@
       "pdsprjUrl": "downloads/ana-26-noninv-hysteresis.pdsprj",
       "pdsprjSize": "14.8 KB",
       "zipUrl": "downloads/ana-26-noninv-hysteresis.zip",
-      "zipSize": "175.3 KB",
+      "zipSize": "175.2 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -3206,7 +3206,7 @@
       "pdsprjUrl": "downloads/dig-16-updown-74ls192.pdsprj",
       "pdsprjSize": "15.0 KB",
       "zipUrl": "downloads/dig-16-updown-74ls192.zip",
-      "zipSize": "203.5 KB",
+      "zipSize": "203.4 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -3406,7 +3406,7 @@
       "pdsprjUrl": "downloads/dig-20-nand-to-or.pdsprj",
       "pdsprjSize": "13.0 KB",
       "zipUrl": "downloads/dig-20-nand-to-or.zip",
-      "zipSize": "162.8 KB",
+      "zipSize": "162.7 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -3700,7 +3700,7 @@
       "pdsprjUrl": "downloads/dig-26-and3-74ls11.pdsprj",
       "pdsprjSize": "12.9 KB",
       "zipUrl": "downloads/dig-26-and3-74ls11.zip",
-      "zipSize": "151.4 KB",
+      "zipSize": "151.3 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -3851,7 +3851,7 @@
       "pdsprjUrl": "downloads/dig-29-mod5-74ls161.pdsprj",
       "pdsprjSize": "14.7 KB",
       "zipUrl": "downloads/dig-29-mod5-74ls161.zip",
-      "zipSize": "201.4 KB",
+      "zipSize": "201.3 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -7604,7 +7604,7 @@
       "pdsprjUrl": "downloads/mcu-12-led-bin-up.pdsprj",
       "pdsprjSize": "18.4 KB",
       "zipUrl": "downloads/mcu-12-led-bin-up.zip",
-      "zipSize": "366.9 KB",
+      "zipSize": "366.8 KB",
       "hexFile": "led_bin_up.hex",
       "sourceFile": "led_bin_up.A51",
       "sourceCode": "; AT89C51 8-Bit Binary LED Up Counter (active LOW)\nCNT      EQU 30H\n         ORG 0000H\n         LJMP MAIN\n         ORG 0030H\nMAIN:    MOV SP, #60H\n         MOV CNT, #00H\nLOOP:    MOV A, CNT\n         CPL A\n         MOV P1, A\n         ACALL DELAY\n         INC CNT\n         SJMP LOOP\nDELAY:   MOV R5, #18\nD1:      MOV R6, #25\nD2:      MOV R7, #180\nD3:      DJNZ R7, D3\n         DJNZ R6, D2\n         DJNZ R5, D1\n         RET\n         END\n"
@@ -7988,7 +7988,7 @@
       "pdsprjUrl": "downloads/mcu-20-7seg-0to9.pdsprj",
       "pdsprjSize": "16.6 KB",
       "zipUrl": "downloads/mcu-20-7seg-0to9.zip",
-      "zipSize": "271.6 KB",
+      "zipSize": "271.5 KB",
       "hexFile": "seg_0to9.hex",
       "sourceFile": "seg_0to9.A51",
       "sourceCode": "; AT89C51 Single-Digit Common-Anode 7-Segment Sequence (11.0592 MHz)\nIDX      EQU 30H\n         ORG 0000H\n         LJMP MAIN\n         ORG 0030H\nMAIN:    MOV SP, #60H\n         MOV IDX, #00H\nLOOP:    MOV A, IDX\n         MOV DPTR, #TAB\n         MOVC A, @A+DPTR\n         MOV P0, A\n         ACALL DELAY\n         INC IDX\n         MOV A, IDX\n         CJNE A, #10, LOOP\n         MOV IDX, #00H\n         SJMP LOOP\nDELAY:   MOV R5, #20\nD1:      MOV R6, #25\nD2:      MOV R7, #180\nD3:      DJNZ R7, D3\n         DJNZ R6, D2\n         DJNZ R5, D1\n         RET\nTAB:     DB 0C0H, 0F9H, 0A4H, 0B0H, 099H, 092H, 082H, 0F8H, 080H, 090H\n         END\n"
@@ -8372,7 +8372,7 @@
       "pdsprjUrl": "downloads/mcu-28-cd4094-binary.pdsprj",
       "pdsprjSize": "19.1 KB",
       "zipUrl": "downloads/mcu-28-cd4094-binary.zip",
-      "zipSize": "270.7 KB",
+      "zipSize": "270.6 KB",
       "hexFile": "cd4094_binary.hex",
       "sourceFile": "cd4094_binary.A51",
       "sourceCode": "; AT89C51 + CD4094 3-Wire Serial 8-Bit Binary LED Counter\nCNT      EQU 30H\n         ORG 0000H\n         LJMP MAIN\n         ORG 0030H\nMAIN:    MOV SP, #60H\n         MOV CNT, #00H\n         CLR P1.1\n         CLR P1.2\nLOOP:    MOV A, CNT\n         ACALL SEND\n         ACALL DELAY\n         INC CNT\n         SJMP LOOP\nSEND:    MOV R2, #8\nS_BIT:   RLC A\n         MOV P1.0, C\n         SETB P1.1\n         NOP\n         CLR P1.1\n         DJNZ R2, S_BIT\n         SETB P1.2\n         NOP\n         CLR P1.2\n         RET\nDELAY:   MOV R5, #18\nD1:      MOV R6, #25\nD2:      MOV R7, #180\nD3:      DJNZ R7, D3\n         DJNZ R6, D2\n         DJNZ R5, D1\n         RET\n         END\n"
@@ -8564,7 +8564,7 @@
       "pdsprjUrl": "downloads/mcu-32-led-dual-chase.pdsprj",
       "pdsprjSize": "18.4 KB",
       "zipUrl": "downloads/mcu-32-led-dual-chase.zip",
-      "zipSize": "335.2 KB",
+      "zipSize": "335.1 KB",
       "hexFile": "led_dual_chase.hex",
       "sourceFile": "led_dual_chase.A51",
       "sourceCode": "; DualChase - AT89C51 8-LED Pattern Demo (11.0592 MHz)\nIDX      EQU 30H\n         ORG 0000H\n         LJMP MAIN\n         ORG 0030H\nMAIN:    MOV SP, #60H\n         MOV IDX, #00H\nLOOP:    MOV A, IDX\n         MOV DPTR, #TAB\n         MOVC A, @A+DPTR\n         MOV P1, A\n         ACALL DELAY\n         INC IDX\n         MOV A, IDX\n         CJNE A, #8, LOOP\n         MOV IDX, #00H\n         SJMP LOOP\nDELAY:   MOV R5, #14\nD_L1:    MOV R6, #25\nD_L2:    MOV R7, #180\nD_L3:    DJNZ R7, D_L3\n         DJNZ R6, D_L2\n         DJNZ R5, D_L1\n         RET\nTAB:     DB 0FCH, 0F9H, 0F3H, 0E7H, 0CFH, 09FH, 03FH, 07EH\n         END\n"
@@ -9712,7 +9712,7 @@
       "pdsprjUrl": "downloads/pwr-21-zener-3v3.pdsprj",
       "pdsprjSize": "13.6 KB",
       "zipUrl": "downloads/pwr-21-zener-3v3.zip",
-      "zipSize": "158.1 KB",
+      "zipSize": "158.0 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -10019,7 +10019,7 @@
       "pdsprjUrl": "downloads/pwr-27-lm317-3v3-5v.pdsprj",
       "pdsprjSize": "14.6 KB",
       "zipUrl": "downloads/pwr-27-lm317-3v3-5v.zip",
-      "zipSize": "165.9 KB",
+      "zipSize": "165.8 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null

@@ -102,6 +102,20 @@ MIN_IMAGE_STD = 3.0
 
 _SHA_CACHE: dict[Path, str] = {}
 
+#: 文本工件在比较前统一换行（CRLF / CR → LF）：git 检出时 Windows 与 Linux 的换行不同，
+#: 但 SDF、仿真日志、汇编/HEX 源码的语义必须一致。
+TEXT_MEMBER_SUFFIXES = {".sdf", ".log", ".a51", ".asm", ".hex", ".inc", ".txt"}
+
+
+def canonical_member_bytes(name: str, data: bytes) -> bytes:
+    if Path(name).suffix.lower() in TEXT_MEMBER_SUFFIXES:
+        return data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return data
+
+
+def member_sha256(name: str, data: bytes) -> str:
+    return hashlib.sha256(canonical_member_bytes(name, data)).hexdigest()
+
 
 def _sha256(path: Path) -> str:
     cached = _SHA_CACHE.get(path)
@@ -502,7 +516,7 @@ class Gate:
                 for member, path in expected.items():
                     if member not in names:
                         continue
-                    if hashlib.sha256(zf.read(member)).hexdigest() != _sha256(path):
+                    if member_sha256(member, zf.read(member)) != member_sha256(member, path.read_bytes()):
                         stale.append(member)
                 for member in stale[:3]:
                     self.error(cid, "site", f"site zip entry is stale: {member} — run catalog")

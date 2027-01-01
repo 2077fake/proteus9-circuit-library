@@ -23,11 +23,11 @@
 | 阶段 | 命令 | 作用 |
 | --- | --- | --- |
 | 离线门禁 | `python scripts/pipeline.py gate` | 逐电路校验 `circuit.json`、`.pdsprj` 容器与 0 斜线、`simulation.log` / `.sdf` 证据、PNG 截图与 LIVE 动画（960×600、多帧、确有画面变化），约 25 秒 |
-| 站点同步门禁 | `python scripts/pipeline.py gate --with-site` | 追加核对 `site/data/circuits.json`、站点预览资源与 200 个 ZIP 下载包是否与 `circuits/` 逐成员、逐字节一致 |
+| 站点同步门禁 | `python scripts/pipeline.py gate --with-site` | 追加核对 `site/data/circuits.json`、站点预览资源与 200 个 ZIP 下载包是否与 `circuits/` 逐成员一致（PNG / WebP / `.pdsprj` 逐字节，SDF / 日志 / 源码统一换行后比对） |
 | 规格预览 | `python scripts/pipeline.py render --all` | 不启动 Proteus，把 186 条构建规格重建到临时目录并校验 0 斜线，不改动仓库文件 |
 | 实机流水线 | `python scripts/pipeline.py simulate <id> [--force]` | 生成原理图 → Proteus 9.1 归一化 → 实机仿真 → 截图 / LIVE 动画 → 日志 / SDF / `circuit.json` |
 | 补录证据 | `python scripts/pipeline.py evidence <id>` | 不重建原理图，只对已有工程打开 Proteus 跑一小段仿真并补录 `simulation.log` 与 `.sdf` |
-| 打包发布 | `python scripts/pipeline.py catalog` | 重建站点数据、16:10 纯电路预览、内容哈希与 ZIP 下载包；ZIP 使用固定时间戳，内容不变时重复构建逐字节一致 |
+| 打包发布 | `python scripts/pipeline.py catalog` | 重建站点数据、16:10 纯电路预览、内容哈希与 ZIP 下载包；ZIP 使用固定时间戳与 LF 文本换行（`.gitattributes` 同步约定），内容不变时在 Windows / Linux 上重复构建逐字节一致 |
 | 一条龙 | `python scripts/pipeline.py all` | `gate` → `catalog` → `gate --with-site` |
 
 推送 `main` 或提交 PR 时，`.github/workflows/pages.yml` 先在 `windows-latest` 上检出公开的 [`atelier-51`](https://github.com/2077fake/atelier-51) 引擎并运行 `gate --with-site`；只有门禁通过才会打包并部署 GitHub Pages。
