@@ -12,7 +12,6 @@ This guarantees clean, non-shorted schematics before Proteus ever opens the file
 from __future__ import annotations
 
 import struct
-from pathlib import Path
 
 from build_exp_digital import _sw as _sw_base, _clk as _clk_base, _probe as _probe_base  # noqa: F401
 from circuit_runner import set_prop as _set_prop  # noqa: F401
@@ -281,7 +280,6 @@ class SafeBoard:
                     cand1 = [a, (p[0], a[1]), p]
                     cand2 = [a, (a[0], p[1]), p]
                     for cc in (cand1, cand2):
-                        full = alt[:-1] + cc
                         # Check from a to end of cc only via local slices
                         if _route_self_clean(self, net, [a] + cc[1:]):
                             alt.append(cc[1])
@@ -929,7 +927,6 @@ def simplify_sop(n_vars: int, minterms, var_names=("A", "B", "C", "D")) -> str:
         if len(ps) == 1:
             essential.add(ps[0])
             covered_set |= {x for x in mt if covered(ps[0], x)}
-    remaining = [p for p in primes if p not in essential and any(not covered_set.__contains__(x) or True for x in mt if covered(p, x))]
     # Greedy cover for non-essential remainder
     uncovered = [m for m in mt if m not in covered_set]
     rem_primes = [p for p in primes if p not in essential]

@@ -13,7 +13,7 @@ from pathlib import Path
 from pds9_automatic_api.project.board import Board
 
 from build_exp_digital import _sw
-from build_exp_interface import _bjt_lowside, _bjt_relay, _opto_iso, _vm_to_gnd
+from build_exp_interface import _bjt_lowside, _bjt_relay, _opto_iso
 from build_500_common import mk_spec
 
 

@@ -138,7 +138,7 @@
     liveOnly: false,
     query: "",
     sort: "default",
-    view: localStorage.getItem("p9lib_view") || "grid",
+    view: (() => { try { return localStorage.getItem("p9lib_view") || "grid"; } catch (_) { return "grid"; } })(),
     animateCards: false,
     pageSize: isMobile ? 12 : 48,
     shownCount: isMobile ? 12 : 48,
@@ -160,6 +160,7 @@
     detailModal: $("detailModal"), modalContent: $("modalContent"), modalClose: $("modalClose"),
     lightbox: $("lightbox"), lightboxImg: $("lightboxImg"), lightboxViewport: $("lightboxViewport"),
     lightboxZoom: $("lightboxZoom"), lightboxClose: $("lightboxClose"), lightboxCaption: $("lightboxCaption"),
+    backToTop: $("backToTop"),
     themeIcon: $("themeIcon"),
     themeLabel: $("themeLabel"),
   };
@@ -523,7 +524,7 @@
       : `<span class="thumb-live is-static">静态直流</span>`;
     return `<article class="circuit-card" data-id="${esc(item.id)}" style="--cat-color:${catColor(item.category)}">
       <div class="card-thumb" data-open title="点击查看详情与实机演示">
-        <img src="${esc(imgSrc)}" alt="${esc(item.title)}" loading="lazy" decoding="async" />
+        <img src="${esc(imgSrc)}" alt="${esc(item.title)}" width="1280" height="800" loading="lazy" decoding="async" />
         <div class="thumb-top-left">
           <span class="thumb-pill ${item.hasFirmware ? "mcu" : "fw"}">${item.hasFirmware ? "含固件源码" : "纯硬件免代码"}</span>
         </div>
@@ -588,13 +589,21 @@
     document.querySelectorAll("#viewSwitch .view-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === state.view));
   }
 
+  function updateResultCount(shown, filteredTotal) {
+    if (!state.catalog) return;
+    const total = state.catalog.totalCircuits;
+    els.resultCount.textContent = shown < filteredTotal
+      ? `共找到 ${filteredTotal} / ${total} 个电路（当前显示 ${shown}）`
+      : `共找到 ${filteredTotal} / ${total} 个电路`;
+  }
+
   function renderGrid() {
     const filtered = filteredCircuits();
     const slice = filtered.slice(0, state.shownCount);
     els.circuitGrid.classList.toggle("list-view", state.view === "list");
     els.circuitGrid.innerHTML = slice.map(cardHtml).join("");
     els.emptyState.classList.toggle("hidden", filtered.length > 0);
-    els.resultCount.textContent = `共找到 ${filtered.length} / ${state.catalog.totalCircuits} 个电路`;
+    updateResultCount(slice.length, filtered.length);
 
     const remaining = filtered.length - slice.length;
     els.loadMoreWrap.classList.toggle("hidden", remaining <= 0);
@@ -627,10 +636,31 @@
 
   /* ---------------- 详情弹窗与画廊 ---------------- */
   let galleryState = { images: [], idx: 0, show: null, swipedAt: 0 };
+  let modalLastFocus = null;
+  let lightboxLastFocus = null;
+
+  function trapFocus(container, event) {
+    const focusables = [...container.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )].filter((el) => el.offsetParent !== null);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
 
   function openDetail(id, pushHistory = true) {
     const item = state.catalog.circuits.find((c) => c.id === id);
     if (!item) return;
+
+    const wasOpen = !els.detailModal.classList.contains("hidden");
+    if (!wasOpen) modalLastFocus = document.activeElement;
 
     const images = (item.images && item.images.length) ? item.images : [{ src: item.cover, label: "静态全图" }];
     const cat = catMeta(item.category);
@@ -784,8 +814,10 @@
     if (codeBtn) codeBtn.addEventListener("click", () => copyText(item.sourceCode, codeBtn));
 
     els.detailModal.classList.remove("hidden");
+    els.detailModal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     panel.scrollTop = 0;
+    if (!wasOpen && els.modalClose) els.modalClose.focus({ preventScroll: true });
 
     if (pushHistory) {
       try { history.pushState({ p9modal: true, id: item.id }, "", "#" + encodeURIComponent(item.id)); } catch (_) {}
@@ -796,7 +828,12 @@
 
   function hideModalDom() {
     els.detailModal.classList.add("hidden");
+    els.detailModal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    if (modalLastFocus && typeof modalLastFocus.focus === "function") {
+      try { modalLastFocus.focus({ preventScroll: true }); } catch (_) {}
+    }
+    modalLastFocus = null;
   }
 
   function closeModal() {
@@ -810,17 +847,25 @@
 
   /* ---------------- Lightbox ---------------- */
   function openLightbox(src, label) {
+    lightboxLastFocus = document.activeElement;
     els.lightboxImg.src = src;
     els.lightboxCaption.textContent = `${label}（点击图片或右上角按钮可放大查看元件引脚与电压表读数）`;
     els.lightboxViewport.classList.remove("zoomed");
     els.lightboxZoom.textContent = "放大看细节";
     els.lightbox.classList.remove("hidden");
+    els.lightbox.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    if (els.lightboxClose) els.lightboxClose.focus({ preventScroll: true });
   }
 
   function closeLightbox() {
     els.lightbox.classList.add("hidden");
+    els.lightbox.setAttribute("aria-hidden", "true");
     if (els.detailModal.classList.contains("hidden")) document.body.style.overflow = "";
+    if (lightboxLastFocus && typeof lightboxLastFocus.focus === "function") {
+      try { lightboxLastFocus.focus({ preventScroll: true }); } catch (_) {}
+    }
+    lightboxLastFocus = null;
   }
 
   /* ---------------- 事件绑定 ---------------- */
@@ -1013,14 +1058,13 @@
     const remaining = filtered.length - state.shownCount;
     els.loadMoreWrap.classList.toggle("hidden", remaining <= 0);
     if (remaining > 0) els.loadMoreBtn.textContent = `加载更多（还有 ${remaining} 个未显示）`;
-    els.resultCount.textContent = `已显示 ${state.shownCount} / ${filtered.length} 个电路`;
+    updateResultCount(state.shownCount, filtered.length);
   });
 
   els.modalClose.addEventListener("click", closeModal);
   els.detailModal.addEventListener("click", (e) => { if (e.target === els.detailModal) closeModal(); });
 
-  els.lightboxClose.addEventListener("click", closeLightbox);
-  els.lightboxZoom.addEventListener("click", () => {
+  const toggleLightboxZoom = () => {
     const zoomed = els.lightboxViewport.classList.toggle("zoomed");
     els.lightboxZoom.textContent = zoomed ? "适应屏幕" : "放大看细节";
     if (zoomed) {
@@ -1033,7 +1077,17 @@
       els.lightboxViewport.scrollTop = 0;
       els.lightboxViewport.scrollLeft = 0;
     }
-  });
+  };
+  els.lightboxClose.addEventListener("click", closeLightbox);
+  els.lightboxZoom.addEventListener("click", toggleLightboxZoom);
+  els.lightboxImg.addEventListener("click", toggleLightboxZoom);
+
+  if (els.backToTop) {
+    const updateTopBtn = () => els.backToTop.classList.toggle("show", window.scrollY > 520);
+    window.addEventListener("scroll", updateTopBtn, { passive: true });
+    updateTopBtn();
+    els.backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  }
 
   window.addEventListener("popstate", () => {
     if (!els.lightbox.classList.contains("hidden")) closeLightbox();
@@ -1041,6 +1095,10 @@
   });
 
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Tab") {
+      if (!els.lightbox.classList.contains("hidden")) { trapFocus(els.lightbox, e); return; }
+      if (!els.detailModal.classList.contains("hidden")) { trapFocus(els.detailModal, e); return; }
+    }
     if (e.key === "Escape") {
       if (!els.lightbox.classList.contains("hidden")) closeLightbox();
       else if (!els.detailModal.classList.contains("hidden")) closeModal();
@@ -1051,11 +1109,16 @@
         galleryState.show(galleryState.idx + (e.key === "ArrowRight" ? 1 : -1));
       }
     }
-    if ((e.key === "Enter" || e.key === "/") && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "SELECT" && document.activeElement.tagName !== "TEXTAREA" && e.key === "/") {
-      if (els.detailModal.classList.contains("hidden")) {
-        e.preventDefault();
-        els.searchInput.focus();
-      }
+    const active = document.activeElement;
+    const isTyping = active && (
+      active.tagName === "INPUT"
+      || active.tagName === "SELECT"
+      || active.tagName === "TEXTAREA"
+      || active.isContentEditable
+    );
+    if (e.key === "/" && !isTyping && els.detailModal.classList.contains("hidden")) {
+      e.preventDefault();
+      els.searchInput.focus();
     }
   });
 

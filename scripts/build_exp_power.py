@@ -293,7 +293,7 @@ def _build_specs() -> list[dict]:
             f"{pchip} / {nchip} 正负对称 ±{vl} 双电源",
             f"模拟系统双极性供电母板 · ±{vin} → ±{vl}", "入门",
             f"由 {pchip} 与 {nchip} 构成的对称 ±{vl} 直流双电源，适配各类运放、比较器与音频功放电路。",
-            [pchip, nchip, "100µF ×4", "DC VOLTMETER ×2"], [pchip, nchip, f"双电源", f"±{vl}"],
+            [pchip, nchip, "100µF ×4", "DC VOLTMETER ×2"], [pchip, nchip, "双电源", f"±{vl}"],
             f"运行后上下电压表分别显示 +{vl} 与 -{vl}。", f"01-双电源±{vl}.png",
         ))
     # Zener shunt regulators (6)

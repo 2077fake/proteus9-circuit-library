@@ -3,15 +3,18 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 from pathlib import Path
+
+import repo_env
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CIRCUITS_DIR = REPO_ROOT / "circuits"
 
-ATELIER_ROOT = Path(r"F:\相关项目\数字IC设计\keil-proteus-8051-lab")
-MCU_WORK = Path(r"F:\相关项目\数字IC设计\单片机实验作业")
-DIG_WORK = Path(r"F:\相关项目\数字IC设计\数字电子技术实验作业")
+ATELIER_ROOT = repo_env.ensure_engine(fetch=False)
+MCU_WORK = Path(os.environ["MC51_WORK_DIR"]) if os.environ.get("MC51_WORK_DIR") else ATELIER_ROOT / "experiments"
+DIG_WORK = Path(os.environ["DIG_WORK_DIR"]) if os.environ.get("DIG_WORK_DIR") else ATELIER_ROOT / "数字电子技术实验"
 
 TODAY = "2026-12-29"
 

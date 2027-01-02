@@ -14,7 +14,7 @@ from pds9_automatic_api.project.board import Board
 from build_exp_digital import _make_mux151, _make_sync_counter
 from build_500_common import (
     route_bus,
-    SafeBoard, mk_spec, sw, clk, probe, tie_power, wire_ortho, wire_auto, fanout_clean,
+    SafeBoard, mk_spec, sw, clk, probe, tie_power, wire_ortho, wire_auto,
     simplify_sop, essential_3var,
 )
 

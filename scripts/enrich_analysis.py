@@ -147,9 +147,7 @@ def _canonical_3(var_names: str, minterms: list[int]) -> str:
 
 
 def _mux_analysis(meta: dict, minterms: list[int]) -> dict:
-    cid = meta["id"]
     terms = _canonical_3("ABC", minterms)
-    bin_list = "、".join(f"{m:03b}₂({m})" for m in minterms)
     low = [i for i in range(8) if i not in minterms]
     logic = (
         f"74LS151 是 8 选 1 数据选择器，3 位地址 A2A1A0（即 A、B、C）决定把 X0~X7 中哪一路送到输出 F。"
@@ -193,7 +191,6 @@ def _ls138_analysis(meta: dict, minterms: list[int]) -> dict:
 
 
 def _counter_analysis(meta: dict, start: int, end: int, mod: int, family: str = "74LS161") -> dict:
-    cid = meta["id"]
     if family == "74LS163":
         mode = "同步清零/同步置数"
     else:
@@ -653,7 +650,6 @@ def digital_analysis(meta: dict) -> dict | None:
         data = bits.group(1) if bits else "0000"
         ms = re.search(r"S0=(\d)、S1=(\d)", summ)
         s0, s1 = (ms.group(1), ms.group(2)) if ms else ("0", "1")
-        sr = re.search(r"串行输入 SR=(\d)、SL=(\d)", summ)
         logic = (f"74LS194 四位双向通用移位寄存器由 S1、S0 选择工作模式：11 并行装载、01 右移、10 左移、00 保持。"
                  f"本电路预置数据 D3~D0={data}₂，当前开关 S1S0={s1}{s0}，串行输入 SR/SL 及模式端均可由开关拨动，"
                  f"每个时钟上升沿按所选模式更新 Q3~Q0 并送逻辑探针。")
@@ -714,7 +710,7 @@ def digital_analysis(meta: dict) -> dict | None:
                               "多级 T' 触发器把前级 Q 接后级时钟即可实现 2、4 分频。"),
             "formulas": [
                 F("翻转特性", "J=K=1 ⇒ Q(t+1) = Q'(t)（CLK↓）", "T' 触发器接法"),
-                F("二分频", f"f_Q = f_clk / 2；T_Q = 2·T_clk", detail),
+                F("二分频", "f_Q = f_clk / 2；T_Q = 2·T_clk", detail),
                 F("四分频" if div == 4 else "占空比", "f_Q2 = f_clk / 4（两级级联）" if div == 4 else "占空比 50%，Q 与 ~Q 互补", "下降沿触发"),
             ],
             "triggerFeedback": [
@@ -729,7 +725,7 @@ def digital_analysis(meta: dict) -> dict | None:
             logic = ("74LS74 是上升沿 D 触发器，本电路把反相输出 ~Q 直接反馈到 D 端（D=~Q），使每个时钟有效沿 Q 都取反，构成 T' 触发器实现二分频。")
             formulas = [
                 F("反馈连接", "D = ~Q ⇒ Q(t+1) = ~Q(t)（CLK↑）", "T' 二分频"),
-                F("分频关系", f"f_Q = f_clk / 2" + (f" = {fmt(hz)} / 2 = {fmt(hz / 2)} Hz" if hz else ""), "Q 为对称方波"),
+                F("分频关系", "f_Q = f_clk / 2" + (f" = {fmt(hz)} / 2 = {fmt(hz / 2)} Hz" if hz else ""), "Q 为对称方波"),
                 F("互补", "~Q = Q'", "双探针观测"),
             ]
             triggers = [
@@ -946,9 +942,9 @@ def analog_analysis(meta: dict) -> dict | None:
         tl = 0.693 * r2 * c
         duty = (r1 + r2) / (r1 + 2 * r2) * 100
         stated = num(title + " " + summ, r"[≈约]\s*([\d.]+)\s*Hz", f)
-        logic = (f"NE555 接成无稳态多谐振荡器：上电后 C1 经 R1+R2 充电，电压升到 2/3 VCC（约 3.33V）时内部比较器翻转，OUT 变低、放电管导通；"
-                 f"随后 C1 经 R2 放电到 1/3 VCC（约 1.67V）时再次翻转，OUT 变高。"
-                 f"如此周而复始，输出方波经限流电阻互补驱动红/绿 LED 交替闪烁。")
+        logic = ("NE555 接成无稳态多谐振荡器：上电后 C1 经 R1+R2 充电，电压升到 2/3 VCC（约 3.33V）时内部比较器翻转，OUT 变低、放电管导通；"
+                 "随后 C1 经 R2 放电到 1/3 VCC（约 1.67V）时再次翻转，OUT 变高。"
+                 "如此周而复始，输出方波经限流电阻互补驱动红/绿 LED 交替闪烁。")
         formulas = [
             F("振荡频率", "f ≈ 1.44 / ((R1 + 2R2)·C)", f"代入 R1={fmt(r1 / 1e3)}kΩ, R2={fmt(r2 / 1e3)}kΩ, C={fmt(c * 1e6)}µF ⇒ f≈{fmt(f)} Hz（标称 {fmt(stated)} Hz）"),
             F("高/低电平时间", "T_high ≈ 0.693·(R1+R2)·C；T_low ≈ 0.693·R2·C", f"T_high≈{fmt(th * 1e3, 1)} ms，T_low≈{fmt(tl * 1e3, 1)} ms"),
@@ -1338,7 +1334,6 @@ def power_analysis(meta: dict) -> dict | None:
     title = meta.get("title", "")
     sub = meta.get("subtitle", "")
     summ = meta.get("summary", "")
-    text = _seed_meta(meta)
 
     if "zener" in cid:
         vz = num(title + " " + sub + " " + summ, r"(\d+(?:\.\d+)?)\s*V", None)
@@ -1391,7 +1386,7 @@ def power_analysis(meta: dict) -> dict | None:
                  f"本电路 R1={fmt(r1)}Ω 固定，通过开关在 R2={fmt(r2)}Ω 与 R3={fmt(r3)}Ω 之间切换，从而把输出在 {fmt(out_a)}V 与 {fmt(out_b)}V 两档间调节；"
                  f"输入 VIN={fmt(vin)}V 必须比输出高约 2~3V 才能维持稳压。")
         formulas = [
-            F("LM317 调压公式", "Vout = 1.25·(1 + R2/R1) + Iadj·R2", f"忽略 Iadj·R2（≈50µA×R2 很小）得 1.25·(1+R2/R1)"),
+            F("LM317 调压公式", "Vout = 1.25·(1 + R2/R1) + Iadj·R2", "忽略 Iadj·R2（≈50µA×R2 很小）得 1.25·(1+R2/R1)"),
             F("两档输出", f"R2={fmt(r2)}Ω ⇒ Vout≈{fmt(1.25 * (1 + r2 / r1))}V；R3={fmt(r3)}Ω ⇒ Vout≈{fmt(1.25 * (1 + r3 / r1))}V", f"标称 {fmt(out_a)}V / {fmt(out_b)}V"),
             F("压差与功耗", "稳压条件 Vin − Vout ≥ 2V；Pd ≈ (Vin−Vout)·Iout", f"当前 Vin={fmt(vin)}V，最坏压差约 {fmt(vin - out_a)}V"),
         ]
@@ -1528,7 +1523,6 @@ def interface_analysis(meta: dict) -> dict | None:
         rin = _res(text, ("R1",)) or (330.0 if typ == "PC817" else 330.0)
         ct = "CTR 约 50%~600%" if typ == "PC817" else "CTR 约 20%~50%"
         inverted = any(k in (title + cid + summ) for k in ("npn-led", "npn-cascade", "反相灯控", "反相驱动", "级联"))
-        vce = name = ""
         logic = (f"光耦 {typ} 把 5V 控制侧与 {fmt(vl)}V 负载侧隔离：输入 5V 逻辑经 R1={fmt(rin)}Ω 限流驱动内部红外 LED，"
                  f"发光强度使输出侧光敏三极管导通（{ct}）。两侧没有共地直连，信号以光传递，可阻断负载侧浪涌反灌。"
                  + ("本电路光耦输出再经三极管/MOSFET 二级反相放大，因此输入与负载开关状态呈反相关系。" if inverted else "光耦输出直接/经上拉电阻控制负载支路，输入高电平时负载导通。"))
@@ -1625,8 +1619,6 @@ def interface_analysis(meta: dict) -> dict | None:
 
 def mcu_analysis(meta: dict) -> dict:
     cid = meta["id"]
-    title = meta.get("title", "")
-    sub = meta.get("subtitle", "")
     summ = meta.get("summary", "")
     base = summ
     formulas: list[dict] = []
