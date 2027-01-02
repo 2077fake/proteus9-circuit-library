@@ -64,11 +64,11 @@ def _bjt_lowside(transistor: str, lib: str | None, rb: str, load_kind: str, vcc_
         elif load_kind == "dual-led":
             board.part("RESISTOR", "R2", "470", at=(-300.0, 650.0), rotation=270.0, library="ASIMMDLS",
                        labels={"COMPONENT ID": (-220.0, 40.0), "COMPONENT VALUE": (-220.0, -80.0)})
-            board.part("LED-GREEN", "D1", "D1", at=(-300.0, 150.0), rotation=180.0, library="ACTIVE",
+            board.part("LED-GREEN", "D1", "D1", at=(-300.0, -25.0), rotation=0.0, library="ACTIVE",
                        labels={"COMPONENT ID": (-200.0, 40.0)})
             board.part("RESISTOR", "R3", "470", at=(400.0, 650.0), rotation=270.0, library="ASIMMDLS",
                        labels={"COMPONENT ID": (120.0, 40.0), "COMPONENT VALUE": (120.0, -80.0)})
-            board.part("LED-RED", "D2", "D2", at=(400.0, 150.0), rotation=180.0, library="ACTIVE",
+            board.part("LED-RED", "D2", "D2", at=(400.0, -25.0), rotation=0.0, library="ACTIVE",
                        labels={"COMPONENT ID": (150.0, 40.0)})
             board.link(("R2", "2"), ("D1", "A"))
             board.link(("R3", "2"), ("D2", "A"))
@@ -76,9 +76,9 @@ def _bjt_lowside(transistor: str, lib: str | None, rb: str, load_kind: str, vcc_
                                         [board.tip("R2", "1"), (-300.0, 950.0), (400.0, 950.0)],
                                         [board.tip("R3", "1"), (400.0, 950.0)]],
                        [("B1", "+"), ("R2", "1"), ("R3", "1")])
-            board.node((-300.0, -150.0), [[board.tip("D1", "K"), (-300.0, -150.0)],
-                                          [board.tip("D2", "K"), (400.0, -150.0), (-300.0, -150.0)],
-                                          [board.tip("Q1", "C"), (-300.0, -150.0)]],
+            board.node((-300.0, -250.0), [[board.tip("D1", "K"), (-300.0, -250.0)],
+                                          [board.tip("D2", "K"), (400.0, -250.0), (-300.0, -250.0)],
+                                          [board.tip("Q1", "C"), (-300.0, -250.0)]],
                        [("D1", "K"), ("D2", "K"), ("Q1", "C")])
         else:  # motor + flyback 1N4007
             board.part("MOTOR-DC", "M1", "12V DC MOTOR", at=(450.0, 450.0), library="MOTORS",
@@ -195,19 +195,19 @@ def _mosfet_lowside(load_kind: str):
         else:  # dual-led strip
             board.part("RESISTOR", "R2", "470", at=(-100.0, 650.0), rotation=270.0, library="ASIMMDLS",
                        labels={"COMPONENT ID": (-220.0, 40.0), "COMPONENT VALUE": (-220.0, -80.0)})
-            board.part("LED-BLUE", "D1", "CH1", at=(-100.0, 150.0), rotation=180.0, library="ACTIVE", labels={"COMPONENT ID": (-200.0, 40.0)})
+            board.part("LED-BLUE", "D1", "CH1", at=(-100.0, -25.0), rotation=0.0, library="ACTIVE", labels={"COMPONENT ID": (-200.0, 40.0)})
             board.part("RESISTOR", "R3", "470", at=(600.0, 650.0), rotation=270.0, library="ASIMMDLS",
                        labels={"COMPONENT ID": (120.0, 40.0), "COMPONENT VALUE": (120.0, -80.0)})
-            board.part("LED-YELLOW", "D2", "CH2", at=(600.0, 150.0), rotation=180.0, library="ACTIVE", labels={"COMPONENT ID": (150.0, 40.0)})
+            board.part("LED-YELLOW", "D2", "CH2", at=(600.0, -25.0), rotation=0.0, library="ACTIVE", labels={"COMPONENT ID": (150.0, 40.0)})
             board.link(("R2", "2"), ("D1", "A"))
             board.link(("R3", "2"), ("D2", "A"))
             board.node((600.0, 950.0), [[board.tip("B1", "+"), (1650.0, 950.0), (600.0, 950.0)],
                                         [board.tip("R2", "1"), (-100.0, 950.0), (600.0, 950.0)],
                                         [board.tip("R3", "1"), (600.0, 950.0)]],
                        [("B1", "+"), ("R2", "1"), ("R3", "1")])
-            board.node((-100.0, -150.0), [[board.tip("D1", "K"), (-100.0, -150.0)],
-                                          [board.tip("D2", "K"), (600.0, -150.0), (-100.0, -150.0)],
-                                          [board.tip("Q1", "D"), (-100.0, -150.0)]],
+            board.node((-100.0, -250.0), [[board.tip("D1", "K"), (-100.0, -250.0)],
+                                          [board.tip("D2", "K"), (600.0, -250.0), (-100.0, -250.0)],
+                                          [board.tip("Q1", "D"), (-100.0, -250.0)]],
                        [("D1", "K"), ("D2", "K"), ("Q1", "D")])
         board.sync(); board.save(container); return project
     return builder

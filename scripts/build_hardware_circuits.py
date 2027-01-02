@@ -99,9 +99,9 @@ def build_ne555_astable(project: Path, *, blank: Path, master: Path) -> Path:
     # D1 (RED) lights when Q=LOW; D2 (GREEN) lights when Q=HIGH
     board.part("RESISTOR", "R3", "330", at=(2100.0, 950.0), rotation=270.0, library="ASIMMDLS",
                labels={"COMPONENT ID": (120.0, 40.0), "COMPONENT VALUE": (120.0, -80.0)})
-    board.part("LED-RED", "D1", "", at=(2100.0, 450.0), rotation=180.0, library="ACTIVE",
+    board.part("LED-RED", "D1", "", at=(2100.0, 240.0), rotation=0.0, library="ACTIVE",
                labels={"COMPONENT ID": (160.0, 40.0)})
-    board.part("LED-GREEN", "D2", "", at=(2100.0, -150.0), rotation=180.0, library="ACTIVE",
+    board.part("LED-GREEN", "D2", "", at=(2100.0, -400.0), rotation=0.0, library="ACTIVE",
                labels={"COMPONENT ID": (160.0, 40.0)})
     board.part("RESISTOR", "R4", "330", at=(2100.0, -650.0), rotation=270.0, library="ASIMMDLS",
                labels={"COMPONENT ID": (120.0, 40.0), "COMPONENT VALUE": (120.0, -80.0)})
@@ -143,12 +143,12 @@ def build_ne555_astable(project: Path, *, blank: Path, master: Path) -> Path:
     )
 
     # 3. Output Q node: U1.Q (500, 400) -> (2100, 150) tying D1.K and D2.A
-    q_pt = (2100.0, 150.0)
+    q_pt = (2100.0, 0.0)
     q_tip = board.tip("U1", "Q")
     board.node(
         q_pt,
         [
-            [q_tip, (1650.0, q_tip[1]), (1650.0, 150.0), q_pt],
+            [q_tip, (1650.0, q_tip[1]), (1650.0, 0.0), q_pt],
             [board.tip("D1", "K"), q_pt],
             [board.tip("D2", "A"), q_pt],
         ],
@@ -294,7 +294,7 @@ def build_7805_regulator(project: Path, *, blank: Path, master: Path) -> Path:
     # Power indicator branch: R1=330 + D1 (LED-GREEN)
     board.part("RESISTOR", "R1", "330", at=(1650.0, -350.0), rotation=270.0, library="ASIMMDLS",
                labels={"COMPONENT ID": (120.0, 40.0), "COMPONENT VALUE": (120.0, -80.0)})
-    board.part("LED-GREEN", "D1", "", at=(1650.0, -850.0), rotation=180.0, library="ACTIVE",
+    board.part("LED-GREEN", "D1", "", at=(1650.0, -1100.0), rotation=0.0, library="ACTIVE",
                labels={"COMPONENT ID": (150.0, 40.0)})
     board.link(("R1", "2"), ("D1", "A"))
     d1_k = board.tip("D1", "K")

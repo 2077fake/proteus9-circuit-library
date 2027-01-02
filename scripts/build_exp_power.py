@@ -46,7 +46,7 @@ def _make_78xx(chip: str, vin: str, vout_str: str, r_led: str = "330"):
                       points=[board.tip("C2", "2"), (board.tip("C2", "2")[0], board.tip("C2", "2")[1] - 180.0)])
         board.part("RESISTOR", "R1", r_led, at=(1650.0, -350.0), rotation=270.0, library="ASIMMDLS",
                    labels={"COMPONENT ID": (120.0, 40.0), "COMPONENT VALUE": (120.0, -80.0)})
-        board.part("LED-GREEN", "D1", "", at=(1650.0, -850.0), rotation=180.0, library="ACTIVE",
+        board.part("LED-GREEN", "D1", "", at=(1650.0, -1100.0), rotation=0.0, library="ACTIVE",
                    labels={"COMPONENT ID": (150.0, 40.0)})
         board.link(("R1", "2"), ("D1", "A"))
         dk = board.tip("D1", "K")

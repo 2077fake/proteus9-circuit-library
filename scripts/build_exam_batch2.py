@@ -353,7 +353,7 @@ def build_dig07_mux151_majority(project: Path, *, blank: Path, master: Path) -> 
         labels={"COMPONENT ID": (120.0, 40.0), "COMPONENT VALUE": (120.0, -80.0)},
     )
     board.part(
-        "LED-GREEN", "D1", "PASS", at=(1500.0, -1050.0), rotation=180.0, library="ACTIVE",
+        "LED-GREEN", "D1", "PASS", at=(1500.0, -1300.0), rotation=0.0, library="ACTIVE",
         labels={"COMPONENT ID": (160.0, 40.0)},
     )
     board.link(("R1", "2"), ("D1", "A"))
