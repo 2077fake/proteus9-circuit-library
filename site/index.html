@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0b1220" />
   <title>Proteus 9.1 电路库 · 500 个实机验证电路与自动化仿真工具链</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310b981'/%3E%3Cpath d='M9 11h14M9 16h14M9 21h10' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=384b231f" />
+  <link rel="stylesheet" href="styles.css?v=732e62f7" />
 </head>
 <body>
   <!-- SVG 线性图标库 -->
@@ -60,8 +60,9 @@
         <a class="ghost-btn ghost-engine" href="https://github.com/2077fake/proteus9-circuit-library" target="_blank" rel="noopener" title="查看 GitHub 开源仓库与自动化脚本">
           <svg class="icon"><use href="#i-github"/></svg><span>GitHub 仓库</span>
         </a>
-        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
-          <svg class="icon" id="themeIcon"><use href="#i-sun"/></svg>
+        <button class="icon-btn theme-btn" id="themeToggle" type="button" aria-label="当前深色模式，点击切换为浅色" title="当前深色模式，点击切换为浅色">
+          <svg class="icon" id="themeIcon"><use href="#i-moon"/></svg>
+          <span class="theme-label" id="themeLabel">深色</span>
         </button>
       </div>
     </div>
@@ -352,6 +353,6 @@ python scripts/pipeline.py play dig-02-decoder-74ls138</pre>
     <div class="lightbox-caption" id="lightboxCaption"></div>
   </div>
 
-  <script src="app.js?v=bed2ef01"></script>
+  <script src="app.js?v=c24d5534"></script>
 </body>
 </html>
