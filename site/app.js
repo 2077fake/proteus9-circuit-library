@@ -161,6 +161,7 @@
     lightbox: $("lightbox"), lightboxImg: $("lightboxImg"), lightboxViewport: $("lightboxViewport"),
     lightboxZoom: $("lightboxZoom"), lightboxClose: $("lightboxClose"), lightboxCaption: $("lightboxCaption"),
     themeIcon: $("themeIcon"),
+    themeLabel: $("themeLabel"),
   };
 
   const esc = (str) => String(str == null ? "" : str)
@@ -182,8 +183,20 @@
   function catColor(id) { return catMeta(id).accent || "#38bdf8"; }
 
   function applyTheme(theme) {
+    const isDark = theme === "dark";
     document.documentElement.setAttribute("data-theme", theme);
-    els.themeIcon.innerHTML = `<use href="#i-${theme === "dark" ? "sun" : "moon"}"/>`;
+    // 图标与文字展示「当前模式」：深色显示月亮 + 深色，浅色显示太阳 + 浅色
+    els.themeIcon.innerHTML = `<use href="#i-${isDark ? "moon" : "sun"}"/>`;
+    if (els.themeLabel) els.themeLabel.textContent = isDark ? "深色" : "浅色";
+    const btn = $("themeToggle");
+    if (btn) {
+      const tip = `当前${isDark ? "深色" : "浅色"}模式，点击切换为${isDark ? "浅色" : "深色"}`;
+      btn.title = tip;
+      btn.setAttribute("aria-label", tip);
+      btn.setAttribute("aria-pressed", String(isDark));
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", isDark ? "#0b1220" : "#f4f7fb");
     try { localStorage.setItem("p9lib_theme", theme); } catch (_) {}
   }
 
