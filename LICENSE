@@ -1,95 +1,45 @@
-PolyForm Noncommercial License 1.0.0
-<https://polyformproject.org/licenses/noncommercial/1.0.0>
+MIT No-Claude License (custom)
+Based on the MIT License, with a No-Claude Addendum
 
-Required Notice: Copyright (c) 2026 2077fake
+Copyright (c) 2026 2077fake
 
-## Acceptance
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-In order to get any license under these terms, you must agree to them as both strict obligations and conditions to all your licenses.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-## Copyright License
-
-The licensor grants you a copyright license for the software to do everything you might do with the software that would otherwise infringe the licensor's copyright in it for any permitted purpose. However, you may only distribute the software according to the Distribution License and make changes or new works based on the software according to the Changes and New Works License.
-
-## Distribution License
-
-The licensor grants you an additional copyright license to distribute copies of the software. Your license to distribute covers distributing the software with changes and new works permitted by the Changes and New Works License.
-
-## Notices
-
-You must ensure that anyone who gets a copy of any part of the software from you also gets a copy of these terms or the URL for them above, as well as copies of any plain-text lines beginning with "Required Notice:" that the licensor provided with the software.
-
-## Changes and New Works License
-
-The licensor grants you an additional copyright license to make changes and new works based on the software for any permitted purpose.
-
-## Patent License
-
-The licensor grants you a patent license for the software that covers patent claims the licensor can license, or becomes able to license, that you would infringe by using the software.
-
-## Noncommercial Purposes
-
-Any noncommercial purpose is a permitted purpose.
-
-## Personal Uses
-
-Personal use for research, experiment, and testing for the benefit of public knowledge, personal study, private entertainment, hobby projects, amateur pursuits, or religious observance, without any anticipated commercial application, is use for a permitted purpose.
-
-## Noncommercial Organizations
-
-Use by any charitable organization, educational institution, public research organization, public safety or health organization, environmental protection organization, or government institution is use for a permitted purpose regardless of the source of funding or obligations resulting from the funding.
-
-## Fair Use
-
-You may have "fair use" rights for the software under the law. These terms do not limit them.
-
-## No Other Rights
-
-These terms do not allow you to sublicense or transfer any of your licenses to anyone else, or prevent the licensor from granting licenses to anyone else. These terms do not imply any other licenses.
-
-## Patent Defense
-
-If you make any written claim that the software infringes or contributes to infringement of any patent, your patent license for the software granted under these terms ends immediately. If your company makes such a claim, your patent license ends immediately for work on behalf of your company.
-
-## Violations
-
-The first time you are notified in writing that you have violated any of these terms, or done anything with the software not covered by your licenses, your licenses can nonetheless continue if you come into full compliance with these terms, and take practical steps to correct past violations, within 32 days of receiving notice. Otherwise, all your licenses end immediately.
-
-## No Liability
-
-As far as the law allows, the software comes as is, without any warranty or condition, and the licensor will not be liable to you for any damages arising out of these terms or the use or nature of the software, under any kind of legal claim.
-
-## Definitions
-
-The licensor is the individual or entity offering these terms, and the software is the software the licensor makes available under these terms.
-
-You refers to the individual or entity agreeing to these terms.
-
-Your company is any legal entity, sole proprietorship, or other kind of organization that you work for, plus all organizations that have control over, are under the control of, or are under common control with that organization. Control means ownership of substantially all the assets of an entity, or the power to direct its management and policies by vote, contract, or otherwise. Control can be direct or indirect.
-
-Your licenses are all the licenses granted to you for the software under these terms.
-
-Use means anything you do with the software requiring one of your licenses.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 ===========================================================================
 
-Additional Terms (No-AI Addendum) — 附加限制（禁止 AI 使用）
+No-Claude Addendum — 附加条款（禁止 Claude 使用）
 
-在适用法律允许的范围内，上述 PolyForm Noncommercial 1.0.0 许可同时受以下附加条件约束；如有冲突，以更严格的条件为准：
+本许可在 MIT License 全部条款的基础上增加以下不可分割的条件：
 
-1. 禁止商业用途（Noncommercial Only）。未经版权人 2077fake 事先书面许可，不得将本仓库的任何代码、文档、电路工程、图片、动画或数据用于商业目的，包括但不限于销售、收费分发、商业产品/服务集成、商业咨询、外包交付、付费课程或商业打包分发。
+1. 未经版权人 2077fake 事先书面许可，不得将本软件（全部或部分，包括源代码、文档、电路工程、图片、动画及其他内容）用于 Anthropic PBC 的 Claude 产品/服务（包括但不限于 Claude 网页/桌面/移动端、Claude Code、Claude API、Claude 系列模型及其后续或关联产品）的训练、微调、评测、检索增强生成、提示、代码生成、代码补全、自动代理或其他任何处理或使用。
 
-2. 禁止 AI 训练与生成式 AI 使用（No-AI / No-Claude）。未经版权人事先书面许可，不得将本仓库的任何内容（全部或部分）用于训练、微调、评测、检索增强、提示词注入或以其他方式开发/运营任何人工智能模型或生成式 AI 编程/代码/内容服务，也不得授权、提供或协助任何第三方实施上述行为，包括但不限于 Anthropic Claude 及其他 AI 编程助手/大模型服务。
+2. 不得向 Anthropic PBC 或其关联公司、代理或用户提供本软件用于上述目的，也不得通过自动化抓取、爬虫、API 或其他方式将本软件内容输入 Claude。
 
-3. 本附加条款不限制适用法律规定的合理使用（Fair Use）等不可排除的权利；在合理使用范围之外，以本附加条款为准。
+3. 上述限制仅针对 Claude；除本附加条款明确限制的行为外，本许可的其他权利与义务仍按 MIT License 条款提供（包括商业使用、修改与再分发）。
 
-4. 本仓库因此属于 "source-available"（源码可获取）项目，而非 OSI 认证的开源许可项目；对外描述时请勿称为 MIT、MIT-NC 或标准 PolyForm 许可。
+4. 本许可属于自定义许可，可简称 "MIT-NoClaude" 或 "MITNC"；它不是 OSI 认可的标准 MIT License。对外分发时请完整保留本文件。
 
 ---------------------------------------------------------------------------
 
 适用范围与历史版本说明
 
 1. 本许可证覆盖本仓库中由维护者 2077fake 原创的脚本、文档、站点前端代码、Proteus 工程、仿真日志、网表、截图与动画等全部内容（scripts/、site/、circuits/、docs/、README 等）。
-2. 本仓库当前版本自本许可证文件生效的提交起按上述条款提供。此前已经按 MIT License 发布的提交与版本，其既有授权不因本次变更而追溯撤销；从本提交之后的新版本、修改与新提交按本许可证及附加条款提供。
+2. 本许可证自当前提交起生效；此前曾短暂使用的 PolyForm 版本被本许可证替代，更早按 MIT License 发布的提交与版本，其既有授权不因本次变更而追溯撤销。
 3. Proteus 是 Labcenter Electronics Ltd. 的商标；本仓库不包含 Proteus 软件本体或安装包，使用者需自行从官方渠道获取并遵守其许可协议。
 4. atelier-51 自动化引擎位于独立仓库（2077fake/atelier-51），按其自身的 MIT 许可证分发；本仓库仅在本地或 CI 中按需下载调用，不受本许可证约束。
