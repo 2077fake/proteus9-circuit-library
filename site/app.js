@@ -163,6 +163,141 @@
     themeIcon: $("themeIcon"),
     themeLabel: $("themeLabel"),
   };
+  const customSelects = [];
+
+  function refreshCustomSelect(select) {
+    const c = select && select._custom;
+    if (!c) return;
+    const { trigger, menu } = c;
+    const optionHtml = (opt) => {
+      const selected = opt.value === select.value;
+      return `<button type="button" class="select-option" role="option" data-value="${esc(opt.value)}" aria-selected="${selected}">${esc(opt.textContent)}</button>`;
+    };
+    let html = "";
+    [...select.children].forEach((child) => {
+      if (child.tagName === "OPTGROUP") {
+        html += `<div class="select-group-label" role="presentation">${esc(child.label)}</div>`;
+        [...child.children].forEach((opt) => { if (opt.tagName === "OPTION") html += optionHtml(opt); });
+      } else if (child.tagName === "OPTION") {
+        html += optionHtml(child);
+      }
+    });
+    menu.innerHTML = html;
+    const selOpt = select.options[select.selectedIndex];
+    const text = selOpt ? selOpt.textContent : "";
+    trigger.querySelector(".select-value").textContent = text || "请选择";
+    trigger.title = text;
+    trigger.disabled = select.disabled;
+  }
+
+  function initCustomSelect(select) {
+    if (!select) return;
+    const wrap = select.closest(".select-wrap");
+    if (!wrap || wrap.dataset.enhanced) return;
+    wrap.dataset.enhanced = "1";
+    wrap.classList.add("select-enhanced");
+    select.classList.remove("select-input");
+    select.classList.add("select-native");
+    select.tabIndex = -1;
+    select.setAttribute("aria-hidden", "true");
+
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "select-trigger select-input";
+    trigger.setAttribute("role", "combobox");
+    trigger.setAttribute("aria-haspopup", "listbox");
+    trigger.setAttribute("aria-expanded", "false");
+    const ariaLabel = select.getAttribute("aria-label");
+    if (ariaLabel) trigger.setAttribute("aria-label", ariaLabel);
+    trigger.innerHTML = `<span class="select-value"></span>`;
+
+    const menu = document.createElement("div");
+    menu.className = "select-menu";
+    menu.id = `${select.id}Menu`;
+    menu.setAttribute("role", "listbox");
+    if (ariaLabel) menu.setAttribute("aria-label", ariaLabel);
+    menu.hidden = true;
+    trigger.setAttribute("aria-controls", menu.id);
+    wrap.append(trigger, menu);
+    select._custom = { wrap, trigger, menu };
+    customSelects.push(select);
+
+    const close = (focusTrigger = false) => {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      trigger.setAttribute("aria-expanded", "false");
+      wrap.classList.remove("open");
+      if (focusTrigger) trigger.focus();
+    };
+    const open = () => {
+      customSelects.forEach((other) => {
+        const c = other._custom;
+        if (other !== select && c && !c.menu.hidden) {
+          c.menu.hidden = true;
+          c.trigger.setAttribute("aria-expanded", "false");
+          c.wrap.classList.remove("open");
+        }
+      });
+      menu.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+      wrap.classList.add("open");
+      const cur = menu.querySelector('.select-option[aria-selected="true"]');
+      if (cur) cur.scrollIntoView({ block: "nearest" });
+    };
+    const choose = (value) => {
+      if (select.value !== value) {
+        select.value = value;
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      close(true);
+    };
+
+    trigger.addEventListener("click", () => { menu.hidden ? open() : close(); });
+    trigger.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        if (menu.hidden) open();
+        const opts = [...menu.querySelectorAll(".select-option")];
+        const curIdx = opts.findIndex((o) => o.getAttribute("aria-selected") === "true");
+        const next = e.key === "ArrowDown" ? Math.min(opts.length - 1, curIdx + 1) : Math.max(0, curIdx - 1);
+        if (opts[next]) opts[next].focus();
+      } else if (e.key === "Escape") {
+        close();
+      }
+    });
+    menu.addEventListener("click", (e) => {
+      const opt = e.target.closest(".select-option");
+      if (opt) choose(opt.dataset.value);
+    });
+    menu.addEventListener("keydown", (e) => {
+      const opts = [...menu.querySelectorAll(".select-option")];
+      const idx = opts.indexOf(document.activeElement);
+      if (e.key === "ArrowDown") { e.preventDefault(); opts[Math.min(opts.length - 1, idx + 1)]?.focus(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); if (idx <= 0) trigger.focus(); else opts[idx - 1].focus(); }
+      else if (e.key === "Home") { e.preventDefault(); opts[0]?.focus(); }
+      else if (e.key === "End") { e.preventDefault(); opts[opts.length - 1]?.focus(); }
+      else if (e.key === "Enter" || e.key === " ") {
+        if (idx >= 0) { e.preventDefault(); choose(opts[idx].dataset.value); }
+      } else if (e.key === "Escape") { e.preventDefault(); close(true); }
+      else if (e.key === "Tab") { close(); }
+    });
+    if (select.id) {
+      const label = document.querySelector(`label[for="${select.id}"]`);
+      if (label) label.addEventListener("click", (e) => { e.preventDefault(); trigger.focus(); open(); });
+    }
+    refreshCustomSelect(select);
+  }
+
+  document.addEventListener("click", (e) => {
+    customSelects.forEach((select) => {
+      const c = select._custom;
+      if (c && !c.wrap.contains(e.target)) {
+        c.menu.hidden = true;
+        c.trigger.setAttribute("aria-expanded", "false");
+        c.wrap.classList.remove("open");
+      }
+    });
+  });
 
   const esc = (str) => String(str == null ? "" : str)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -375,6 +510,7 @@
     }
     els.familySelect.innerHTML = opts;
     els.familySelect.value = state.family;
+    refreshCustomSelect(els.familySelect);
   }
 
   function cardHtml(item) {
@@ -445,6 +581,8 @@
     els.animToggle.setAttribute("aria-pressed", String(state.animateCards));
     els.animToggleLabel.textContent = state.animateCards ? "开" : "关";
     els.sortSelect.value = state.sort;
+    refreshCustomSelect(els.sortSelect);
+    refreshCustomSelect(els.familySelect);
     if (els.searchInput.value !== state.query) els.searchInput.value = state.query;
     els.clearSearch.classList.toggle("show", !!state.query);
     document.querySelectorAll("#viewSwitch .view-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === state.view));
@@ -885,6 +1023,8 @@
   });
 
   /* ---------------- 启动 ---------------- */
+  initCustomSelect(els.familySelect);
+  initCustomSelect(els.sortSelect);
   fetch("data/circuits.json?v=eeb26711")
     .then((r) => {
       if (!r.ok) throw new Error("HTTP " + r.status);
