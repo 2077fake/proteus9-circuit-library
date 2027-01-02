@@ -192,6 +192,10 @@ def run_spec(
             return
 
     spec["builder"](pdsprj, blank=BLANK, master=master)
+    # Re-place reference/value labels outside wires and symbols before Proteus opens
+    # the file, so rebuilt circuits keep clean silkscreen instead of legacy offsets.
+    from arrange_labels import arrange_project
+    arrange_project(pdsprj, apply=True)
     assert_zero_diagonals(pdsprj)
     if dry_run:
         print(f"[{cid}] dry-run OK (0 diagonals)", flush=True)

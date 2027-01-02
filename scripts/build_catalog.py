@@ -308,7 +308,9 @@ def build_catalog() -> dict:
             shutil.copy2(anim_src, anim_dst)
             anim_hash = hashlib.sha256(anim_dst.read_bytes()).hexdigest()[:8]
             animation_url = f"assets/circuits/{cid}/demo.webp?v={anim_hash}"
-            images_meta.insert(0, {
+            # Keep the static schematic first so the gallery opens on the clean
+            # silkscreen layout; the live animation stays available as a thumb.
+            images_meta.append({
                 "src": animation_url,
                 "label": "▶ 实机仿真动画 (LIVE)",
                 "isAnimation": True,
@@ -352,7 +354,7 @@ def build_catalog() -> dict:
                 )
 
         raw_cover_idx = meta.get("coverIndex", len(meta.get("images", [])) - 1)
-        cover_offset = 1 if animation_url else 0
+        cover_offset = 0
         static_cover = images_meta[cover_offset + raw_cover_idx]["src"]
         entries.append({
             "id": cid,
