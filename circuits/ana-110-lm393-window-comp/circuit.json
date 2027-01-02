@@ -1,0 +1,58 @@
+{
+  "id": "ana-110-lm393-window-comp",
+  "title": "LM393 双阈值窗口比较器",
+  "subtitle": "1.5V~3.5V 正常窗口 · 超限 LED 双路报警",
+  "category": "analog-555",
+  "difficulty": "中级",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "summary": "两路开漏比较器 LM393 分别设定上限 3.5V 与下限 1.5V 阈值；当输入电压超出窗口范围时，对应红灯/黄灯亮起报警，处于窗口内时指示状态直观区分。",
+  "highlights": [
+    "补齐经典模电核心拓扑（积分/微分/有源滤波/窗口比较/功放/556）",
+    "严格 90° 正交布线（0 斜线）与真实 Proteus 9.1 SP2 仿真验证"
+  ],
+  "components": [
+    "LM393 ×2",
+    "LED-RED",
+    "LED-YELLOW",
+    "330Ω ×2",
+    "DC VOLTMETER"
+  ],
+  "tags": [
+    "LM393",
+    "窗口比较器",
+    "电压监测",
+    "双阈值"
+  ],
+  "usageNote": "切换 SW1 在 2.5V（窗口内）与 4.5V（超上限）间变动，观察红灯状态翻转。",
+  "images": [
+    {
+      "file": "01-LM393窗口比较器.png",
+      "label": "实机仿真效果"
+    }
+  ],
+  "coverIndex": 0,
+  "logicAnalysis": "双路开漏电压比较器 LM393 分别设定上限基准 3.5V 与下限基准 1.5V：U1:A 将输入 VIN 与 3.5V 比较控制红灯 D1，U1:B 将 VIN 与 1.5V 比较控制黄灯 D2，实现三区间电压窗口越限监测。",
+  "formulas": [
+    {
+      "name": "上限支路 U1:A",
+      "expression": "VIN > 3.5V ⇒ OP 高阻（D1 灭）；VIN < 3.5V ⇒ OP 拉低（D1 亮）",
+      "note": "反相输入接 3.5V 基准"
+    },
+    {
+      "name": "下限支路 U1:B",
+      "expression": "VIN > 1.5V ⇒ OP 拉低（D2 亮）；VIN < 1.5V ⇒ OP 高阻（D2 灭）",
+      "note": "同相输入接 1.5V 基准"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "SW1 置于 2.5V（窗口内）",
+      "feedback": "高于 1.5V 且低于 3.5V，比较器输出呈当前双灯区分状态"
+    },
+    {
+      "trigger": "SW1 切至 4.5V（超上限）",
+      "feedback": "U1:A 输出翻转，D1 状态改变以提示过压"
+    }
+  ]
+}

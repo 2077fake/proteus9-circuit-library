@@ -1,0 +1,67 @@
+{
+  "id": "ana-106-opamp-integrator",
+  "title": "LM741 反相积分运算电路",
+  "subtitle": "阶跃输入转线性斜坡 · 并联 1MΩ 直流复位",
+  "category": "analog-555",
+  "difficulty": "进阶",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "summary": "LM741 配合 R1=100kΩ 与 C1=10µF 组成经典反相积分器（时间常数 τ=1s），并联 R2=1MΩ 防止直流失调饱和。切换阶跃开关后观察输出电压表线性斜坡变化。",
+  "highlights": [
+    "补齐经典模电核心拓扑（积分/微分/有源滤波/窗口比较/功放/556）",
+    "严格 90° 正交布线（0 斜线）与真实 Proteus 9.1 SP2 仿真验证"
+  ],
+  "components": [
+    "LM741",
+    "10µF 电容",
+    "100kΩ",
+    "1MΩ",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "LM741",
+    "积分器",
+    "运算放大器",
+    "模拟运算"
+  ],
+  "usageNote": "点击 SW1 在 0V / 2V 间切换，观察 VOUT 端按 -1/(RC)∫Vin dt 缓慢爬升/下降。",
+  "images": [
+    {
+      "file": "01-LM741积分器.png",
+      "label": "实机仿真效果"
+    }
+  ],
+  "coverIndex": 0,
+  "logicAnalysis": "LM741 组成反相积分器：输入电压经 R1=100kΩ 转化为电流向反馈电容 C1=10µF 充电，输出电压按输入时间积分反相爬升；并联 R2=1MΩ 提供直流负反馈路径，避免运放失调电压长时间累积导致输出饱和。",
+  "formulas": [
+    {
+      "name": "积分公式",
+      "expression": "V_out(t) = −1/(R1·C1) ∫ V_in(t) dt",
+      "note": "R1=100kΩ, C1=10µF ⇒ τ=1.0 s"
+    },
+    {
+      "name": "直流增益上限",
+      "expression": "A_dc = −R2 / R1 = −10",
+      "note": "并联 1MΩ 防止失调积分饱和"
+    },
+    {
+      "name": "斜率（Vin=+2V）",
+      "expression": "dV_out/dt ≈ −2 V/s",
+      "note": "受 ±12V 电源轨限幅"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "SW1 置于 0V",
+      "feedback": "输入电流为 0，输出电压表稳定在 0V 附近"
+    },
+    {
+      "trigger": "SW1 切至 +2V",
+      "feedback": "输出电压表以反相斜坡持续向负压方向爬升"
+    },
+    {
+      "trigger": "切回 0V",
+      "feedback": "经并联 R2 泄放缓慢回到 0V"
+    }
+  ]
+}

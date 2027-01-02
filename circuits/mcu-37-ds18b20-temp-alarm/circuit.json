@@ -1,0 +1,69 @@
+{
+  "id": "mcu-37-ds18b20-temp-alarm",
+  "title": "AT89C51 + DS18B20 单总线温度计与报警",
+  "subtitle": "1-Wire 协议采集 · LCD1602 温度与阈值报警",
+  "category": "mcu-8051",
+  "difficulty": "进阶",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "summary": "AT89C51 通过单总线引脚 P3.7 驱动 DS18B20 完成复位、温度转换（0x44）与暂存器读取（0xBE），在 LCD1602 上显示摄氏温度并在 ≥30℃ 时点亮红灯报警。",
+  "highlights": [
+    "附完整 Keil C51 汇编源码（.A51）与预编译 HEX，零警告通过",
+    "严格 90° 正交布线（0 斜线）与真实 Proteus 9.1 SP2 实机联合仿真"
+  ],
+  "components": [
+    "AT89C51",
+    "DS18B20",
+    "LM016L (LCD1602)",
+    "RESPACK-8",
+    "4.7kΩ 上拉电阻",
+    "LED-RED"
+  ],
+  "tags": [
+    "AT89C51",
+    "DS18B20",
+    "1-Wire",
+    "温度报警",
+    "LCD1602"
+  ],
+  "usageNote": "运行后可点击 DS18B20 面板上的 +/- 按钮实时调节温度，达到 30℃ 时红灯亮并显示 ALR。",
+  "images": [
+    {
+      "file": "01-DS18B20温度计.png",
+      "label": "实机运行效果"
+    }
+  ],
+  "coverIndex": 0,
+  "logicAnalysis": "AT89C51 经 P3.7 单总线驱动 DS18B20（外接 4.7kΩ 上拉电阻），按复位→跳过 ROM（0xCC）→启动转换（0x44）→延时→读暂存器（0xBE）读取 12 位温度补码，换算整数与 0.1℃ 小数后显示在 LCD1602，并在温度 ≥30℃ 时拉低 P2.3 点亮红灯报警。",
+  "formulas": [
+    {
+      "name": "温度分辨率",
+      "expression": "LSB = 0.0625 ℃/bit；T_int = ((TH&0x07)<<4) | (TL>>4)",
+      "note": "默认 12 位转换精度"
+    },
+    {
+      "name": "小数换算",
+      "expression": "小数首位 ≈ ((TL & 0x0F) × 10) >> 4",
+      "note": "避免浮点运算，节省 8051 ROM"
+    },
+    {
+      "name": "报警判据",
+      "expression": "T_int ≥ 30℃ ⇒ P2.3 = 0（红灯亮、显示 ALR）",
+      "note": "低于 30℃ 显示 OK"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电默认 27.0℃",
+      "feedback": "LCD1602 显示 TEMP: 27.0°C OK，报警红灯熄灭"
+    },
+    {
+      "trigger": "点击传感器 + 调至 ≥30℃",
+      "feedback": "下次采样后 P2.3 拉低点亮红灯，末尾切换为 ALR"
+    },
+    {
+      "trigger": "回落至 <30℃",
+      "feedback": "报警红灯熄灭，显示恢复 OK"
+    }
+  ]
+}

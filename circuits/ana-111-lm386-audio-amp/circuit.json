@@ -1,0 +1,63 @@
+{
+  "id": "ana-111-lm386-audio-amp",
+  "title": "LM386 低电压音频功率放大器",
+  "subtitle": "9V 单电源供电 · 内置 20 倍增益与隔直输出",
+  "category": "analog-555",
+  "difficulty": "中级",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "summary": "经典音频功放 LM386 单电源 9V 供电，输出端静态直流偏置约 VCC/2（≈4.5V），经 C1=220µF 隔直电容耦合到 8Ω 负载电阻 RL。",
+  "highlights": [
+    "补齐经典模电核心拓扑（积分/微分/有源滤波/窗口比较/功放/556）",
+    "严格 90° 正交布线（0 斜线）与真实 Proteus 9.1 SP2 仿真验证"
+  ],
+  "components": [
+    "LM386",
+    "220µF 电容",
+    "10kΩ",
+    "8Ω 负载",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "LM386",
+    "音频功放",
+    "功率放大",
+    "单电源"
+  ],
+  "usageNote": "观察 V_DC 静态中点约 4.5V、V_LOAD 隔直后接近 0V；切换输入可见耦合瞬态。",
+  "images": [
+    {
+      "file": "01-LM386音频功放.png",
+      "label": "实机仿真效果"
+    }
+  ],
+  "coverIndex": 0,
+  "logicAnalysis": "低电压音频功放 LM386 由单电源 9V 供电，内部偏置网络将静态输出中点自动设为约 VCC/2（≈4.5V）以实现最大不失真摆幅；输出端经 220µF 大电容隔直后耦合到 8Ω 扬声器等效负载。",
+  "formulas": [
+    {
+      "name": "静态输出中点",
+      "expression": "V_DC ≈ VCC / 2 = 9 / 2 = 4.5 V",
+      "note": "实测约 +4.52V"
+    },
+    {
+      "name": "默认电压增益",
+      "expression": "G1/G8 开路 ⇒ A_v = 20（26 dB）",
+      "note": "加 10µF 跨接可升至 200"
+    },
+    {
+      "name": "隔直高通角频",
+      "expression": "f_L = 1/(2π·R_L·C1) ≈ 90.4 Hz",
+      "note": "R_L=8Ω, C1=220µF"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电静态偏置",
+      "feedback": "隔直前 V_DC ≈ +4.52V，隔直后负载端 V_LOAD = 0.00V"
+    },
+    {
+      "trigger": "切换 SW1 阶跃输入",
+      "feedback": "输出先产生放大瞬态脉冲，随后因 C1 隔直回到 0V"
+    }
+  ]
+}

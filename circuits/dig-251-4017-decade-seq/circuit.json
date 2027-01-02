@@ -1,0 +1,58 @@
+{
+  "id": "dig-251-4017-decade-seq",
+  "title": "CMOS 4017 十进制约翰逊计数流水灯",
+  "subtitle": "Q0~Q9 独热顺序译码 · 经典节拍分配器",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "summary": "CMOS 4017 内含 5 级扭环计数器与十进制译码器，每个时钟上升沿仅有一路输出（Q0→Q1→…→Q9）为高电平，循环实现 10 拍流水分配。",
+  "highlights": [
+    "补齐数电高频缺失芯片（74LS47/93/153/164/165、CMOS 4017/4511）",
+    "SafeBoard 电气防短路检验 + 严格 90° 正交布线（0 斜线）"
+  ],
+  "components": [
+    "4017",
+    "LOGICPROBE ×10",
+    "LOGICSTATE",
+    "DCLOCK"
+  ],
+  "tags": [
+    "4017",
+    "CD4017",
+    "CMOS",
+    "流水灯",
+    "计数器"
+  ],
+  "usageNote": "运行后可见 Q0~Q9 依次轮流变高；把 MR 拨至 1 可立即异步复位到 Q0。",
+  "images": [
+    {
+      "file": "01-4017十进制流水.png",
+      "label": "实机仿真效果"
+    }
+  ],
+  "coverIndex": 0,
+  "logicAnalysis": "CMOS 4017 内含 5 级约翰逊扭环计数器与 10 路独热译码门，每个时钟上升沿仅有一路输出（Q0→Q1→…→Q9）为高电平，其余全为低电平，是最经典的十进制流水灯与节拍分配器芯片。",
+  "formulas": [
+    {
+      "name": "独热编码",
+      "expression": "同一时刻 ΣQ_k = 1（k = 0..9）",
+      "note": "循环周期 T_cycle = 10 / f_clk"
+    },
+    {
+      "name": "进位输出",
+      "expression": "Q0~Q4 时 CO=1，Q5~Q9 时 CO=0",
+      "note": "可用于多片级联扩展"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "时钟上升沿到来",
+      "feedback": "高电平依次在 Q0→Q1→…→Q9→Q0 之间单灯移动"
+    },
+    {
+      "trigger": "将 MR 拨至 1",
+      "feedback": "立即异步清零，输出回到 Q0=1"
+    }
+  ]
+}

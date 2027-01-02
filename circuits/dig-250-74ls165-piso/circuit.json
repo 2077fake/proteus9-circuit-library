@@ -1,0 +1,57 @@
+{
+  "id": "dig-250-74ls165-piso",
+  "title": "74LS165 8 位并入串出移位寄存器",
+  "subtitle": "预设并行字节 10101100 · SH/LD 切换移位输出",
+  "category": "digital-logic",
+  "difficulty": "中级",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "summary": "74LS165 并行输入端预置 10101100₂：SH/LD=0 时异步装入并行数据，拨至 1 后每个时钟沿从 SO（QH）与反相端 QH' 逐位串行移出。",
+  "highlights": [
+    "补齐数电高频缺失芯片（74LS47/93/153/164/165、CMOS 4017/4511）",
+    "SafeBoard 电气防短路检验 + 严格 90° 正交布线（0 斜线）"
+  ],
+  "components": [
+    "74LS165",
+    "LOGICSTATE",
+    "LOGICPROBE ×2",
+    "DCLOCK"
+  ],
+  "tags": [
+    "74LS165",
+    "移位寄存器",
+    "PISO",
+    "并转串"
+  ],
+  "usageNote": "先保持 SH/LD=0 完成置数，再点击切换为 1 观察串行位依次移出。",
+  "images": [
+    {
+      "file": "01-74LS165并入串出.png",
+      "label": "实机仿真效果"
+    }
+  ],
+  "coverIndex": 0,
+  "logicAnalysis": "74LS165 是 8 位并入串出移位寄存器，并行输入端固定预置 10101100₂。SH/LD 为低电平时将并行字节异步装载到内部寄存器；切至高电平后，在 CLK 上升沿依次从串行输出 SO 与反相端 QH' 移出。",
+  "formulas": [
+    {
+      "name": "模式控制",
+      "expression": "SH/LD = 0 异步并行置数；SH/LD = 1 同步串行移位",
+      "note": "INH 接地允许时钟"
+    },
+    {
+      "name": "互补输出",
+      "expression": "QH' = ~SO",
+      "note": "方便级联或差分观测"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "SH/LD = 0（初始）",
+      "feedback": "内部 8 级触发器保持预置值 10101100₂，SO 与 QH' 互补"
+    },
+    {
+      "trigger": "点击 SH/LD 切为 1",
+      "feedback": "随着时钟脉冲逐位从 SO 串行移出预设比特流"
+    }
+  ]
+}

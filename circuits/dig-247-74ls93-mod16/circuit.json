@@ -1,0 +1,57 @@
+{
+  "id": "dig-247-74ls93-mod16",
+  "title": "74LS93 四位异步二进制计数器（Mod-16）",
+  "subtitle": "QA→CKB 外接级联 · 探针与十六进制数码管双显",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "summary": "74LS93 内部包含 ÷2 与 ÷8 两级异步计数器，将 QA 外接 CKB 后构成完整 16 进制（0~F）纹波计数器，由 4 个探针与 BCD 数码管同步显示。",
+  "highlights": [
+    "补齐数电高频缺失芯片（74LS47/93/153/164/165、CMOS 4017/4511）",
+    "SafeBoard 电气防短路检验 + 严格 90° 正交布线（0 斜线）"
+  ],
+  "components": [
+    "74LS93",
+    "7SEG-BCD-GRN",
+    "LOGICPROBE ×4",
+    "DCLOCK"
+  ],
+  "tags": [
+    "74LS93",
+    "计数器",
+    "异步计数",
+    "Mod-16"
+  ],
+  "usageNote": "运行后自动按 0→1→…→F→0 循环计数。",
+  "images": [
+    {
+      "file": "01-74LS93十六进制.png",
+      "label": "实机仿真效果"
+    }
+  ],
+  "coverIndex": 0,
+  "logicAnalysis": "74LS93 内置独立的 ÷2（CKA→QA）与 ÷8（CKB→QD~QB）两级异步计数器；将外部 QA 接至 CKB 后级联为 4 位纹波二进制计数器，从 0000 递增至 1111 并自然回绕到 0000。",
+  "formulas": [
+    {
+      "name": "模数与状态",
+      "expression": "Mod = 2 × 8 = 16（0000₂ ~ 1111₂）",
+      "note": "R0(1)/R0(2) 全接地不触发清零"
+    },
+    {
+      "name": "各级分频",
+      "expression": "f_QA = f/2, f_QB = f/4, f_QC = f/8, f_QD = f/16",
+      "note": "下降沿异步触发"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "输入时钟每个下降沿",
+      "feedback": "QA 翻转，并在 QA 下降沿级联驱动 QB~QD 逐级进位"
+    },
+    {
+      "trigger": "观察探针与数码管",
+      "feedback": "4 路探针实时显示二进制位，BCD 数码管同步显示十六进制值"
+    }
+  ]
+}

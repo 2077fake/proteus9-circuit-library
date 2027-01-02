@@ -1,0 +1,56 @@
+{
+  "id": "dig-246-74ls47-bcd-7seg",
+  "title": "74LS47 BCD-七段译码驱动共阳数码管",
+  "subtitle": "低有效段输出 · 4 位拨码开关直驱",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "summary": "74LS47 将 4 位 8421 BCD 码（D~A）译码为低有效的 a~g 七段信号，直接驱动共阳极数码管 7SEG-COM-ANODE，初始输入 0101 显示数字 5。",
+  "highlights": [
+    "补齐数电高频缺失芯片（74LS47/93/153/164/165、CMOS 4017/4511）",
+    "SafeBoard 电气防短路检验 + 严格 90° 正交布线（0 斜线）"
+  ],
+  "components": [
+    "74LS47",
+    "7SEG-COM-ANODE",
+    "LOGICSTATE ×4"
+  ],
+  "tags": [
+    "74LS47",
+    "译码器",
+    "共阳数码管",
+    "BCD"
+  ],
+  "usageNote": "点击左侧 A/B/C/D 开关组合 0000~1001，右侧共阳数码管实时显示 0~9。",
+  "images": [
+    {
+      "file": "01-74LS47共阳译码.png",
+      "label": "实机仿真效果"
+    }
+  ],
+  "coverIndex": 0,
+  "logicAnalysis": "74LS47 是低有效输出的 BCD-七段译码驱动器，直接配接共阳极数码管 7SEG-COM-ANODE（公共端接 VCC）。LT 与 RBI 拉高保持正常译码，输入 4 位 BCD 码（D~A）即点亮对应十进制数字。",
+  "formulas": [
+    {
+      "name": "BCD 数值",
+      "expression": "N = 8D + 4C + 2B + A（0 ≤ N ≤ 9）",
+      "note": "初始 0101₂ = 5"
+    },
+    {
+      "name": "驱动极性",
+      "expression": "输出低电平（0）点亮共阳数码管对应笔段",
+      "note": "COM 端接 +5V"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "初始 DCBA = 0101",
+      "feedback": "74LS47 拉低 a/c/d/f/g，共阳数码管显示 5"
+    },
+    {
+      "trigger": "拨动 A/B/C/D 开关",
+      "feedback": "数码管实时切换显示 0~9 对应字符"
+    }
+  ]
+}

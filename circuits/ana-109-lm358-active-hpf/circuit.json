@@ -1,0 +1,63 @@
+{
+  "id": "ana-109-lm358-active-hpf",
+  "title": "LM358 一阶有源高通滤波器",
+  "subtitle": "隔直通交 · 截止频率与 RC 时间常数验证",
+  "category": "analog-555",
+  "difficulty": "中级",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "summary": "LM358 输入端串联 C1=10µF 隔直电容并经 R1=100kΩ 下拉接地，稳态直流输出被完全阻断，而输入阶跃跳变瞬间可通过高通网络并按 τ=RC 衰减。",
+  "highlights": [
+    "补齐经典模电核心拓扑（积分/微分/有源滤波/窗口比较/功放/556）",
+    "严格 90° 正交布线（0 斜线）与真实 Proteus 9.1 SP2 仿真验证"
+  ],
+  "components": [
+    "LM358",
+    "10µF 电容",
+    "100kΩ",
+    "10kΩ ×2",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "LM358",
+    "高通滤波器",
+    "隔直通交",
+    "有源滤波"
+  ],
+  "usageNote": "切换 SW1 产生阶跃跳变，观察 VOUT 先跳变随后回落到 0V（隔直特性）。",
+  "images": [
+    {
+      "file": "01-LM358有源高通.png",
+      "label": "实机仿真效果"
+    }
+  ],
+  "coverIndex": 0,
+  "logicAnalysis": "LM358 输入端串联 C1=10µF 隔直电容并经 R1=100kΩ 下拉接地，与后级 A_v=+2 同相放大构成一阶有源高通滤波器：稳态直流被完全阻断，而输入阶跃/交流变化量可通过电容耦合到输出端。",
+  "formulas": [
+    {
+      "name": "下限截止频率",
+      "expression": "f_c = 1 / (2π·R1·C1) ≈ 0.159 Hz",
+      "note": "R1=100kΩ, C1=10µF ⇒ τ=1.0 s"
+    },
+    {
+      "name": "通带增益",
+      "expression": "A_v = 1 + R3/R2 = +2",
+      "note": "变化信号放大 2 倍"
+    },
+    {
+      "name": "隔直特性",
+      "expression": "f = 0（直流）时 X_C → ∞，V_out = 0V",
+      "note": "有效隔离前级直流偏置"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "SW1 维持稳态 0V 或 3V",
+      "feedback": "电容充电完成，VOUT 最终回到 0.00V"
+    },
+    {
+      "trigger": "SW1 突然跳变",
+      "feedback": "输出端出现同向 2× 阶跃脉冲，随后按 τ=1s 指数衰减归零"
+    }
+  ]
+}

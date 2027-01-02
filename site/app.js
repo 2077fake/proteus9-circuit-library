@@ -1125,7 +1125,7 @@
   /* ---------------- 启动 ---------------- */
   initCustomSelect(els.familySelect);
   initCustomSelect(els.sortSelect);
-  fetch("data/circuits.json?v=e59fd3f6")
+  fetch("data/circuits.json?v=98a64dbb")
     .then((r) => {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
@@ -1138,6 +1138,11 @@
       $("statPureHw").textContent = data.circuits.filter((c) => !c.hasFirmware).length;
       const catCount = data.categories.filter((c) => c.id !== "all").length;
       $("statCategories").textContent = catCount;
+      const famNote = $("statFamilyNote");
+      if (famNote) {
+        const famCount = Object.values(FAMILIES).reduce((acc, arr) => acc + arr.length, 0);
+        famNote.textContent = `下含 ${famCount} 个器件子系列`;
+      }
       $("catSummaryTag").textContent = `共 ${data.totalCircuits} 个电路 · ${catCount} 大门类`;
       $("statUpdated").textContent = `数据更新：${data.generatedAt || "2027-01-02"}`;
 

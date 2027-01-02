@@ -1,0 +1,57 @@
+{
+  "id": "dig-249-74ls164-sipo",
+  "title": "74LS164 8 位串入并出移位寄存器",
+  "subtitle": "单线串行输入 · 8 路并行流水探针",
+  "category": "digital-logic",
+  "difficulty": "中级",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "summary": "74LS164 的 A/B 数据端并接输入开关 DATA，每个时钟上升沿将串行位压入 Q0 并依次向 Q7 移位，直观展示串行转并行与移位延迟。",
+  "highlights": [
+    "补齐数电高频缺失芯片（74LS47/93/153/164/165、CMOS 4017/4511）",
+    "SafeBoard 电气防短路检验 + 严格 90° 正交布线（0 斜线）"
+  ],
+  "components": [
+    "74LS164",
+    "LOGICSTATE",
+    "LOGICPROBE ×8",
+    "DCLOCK"
+  ],
+  "tags": [
+    "74LS164",
+    "移位寄存器",
+    "SIPO",
+    "串转并"
+  ],
+  "usageNote": "运行后切换 DATA 开关的 0/1，观察比特序列沿 Q0→Q7 依次流动。",
+  "images": [
+    {
+      "file": "01-74LS164串入并出.png",
+      "label": "实机仿真效果"
+    }
+  ],
+  "coverIndex": 0,
+  "logicAnalysis": "74LS164 是 8 位串入并出移位寄存器（A 与 B 内部相与，并接 DATA 开关）。MR 接高电平允许工作，每个时钟上升沿将 DATA 采样进 Q0，并把原有 8 位数据整体向 Q7 方向右移一位。",
+  "formulas": [
+    {
+      "name": "移位递推",
+      "expression": "Q0(t+1) = A·B；Qk(t+1) = Q_{k-1}(t)",
+      "note": "k = 1..7，上升沿触发"
+    },
+    {
+      "name": "串并转换延迟",
+      "expression": "8 位完整装入需 8 个时钟周期",
+      "note": "T_fill = 8 / f_clk"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "DATA=1 保持输入",
+      "feedback": "每来一个上升沿，探针高电平队列自 Q0 向 Q7 推进一格"
+    },
+    {
+      "trigger": "将 DATA 切换为 0",
+      "feedback": "新的 0 从 Q0 进入并沿 8 路探针向右流动形成脉冲尾迹"
+    }
+  ]
+}

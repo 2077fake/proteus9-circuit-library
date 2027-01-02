@@ -1,0 +1,64 @@
+{
+  "id": "mcu-38-24c02-i2c-eeprom",
+  "title": "AT89C51 + 24C02C I²C EEPROM 读写校验",
+  "subtitle": "软件模拟 I²C 总线 · 写入→读回→数码管与 OK 灯双显",
+  "category": "mcu-8051",
+  "difficulty": "进阶",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "summary": "AT89C51 通过 P2.4/P2.5 软件模拟标准 I²C 时序（起始、发送、应答、停止），将递增数字 0~9 写入 24C02C 地址 0x05 并立即读回送数码管显示，校验一致时点亮绿色 OK 指示灯。",
+  "highlights": [
+    "附完整 Keil C51 汇编源码（.A51）与预编译 HEX，零警告通过",
+    "严格 90° 正交布线（0 斜线）与真实 Proteus 9.1 SP2 实机联合仿真"
+  ],
+  "components": [
+    "AT89C51",
+    "24C02C",
+    "7SEG-COM-ANODE",
+    "4.7kΩ ×2",
+    "LED-GREEN"
+  ],
+  "tags": [
+    "AT89C51",
+    "24C02C",
+    "I2C",
+    "EEPROM",
+    "掉电存储"
+  ],
+  "usageNote": "运行后数码管按 0~9 递增刷新，同时绿灯常亮表明 I²C 写入与读回完全一致。",
+  "images": [
+    {
+      "file": "01-24C02读写校验.png",
+      "label": "实机运行效果"
+    }
+  ],
+  "coverIndex": 0,
+  "logicAnalysis": "AT89C51 在 P2.4（SCL）和 P2.5（SDA）上软件模拟标准 I²C 时序，向从地址 0xA0 的 24C02C 内部单元 0x05 写入递增数字 0~9，随后发起复合随机读（0xA0 写地址→重复起始→0xA1 读数据+NACK），把读回值送共阳数码管显示并与写入值比对，一致则拉低 P2.6 点亮绿色 OK 灯。",
+  "formulas": [
+    {
+      "name": "I²C 器件地址",
+      "expression": "写 = 0xA0（1010 000 0），读 = 0xA1（1010 000 1）",
+      "note": "A2A1A0 全接地"
+    },
+    {
+      "name": "总线电平",
+      "expression": "空闲时 SCL=1、SDA=1；START 为 SCL=1 时 SDA 下降沿",
+      "note": "4.7kΩ 上拉开漏线与"
+    },
+    {
+      "name": "校验逻辑",
+      "expression": "readback == CNT ⇒ P2.6 = 0（绿灯亮）",
+      "note": "否则熄灭以提示通信异常"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "每个周期写入递增数字",
+      "feedback": "先写 0x05 再延时完成内部写周期（tWR）"
+    },
+    {
+      "trigger": "随机读回并比对",
+      "feedback": "数码管同步按 0→1→…→9→0 更新，校验通过绿灯常亮"
+    }
+  ]
+}

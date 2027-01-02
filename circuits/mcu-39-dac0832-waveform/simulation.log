@@ -1,0 +1,58 @@
+Interactive Simulation Log:
+PROSPICE 9.00.00 (Build 42422) (C) Labcenter Electronics 1993-2025.
+Loaded netlist '%TEMP%\LISA5025.SDF' for design 'dac0832_wave.pdsprj'
+MCS8051 model version 8.05.01 (Build 39091). [U1]
+Loading HEX file 'DAC0832_WAVE.hex'. [U1]
+Read total of 28 bytes from file 'DAC0832_WAVE.hex'. [U1]
+[SPICE] transient GMIN stepping at time=1.17602e-05 @0.000011760s
+[SPICE] DELMIN increased to 1.38778e-17 due to lack of time precision @0.092320325s
+[SPICE] transient GMIN stepping at time=0.0923203 @0.092320325s
+[SPICE] transient GMIN stepping at time=0.184629 @0.184628889s
+[SPICE] transient GMIN stepping at time=0.276937 @0.276937454s
+[SPICE] transient GMIN stepping at time=0.369246 @0.369246019s
+[SPICE] transient GMIN stepping at time=0.461555 @0.461554583s
+[SPICE] DELMIN increased to 1.11022e-16 due to lack of time precision @0.553863148s
+[SPICE] transient GMIN stepping at time=0.553863 @0.553863148s
+[SPICE] transient GMIN stepping at time=0.646172 @0.646171713s
+[SPICE] transient GMIN stepping at time=0.73848 @0.738480277s
+[SPICE] transient GMIN stepping at time=0.830789 @0.830788842s
+[SPICE] transient GMIN stepping at time=0.923097 @0.923097406s
+[SPICE] transient GMIN stepping at time=1.01541 @00:00:01.015406
+[SPICE] transient GMIN stepping at time=1.01541 @00:00:01.015406
+[SPICE] transient GMIN stepping at time=1.10771 @00:00:01.107715
+[SPICE] transient GMIN stepping at time=1.10771 @00:00:01.107715
+[SPICE] transient GMIN stepping at time=1.20002 @00:00:01.200023
+[SPICE] transient GMIN stepping at time=1.29233 @00:00:01.292332
+[SPICE] transient GMIN stepping at time=1.29233 @00:00:01.292332
+[SPICE] transient GMIN stepping at time=1.38464 @00:00:01.384640
+[SPICE] transient GMIN stepping at time=1.38464 @00:00:01.384640
+[SPICE] transient GMIN stepping at time=1.47695 @00:00:01.476949
+[SPICE] transient GMIN stepping at time=1.56926 @00:00:01.569257
+[SPICE] transient GMIN stepping at time=1.66157 @00:00:01.661566
+[SPICE] transient GMIN stepping at time=1.75387 @00:00:01.753874
+[SPICE] transient GMIN stepping at time=1.84618 @00:00:01.846183
+[SPICE] transient GMIN stepping at time=1.93849 @00:00:01.938492
+[SPICE] DELMIN increased to 4.44089e-16 due to lack of time precision @00:00:02.030800
+[SPICE] transient GMIN stepping at time=2.0308 @00:00:02.030800
+[SPICE] transient GMIN stepping at time=2.0308 @00:00:02.030800
+[SPICE] transient GMIN stepping at time=2.12311 @00:00:02.123109
+[SPICE] transient GMIN stepping at time=2.21542 @00:00:02.215417
+[SPICE] transient GMIN stepping at time=2.30773 @00:00:02.307726
+[SPICE] transient GMIN stepping at time=2.40003 @00:00:02.400034
+[SPICE] transient GMIN stepping at time=2.49234 @00:00:02.492343
+[SPICE] transient GMIN stepping at time=2.58465 @00:00:02.584652
+[SPICE] transient GMIN stepping at time=2.67696 @00:00:02.676960
+[SPICE] transient GMIN stepping at time=2.76927 @00:00:02.769269
+[SPICE] transient GMIN stepping at time=2.86158 @00:00:02.861577
+[SPICE] transient GMIN stepping at time=2.95389 @00:00:02.953886
+[SPICE] transient GMIN stepping at time=3.04619 @00:00:03.046194
+[SPICE] transient GMIN stepping at time=3.1385 @00:00:03.138503
+[SPICE] transient GMIN stepping at time=3.23081 @00:00:03.230812
+[SPICE] transient GMIN stepping at time=3.32312 @00:00:03.323120
+[SPICE] transient GMIN stepping at time=3.41543 @00:00:03.415429
+[SPICE] transient GMIN stepping at time=3.50774 @00:00:03.507737
+[SPICE] transient GMIN stepping at time=3.60005 @00:00:03.600046
+[SPICE] transient GMIN stepping at time=3.69235 @00:00:03.692354
+[SPICE] transient GMIN stepping at time=3.78466 @00:00:03.784663
+[SPICE] transient GMIN stepping at time=3.87697 @00:00:03.876971
+[SPICE] transient GMIN stepping at time=3.96928 @00:00:03.969280

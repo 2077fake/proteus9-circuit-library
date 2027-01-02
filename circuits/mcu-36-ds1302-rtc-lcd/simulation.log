@@ -1,0 +1,7 @@
+Interactive Simulation Log:
+PROSPICE 9.00.00 (Build 42422) (C) Labcenter Electronics 1993-2025.
+Loaded netlist '%TEMP%\LISA4933.SDF' for design 'ds1302_rtc_lcd.pdsprj'
+MCS8051 model version 8.05.01 (Build 39091). [U1]
+Loading HEX file 'DS1302_RTC.hex'. [U1]
+Read total of 349 bytes from file 'DS1302_RTC.hex'. [U1]
+AUTOINIT => Sun 03 Jan 02:35:33 2027 [U2]

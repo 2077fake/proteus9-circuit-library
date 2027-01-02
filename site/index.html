@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="500 个经 Proteus 9.1 SP2 实机仿真验证的开源电路库：数字逻辑 74LS、NE555/LM741 模拟、78xx/LM317 电源、L293D/光耦电机驱动与 AT89C51 单片机，附实机截图、LIVE 动画与完整工程包下载。" />
+  <meta name="description" content="经 Proteus 9.1 SP2 实机仿真验证的开源电路库：数字逻辑 74LS/CMOS、NE555/LM741 模拟、78xx/LM317 电源、L293D/光耦电机驱动与 AT89C51 单片机，附实机截图、LIVE 动画与完整工程包下载。" />
   <meta name="theme-color" content="#0b1220" />
-  <title>Proteus 9.1 电路库 · 500 个实机验证电路与自动化仿真工具链</title>
+  <title>Proteus 9.1 电路库 · 实机验证电路与自动化仿真工具链</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310b981'/%3E%3Cpath d='M9 11h14M9 16h14M9 21h10' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css?v=a73a5003" />
 </head>
@@ -81,7 +81,7 @@
             <span class="pill pill-ok"><i class="dot"></i>Proteus 9.1 SP2 Build 42460 实机验证</span>
             <span class="pill pill-soft"><svg class="icon"><use href="#i-shield"/></svg>门禁 0 error / 0 warning</span>
           </div>
-          <h1 class="hero-title">500 个开箱即跑的<br class="hero-br" /><span class="accent-text">Proteus 9.1</span> 电路资源库</h1>
+          <h1 class="hero-title">开箱即跑的<br class="hero-br" /><span class="accent-text">Proteus 9.1</span> 电路资源库</h1>
           <p class="hero-lead">
             面向电子信息课程设计、模电数电实验与 51 单片机实训。每个电路都在真实 Proteus 9.1 中仿真通过并记录电压表读数，附带完整工程包、静态/动态截图、SDF 网表与固件源码，同时提供一键打开、扫参和批量质检的自动化脚本。
           </p>
@@ -114,24 +114,24 @@
         <div class="hero-side">
           <div class="kpi-grid">
             <div class="kpi-card" style="--kpi-color:#38bdf8">
-              <div class="kpi-top"><span class="kpi-num" id="statTotal">500</span><span class="kpi-unit">个</span></div>
+              <div class="kpi-top"><span class="kpi-num" id="statTotal">519</span><span class="kpi-unit">个</span></div>
               <div class="kpi-label">实机验证电路</div>
               <div class="kpi-note">5 大电路方向 · 全量截图</div>
             </div>
             <div class="kpi-card" style="--kpi-color:#10b981">
-              <div class="kpi-top"><span class="kpi-num" id="statAnim">452</span><span class="kpi-unit">个</span></div>
+              <div class="kpi-top"><span class="kpi-num" id="statAnim">471</span><span class="kpi-unit">个</span></div>
               <div class="kpi-label">LIVE 实操动画</div>
               <div class="kpi-note">开关切换过程真实录屏</div>
             </div>
             <div class="kpi-card" style="--kpi-color:#a78bfa">
-              <div class="kpi-top"><span class="kpi-num" id="statPureHw">465</span><span class="kpi-unit">个</span></div>
+              <div class="kpi-top"><span class="kpi-num" id="statPureHw">479</span><span class="kpi-unit">个</span></div>
               <div class="kpi-label">纯硬件免编程</div>
               <div class="kpi-note">无单片机依赖 · 双击即跑</div>
             </div>
             <div class="kpi-card" style="--kpi-color:#f59e0b">
               <div class="kpi-top"><span class="kpi-num" id="statCategories">5</span><span class="kpi-unit">类</span></div>
               <div class="kpi-label">电路一级门类</div>
-              <div class="kpi-note">下含 31 个器件子系列</div>
+              <div class="kpi-note" id="statFamilyNote">下含 31 个器件子系列</div>
             </div>
           </div>
           <div class="cli-card">
@@ -200,7 +200,7 @@ python scripts/pipeline.py play dig-02-decoder-74ls138</pre>
             <h2>五大电路门类导览</h2>
             <p>点击任意门类卡片，下方电路库会自动切换到该门类及其专属器件子系列。</p>
           </div>
-          <span class="section-tag" id="catSummaryTag">共 500 个电路</span>
+          <span class="section-tag" id="catSummaryTag">共 519 个电路 · 5 大门类</span>
         </div>
         <div class="cat-guide-grid" id="categoryCards"></div>
       </div>
@@ -362,6 +362,6 @@ python scripts/pipeline.py play dig-02-decoder-74ls138</pre>
     <div class="lightbox-caption" id="lightboxCaption"></div>
   </div>
 
-  <script src="app.js?v=defcd52b"></script>
+  <script src="app.js?v=54097b29"></script>
 </body>
 </html>

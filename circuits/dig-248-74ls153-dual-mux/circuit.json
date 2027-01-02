@@ -1,0 +1,56 @@
+{
+  "id": "dig-248-74ls153-dual-mux",
+  "title": "74LS153 双 4 选 1 数据选择器",
+  "subtitle": "单片并行实现异或门 (1Y) 与与门 (2Y)",
+  "category": "digital-logic",
+  "difficulty": "入门",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "summary": "利用 74LS153 的两路独立 4 选 1 选择器共享地址 A/B，1X 配置为 0110 实现异或（1Y = A⊕B），2X 配置为 0001 实现与运算（2Y = A·B）。",
+  "highlights": [
+    "补齐数电高频缺失芯片（74LS47/93/153/164/165、CMOS 4017/4511）",
+    "SafeBoard 电气防短路检验 + 严格 90° 正交布线（0 斜线）"
+  ],
+  "components": [
+    "74LS153",
+    "LOGICSTATE ×2",
+    "LOGICPROBE ×2"
+  ],
+  "tags": [
+    "74LS153",
+    "数据选择器",
+    "MUX",
+    "组合逻辑"
+  ],
+  "usageNote": "拨动 A、B 开关遍历 00/01/10/11，同步核对 XOR 与 AND 两路输出。",
+  "images": [
+    {
+      "file": "01-74LS153双选择器.png",
+      "label": "实机仿真效果"
+    }
+  ],
+  "coverIndex": 0,
+  "logicAnalysis": "74LS153 内部含两路独立的 4 选 1 数据选择器并共享选择地址 A/B（1E/2E 接地使能）。1X 数据端配置为 (0,1,1,0) 实现两变量异或，2X 配置为 (0,0,0,1) 实现两变量与门，单片即可并行输出两种逻辑。",
+  "formulas": [
+    {
+      "name": "通道 1（XOR）",
+      "expression": "1Y = Σm(1,2) = A⊕B",
+      "note": "1X0=0, 1X1=1, 1X2=1, 1X3=0"
+    },
+    {
+      "name": "通道 2（AND）",
+      "expression": "2Y = Σm(3) = A·B",
+      "note": "2X0=0, 2X1=0, 2X2=0, 2X3=1"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "A=1, B=0（初始）",
+      "feedback": "选通 X1/X2，XOR 探针输出 1，AND 探针输出 0"
+    },
+    {
+      "trigger": "切换为 A=1, B=1",
+      "feedback": "XOR 翻转输出 0，AND 翻转输出 1"
+    }
+  ]
+}

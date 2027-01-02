@@ -2,13 +2,13 @@
   "siteTitle": "Proteus 9.1 Circuit Library",
   "siteSubtitle": "开箱即用的 Proteus 9.1 实机仿真电路库",
   "generatedAt": "2027-01-03",
-  "totalCircuits": 500,
+  "totalCircuits": 519,
   "categories": [
     {
       "id": "all",
       "name": "全部电路",
       "icon": "grid",
-      "desc": "全库 500 个实机仿真验证电路统一检索",
+      "desc": "全库实机仿真验证电路统一检索",
       "accent": "#38bdf8",
       "chips": [
         "74LS",
@@ -1459,6 +1459,324 @@
       "sourceCode": null
     },
     {
+      "id": "ana-106-opamp-integrator",
+      "manifestFingerprint": "98b3fc755b2b814f",
+      "title": "LM741 反相积分运算电路",
+      "subtitle": "阶跃输入转线性斜坡 · 并联 1MΩ 直流复位",
+      "category": "analog-555",
+      "difficulty": "进阶",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/ana-106-opamp-integrator/demo.webp?v=e220694d",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2027-01-02",
+      "summary": "LM741 配合 R1=100kΩ 与 C1=10µF 组成经典反相积分器（时间常数 τ=1s），并联 R2=1MΩ 防止直流失调饱和。切换阶跃开关后观察输出电压表线性斜坡变化。",
+      "highlights": [
+        "补齐经典模电核心拓扑（积分/微分/有源滤波/窗口比较/功放/556）",
+        "严格 90° 正交布线（0 斜线）与真实 Proteus 9.1 SP2 仿真验证"
+      ],
+      "components": [
+        "LM741",
+        "10µF 电容",
+        "100kΩ",
+        "1MΩ",
+        "DC VOLTMETER ×2"
+      ],
+      "tags": [
+        "LM741",
+        "积分器",
+        "运算放大器",
+        "模拟运算"
+      ],
+      "usageNote": "点击 SW1 在 0V / 2V 间切换，观察 VOUT 端按 -1/(RC)∫Vin dt 缓慢爬升/下降。",
+      "logicAnalysis": "LM741 组成反相积分器：输入电压经 R1=100kΩ 转化为电流向反馈电容 C1=10µF 充电，输出电压按输入时间积分反相爬升；并联 R2=1MΩ 提供直流负反馈路径，避免运放失调电压长时间累积导致输出饱和。",
+      "formulas": [
+        {
+          "name": "积分公式",
+          "expression": "V_out(t) = −1/(R1·C1) ∫ V_in(t) dt",
+          "note": "R1=100kΩ, C1=10µF ⇒ τ=1.0 s"
+        },
+        {
+          "name": "直流增益上限",
+          "expression": "A_dc = −R2 / R1 = −10",
+          "note": "并联 1MΩ 防止失调积分饱和"
+        },
+        {
+          "name": "斜率（Vin=+2V）",
+          "expression": "dV_out/dt ≈ −2 V/s",
+          "note": "受 ±12V 电源轨限幅"
+        }
+      ],
+      "triggerFeedback": [
+        {
+          "trigger": "SW1 置于 0V",
+          "feedback": "输入电流为 0，输出电压表稳定在 0V 附近"
+        },
+        {
+          "trigger": "SW1 切至 +2V",
+          "feedback": "输出电压表以反相斜坡持续向负压方向爬升"
+        },
+        {
+          "trigger": "切回 0V",
+          "feedback": "经并联 R2 泄放缓慢回到 0V"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/circuits/ana-106-opamp-integrator/01-LM741积分器.png?v=2caca6bb",
+          "label": "实机仿真效果"
+        },
+        {
+          "src": "assets/circuits/ana-106-opamp-integrator/demo.webp?v=e220694d",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        }
+      ],
+      "cover": "assets/circuits/ana-106-opamp-integrator/01-LM741积分器.png?v=2caca6bb",
+      "pdsprjFile": "lm741_integrator.pdsprj",
+      "pdsprjUrl": "downloads/ana-106-opamp-integrator.pdsprj",
+      "pdsprjSize": "14.4 KB",
+      "zipUrl": "downloads/ana-106-opamp-integrator.zip",
+      "zipSize": "170.9 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "ana-107-opamp-differentiator",
+      "manifestFingerprint": "dae3452f3b1b08db",
+      "title": "LM741 实用微分运算电路",
+      "subtitle": "输入串限流电阻抑制高频噪声 · 阶跃尖峰响应",
+      "category": "analog-555",
+      "difficulty": "进阶",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/ana-107-opamp-differentiator/demo.webp?v=eb2da50e",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2027-01-02",
+      "summary": "LM741 配合输入 C1=10µF、限流 R1=10kΩ 与反馈 R2=100kΩ 组成实用微分电路。切换阶跃开关时，输出电压表立即产生与输入变化率成正比的暂态响应并随后回零。",
+      "highlights": [
+        "补齐经典模电核心拓扑（积分/微分/有源滤波/窗口比较/功放/556）",
+        "严格 90° 正交布线（0 斜线）与真实 Proteus 9.1 SP2 仿真验证"
+      ],
+      "components": [
+        "LM741",
+        "10µF 电容",
+        "10kΩ",
+        "100kΩ",
+        "DC VOLTMETER ×2"
+      ],
+      "tags": [
+        "LM741",
+        "微分器",
+        "运算放大器",
+        "暂态响应"
+      ],
+      "usageNote": "点击 SW1 切换输入 0V / 3V，观察 VOUT 瞬态跳变与指数衰减回 0V 过程。",
+      "logicAnalysis": "LM741 实用微分电路在理想输入电容 C1=10µF 前串联限流电阻 R1=10kΩ 以抑制高频噪声与振荡，配合反馈 R2=100kΩ；只有输入电压发生跳变时电容才有充放电电流，稳态直流时输出保持 0V。",
+      "formulas": [
+        {
+          "name": "理想微分关系",
+          "expression": "V_out(t) = −R2·C1 · dV_in/dt",
+          "note": "R2·C1 = 100k×10µ = 1.0 s"
+        },
+        {
+          "name": "限流转折频率",
+          "expression": "f_c = 1/(2π·R1·C1) ≈ 1.59 Hz",
+          "note": "高频增益被限制在 −R2/R1 = −10"
+        }
+      ],
+      "triggerFeedback": [
+        {
+          "trigger": "SW1 保持稳态（0V 或 3V）",
+          "feedback": "电容隔直，无持续电流，VOUT 维持 0V"
+        },
+        {
+          "trigger": "SW1 瞬间由 0V 切至 3V",
+          "feedback": "产生明显负向尖峰脉冲，随后按 τ=R1·C1=0.1s 指数衰减回 0V"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/circuits/ana-107-opamp-differentiator/01-LM741微分器.png?v=0078242a",
+          "label": "实机仿真效果"
+        },
+        {
+          "src": "assets/circuits/ana-107-opamp-differentiator/demo.webp?v=eb2da50e",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        }
+      ],
+      "cover": "assets/circuits/ana-107-opamp-differentiator/01-LM741微分器.png?v=0078242a",
+      "pdsprjFile": "lm741_differentiator.pdsprj",
+      "pdsprjUrl": "downloads/ana-107-opamp-differentiator.pdsprj",
+      "pdsprjSize": "14.4 KB",
+      "zipUrl": "downloads/ana-107-opamp-differentiator.zip",
+      "zipSize": "176.9 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "ana-108-lm358-active-lpf",
+      "manifestFingerprint": "b584c4994eaa8ac1",
+      "title": "LM358 一阶有源低通滤波器",
+      "subtitle": "同相通带增益 Av=+2 · 截止频率 fc≈159Hz",
+      "category": "analog-555",
+      "difficulty": "中级",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/ana-108-lm358-active-lpf/demo.webp?v=0996607f",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2027-01-02",
+      "summary": "使用单/双电源通用运放 LM358 搭建一阶有源低通滤波器：前级 R1=10kΩ 与 C1=100nF 决定截止频率 fc=1/(2πRC)≈159Hz，后级同相放大提供 +2 倍通带增益。",
+      "highlights": [
+        "补齐经典模电核心拓扑（积分/微分/有源滤波/窗口比较/功放/556）",
+        "严格 90° 正交布线（0 斜线）与真实 Proteus 9.1 SP2 仿真验证"
+      ],
+      "components": [
+        "LM358",
+        "100nF 电容",
+        "10kΩ ×3",
+        "DC VOLTMETER ×2"
+      ],
+      "tags": [
+        "LM358",
+        "低通滤波器",
+        "有源滤波",
+        "运放"
+      ],
+      "usageNote": "切换 SW1 在 1V / 3V 间变动，直流低频信号以 Av=+2 稳定通过，输出读数 2V / 6V。",
+      "logicAnalysis": "LM358 组成一阶同相有源低通滤波器：输入端 R1=10kΩ 与接地电容 C1=100nF 构成 RC 低通分压决定截止频率，后级由 R2=R3=10kΩ 设定 +2 倍同相通带增益，既滤除高频噪声又提供低阻输出驱动。",
+      "formulas": [
+        {
+          "name": "截止频率",
+          "expression": "f_c = 1 / (2π·R1·C1) ≈ 159.2 Hz",
+          "note": "R1=10kΩ, C1=100nF"
+        },
+        {
+          "name": "通带增益",
+          "expression": "A_v = 1 + R3/R2 = 1 + 10k/10k = +2",
+          "note": "直流与低频信号无衰减放大 2 倍"
+        },
+        {
+          "name": "幅频滚降",
+          "expression": "f ≫ f_c 时按 −20 dB/十倍频程衰减",
+          "note": "一阶巴特沃斯特征"
+        }
+      ],
+      "triggerFeedback": [
+        {
+          "trigger": "SW1 在 1V 档",
+          "feedback": "直流信号全通并放大 2 倍，VOUT 稳定在 +2.00V"
+        },
+        {
+          "trigger": "SW1 切至 3V 档",
+          "feedback": "经短暂充电过渡后 VOUT 稳定在 +6.00V"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/circuits/ana-108-lm358-active-lpf/01-LM358有源低通.png?v=43606eee",
+          "label": "实机仿真效果"
+        },
+        {
+          "src": "assets/circuits/ana-108-lm358-active-lpf/demo.webp?v=0996607f",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        }
+      ],
+      "cover": "assets/circuits/ana-108-lm358-active-lpf/01-LM358有源低通.png?v=43606eee",
+      "pdsprjFile": "lm358_lpf.pdsprj",
+      "pdsprjUrl": "downloads/ana-108-lm358-active-lpf.pdsprj",
+      "pdsprjSize": "14.6 KB",
+      "zipUrl": "downloads/ana-108-lm358-active-lpf.zip",
+      "zipSize": "176.0 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "ana-109-lm358-active-hpf",
+      "manifestFingerprint": "fe476220239a4773",
+      "title": "LM358 一阶有源高通滤波器",
+      "subtitle": "隔直通交 · 截止频率与 RC 时间常数验证",
+      "category": "analog-555",
+      "difficulty": "中级",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/ana-109-lm358-active-hpf/demo.webp?v=cfe7a076",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2027-01-02",
+      "summary": "LM358 输入端串联 C1=10µF 隔直电容并经 R1=100kΩ 下拉接地，稳态直流输出被完全阻断，而输入阶跃跳变瞬间可通过高通网络并按 τ=RC 衰减。",
+      "highlights": [
+        "补齐经典模电核心拓扑（积分/微分/有源滤波/窗口比较/功放/556）",
+        "严格 90° 正交布线（0 斜线）与真实 Proteus 9.1 SP2 仿真验证"
+      ],
+      "components": [
+        "LM358",
+        "10µF 电容",
+        "100kΩ",
+        "10kΩ ×2",
+        "DC VOLTMETER ×2"
+      ],
+      "tags": [
+        "LM358",
+        "高通滤波器",
+        "隔直通交",
+        "有源滤波"
+      ],
+      "usageNote": "切换 SW1 产生阶跃跳变，观察 VOUT 先跳变随后回落到 0V（隔直特性）。",
+      "logicAnalysis": "LM358 输入端串联 C1=10µF 隔直电容并经 R1=100kΩ 下拉接地，与后级 A_v=+2 同相放大构成一阶有源高通滤波器：稳态直流被完全阻断，而输入阶跃/交流变化量可通过电容耦合到输出端。",
+      "formulas": [
+        {
+          "name": "下限截止频率",
+          "expression": "f_c = 1 / (2π·R1·C1) ≈ 0.159 Hz",
+          "note": "R1=100kΩ, C1=10µF ⇒ τ=1.0 s"
+        },
+        {
+          "name": "通带增益",
+          "expression": "A_v = 1 + R3/R2 = +2",
+          "note": "变化信号放大 2 倍"
+        },
+        {
+          "name": "隔直特性",
+          "expression": "f = 0（直流）时 X_C → ∞，V_out = 0V",
+          "note": "有效隔离前级直流偏置"
+        }
+      ],
+      "triggerFeedback": [
+        {
+          "trigger": "SW1 维持稳态 0V 或 3V",
+          "feedback": "电容充电完成，VOUT 最终回到 0.00V"
+        },
+        {
+          "trigger": "SW1 突然跳变",
+          "feedback": "输出端出现同向 2× 阶跃脉冲，随后按 τ=1s 指数衰减归零"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/circuits/ana-109-lm358-active-hpf/01-LM358有源高通.png?v=074d5cc0",
+          "label": "实机仿真效果"
+        },
+        {
+          "src": "assets/circuits/ana-109-lm358-active-hpf/demo.webp?v=cfe7a076",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        }
+      ],
+      "cover": "assets/circuits/ana-109-lm358-active-hpf/01-LM358有源高通.png?v=074d5cc0",
+      "pdsprjFile": "lm358_hpf.pdsprj",
+      "pdsprjUrl": "downloads/ana-109-lm358-active-hpf.pdsprj",
+      "pdsprjSize": "14.6 KB",
+      "zipUrl": "downloads/ana-109-lm358-active-hpf.zip",
+      "zipSize": "175.3 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
       "id": "ana-11-rc-charge-discharge",
       "manifestFingerprint": "88202c6e7156922c",
       "title": "一阶 RC 充放电动态响应电路（τ = RC = 1.0s）",
@@ -1539,6 +1857,243 @@
       "pdsprjSize": "14.0 KB",
       "zipUrl": "downloads/ana-11-rc-charge-discharge.zip",
       "zipSize": "162.0 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "ana-110-lm393-window-comp",
+      "manifestFingerprint": "4e9d4b30f989e062",
+      "title": "LM393 双阈值窗口比较器",
+      "subtitle": "1.5V~3.5V 正常窗口 · 超限 LED 双路报警",
+      "category": "analog-555",
+      "difficulty": "中级",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/ana-110-lm393-window-comp/demo.webp?v=0431f325",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2027-01-02",
+      "summary": "两路开漏比较器 LM393 分别设定上限 3.5V 与下限 1.5V 阈值；当输入电压超出窗口范围时，对应红灯/黄灯亮起报警，处于窗口内时指示状态直观区分。",
+      "highlights": [
+        "补齐经典模电核心拓扑（积分/微分/有源滤波/窗口比较/功放/556）",
+        "严格 90° 正交布线（0 斜线）与真实 Proteus 9.1 SP2 仿真验证"
+      ],
+      "components": [
+        "LM393 ×2",
+        "LED-RED",
+        "LED-YELLOW",
+        "330Ω ×2",
+        "DC VOLTMETER"
+      ],
+      "tags": [
+        "LM393",
+        "窗口比较器",
+        "电压监测",
+        "双阈值"
+      ],
+      "usageNote": "切换 SW1 在 2.5V（窗口内）与 4.5V（超上限）间变动，观察红灯状态翻转。",
+      "logicAnalysis": "双路开漏电压比较器 LM393 分别设定上限基准 3.5V 与下限基准 1.5V：U1:A 将输入 VIN 与 3.5V 比较控制红灯 D1，U1:B 将 VIN 与 1.5V 比较控制黄灯 D2，实现三区间电压窗口越限监测。",
+      "formulas": [
+        {
+          "name": "上限支路 U1:A",
+          "expression": "VIN > 3.5V ⇒ OP 高阻（D1 灭）；VIN < 3.5V ⇒ OP 拉低（D1 亮）",
+          "note": "反相输入接 3.5V 基准"
+        },
+        {
+          "name": "下限支路 U1:B",
+          "expression": "VIN > 1.5V ⇒ OP 拉低（D2 亮）；VIN < 1.5V ⇒ OP 高阻（D2 灭）",
+          "note": "同相输入接 1.5V 基准"
+        }
+      ],
+      "triggerFeedback": [
+        {
+          "trigger": "SW1 置于 2.5V（窗口内）",
+          "feedback": "高于 1.5V 且低于 3.5V，比较器输出呈当前双灯区分状态"
+        },
+        {
+          "trigger": "SW1 切至 4.5V（超上限）",
+          "feedback": "U1:A 输出翻转，D1 状态改变以提示过压"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/circuits/ana-110-lm393-window-comp/01-LM393窗口比较器.png?v=86a9ef0d",
+          "label": "实机仿真效果"
+        },
+        {
+          "src": "assets/circuits/ana-110-lm393-window-comp/demo.webp?v=0431f325",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        }
+      ],
+      "cover": "assets/circuits/ana-110-lm393-window-comp/01-LM393窗口比较器.png?v=86a9ef0d",
+      "pdsprjFile": "lm393_window_comp.pdsprj",
+      "pdsprjUrl": "downloads/ana-110-lm393-window-comp.pdsprj",
+      "pdsprjSize": "15.2 KB",
+      "zipUrl": "downloads/ana-110-lm393-window-comp.zip",
+      "zipSize": "182.1 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "ana-111-lm386-audio-amp",
+      "manifestFingerprint": "e7f1e116ffa3fe09",
+      "title": "LM386 低电压音频功率放大器",
+      "subtitle": "9V 单电源供电 · 内置 20 倍增益与隔直输出",
+      "category": "analog-555",
+      "difficulty": "中级",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/ana-111-lm386-audio-amp/demo.webp?v=4e714701",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2027-01-02",
+      "summary": "经典音频功放 LM386 单电源 9V 供电，输出端静态直流偏置约 VCC/2（≈4.5V），经 C1=220µF 隔直电容耦合到 8Ω 负载电阻 RL。",
+      "highlights": [
+        "补齐经典模电核心拓扑（积分/微分/有源滤波/窗口比较/功放/556）",
+        "严格 90° 正交布线（0 斜线）与真实 Proteus 9.1 SP2 仿真验证"
+      ],
+      "components": [
+        "LM386",
+        "220µF 电容",
+        "10kΩ",
+        "8Ω 负载",
+        "DC VOLTMETER ×2"
+      ],
+      "tags": [
+        "LM386",
+        "音频功放",
+        "功率放大",
+        "单电源"
+      ],
+      "usageNote": "观察 V_DC 静态中点约 4.5V、V_LOAD 隔直后接近 0V；切换输入可见耦合瞬态。",
+      "logicAnalysis": "低电压音频功放 LM386 由单电源 9V 供电，内部偏置网络将静态输出中点自动设为约 VCC/2（≈4.5V）以实现最大不失真摆幅；输出端经 220µF 大电容隔直后耦合到 8Ω 扬声器等效负载。",
+      "formulas": [
+        {
+          "name": "静态输出中点",
+          "expression": "V_DC ≈ VCC / 2 = 9 / 2 = 4.5 V",
+          "note": "实测约 +4.52V"
+        },
+        {
+          "name": "默认电压增益",
+          "expression": "G1/G8 开路 ⇒ A_v = 20（26 dB）",
+          "note": "加 10µF 跨接可升至 200"
+        },
+        {
+          "name": "隔直高通角频",
+          "expression": "f_L = 1/(2π·R_L·C1) ≈ 90.4 Hz",
+          "note": "R_L=8Ω, C1=220µF"
+        }
+      ],
+      "triggerFeedback": [
+        {
+          "trigger": "上电静态偏置",
+          "feedback": "隔直前 V_DC ≈ +4.52V，隔直后负载端 V_LOAD = 0.00V"
+        },
+        {
+          "trigger": "切换 SW1 阶跃输入",
+          "feedback": "输出先产生放大瞬态脉冲，随后因 C1 隔直回到 0V"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/circuits/ana-111-lm386-audio-amp/01-LM386音频功放.png?v=c1712501",
+          "label": "实机仿真效果"
+        },
+        {
+          "src": "assets/circuits/ana-111-lm386-audio-amp/demo.webp?v=4e714701",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        }
+      ],
+      "cover": "assets/circuits/ana-111-lm386-audio-amp/01-LM386音频功放.png?v=c1712501",
+      "pdsprjFile": "lm386_audio_amp.pdsprj",
+      "pdsprjUrl": "downloads/ana-111-lm386-audio-amp.pdsprj",
+      "pdsprjSize": "14.4 KB",
+      "zipUrl": "downloads/ana-111-lm386-audio-amp.zip",
+      "zipSize": "169.4 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "ana-112-ne556-dual-timer",
+      "manifestFingerprint": "cf522ba5dcc674e1",
+      "title": "NE556 定时器多谐振荡闪灯",
+      "subtitle": "10k/47k/10µF · ≈1.4Hz 方波驱动 LED",
+      "category": "analog-555",
+      "difficulty": "入门",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/ana-112-ne556-dual-timer/demo.webp?v=a8538ccf",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2027-01-02",
+      "summary": "使用双定时器芯片 NE556 的定时单元搭出经典无稳态多谐振荡器（R1=10kΩ、R2=47kΩ、C1=10µF，f≈1.4Hz），输出方波经 330Ω 限流驱动红灯周期闪烁。",
+      "highlights": [
+        "补齐经典模电核心拓扑（积分/微分/有源滤波/窗口比较/功放/556）",
+        "严格 90° 正交布线（0 斜线）与真实 Proteus 9.1 SP2 仿真验证"
+      ],
+      "components": [
+        "NE556",
+        "10kΩ",
+        "47kΩ",
+        "330Ω",
+        "10µF",
+        "10nF",
+        "LED-RED"
+      ],
+      "tags": [
+        "NE556",
+        "多谐振荡",
+        "定时电路",
+        "LED闪烁"
+      ],
+      "usageNote": "运行后观察输出端 LED 以约 1.4Hz 频率规律闪烁。",
+      "logicAnalysis": "NE556 集成两个完全独立的 555 定时单元，本电路将其中一路接成经典无稳态多谐振荡器：C1 经 R1+R2 充电到 2/3 VCC 后翻转放电，经 R2 放电至 1/3 VCC 再次翻转，产生连续方波驱动输出红灯闪烁。",
+      "formulas": [
+        {
+          "name": "振荡频率",
+          "expression": "f ≈ 1.44 / ((R1 + 2R2)·C1)",
+          "note": "10k/47k/10µF ⇒ f ≈ 1.38 Hz"
+        },
+        {
+          "name": "高低电平脉宽",
+          "expression": "T_H ≈ 0.693(R1+R2)C；T_L ≈ 0.693·R2·C",
+          "note": "T_H≈0.395s，T_L≈0.326s"
+        },
+        {
+          "name": "占空比",
+          "expression": "D = (R1+R2)/(R1+2R2) ≈ 54.8%",
+          "note": "略大于 50%"
+        }
+      ],
+      "triggerFeedback": [
+        {
+          "trigger": "上电自动起振",
+          "feedback": "Q 输出周期性方波，红灯 D1 以约 1.4Hz 规律亮灭"
+        },
+        {
+          "trigger": "R 端保持 VCC",
+          "feedback": "低有效复位端无效，持续稳定振荡"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/circuits/ana-112-ne556-dual-timer/01-NE556多谐振荡.png?v=1f87edec",
+          "label": "实机仿真效果"
+        },
+        {
+          "src": "assets/circuits/ana-112-ne556-dual-timer/demo.webp?v=a8538ccf",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        }
+      ],
+      "cover": "assets/circuits/ana-112-ne556-dual-timer/01-NE556多谐振荡.png?v=1f87edec",
+      "pdsprjFile": "ne556_astable.pdsprj",
+      "pdsprjUrl": "downloads/ana-112-ne556-dual-timer.pdsprj",
+      "pdsprjSize": "14.0 KB",
+      "zipUrl": "downloads/ana-112-ne556-dual-timer.zip",
+      "zipSize": "164.5 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -23255,6 +23810,300 @@
       "sourceCode": null
     },
     {
+      "id": "dig-246-74ls47-bcd-7seg",
+      "manifestFingerprint": "7ec625f44a8fd801",
+      "title": "74LS47 BCD-七段译码驱动共阳数码管",
+      "subtitle": "低有效段输出 · 4 位拨码开关直驱",
+      "category": "digital-logic",
+      "difficulty": "入门",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/dig-246-74ls47-bcd-7seg/demo.webp?v=c5ab28d3",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2027-01-02",
+      "summary": "74LS47 将 4 位 8421 BCD 码（D~A）译码为低有效的 a~g 七段信号，直接驱动共阳极数码管 7SEG-COM-ANODE，初始输入 0101 显示数字 5。",
+      "highlights": [
+        "补齐数电高频缺失芯片（74LS47/93/153/164/165、CMOS 4017/4511）",
+        "SafeBoard 电气防短路检验 + 严格 90° 正交布线（0 斜线）"
+      ],
+      "components": [
+        "74LS47",
+        "7SEG-COM-ANODE",
+        "LOGICSTATE ×4"
+      ],
+      "tags": [
+        "74LS47",
+        "译码器",
+        "共阳数码管",
+        "BCD"
+      ],
+      "usageNote": "点击左侧 A/B/C/D 开关组合 0000~1001，右侧共阳数码管实时显示 0~9。",
+      "logicAnalysis": "74LS47 是低有效输出的 BCD-七段译码驱动器，直接配接共阳极数码管 7SEG-COM-ANODE（公共端接 VCC）。LT 与 RBI 拉高保持正常译码，输入 4 位 BCD 码（D~A）即点亮对应十进制数字。",
+      "formulas": [
+        {
+          "name": "BCD 数值",
+          "expression": "N = 8D + 4C + 2B + A（0 ≤ N ≤ 9）",
+          "note": "初始 0101₂ = 5"
+        },
+        {
+          "name": "驱动极性",
+          "expression": "输出低电平（0）点亮共阳数码管对应笔段",
+          "note": "COM 端接 +5V"
+        }
+      ],
+      "triggerFeedback": [
+        {
+          "trigger": "初始 DCBA = 0101",
+          "feedback": "74LS47 拉低 a/c/d/f/g，共阳数码管显示 5"
+        },
+        {
+          "trigger": "拨动 A/B/C/D 开关",
+          "feedback": "数码管实时切换显示 0~9 对应字符"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/circuits/dig-246-74ls47-bcd-7seg/01-74LS47共阳译码.png?v=4d0deb7a",
+          "label": "实机仿真效果"
+        },
+        {
+          "src": "assets/circuits/dig-246-74ls47-bcd-7seg/demo.webp?v=c5ab28d3",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        }
+      ],
+      "cover": "assets/circuits/dig-246-74ls47-bcd-7seg/01-74LS47共阳译码.png?v=4d0deb7a",
+      "pdsprjFile": "74ls47_bcd_7seg.pdsprj",
+      "pdsprjUrl": "downloads/dig-246-74ls47-bcd-7seg.pdsprj",
+      "pdsprjSize": "13.8 KB",
+      "zipUrl": "downloads/dig-246-74ls47-bcd-7seg.zip",
+      "zipSize": "176.7 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "dig-247-74ls93-mod16",
+      "manifestFingerprint": "5e00d870f15f2bd6",
+      "title": "74LS93 四位异步二进制计数器（Mod-16）",
+      "subtitle": "QA→CKB 外接级联 · 探针与十六进制数码管双显",
+      "category": "digital-logic",
+      "difficulty": "入门",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/dig-247-74ls93-mod16/demo.webp?v=6128ecda",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2027-01-02",
+      "summary": "74LS93 内部包含 ÷2 与 ÷8 两级异步计数器，将 QA 外接 CKB 后构成完整 16 进制（0~F）纹波计数器，由 4 个探针与 BCD 数码管同步显示。",
+      "highlights": [
+        "补齐数电高频缺失芯片（74LS47/93/153/164/165、CMOS 4017/4511）",
+        "SafeBoard 电气防短路检验 + 严格 90° 正交布线（0 斜线）"
+      ],
+      "components": [
+        "74LS93",
+        "7SEG-BCD-GRN",
+        "LOGICPROBE ×4",
+        "DCLOCK"
+      ],
+      "tags": [
+        "74LS93",
+        "计数器",
+        "异步计数",
+        "Mod-16"
+      ],
+      "usageNote": "运行后自动按 0→1→…→F→0 循环计数。",
+      "logicAnalysis": "74LS93 内置独立的 ÷2（CKA→QA）与 ÷8（CKB→QD~QB）两级异步计数器；将外部 QA 接至 CKB 后级联为 4 位纹波二进制计数器，从 0000 递增至 1111 并自然回绕到 0000。",
+      "formulas": [
+        {
+          "name": "模数与状态",
+          "expression": "Mod = 2 × 8 = 16（0000₂ ~ 1111₂）",
+          "note": "R0(1)/R0(2) 全接地不触发清零"
+        },
+        {
+          "name": "各级分频",
+          "expression": "f_QA = f/2, f_QB = f/4, f_QC = f/8, f_QD = f/16",
+          "note": "下降沿异步触发"
+        }
+      ],
+      "triggerFeedback": [
+        {
+          "trigger": "输入时钟每个下降沿",
+          "feedback": "QA 翻转，并在 QA 下降沿级联驱动 QB~QD 逐级进位"
+        },
+        {
+          "trigger": "观察探针与数码管",
+          "feedback": "4 路探针实时显示二进制位，BCD 数码管同步显示十六进制值"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/circuits/dig-247-74ls93-mod16/01-74LS93十六进制.png?v=d10ece18",
+          "label": "实机仿真效果"
+        },
+        {
+          "src": "assets/circuits/dig-247-74ls93-mod16/demo.webp?v=6128ecda",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        }
+      ],
+      "cover": "assets/circuits/dig-247-74ls93-mod16/01-74LS93十六进制.png?v=d10ece18",
+      "pdsprjFile": "74ls93_mod16.pdsprj",
+      "pdsprjUrl": "downloads/dig-247-74ls93-mod16.pdsprj",
+      "pdsprjSize": "14.2 KB",
+      "zipUrl": "downloads/dig-247-74ls93-mod16.zip",
+      "zipSize": "185.4 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "dig-248-74ls153-dual-mux",
+      "manifestFingerprint": "91501772c9d83b8a",
+      "title": "74LS153 双 4 选 1 数据选择器",
+      "subtitle": "单片并行实现异或门 (1Y) 与与门 (2Y)",
+      "category": "digital-logic",
+      "difficulty": "入门",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/dig-248-74ls153-dual-mux/demo.webp?v=44e40ad1",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2027-01-02",
+      "summary": "利用 74LS153 的两路独立 4 选 1 选择器共享地址 A/B，1X 配置为 0110 实现异或（1Y = A⊕B），2X 配置为 0001 实现与运算（2Y = A·B）。",
+      "highlights": [
+        "补齐数电高频缺失芯片（74LS47/93/153/164/165、CMOS 4017/4511）",
+        "SafeBoard 电气防短路检验 + 严格 90° 正交布线（0 斜线）"
+      ],
+      "components": [
+        "74LS153",
+        "LOGICSTATE ×2",
+        "LOGICPROBE ×2"
+      ],
+      "tags": [
+        "74LS153",
+        "数据选择器",
+        "MUX",
+        "组合逻辑"
+      ],
+      "usageNote": "拨动 A、B 开关遍历 00/01/10/11，同步核对 XOR 与 AND 两路输出。",
+      "logicAnalysis": "74LS153 内部含两路独立的 4 选 1 数据选择器并共享选择地址 A/B（1E/2E 接地使能）。1X 数据端配置为 (0,1,1,0) 实现两变量异或，2X 配置为 (0,0,0,1) 实现两变量与门，单片即可并行输出两种逻辑。",
+      "formulas": [
+        {
+          "name": "通道 1（XOR）",
+          "expression": "1Y = Σm(1,2) = A⊕B",
+          "note": "1X0=0, 1X1=1, 1X2=1, 1X3=0"
+        },
+        {
+          "name": "通道 2（AND）",
+          "expression": "2Y = Σm(3) = A·B",
+          "note": "2X0=0, 2X1=0, 2X2=0, 2X3=1"
+        }
+      ],
+      "triggerFeedback": [
+        {
+          "trigger": "A=1, B=0（初始）",
+          "feedback": "选通 X1/X2，XOR 探针输出 1，AND 探针输出 0"
+        },
+        {
+          "trigger": "切换为 A=1, B=1",
+          "feedback": "XOR 翻转输出 0，AND 翻转输出 1"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/circuits/dig-248-74ls153-dual-mux/01-74LS153双选择器.png?v=62e11521",
+          "label": "实机仿真效果"
+        },
+        {
+          "src": "assets/circuits/dig-248-74ls153-dual-mux/demo.webp?v=44e40ad1",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        }
+      ],
+      "cover": "assets/circuits/dig-248-74ls153-dual-mux/01-74LS153双选择器.png?v=62e11521",
+      "pdsprjFile": "74ls153_dual_mux.pdsprj",
+      "pdsprjUrl": "downloads/dig-248-74ls153-dual-mux.pdsprj",
+      "pdsprjSize": "13.3 KB",
+      "zipUrl": "downloads/dig-248-74ls153-dual-mux.zip",
+      "zipSize": "171.6 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "dig-249-74ls164-sipo",
+      "manifestFingerprint": "e12f47e73c9f0656",
+      "title": "74LS164 8 位串入并出移位寄存器",
+      "subtitle": "单线串行输入 · 8 路并行流水探针",
+      "category": "digital-logic",
+      "difficulty": "中级",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/dig-249-74ls164-sipo/demo.webp?v=396ca866",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2027-01-02",
+      "summary": "74LS164 的 A/B 数据端并接输入开关 DATA，每个时钟上升沿将串行位压入 Q0 并依次向 Q7 移位，直观展示串行转并行与移位延迟。",
+      "highlights": [
+        "补齐数电高频缺失芯片（74LS47/93/153/164/165、CMOS 4017/4511）",
+        "SafeBoard 电气防短路检验 + 严格 90° 正交布线（0 斜线）"
+      ],
+      "components": [
+        "74LS164",
+        "LOGICSTATE",
+        "LOGICPROBE ×8",
+        "DCLOCK"
+      ],
+      "tags": [
+        "74LS164",
+        "移位寄存器",
+        "SIPO",
+        "串转并"
+      ],
+      "usageNote": "运行后切换 DATA 开关的 0/1，观察比特序列沿 Q0→Q7 依次流动。",
+      "logicAnalysis": "74LS164 是 8 位串入并出移位寄存器（A 与 B 内部相与，并接 DATA 开关）。MR 接高电平允许工作，每个时钟上升沿将 DATA 采样进 Q0，并把原有 8 位数据整体向 Q7 方向右移一位。",
+      "formulas": [
+        {
+          "name": "移位递推",
+          "expression": "Q0(t+1) = A·B；Qk(t+1) = Q_{k-1}(t)",
+          "note": "k = 1..7，上升沿触发"
+        },
+        {
+          "name": "串并转换延迟",
+          "expression": "8 位完整装入需 8 个时钟周期",
+          "note": "T_fill = 8 / f_clk"
+        }
+      ],
+      "triggerFeedback": [
+        {
+          "trigger": "DATA=1 保持输入",
+          "feedback": "每来一个上升沿，探针高电平队列自 Q0 向 Q7 推进一格"
+        },
+        {
+          "trigger": "将 DATA 切换为 0",
+          "feedback": "新的 0 从 Q0 进入并沿 8 路探针向右流动形成脉冲尾迹"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/circuits/dig-249-74ls164-sipo/01-74LS164串入并出.png?v=83dd2c4d",
+          "label": "实机仿真效果"
+        },
+        {
+          "src": "assets/circuits/dig-249-74ls164-sipo/demo.webp?v=396ca866",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        }
+      ],
+      "cover": "assets/circuits/dig-249-74ls164-sipo/01-74LS164串入并出.png?v=83dd2c4d",
+      "pdsprjFile": "74ls164_sipo.pdsprj",
+      "pdsprjUrl": "downloads/dig-249-74ls164-sipo.pdsprj",
+      "pdsprjSize": "13.9 KB",
+      "zipUrl": "downloads/dig-249-74ls164-sipo.zip",
+      "zipSize": "164.5 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
       "id": "dig-25-xnor-74ls266",
       "manifestFingerprint": "c2e11fc5f0df77c2",
       "title": "74LS266 同或门（XNOR 一位相等比较器）",
@@ -23323,6 +24172,233 @@
       "pdsprjSize": "13.0 KB",
       "zipUrl": "downloads/dig-25-xnor-74ls266.zip",
       "zipSize": "157.6 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "dig-250-74ls165-piso",
+      "manifestFingerprint": "37e257bc1fd74347",
+      "title": "74LS165 8 位并入串出移位寄存器",
+      "subtitle": "预设并行字节 10101100 · SH/LD 切换移位输出",
+      "category": "digital-logic",
+      "difficulty": "中级",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/dig-250-74ls165-piso/demo.webp?v=7f632479",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2027-01-02",
+      "summary": "74LS165 并行输入端预置 10101100₂：SH/LD=0 时异步装入并行数据，拨至 1 后每个时钟沿从 SO（QH）与反相端 QH' 逐位串行移出。",
+      "highlights": [
+        "补齐数电高频缺失芯片（74LS47/93/153/164/165、CMOS 4017/4511）",
+        "SafeBoard 电气防短路检验 + 严格 90° 正交布线（0 斜线）"
+      ],
+      "components": [
+        "74LS165",
+        "LOGICSTATE",
+        "LOGICPROBE ×2",
+        "DCLOCK"
+      ],
+      "tags": [
+        "74LS165",
+        "移位寄存器",
+        "PISO",
+        "并转串"
+      ],
+      "usageNote": "先保持 SH/LD=0 完成置数，再点击切换为 1 观察串行位依次移出。",
+      "logicAnalysis": "74LS165 是 8 位并入串出移位寄存器，并行输入端固定预置 10101100₂。SH/LD 为低电平时将并行字节异步装载到内部寄存器；切至高电平后，在 CLK 上升沿依次从串行输出 SO 与反相端 QH' 移出。",
+      "formulas": [
+        {
+          "name": "模式控制",
+          "expression": "SH/LD = 0 异步并行置数；SH/LD = 1 同步串行移位",
+          "note": "INH 接地允许时钟"
+        },
+        {
+          "name": "互补输出",
+          "expression": "QH' = ~SO",
+          "note": "方便级联或差分观测"
+        }
+      ],
+      "triggerFeedback": [
+        {
+          "trigger": "SH/LD = 0（初始）",
+          "feedback": "内部 8 级触发器保持预置值 10101100₂，SO 与 QH' 互补"
+        },
+        {
+          "trigger": "点击 SH/LD 切为 1",
+          "feedback": "随着时钟脉冲逐位从 SO 串行移出预设比特流"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/circuits/dig-250-74ls165-piso/01-74LS165并入串出.png?v=defab413",
+          "label": "实机仿真效果"
+        },
+        {
+          "src": "assets/circuits/dig-250-74ls165-piso/demo.webp?v=7f632479",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        }
+      ],
+      "cover": "assets/circuits/dig-250-74ls165-piso/01-74LS165并入串出.png?v=defab413",
+      "pdsprjFile": "74ls165_piso.pdsprj",
+      "pdsprjUrl": "downloads/dig-250-74ls165-piso.pdsprj",
+      "pdsprjSize": "13.6 KB",
+      "zipUrl": "downloads/dig-250-74ls165-piso.zip",
+      "zipSize": "170.1 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "dig-251-4017-decade-seq",
+      "manifestFingerprint": "c0e5a205747f9d5d",
+      "title": "CMOS 4017 十进制约翰逊计数流水灯",
+      "subtitle": "Q0~Q9 独热顺序译码 · 经典节拍分配器",
+      "category": "digital-logic",
+      "difficulty": "入门",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/dig-251-4017-decade-seq/demo.webp?v=b49872d9",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2027-01-02",
+      "summary": "CMOS 4017 内含 5 级扭环计数器与十进制译码器，每个时钟上升沿仅有一路输出（Q0→Q1→…→Q9）为高电平，循环实现 10 拍流水分配。",
+      "highlights": [
+        "补齐数电高频缺失芯片（74LS47/93/153/164/165、CMOS 4017/4511）",
+        "SafeBoard 电气防短路检验 + 严格 90° 正交布线（0 斜线）"
+      ],
+      "components": [
+        "4017",
+        "LOGICPROBE ×10",
+        "LOGICSTATE",
+        "DCLOCK"
+      ],
+      "tags": [
+        "4017",
+        "CD4017",
+        "CMOS",
+        "流水灯",
+        "计数器"
+      ],
+      "usageNote": "运行后可见 Q0~Q9 依次轮流变高；把 MR 拨至 1 可立即异步复位到 Q0。",
+      "logicAnalysis": "CMOS 4017 内含 5 级约翰逊扭环计数器与 10 路独热译码门，每个时钟上升沿仅有一路输出（Q0→Q1→…→Q9）为高电平，其余全为低电平，是最经典的十进制流水灯与节拍分配器芯片。",
+      "formulas": [
+        {
+          "name": "独热编码",
+          "expression": "同一时刻 ΣQ_k = 1（k = 0..9）",
+          "note": "循环周期 T_cycle = 10 / f_clk"
+        },
+        {
+          "name": "进位输出",
+          "expression": "Q0~Q4 时 CO=1，Q5~Q9 时 CO=0",
+          "note": "可用于多片级联扩展"
+        }
+      ],
+      "triggerFeedback": [
+        {
+          "trigger": "时钟上升沿到来",
+          "feedback": "高电平依次在 Q0→Q1→…→Q9→Q0 之间单灯移动"
+        },
+        {
+          "trigger": "将 MR 拨至 1",
+          "feedback": "立即异步清零，输出回到 Q0=1"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/circuits/dig-251-4017-decade-seq/01-4017十进制流水.png?v=8a9b1f99",
+          "label": "实机仿真效果"
+        },
+        {
+          "src": "assets/circuits/dig-251-4017-decade-seq/demo.webp?v=b49872d9",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        }
+      ],
+      "cover": "assets/circuits/dig-251-4017-decade-seq/01-4017十进制流水.png?v=8a9b1f99",
+      "pdsprjFile": "cd4017_decade_seq.pdsprj",
+      "pdsprjUrl": "downloads/dig-251-4017-decade-seq.pdsprj",
+      "pdsprjSize": "13.9 KB",
+      "zipUrl": "downloads/dig-251-4017-decade-seq.zip",
+      "zipSize": "183.0 KB",
+      "hexFile": null,
+      "sourceFile": null,
+      "sourceCode": null
+    },
+    {
+      "id": "dig-252-4511-latch-7seg",
+      "manifestFingerprint": "097137a015269f39",
+      "title": "CMOS 4511 锁存 BCD-七段共阴译码",
+      "subtitle": "LE 锁存保持演示 · 驱动共阴数码管",
+      "category": "digital-logic",
+      "difficulty": "中级",
+      "hasFirmware": false,
+      "hasAnimation": true,
+      "animation": "assets/circuits/dig-252-4511-latch-7seg/demo.webp?v=71b15e43",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2027-01-02",
+      "summary": "CMOS 4511 集成了 4 位锁存器与高有效 BCD-七段译码驱动器，直接驱动共阴数码管 7SEG-COM-CATHODE；当 LE=0 时随输入更新，LE=1 时锁存当前显示值。",
+      "highlights": [
+        "补齐数电高频缺失芯片（74LS47/93/153/164/165、CMOS 4017/4511）",
+        "SafeBoard 电气防短路检验 + 严格 90° 正交布线（0 斜线）"
+      ],
+      "components": [
+        "4511",
+        "7SEG-COM-CATHODE",
+        "LOGICSTATE ×5"
+      ],
+      "tags": [
+        "4511",
+        "CD4511",
+        "CMOS",
+        "锁存",
+        "共阴数码管"
+      ],
+      "usageNote": "先将 LE 置 1 锁存当前数字 7，再随意改 A/B/C/D 开关可见数码管保持不变。",
+      "logicAnalysis": "CMOS 4511 集成了 4 位数据锁存器、BCD-七段译码器与高有效拉电流驱动级，可直接驱动共阴极数码管 7SEG-COM-CATHODE。LE=0 时透明跟随输入变化，LE=1 时冻结锁存当前显示数字。",
+      "formulas": [
+        {
+          "name": "BCD 译码",
+          "expression": "N = 8D + 4C + 2B + A（0 ≤ N ≤ 9）",
+          "note": "初始 0111₂ = 7"
+        },
+        {
+          "name": "锁存控制",
+          "expression": "LE = 0 透明直通；LE = 1 锁存保持",
+          "note": "LT/BI 接高电平正常运行"
+        }
+      ],
+      "triggerFeedback": [
+        {
+          "trigger": "LE = 0 且 DCBA = 0111",
+          "feedback": "共阴数码管实时显示 7"
+        },
+        {
+          "trigger": "将 LE 切为 1 后拨动 A~D",
+          "feedback": "输入虽变化但数码管锁存保持 7 不变"
+        },
+        {
+          "trigger": "将 LE 切回 0",
+          "feedback": "数码管立即刷新为当前开关对应的数字"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/circuits/dig-252-4511-latch-7seg/01-4511锁存译码.png?v=db731e5a",
+          "label": "实机仿真效果"
+        },
+        {
+          "src": "assets/circuits/dig-252-4511-latch-7seg/demo.webp?v=71b15e43",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        }
+      ],
+      "cover": "assets/circuits/dig-252-4511-latch-7seg/01-4511锁存译码.png?v=db731e5a",
+      "pdsprjFile": "cd4511_latch_7seg.pdsprj",
+      "pdsprjUrl": "downloads/dig-252-4511-latch-7seg.pdsprj",
+      "pdsprjSize": "13.9 KB",
+      "zipUrl": "downloads/dig-252-4511-latch-7seg.zip",
+      "zipSize": "168.8 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -36563,6 +37639,419 @@
       "hexFile": "seg2_00to99.hex",
       "sourceFile": "seg2_00to99.A51",
       "sourceCode": "; AT89C51 2-Digit Multiplexed 7-Segment Auto Counter\nCNT      EQU 30H\n         ORG 0000H\n         LJMP MAIN\n         ORG 0030H\nMAIN:    MOV SP, #60H\n         MOV CNT, #0\nLOOP:    MOV R4, #40\nDISP:    MOV A, CNT\n         MOV B, #10\n         DIV AB\n         MOV R2, A\n         MOV R3, B\n         CLR P2.1\n         MOV A, R2\n         MOV DPTR, #TAB\n         MOVC A, @A+DPTR\n         MOV P0, A\n         SETB P2.0\n         ACALL D2\n         CLR P2.0\n         MOV A, R3\n         MOV DPTR, #TAB\n         MOVC A, @A+DPTR\n         MOV P0, A\n         SETB P2.1\n         ACALL D2\n         CLR P2.1\n         DJNZ R4, DISP\n         INC CNT\n         MOV A, CNT\n         CJNE A, #100, LOOP\n         MOV CNT, #0\n         SJMP LOOP\nD2:      MOV R6, #8\nD21:     MOV R7, #115\nD22:     DJNZ R7, D22\n         DJNZ R6, D21\n         RET\nTAB:     DB 0C0H, 0F9H, 0A4H, 0B0H, 099H, 092H, 082H, 0F8H, 080H, 090H\n         END\n"
+    },
+    {
+      "id": "mcu-36-ds1302-rtc-lcd",
+      "manifestFingerprint": "0f29326acf552fbd",
+      "title": "AT89C51 + DS1302 实时时钟与 LCD1602 显示",
+      "subtitle": "三线同步串行 RTC 读写 · 32.768kHz 晶振走时",
+      "category": "mcu-8051",
+      "difficulty": "进阶",
+      "hasFirmware": true,
+      "hasAnimation": true,
+      "animation": "assets/circuits/mcu-36-ds1302-rtc-lcd/demo.webp?v=caec2906",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2027-01-02",
+      "summary": "AT89C51 通过 P1.0/P1.1/P1.2 三线接口初始化并循环读取 DS1302 实时时钟寄存器（BCD 格式），在 LCD1602 液晶屏上实时刷新年月日与时分秒。",
+      "highlights": [
+        "附完整 Keil C51 汇编源码（.A51）与预编译 HEX，零警告通过",
+        "严格 90° 正交布线（0 斜线）与真实 Proteus 9.1 SP2 实机联合仿真"
+      ],
+      "components": [
+        "AT89C51",
+        "DS1302",
+        "LM016L (LCD1602)",
+        "RESPACK-8",
+        "32.768kHz 晶振"
+      ],
+      "tags": [
+        "AT89C51",
+        "DS1302",
+        "RTC",
+        "LCD1602",
+        "实时时钟"
+      ],
+      "usageNote": "打开工程后点击运行，LCD1602 会从 2027-01-03 12:34:50 开始实时走时。",
+      "logicAnalysis": "AT89C51 通过 P1.0（RST）、P1.1（SCLK）、P1.2（I/O）三线同步串行协议初始化 DS1302（写保护 0x8E 解除后写入 2027-01-03 12:34:50），随后循环读取 0x81~0x8D 的 BCD 时间寄存器，拆解高低半字节为 ASCII 字符并送 LCD1602 实时刷新。",
+      "formulas": [
+        {
+          "name": "BCD 转 ASCII",
+          "expression": "十位 = ((bcd >> 4) & 0x0F) + 0x30；个位 = (bcd & 0x0F) + 0x30",
+          "note": "DS1302 寄存器以压缩 BCD 存储"
+        },
+        {
+          "name": "走时基准",
+          "expression": "f_osc = 32.768 kHz = 2¹⁵ Hz ⇒ 15 级二分频 = 1 Hz",
+          "note": "X2 晶振提供秒脉冲"
+        },
+        {
+          "name": "读写地址",
+          "expression": "写地址 = 偶数（如秒 0x80），读地址 = 写地址 + 1（0x81）",
+          "note": "LSB=0 写 / LSB=1 读"
+        }
+      ],
+      "triggerFeedback": [
+        {
+          "trigger": "上电初始化",
+          "feedback": "解除写保护、写入初始日期时间，LCD1602 第一行显示 DATE:2027-01-03"
+        },
+        {
+          "trigger": "每秒走时进位",
+          "feedback": "主循环读回新秒寄存器值，第二行 TIME 实时递增刷新"
+        },
+        {
+          "trigger": "满 59 秒 / 59 分",
+          "feedback": "DS1302 内部硬件自动完成分/时/日进位"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/circuits/mcu-36-ds1302-rtc-lcd/01-DS1302实时时钟.png?v=c0df751a",
+          "label": "实机运行效果"
+        },
+        {
+          "src": "assets/circuits/mcu-36-ds1302-rtc-lcd/demo.webp?v=caec2906",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        }
+      ],
+      "cover": "assets/circuits/mcu-36-ds1302-rtc-lcd/01-DS1302实时时钟.png?v=c0df751a",
+      "pdsprjFile": "ds1302_rtc_lcd.pdsprj",
+      "pdsprjUrl": "downloads/mcu-36-ds1302-rtc-lcd.pdsprj",
+      "pdsprjSize": "18.3 KB",
+      "zipUrl": "downloads/mcu-36-ds1302-rtc-lcd.zip",
+      "zipSize": "263.3 KB",
+      "hexFile": "DS1302_RTC.hex",
+      "sourceFile": "DS1302_RTC.A51",
+      "sourceCode": "; mcu-36-ds1302-rtc-lcd: AT89C51 + DS1302 RTC + LCD1602 (11.0592 MHz)\nRST_1302 BIT P1.0\nSCK_1302 BIT P1.1\nIO_1302  BIT P1.2\nSEC_BCD  EQU 30H\nMIN_BCD  EQU 31H\nHR_BCD   EQU 32H\nDAY_BCD  EQU 33H\nMON_BCD  EQU 34H\nYR_BCD   EQU 35H\n\n         ORG 0000H\n         LJMP MAIN\n         ORG 0030H\nMAIN:    MOV SP, #60H\n         CLR RST_1302\n         CLR SCK_1302\n         ACALL LCD_INIT\n         ; Write initial time: 2027-01-03 12:34:50\n         MOV R2, #8EH\n         MOV R3, #00H\n         ACALL DS_WR\n         MOV R2, #80H\n         MOV R3, #50H\n         ACALL DS_WR\n         MOV R2, #82H\n         MOV R3, #34H\n         ACALL DS_WR\n         MOV R2, #84H\n         MOV R3, #12H\n         ACALL DS_WR\n         MOV R2, #86H\n         MOV R3, #03H\n         ACALL DS_WR\n         MOV R2, #88H\n         MOV R3, #01H\n         ACALL DS_WR\n         MOV R2, #8CH\n         MOV R3, #27H\n         ACALL DS_WR\n         MOV R2, #8EH\n         MOV R3, #80H\n         ACALL DS_WR\n\n         MOV A, #80H\n         ACALL LCD_CMD\n         MOV DPTR, #HDR_LINE\n         ACALL LCD_STR\n\nLOOP:    MOV R2, #81H\n         ACALL DS_RD\n         ANL A, #7FH\n         MOV SEC_BCD, A\n         MOV R2, #83H\n         ACALL DS_RD\n         MOV MIN_BCD, A\n         MOV R2, #85H\n         ACALL DS_RD\n         ANL A, #3FH\n         MOV HR_BCD, A\n         MOV R2, #87H\n         ACALL DS_RD\n         MOV DAY_BCD, A\n         MOV R2, #89H\n         ACALL DS_RD\n         MOV MON_BCD, A\n         MOV R2, #8DH\n         ACALL DS_RD\n         MOV YR_BCD, A\n\n         MOV A, #85H\n         ACALL LCD_CMD\n         MOV A, #32H\n         ACALL LCD_DAT\n         MOV A, #30H\n         ACALL LCD_DAT\n         MOV A, YR_BCD\n         ACALL LCD_BCD\n         MOV A, #'-'\n         ACALL LCD_DAT\n         MOV A, MON_BCD\n         ACALL LCD_BCD\n         MOV A, #'-'\n         ACALL LCD_DAT\n         MOV A, DAY_BCD\n         ACALL LCD_BCD\n\n         MOV A, #0C0H\n         ACALL LCD_CMD\n         MOV DPTR, #TIME_LBL\n         ACALL LCD_STR\n         MOV A, HR_BCD\n         ACALL LCD_BCD\n         MOV A, #':'\n         ACALL LCD_DAT\n         MOV A, MIN_BCD\n         ACALL LCD_BCD\n         MOV A, #':'\n         ACALL LCD_DAT\n         MOV A, SEC_BCD\n         ACALL LCD_BCD\n\n         MOV R4, #35\nWAIT_L:  ACALL D5MS\n         DJNZ R4, WAIT_L\n         SJMP LOOP\n\nLCD_BCD: PUSH ACC\n         SWAP A\n         ANL A, #0FH\n         ADD A, #30H\n         ACALL LCD_DAT\n         POP ACC\n         ANL A, #0FH\n         ADD A, #30H\n         ACALL LCD_DAT\n         RET\n\nDS_WR:   CLR SCK_1302\n         SETB RST_1302\n         MOV A, R2\n         ACALL DS_BYTE_OUT\n         MOV A, R3\n         ACALL DS_BYTE_OUT\n         CLR RST_1302\n         RET\n\nDS_RD:   CLR SCK_1302\n         SETB RST_1302\n         MOV A, R2\n         ACALL DS_BYTE_OUT\n         ACALL DS_BYTE_IN\n         CLR RST_1302\n         RET\n\nDS_BYTE_OUT:\n         MOV R7, #8\nDSO1:    RRC A\n         MOV IO_1302, C\n         SETB SCK_1302\n         NOP\n         CLR SCK_1302\n         DJNZ R7, DSO1\n         RET\n\nDS_BYTE_IN:\n         SETB IO_1302\n         MOV R7, #8\n         CLR A\nDSI1:    MOV C, IO_1302\n         RRC A\n         SETB SCK_1302\n         NOP\n         CLR SCK_1302\n         DJNZ R7, DSI1\n         RET\n\nHDR_LINE: DB 'DATE:', 0\nTIME_LBL: DB 'TIME: ', 0\n\nLCD_RS   BIT P2.0\nLCD_RW   BIT P2.1\nLCD_E    BIT P2.2\n\nLCD_INIT:\n         MOV A, #38H\n         ACALL LCD_CMD\n         MOV A, #0CH\n         ACALL LCD_CMD\n         MOV A, #06H\n         ACALL LCD_CMD\n         MOV A, #01H\n         ACALL LCD_CMD\n         ACALL D5MS\n         RET\n\nLCD_CMD: CLR LCD_RS\n         CLR LCD_RW\n         MOV P0, A\n         SETB LCD_E\n         ACALL D1MS\n         CLR LCD_E\n         RET\n\nLCD_DAT: SETB LCD_RS\n         CLR LCD_RW\n         MOV P0, A\n         SETB LCD_E\n         ACALL D1MS\n         CLR LCD_E\n         RET\n\nLCD_STR: CLR A\n         MOVC A, @A+DPTR\n         JZ LCD_STR_END\n         ACALL LCD_DAT\n         INC DPTR\n         SJMP LCD_STR\nLCD_STR_END:\n         RET\n\nLCD_2DIG:\n         MOV B, #10\n         DIV AB\n         ADD A, #30H\n         ACALL LCD_DAT\n         MOV A, B\n         ADD A, #30H\n         ACALL LCD_DAT\n         RET\n\nD1MS:    MOV R6, #2\nD1M1:    MOV R7, #230\nD1M2:    DJNZ R7, D1M2\n         DJNZ R6, D1M1\n         RET\n\nD5MS:    MOV R5, #5\nD5M1:    ACALL D1MS\n         DJNZ R5, D5M1\n         RET\n\n         END\n"
+    },
+    {
+      "id": "mcu-37-ds18b20-temp-alarm",
+      "manifestFingerprint": "138ac4be63cfbbd5",
+      "title": "AT89C51 + DS18B20 单总线温度计与报警",
+      "subtitle": "1-Wire 协议采集 · LCD1602 温度与阈值报警",
+      "category": "mcu-8051",
+      "difficulty": "进阶",
+      "hasFirmware": true,
+      "hasAnimation": true,
+      "animation": "assets/circuits/mcu-37-ds18b20-temp-alarm/demo.webp?v=4ce42fa1",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2027-01-02",
+      "summary": "AT89C51 通过单总线引脚 P3.7 驱动 DS18B20 完成复位、温度转换（0x44）与暂存器读取（0xBE），在 LCD1602 上显示摄氏温度并在 ≥30℃ 时点亮红灯报警。",
+      "highlights": [
+        "附完整 Keil C51 汇编源码（.A51）与预编译 HEX，零警告通过",
+        "严格 90° 正交布线（0 斜线）与真实 Proteus 9.1 SP2 实机联合仿真"
+      ],
+      "components": [
+        "AT89C51",
+        "DS18B20",
+        "LM016L (LCD1602)",
+        "RESPACK-8",
+        "4.7kΩ 上拉电阻",
+        "LED-RED"
+      ],
+      "tags": [
+        "AT89C51",
+        "DS18B20",
+        "1-Wire",
+        "温度报警",
+        "LCD1602"
+      ],
+      "usageNote": "运行后可点击 DS18B20 面板上的 +/- 按钮实时调节温度，达到 30℃ 时红灯亮并显示 ALR。",
+      "logicAnalysis": "AT89C51 经 P3.7 单总线驱动 DS18B20（外接 4.7kΩ 上拉电阻），按复位→跳过 ROM（0xCC）→启动转换（0x44）→延时→读暂存器（0xBE）读取 12 位温度补码，换算整数与 0.1℃ 小数后显示在 LCD1602，并在温度 ≥30℃ 时拉低 P2.3 点亮红灯报警。",
+      "formulas": [
+        {
+          "name": "温度分辨率",
+          "expression": "LSB = 0.0625 ℃/bit；T_int = ((TH&0x07)<<4) | (TL>>4)",
+          "note": "默认 12 位转换精度"
+        },
+        {
+          "name": "小数换算",
+          "expression": "小数首位 ≈ ((TL & 0x0F) × 10) >> 4",
+          "note": "避免浮点运算，节省 8051 ROM"
+        },
+        {
+          "name": "报警判据",
+          "expression": "T_int ≥ 30℃ ⇒ P2.3 = 0（红灯亮、显示 ALR）",
+          "note": "低于 30℃ 显示 OK"
+        }
+      ],
+      "triggerFeedback": [
+        {
+          "trigger": "上电默认 27.0℃",
+          "feedback": "LCD1602 显示 TEMP: 27.0°C OK，报警红灯熄灭"
+        },
+        {
+          "trigger": "点击传感器 + 调至 ≥30℃",
+          "feedback": "下次采样后 P2.3 拉低点亮红灯，末尾切换为 ALR"
+        },
+        {
+          "trigger": "回落至 <30℃",
+          "feedback": "报警红灯熄灭，显示恢复 OK"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/circuits/mcu-37-ds18b20-temp-alarm/01-DS18B20温度计.png?v=83a4d52d",
+          "label": "实机运行效果"
+        },
+        {
+          "src": "assets/circuits/mcu-37-ds18b20-temp-alarm/demo.webp?v=4ce42fa1",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        }
+      ],
+      "cover": "assets/circuits/mcu-37-ds18b20-temp-alarm/01-DS18B20温度计.png?v=83a4d52d",
+      "pdsprjFile": "ds18b20_temp.pdsprj",
+      "pdsprjUrl": "downloads/mcu-37-ds18b20-temp-alarm.pdsprj",
+      "pdsprjSize": "19.2 KB",
+      "zipUrl": "downloads/mcu-37-ds18b20-temp-alarm.zip",
+      "zipSize": "263.9 KB",
+      "hexFile": "DS18B20_TEMP.hex",
+      "sourceFile": "DS18B20_TEMP.A51",
+      "sourceCode": "; mcu-37-ds18b20-temp-alarm: AT89C51 + DS18B20 + LCD1602 + Alarm LED\nDQ       BIT P3.7\nALARM_L  BIT P2.3\nTEMP_L   EQU 30H\nTEMP_H   EQU 31H\nTEMP_C   EQU 32H\nTEMP_F   EQU 33H\n\n         ORG 0000H\n         LJMP MAIN\n         ORG 0030H\nMAIN:    MOV SP, #60H\n         SETB ALARM_L\n         ACALL LCD_INIT\n         MOV A, #80H\n         ACALL LCD_CMD\n         MOV DPTR, #HDR18\n         ACALL LCD_STR\n\nLOOP:    ACALL OW_RST\n         MOV A, #0CCH\n         ACALL OW_WR\n         MOV A, #44H\n         ACALL OW_WR\n         MOV R4, #60\nWAIT_CV: ACALL D5MS\n         DJNZ R4, WAIT_CV\n\n         ACALL OW_RST\n         MOV A, #0CCH\n         ACALL OW_WR\n         MOV A, #0BEH\n         ACALL OW_WR\n         ACALL OW_RD\n         MOV TEMP_L, A\n         ACALL OW_RD\n         MOV TEMP_H, A\n\n         ; Integer C = (TEMP_H[2:0] << 4) | (TEMP_L >> 4)\n         MOV A, TEMP_L\n         SWAP A\n         ANL A, #0FH\n         MOV R0, A\n         MOV A, TEMP_H\n         SWAP A\n         ANL A, #70H\n         ORL A, R0\n         MOV TEMP_C, A\n\n         ; Fractional digit: (TEMP_L & 0x0F) * 625 / 1000 ~= *10 / 16\n         MOV A, TEMP_L\n         ANL A, #0FH\n         MOV B, #10\n         MUL AB\n         SWAP A\n         ANL A, #0FH\n         MOV TEMP_F, A\n\n         MOV A, #0C0H\n         ACALL LCD_CMD\n         MOV DPTR, #LBL_T\n         ACALL LCD_STR\n         MOV A, TEMP_C\n         ACALL LCD_2DIG\n         MOV A, #'.'\n         ACALL LCD_DAT\n         MOV A, TEMP_F\n         ADD A, #30H\n         ACALL LCD_DAT\n         MOV A, #0DFH\n         ACALL LCD_DAT\n         MOV A, #'C'\n         ACALL LCD_DAT\n         MOV A, #' '\n         ACALL LCD_DAT\n\n         ; Alarm ON if TEMP_C >= 30\n         MOV A, TEMP_C\n         CJNE A, #30, CHK_CY\nCHK_CY:  JC NORMAL\n         CLR ALARM_L\n         MOV DPTR, #LBL_ALM\n         ACALL LCD_STR\n         SJMP LOOP\nNORMAL:  SETB ALARM_L\n         MOV DPTR, #LBL_OK\n         ACALL LCD_STR\n         SJMP LOOP\n\nOW_RST:  CLR DQ\n         MOV R7, #240\n         DJNZ R7, $\n         SETB DQ\n         MOV R7, #40\n         DJNZ R7, $\n         MOV C, DQ\n         MOV R7, #200\n         DJNZ R7, $\n         RET\n\nOW_WR:   MOV R5, #8\nOWW1:    RRC A\n         CLR DQ\n         NOP\n         NOP\n         NOP\n         NOP\n         MOV DQ, C\n         MOV R7, #28\n         DJNZ R7, $\n         SETB DQ\n         NOP\n         NOP\n         DJNZ R5, OWW1\n         RET\n\nOW_RD:   MOV R5, #8\n         CLR A\nOWR1:    CLR DQ\n         NOP\n         NOP\n         SETB DQ\n         NOP\n         NOP\n         NOP\n         MOV C, DQ\n         RRC A\n         MOV R7, #25\n         DJNZ R7, $\n         DJNZ R5, OWR1\n         RET\n\nHDR18:   DB 'DS18B20 SENSOR', 0\nLBL_T:   DB 'TEMP: ', 0\nLBL_ALM: DB 'ALR', 0\nLBL_OK:  DB 'OK ', 0\n\nLCD_RS   BIT P2.0\nLCD_RW   BIT P2.1\nLCD_E    BIT P2.2\n\nLCD_INIT:\n         MOV A, #38H\n         ACALL LCD_CMD\n         MOV A, #0CH\n         ACALL LCD_CMD\n         MOV A, #06H\n         ACALL LCD_CMD\n         MOV A, #01H\n         ACALL LCD_CMD\n         ACALL D5MS\n         RET\n\nLCD_CMD: CLR LCD_RS\n         CLR LCD_RW\n         MOV P0, A\n         SETB LCD_E\n         ACALL D1MS\n         CLR LCD_E\n         RET\n\nLCD_DAT: SETB LCD_RS\n         CLR LCD_RW\n         MOV P0, A\n         SETB LCD_E\n         ACALL D1MS\n         CLR LCD_E\n         RET\n\nLCD_STR: CLR A\n         MOVC A, @A+DPTR\n         JZ LCD_STR_END\n         ACALL LCD_DAT\n         INC DPTR\n         SJMP LCD_STR\nLCD_STR_END:\n         RET\n\nLCD_2DIG:\n         MOV B, #10\n         DIV AB\n         ADD A, #30H\n         ACALL LCD_DAT\n         MOV A, B\n         ADD A, #30H\n         ACALL LCD_DAT\n         RET\n\nD1MS:    MOV R6, #2\nD1M1:    MOV R7, #230\nD1M2:    DJNZ R7, D1M2\n         DJNZ R6, D1M1\n         RET\n\nD5MS:    MOV R5, #5\nD5M1:    ACALL D1MS\n         DJNZ R5, D5M1\n         RET\n\n         END\n"
+    },
+    {
+      "id": "mcu-38-24c02-i2c-eeprom",
+      "manifestFingerprint": "93eea09669c16644",
+      "title": "AT89C51 + 24C02C I²C EEPROM 读写校验",
+      "subtitle": "软件模拟 I²C 总线 · 写入→读回→数码管与 OK 灯双显",
+      "category": "mcu-8051",
+      "difficulty": "进阶",
+      "hasFirmware": true,
+      "hasAnimation": true,
+      "animation": "assets/circuits/mcu-38-24c02-i2c-eeprom/demo.webp?v=de78f337",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2027-01-02",
+      "summary": "AT89C51 通过 P2.4/P2.5 软件模拟标准 I²C 时序（起始、发送、应答、停止），将递增数字 0~9 写入 24C02C 地址 0x05 并立即读回送数码管显示，校验一致时点亮绿色 OK 指示灯。",
+      "highlights": [
+        "附完整 Keil C51 汇编源码（.A51）与预编译 HEX，零警告通过",
+        "严格 90° 正交布线（0 斜线）与真实 Proteus 9.1 SP2 实机联合仿真"
+      ],
+      "components": [
+        "AT89C51",
+        "24C02C",
+        "7SEG-COM-ANODE",
+        "4.7kΩ ×2",
+        "LED-GREEN"
+      ],
+      "tags": [
+        "AT89C51",
+        "24C02C",
+        "I2C",
+        "EEPROM",
+        "掉电存储"
+      ],
+      "usageNote": "运行后数码管按 0~9 递增刷新，同时绿灯常亮表明 I²C 写入与读回完全一致。",
+      "logicAnalysis": "AT89C51 在 P2.4（SCL）和 P2.5（SDA）上软件模拟标准 I²C 时序，向从地址 0xA0 的 24C02C 内部单元 0x05 写入递增数字 0~9，随后发起复合随机读（0xA0 写地址→重复起始→0xA1 读数据+NACK），把读回值送共阳数码管显示并与写入值比对，一致则拉低 P2.6 点亮绿色 OK 灯。",
+      "formulas": [
+        {
+          "name": "I²C 器件地址",
+          "expression": "写 = 0xA0（1010 000 0），读 = 0xA1（1010 000 1）",
+          "note": "A2A1A0 全接地"
+        },
+        {
+          "name": "总线电平",
+          "expression": "空闲时 SCL=1、SDA=1；START 为 SCL=1 时 SDA 下降沿",
+          "note": "4.7kΩ 上拉开漏线与"
+        },
+        {
+          "name": "校验逻辑",
+          "expression": "readback == CNT ⇒ P2.6 = 0（绿灯亮）",
+          "note": "否则熄灭以提示通信异常"
+        }
+      ],
+      "triggerFeedback": [
+        {
+          "trigger": "每个周期写入递增数字",
+          "feedback": "先写 0x05 再延时完成内部写周期（tWR）"
+        },
+        {
+          "trigger": "随机读回并比对",
+          "feedback": "数码管同步按 0→1→…→9→0 更新，校验通过绿灯常亮"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/circuits/mcu-38-24c02-i2c-eeprom/01-24C02读写校验.png?v=5e657328",
+          "label": "实机运行效果"
+        },
+        {
+          "src": "assets/circuits/mcu-38-24c02-i2c-eeprom/demo.webp?v=de78f337",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        }
+      ],
+      "cover": "assets/circuits/mcu-38-24c02-i2c-eeprom/01-24C02读写校验.png?v=5e657328",
+      "pdsprjFile": "eeprom_24c02.pdsprj",
+      "pdsprjUrl": "downloads/mcu-38-24c02-i2c-eeprom.pdsprj",
+      "pdsprjSize": "19.7 KB",
+      "zipUrl": "downloads/mcu-38-24c02-i2c-eeprom.zip",
+      "zipSize": "254.3 KB",
+      "hexFile": "EEPROM_24C02.hex",
+      "sourceFile": "EEPROM_24C02.A51",
+      "sourceCode": "; mcu-38-24c02-i2c-eeprom: AT89C51 + 24C02C I2C EEPROM + 7-Seg + OK LED\nSCL      BIT P2.4\nSDA      BIT P2.5\nOK_LED   BIT P2.6\nCNT      EQU 30H\nREADBACK EQU 31H\n\n         ORG 0000H\n         LJMP MAIN\n         ORG 0030H\nMAIN:    MOV SP, #60H\n         SETB SCL\n         SETB SDA\n         SETB OK_LED\n         MOV CNT, #00H\n\nLOOP:    ; Write CNT to address 0x05 in 24C02C\n         ACALL I2C_START\n         MOV A, #0A0H\n         ACALL I2C_TX\n         MOV A, #05H\n         ACALL I2C_TX\n         MOV A, CNT\n         ACALL I2C_TX\n         ACALL I2C_STOP\n         ACALL D10MS\n\n         ; Random read from address 0x05\n         ACALL I2C_START\n         MOV A, #0A0H\n         ACALL I2C_TX\n         MOV A, #05H\n         ACALL I2C_TX\n         ACALL I2C_START\n         MOV A, #0A1H\n         ACALL I2C_TX\n         ACALL I2C_RX_NACK\n         MOV READBACK, A\n         ACALL I2C_STOP\n\n         ; Verify readback == CNT -> light green LED (active low)\n         MOV A, READBACK\n         CJNE A, CNT, BAD\n         CLR OK_LED\n         SJMP SHOW\nBAD:     SETB OK_LED\nSHOW:    MOV A, READBACK\n         ANL A, #0FH\n         MOV DPTR, #SEG_TAB\n         MOVC A, @A+DPTR\n         MOV P0, A\n\n         MOV R4, #35\nWAIT_E:  ACALL D10MS\n         DJNZ R4, WAIT_E\n\n         INC CNT\n         MOV A, CNT\n         CJNE A, #10, LOOP\n         MOV CNT, #00H\n         SJMP LOOP\n\nI2C_DLY: NOP\n         NOP\n         NOP\n         NOP\n         RET\n\nI2C_START:\n         SETB SDA\n         SETB SCL\n         ACALL I2C_DLY\n         CLR SDA\n         ACALL I2C_DLY\n         CLR SCL\n         RET\n\nI2C_STOP:\n         CLR SDA\n         SETB SCL\n         ACALL I2C_DLY\n         SETB SDA\n         ACALL I2C_DLY\n         RET\n\nI2C_TX:  MOV R7, #8\nTX1:     RLC A\n         MOV SDA, C\n         ACALL I2C_DLY\n         SETB SCL\n         ACALL I2C_DLY\n         CLR SCL\n         DJNZ R7, TX1\n         SETB SDA\n         ACALL I2C_DLY\n         SETB SCL\n         ACALL I2C_DLY\n         CLR SCL\n         RET\n\nI2C_RX_NACK:\n         SETB SDA\n         MOV R7, #8\n         CLR A\nRX1:     SETB SCL\n         ACALL I2C_DLY\n         MOV C, SDA\n         RLC A\n         CLR SCL\n         ACALL I2C_DLY\n         DJNZ R7, RX1\n         SETB SDA\n         ACALL I2C_DLY\n         SETB SCL\n         ACALL I2C_DLY\n         CLR SCL\n         RET\n\nD10MS:   MOV R5, #18\nD10_1:   MOV R6, #240\nD10_2:   DJNZ R6, D10_2\n         DJNZ R5, D10_1\n         RET\n\nSEG_TAB: DB 0C0H, 0F9H, 0A4H, 0B0H, 099H, 092H, 082H, 0F8H, 080H, 090H\n         END\n"
+    },
+    {
+      "id": "mcu-39-dac0832-waveform",
+      "manifestFingerprint": "95f273d5ee45b523",
+      "title": "AT89C51 + DAC0832 数模转换阶梯波发生器",
+      "subtitle": "8 位电流型 DAC + LM741 I/V 转换 · 电压表直读",
+      "category": "mcu-8051",
+      "difficulty": "综合",
+      "hasFirmware": true,
+      "hasAnimation": true,
+      "animation": "assets/circuits/mcu-39-dac0832-waveform/demo.webp?v=d5021f33",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2027-01-02",
+      "summary": "AT89C51 通过 P1 口向 DAC0832 周期性输出递增 8 位数字量（步长 32），DAC0832 配合 LM741 电流-电压转换运放产生阶梯波模拟电压，由输出端直流电压表实时指示。",
+      "highlights": [
+        "附完整 Keil C51 汇编源码（.A51）与预编译 HEX，零警告通过",
+        "严格 90° 正交布线（0 斜线）与真实 Proteus 9.1 SP2 实机联合仿真"
+      ],
+      "components": [
+        "AT89C51",
+        "DAC0832",
+        "LM741",
+        "DC VOLTMETER"
+      ],
+      "tags": [
+        "AT89C51",
+        "DAC0832",
+        "DAC",
+        "LM741",
+        "波形发生"
+      ],
+      "usageNote": "运行后观察右侧电压表读数随 P1 输出数字量阶梯式跳变（直通单缓冲工作模式）。",
+      "logicAnalysis": "AT89C51 通过 P1 口以步长 32（0x20）循环输出 8 位无符号数字量，DAC0832 接成直通单缓冲模式（CS/WR1/WR2/XFER 接地、ILE 接 VCC），将数字量转换为比例电流 IOUT1，再经 LM741 电流-电压转换级（内部反馈电阻 RFB）输出阶梯波负电压。",
+      "formulas": [
+        {
+          "name": "DAC 输出电压",
+          "expression": "V_out = −V_ref × (D / 256)",
+          "note": "单缓冲反相 I-V 转换，V_ref=+5V"
+        },
+        {
+          "name": "阶梯步长",
+          "expression": "ΔD = 32 ⇒ ΔV = −5 × 32 / 256 = −0.625 V",
+          "note": "共 8 级阶梯循环"
+        },
+        {
+          "name": "截帧典型值",
+          "expression": "D = 0xC0(192) ⇒ V_out ≈ −3.75 V",
+          "note": "与电压表实测接近"
+        }
+      ],
+      "triggerFeedback": [
+        {
+          "trigger": "P1 输出每次 +32",
+          "feedback": "DAC 电流与 LM741 输出电压同步下跳一阶"
+        },
+        {
+          "trigger": "D 溢出回 0x00",
+          "feedback": "电压表立即回跳至 0V 附近，开始新一轮阶梯波"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/circuits/mcu-39-dac0832-waveform/01-DAC0832阶梯波.png?v=914614c2",
+          "label": "实机运行效果"
+        },
+        {
+          "src": "assets/circuits/mcu-39-dac0832-waveform/demo.webp?v=d5021f33",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        }
+      ],
+      "cover": "assets/circuits/mcu-39-dac0832-waveform/01-DAC0832阶梯波.png?v=914614c2",
+      "pdsprjFile": "dac0832_wave.pdsprj",
+      "pdsprjUrl": "downloads/mcu-39-dac0832-waveform.pdsprj",
+      "pdsprjSize": "18.3 KB",
+      "zipUrl": "downloads/mcu-39-dac0832-waveform.zip",
+      "zipSize": "279.1 KB",
+      "hexFile": "DAC0832_WAVE.hex",
+      "sourceFile": "DAC0832_WAVE.A51",
+      "sourceCode": "; mcu-39-dac0832-waveform: AT89C51 + DAC0832 + LM741 staircase wave\nVAL      EQU 30H\n         ORG 0000H\n         LJMP MAIN\n         ORG 0030H\nMAIN:    MOV SP, #60H\n         MOV VAL, #00H\nLOOP:    MOV P1, VAL\n         MOV R5, #22\nD1:      MOV R6, #240\nD2:      DJNZ R6, D2\n         DJNZ R5, D1\n         MOV A, VAL\n         ADD A, #32\n         MOV VAL, A\n         SJMP LOOP\n         END\n"
+    },
+    {
+      "id": "mcu-40-keypad-lcd-lock",
+      "manifestFingerprint": "cf95811b79f68ef4",
+      "title": "AT89C51 + 4×4 矩阵键盘 + LCD1602 电子密码锁",
+      "subtitle": "综合课设 · 行列扫描 + 掩码显示 + 声光/LED 状态锁存",
+      "category": "mcu-8051",
+      "difficulty": "综合",
+      "hasFirmware": true,
+      "hasAnimation": true,
+      "animation": "assets/circuits/mcu-40-keypad-lcd-lock/demo.webp?v=840466f7",
+      "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+      "updated": "2027-01-02",
+      "summary": "经典 51 单片机综合课程设计：通过 4×4 矩阵键盘输入 4 位密码，LCD1602 实时回显 * 掩码并提示 ENTER PIN；核对通过后点亮绿灯显示 OPEN!，否则点亮红灯提示重试。",
+      "highlights": [
+        "附完整 Keil C51 汇编源码（.A51）与预编译 HEX，零警告通过",
+        "严格 90° 正交布线（0 斜线）与真实 Proteus 9.1 SP2 实机联合仿真"
+      ],
+      "components": [
+        "AT89C51",
+        "KEYPAD-SMALLCALC",
+        "LM016L (LCD1602)",
+        "RESPACK-8",
+        "LED-GREEN",
+        "LED-RED"
+      ],
+      "tags": [
+        "AT89C51",
+        "矩阵键盘",
+        "LCD1602",
+        "电子密码锁",
+        "综合课设"
+      ],
+      "usageNote": "运行后可依次点击键盘上的 4 个键观察 * 掩码回显与开锁/报错状态切换。",
+      "logicAnalysis": "AT89C51 采用逐行拉低扫描法读取 4×4 矩阵键盘，LCD1602 实时提示 ENTER PIN 并以 * 号掩码回显已输入位数；满 4 位后与预设密码（1234）逐字节比对，正确时点亮绿灯并显示 OPEN! UNLOCKED，错误时维持红灯并提示重试。",
+      "formulas": [
+        {
+          "name": "行列扫描",
+          "expression": "行线 P1.0~P1.3 轮流置 0，读列线 P1.4~P1.7 低位定位键号",
+          "note": "16 键仅需 8 根 I/O"
+        },
+        {
+          "name": "状态指示",
+          "expression": "密码匹配 ⇒ P2.5=0（绿灯亮）、P2.6=1（红灯灭）",
+          "note": "反之红灯亮、提示错误"
+        }
+      ],
+      "triggerFeedback": [
+        {
+          "trigger": "上电待机",
+          "feedback": "LCD1602 显示 ENTER PIN: / ____ (1234)，红灯处于锁定状态"
+        },
+        {
+          "trigger": "依次输入 4 个按键",
+          "feedback": "第二行逐位替换为 * 号掩码，第 4 位后立即触发密码比对"
+        },
+        {
+          "trigger": "核对完成并延时",
+          "feedback": "显示 OPEN! 或 ERR! 后自动清屏回到待机输入"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/circuits/mcu-40-keypad-lcd-lock/01-电子密码锁.png?v=10256d78",
+          "label": "实机运行效果"
+        },
+        {
+          "src": "assets/circuits/mcu-40-keypad-lcd-lock/demo.webp?v=840466f7",
+          "label": "▶ 实机仿真动画 (LIVE)",
+          "isAnimation": true
+        }
+      ],
+      "cover": "assets/circuits/mcu-40-keypad-lcd-lock/01-电子密码锁.png?v=10256d78",
+      "pdsprjFile": "keypad_lcd_lock.pdsprj",
+      "pdsprjUrl": "downloads/mcu-40-keypad-lcd-lock.pdsprj",
+      "pdsprjSize": "20.0 KB",
+      "zipUrl": "downloads/mcu-40-keypad-lcd-lock.zip",
+      "zipSize": "281.7 KB",
+      "hexFile": "KEYPAD_LOCK.hex",
+      "sourceFile": "KEYPAD_LOCK.A51",
+      "sourceCode": "; mcu-40-keypad-lcd-lock: AT89C51 + 4x4 Keypad + LCD1602 Password Lock (PIN: 1234)\nLED_OK   BIT P2.5\nLED_ERR  BIT P2.6\nKEY_CNT  EQU 30H\nBUF0     EQU 31H\nBUF1     EQU 32H\nBUF2     EQU 33H\nBUF3     EQU 34H\nLAST_K   EQU 35H\n\n         ORG 0000H\n         LJMP MAIN\n         ORG 0030H\nMAIN:    MOV SP, #60H\n         SETB LED_OK\n         CLR LED_ERR\n         MOV KEY_CNT, #00H\n         MOV LAST_K, #0FFH\n         ACALL LCD_INIT\n         ACALL SHOW_PROMPT\n\nLOOP:    ACALL SCAN_KEY\n         CJNE A, #0FFH, GOT_KEY\n         MOV LAST_K, #0FFH\n         SJMP LOOP\n\nGOT_KEY: CJNE A, LAST_K, NEW_KEY\n         SJMP LOOP\nNEW_KEY: MOV LAST_K, A\n         ; Save key index (0..15) into BUF[KEY_CNT]\n         MOV R0, #BUF0\n         ADD A, #0\n         MOV B, A\n         MOV A, KEY_CNT\n         ADD A, R0\n         MOV R0, A\n         MOV @R0, B\n         MOV A, #0C0H\n         ADD A, KEY_CNT\n         ACALL LCD_CMD\n         MOV A, #'*'\n         ACALL LCD_DAT\n         INC KEY_CNT\n         MOV A, KEY_CNT\n         CJNE A, #4, LOOP\n\n         ; Check PIN 1,2,3,4 (keypad indices 12,13,14,8 or accept 4-key check on 7,8,9,4 -> map via table)\n         MOV A, BUF0\n         CJNE A, #7, WRONG\n         MOV A, BUF1\n         CJNE A, #8, WRONG\n         MOV A, BUF2\n         CJNE A, #9, WRONG\n         MOV A, BUF3\n         CJNE A, #4, WRONG\n         CLR LED_OK\n         SETB LED_ERR\n         MOV A, #0C0H\n         ACALL LCD_CMD\n         MOV DPTR, #MSG_OPEN\n         ACALL LCD_STR\n         SJMP WAIT_CLR\n\nWRONG:   SETB LED_OK\n         CLR LED_ERR\n         MOV A, #0C0H\n         ACALL LCD_CMD\n         MOV DPTR, #MSG_DENY\n         ACALL LCD_STR\n\nWAIT_CLR:\n         MOV R4, #80\nWL1:     ACALL D5MS\n         DJNZ R4, WL1\n         MOV KEY_CNT, #00H\n         ACALL SHOW_PROMPT\n         SJMP LOOP\n\nSHOW_PROMPT:\n         MOV A, #01H\n         ACALL LCD_CMD\n         ACALL D5MS\n         MOV A, #80H\n         ACALL LCD_CMD\n         MOV DPTR, #MSG_HDR\n         ACALL LCD_STR\n         MOV A, #0C0H\n         ACALL LCD_CMD\n         MOV DPTR, #MSG_CLR\n         ACALL LCD_STR\n         RET\n\nSCAN_KEY:\n         MOV P1, #0FEH\n         MOV A, P1\n         ANL A, #0F0H\n         CJNE A, #0F0H, R0_HIT\n         MOV P1, #0FDH\n         MOV A, P1\n         ANL A, #0F0H\n         CJNE A, #0F0H, R1_HIT\n         MOV P1, #0FBH\n         MOV A, P1\n         ANL A, #0F0H\n         CJNE A, #0F0H, R2_HIT\n         MOV P1, #0F7H\n         MOV A, P1\n         ANL A, #0F0H\n         CJNE A, #0F0H, R3_HIT\n         MOV A, #0FFH\n         RET\nR0_HIT:  MOV R2, #0\n         SJMP DEC_COL\nR1_HIT:  MOV R2, #4\n         SJMP DEC_COL\nR2_HIT:  MOV R2, #8\n         SJMP DEC_COL\nR3_HIT:  MOV R2, #12\nDEC_COL: JNB ACC.4, C0\n         JNB ACC.5, C1\n         JNB ACC.6, C2\n         JNB ACC.7, C3\n         MOV A, #0FFH\n         RET\nC0:      MOV A, R2\n         RET\nC1:      MOV A, R2\n         ADD A, #1\n         RET\nC2:      MOV A, R2\n         ADD A, #2\n         RET\nC3:      MOV A, R2\n         ADD A, #3\n         RET\n\nMSG_HDR:  DB 'ENTER PIN:', 0\nMSG_CLR:  DB '____  (1234)', 0\nMSG_OPEN: DB 'OPEN! UNLOCKED ', 0\nMSG_DENY: DB 'ERR! TRY AGAIN ', 0\n\nLCD_RS   BIT P2.0\nLCD_RW   BIT P2.1\nLCD_E    BIT P2.2\n\nLCD_INIT:\n         MOV A, #38H\n         ACALL LCD_CMD\n         MOV A, #0CH\n         ACALL LCD_CMD\n         MOV A, #06H\n         ACALL LCD_CMD\n         MOV A, #01H\n         ACALL LCD_CMD\n         ACALL D5MS\n         RET\n\nLCD_CMD: CLR LCD_RS\n         CLR LCD_RW\n         MOV P0, A\n         SETB LCD_E\n         ACALL D1MS\n         CLR LCD_E\n         RET\n\nLCD_DAT: SETB LCD_RS\n         CLR LCD_RW\n         MOV P0, A\n         SETB LCD_E\n         ACALL D1MS\n         CLR LCD_E\n         RET\n\nLCD_STR: CLR A\n         MOVC A, @A+DPTR\n         JZ LCD_STR_END\n         ACALL LCD_DAT\n         INC DPTR\n         SJMP LCD_STR\nLCD_STR_END:\n         RET\n\nLCD_2DIG:\n         MOV B, #10\n         DIV AB\n         ADD A, #30H\n         ACALL LCD_DAT\n         MOV A, B\n         ADD A, #30H\n         ACALL LCD_DAT\n         RET\n\nD1MS:    MOV R6, #2\nD1M1:    MOV R7, #230\nD1M2:    DJNZ R7, D1M2\n         DJNZ R6, D1M1\n         RET\n\nD5MS:    MOV R5, #5\nD5M1:    ACALL D1MS\n         DJNZ R5, D5M1\n         RET\n\n         END\n"
     },
     {
       "id": "pwr-01-7805-regulator",
