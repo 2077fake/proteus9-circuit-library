@@ -1,7 +1,7 @@
 {
   "id": "dig-21-nand-to-nor",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "四与非门 74LS00 构建或非门（NOR）",
   "subtitle": "全与非门通用完备性验证 · Y = ~(A+B)",
   "category": "digital-logic",
@@ -28,6 +28,29 @@
     {
       "file": "01-与非转或非门.png",
       "label": "四与非门 74LS00 构建或非门（NOR）"
+    }
+  ],
+  "logicAnalysis": "用前级与非门分别取反得到 A'、B'，再用与非门等效反相器合成，最终实现 Y = ~(A+B)；全部由 74LS00 完成。",
+  "formulas": [
+    {
+      "name": "或非关系",
+      "expression": "Y = ~(A+B) = A'·B'",
+      "note": "四只 74LS00"
+    },
+    {
+      "name": "真值",
+      "expression": "仅 A=B=0 时 Y=1",
+      "note": "有 1 即输出 0"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "A=0、B=0",
+      "feedback": "输出 Y=1"
+    },
+    {
+      "trigger": "A、B 任一为 1",
+      "feedback": "输出 Y=0"
     }
   ]
 }

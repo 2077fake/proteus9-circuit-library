@@ -1,7 +1,7 @@
 {
   "id": "mcu-18-led-alt-4x4",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "51 单片机多组奇偶/半字节交替闪烁灯",
   "subtitle": "0F/F0 · AA/55 · 33/CC · C3/3C 组合",
   "category": "mcu-8051",
@@ -27,6 +27,38 @@
     {
       "file": "01-mcu-18-led-alt-4x4.png",
       "label": "51 单片机多组奇偶/半字节交替闪烁灯"
+    }
+  ],
+  "logicAnalysis": "四组经典对称字节掩码轮播，非常适合教学演示 8 位端口位操作。 固件依次输出 0F/F0、AA/55、33/CC、C3/3C 四组互补字节并交替闪烁，每组持续若干拍后切换，用于演示 8 位端口掩码与位操作。",
+  "formulas": [
+    {
+      "name": "互补掩码",
+      "expression": "A 与 ~A 成对出现（0F↔F0、AA↔55、33↔CC、C3↔3C）",
+      "note": "每组亮灭互补"
+    },
+    {
+      "name": "位权",
+      "expression": "低位半字节与高位半字节交替",
+      "note": "4 组×2 状态"
+    },
+    {
+      "name": "切换",
+      "expression": "每组保持 N 拍后切下一组",
+      "note": "延时控制"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电运行",
+      "feedback": "LED 按 0F/F0 交替闪烁"
+    },
+    {
+      "trigger": "每组保持时间到",
+      "feedback": "依次切换到 AA/55、33/CC、C3/3C"
+    },
+    {
+      "trigger": "四组轮完",
+      "feedback": "回到 0F/F0 循环"
     }
   ]
 }

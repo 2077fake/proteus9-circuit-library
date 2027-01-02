@@ -1,7 +1,7 @@
 {
   "id": "dig-18-nand-to-not",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "与非门 74LS00 构建非门（NOT）",
   "subtitle": "数电门电路等价转换基础 · 双输入短接法",
   "category": "digital-logic",
@@ -28,6 +28,29 @@
     {
       "file": "01-与非转非门.png",
       "label": "与非门 74LS00 构建非门（NOT）"
+    }
+  ],
+  "logicAnalysis": "把二输入与非门的两个输入短接后接同一信号 A，则 Y = ~(A·A) = ~A；这是与非门作为通用逻辑门实现反相的基本接法。",
+  "formulas": [
+    {
+      "name": "反相关系",
+      "expression": "Y = ~(A·A) = A'",
+      "note": "双输入短接"
+    },
+    {
+      "name": "真值",
+      "expression": "A=0 ⇒ Y=1；A=1 ⇒ Y=0",
+      "note": "单输入反相"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "A 开关置 1",
+      "feedback": "输出探针 Y=0"
+    },
+    {
+      "trigger": "A 开关置 0",
+      "feedback": "输出探针 Y=1"
     }
   ]
 }

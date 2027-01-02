@@ -1,7 +1,7 @@
 {
   "id": "mcu-32-led-dual-chase",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "51 单片机双灯同步流水彩灯",
   "subtitle": "相邻两颗彩灯同步循环移位",
   "category": "mcu-8051",
@@ -27,6 +27,38 @@
     {
       "file": "01-mcu-32-led-dual-chase.png",
       "label": "51 单片机双灯同步流水彩灯"
+    }
+  ],
+  "logicAnalysis": "经典双灯并排流动彩灯效果，P1 口按 FC/F9/F3/E7/CF/9F/3F/7E 循环输出。 固件将双灯掩码按 FC/F9/F3/E7/CF/9F/3F/7E 循环输出，相邻两灯同步移位形成成对流水。",
+  "formulas": [
+    {
+      "name": "双灯掩码",
+      "expression": "相邻两位为 0（低有效点亮），循环右/左移",
+      "note": "8 拍一周期"
+    },
+    {
+      "name": "循环",
+      "expression": "掩码序列 FC→F9→F3→E7→CF→9F→3F→7E→FC",
+      "note": "两灯同步"
+    },
+    {
+      "name": "节拍",
+      "expression": "每 T_delay 更新一次",
+      "note": "速度可调"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电运行",
+      "feedback": "相邻两颗 LED 成对循环流动"
+    },
+    {
+      "trigger": "一周期 8 拍结束",
+      "feedback": "回到 FC 起始状态继续"
+    },
+    {
+      "trigger": "持续运行",
+      "feedback": "双灯同步流水持续进行"
     }
   ]
 }

@@ -11,6 +11,7 @@
    ```
 3. 若改动涉及 `circuits/`（新增、改图、改日志）或 `scripts/build_catalog.py`：
    ```powershell
+   python scripts/enrich_analysis.py       # 同步刷新 500 条逻辑分析/公式/触发反馈，并做结构自检
    python scripts/pipeline.py catalog      # 重建 circuits.json、预览图、ZIP 与哈希（约 3 分钟）
    python scripts/pipeline.py gate --with-site
    ```

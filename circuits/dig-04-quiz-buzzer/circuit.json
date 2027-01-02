@@ -1,7 +1,7 @@
 {
   "id": "dig-04-quiz-buzzer",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-29",
+  "updated": "2027-01-02",
   "title": "四路智力竞赛抢答器（带优先封锁）",
   "subtitle": "74LS175 四 D 触发器 + 门控封锁逻辑 + 主持人一键清零",
   "category": "digital-logic",
@@ -40,6 +40,38 @@
     {
       "file": "图4-1_再按K1被封锁.png",
       "label": "1 号再按被门控逻辑封锁"
+    }
+  ],
+  "logicAnalysis": "四路选手按键分别接 74LS175 四个 D 触发器的 D 输入，公共时钟由门控逻辑提供。主持人清零后 S=0 解除封锁，第一位按下按键的选手使对应 D=1，在时钟/门控作用下锁存到 Q 输出并点亮自己的 LED，同时 Q 经 74LS20 与非门反馈封锁后续时钟，其余选手再按也不会改变状态，直到主持人复位。",
+  "formulas": [
+    {
+      "name": "抢答锁存",
+      "expression": "Q_i(t+) = D_i（仅最先有效者被时钟捕获）；Q_i=1 点亮 LED",
+      "note": "74LS175 四 D 触发器"
+    },
+    {
+      "name": "封锁条件",
+      "expression": "LOCK = ~(Q1·Q2·Q3·Q4)' 反馈封锁时钟",
+      "note": "任一路抢中后禁止再翻转"
+    },
+    {
+      "name": "优先级",
+      "expression": "响应时间最早的按键获胜，与按键编号无关",
+      "note": "硬件先到先得"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "主持人复位 S=0 后放开",
+      "feedback": "四路 Q 清零、LED 全灭，门控解除等待抢答"
+    },
+    {
+      "trigger": "某选手最先按下按钮",
+      "feedback": "对应 LED 点亮，封锁逻辑立即禁止其余三路再抢"
+    },
+    {
+      "trigger": "封锁期间其他选手按键",
+      "feedback": "输出状态保持不变，无效"
     }
   ]
 }

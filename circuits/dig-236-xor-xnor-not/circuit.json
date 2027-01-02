@@ -29,5 +29,28 @@
       "file": "01-dig-236-xor-xnor-not.png",
       "label": "74LS86 + 74LS04 构建一位同或判等器（XNOR）"
     }
+  ],
+  "logicAnalysis": "异或门 74LS86 输出 A⊕B，后级 74LS04 反相得到 XNOR：Y=~(A⊕B)=A⊙B，输入相同时输出 1。",
+  "formulas": [
+    {
+      "name": "同或",
+      "expression": "Y = ~(A⊕B) = A⊙B",
+      "note": "XOR + NOT"
+    },
+    {
+      "name": "真值",
+      "expression": "A=B⇒Y=1；A≠B⇒Y=0",
+      "note": "一位判等"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "A=B",
+      "feedback": "输出 Y=1"
+    },
+    {
+      "trigger": "A≠B",
+      "feedback": "输出 Y=0"
+    }
   ]
 }

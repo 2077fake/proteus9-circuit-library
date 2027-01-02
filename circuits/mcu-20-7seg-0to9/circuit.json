@@ -1,7 +1,7 @@
 {
   "id": "mcu-20-7seg-0to9",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "51 单片机共阳数码管 0~9 自动循环计数",
   "subtitle": "单片机数码管第一课 · P0 口查表驱动",
   "category": "mcu-8051",
@@ -27,6 +27,38 @@
     {
       "file": "01-mcu-20-7seg-0to9.png",
       "label": "51 单片机共阳数码管 0~9 自动循环计数"
+    }
+  ],
+  "logicAnalysis": "AT89C51 P0 口直驱共阳数码管，通过 MOVC 查表实现 0→9→0 稳定十进制循环显示。 P0 口查表输出共阳数码管 0~9 段码，主循环每延时 T 将索引 0→9→0 循环，由段码表控制 a~g 点亮组合。",
+  "formulas": [
+    {
+      "name": "段码",
+      "expression": "seg = TABLE[idx]，共阳低有效",
+      "note": "0~9 十字节表"
+    },
+    {
+      "name": "循环",
+      "expression": "idx = (idx+1) mod 10",
+      "note": "每 T 秒更新"
+    },
+    {
+      "name": "显示",
+      "expression": "P0 直接驱动共阳数码管",
+      "note": "限流电阻"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电运行",
+      "feedback": "数码管从 0 开始逐秒递增显示"
+    },
+    {
+      "trigger": "显示 9 后下一拍",
+      "feedback": "回绕显示 0"
+    },
+    {
+      "trigger": "持续运行",
+      "feedback": "0~9 稳定循环计数"
     }
   ]
 }

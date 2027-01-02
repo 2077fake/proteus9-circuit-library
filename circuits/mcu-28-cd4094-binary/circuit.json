@@ -1,7 +1,7 @@
 {
   "id": "mcu-28-cd4094-binary",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "51 单片机 + CD4094 三线串行二进制计数器",
   "subtitle": "3 根 I/O 口扩展 8 位二进制 LED 显示",
   "category": "mcu-8051",
@@ -27,6 +27,38 @@
     {
       "file": "01-mcu-28-cd4094-binary.png",
       "label": "51 单片机 + CD4094 三线串行二进制计数器"
+    }
+  ],
+  "logicAnalysis": "AT89C51 通过 DATA/CLK/STB 三根线驱动 CD4094 移位锁存器，实时输出 00H~FFH 二进制计数。 固件通过 DATA/CLK/STB 三线把 8 位二进制计数值串行写入 CD4094，每计数值加 1 就刷新一次并行输出驱动 8 路 LED，实现 00H~FFH 二进制计数。",
+  "formulas": [
+    {
+      "name": "计数",
+      "expression": "count = 0x00~0xFF（mod 256）",
+      "note": "8 位二进制"
+    },
+    {
+      "name": "串行写入",
+      "expression": "3 根线 D/CLK/STB 送 8 位",
+      "note": "CD4094 移位+锁存"
+    },
+    {
+      "name": "显示",
+      "expression": "Q0~Q7 驱动 8 路 LED",
+      "note": "实时二进制"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电运行",
+      "feedback": "8 路 LED 按二进制计数递增"
+    },
+    {
+      "trigger": "每个计数更新",
+      "feedback": "三线串行写入新值并锁存到 Q0~Q7"
+    },
+    {
+      "trigger": "计数到 FFH 后",
+      "feedback": "回绕到 00H 重新计数"
     }
   ]
 }

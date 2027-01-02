@@ -1,7 +1,7 @@
 {
   "id": "dig-26-and3-74ls11",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "74LS11 三输入与门逻辑验证",
   "subtitle": "多输入基本门电路 · 全 1 出 1",
   "category": "digital-logic",
@@ -28,6 +28,29 @@
     {
       "file": "01-三输入与门.png",
       "label": "74LS11 三输入与门逻辑验证"
+    }
+  ],
+  "logicAnalysis": "74LS11 三输入与门对 A、B、C 做逻辑乘，只有三路输入全部为高时输出 Y=1。",
+  "formulas": [
+    {
+      "name": "与逻辑",
+      "expression": "Y = A·B·C",
+      "note": "三输入与门"
+    },
+    {
+      "name": "真值",
+      "expression": "仅 111 时 Y=1",
+      "note": "其余 7 组输出 0"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "A、B、C 全部置 1",
+      "feedback": "输出探针 Y=1"
+    },
+    {
+      "trigger": "任一输入置 0",
+      "feedback": "输出探针 Y=0"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "mcu-30-stepper-2speed",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "51 单片机 + ULN2003A 步进电机双速切换",
   "subtitle": "K1 切换高速 / 低速两档步进节拍",
   "category": "mcu-8051",
@@ -27,6 +27,38 @@
     {
       "file": "01-mcu-30-stepper-2speed.png",
       "label": "51 单片机 + ULN2003A 步进电机双速切换"
+    }
+  ],
+  "logicAnalysis": "在四相八拍步进电机驱动中加入 K1 变速按键，直观对比不同脉冲间隔下的转子速度。 固件用档位标志选择两种每拍延时：高速档延时短、低速档延时长，相序表仍为四相八拍；K1 按键在高低速之间切换。",
+  "formulas": [
+    {
+      "name": "转速",
+      "expression": "n ∝ 1/(8·T_step)",
+      "note": "T_step 为每拍延时"
+    },
+    {
+      "name": "双速",
+      "expression": "高速 T_high < 低速 T_low",
+      "note": "K1 切换档位"
+    },
+    {
+      "name": "步距",
+      "expression": "八拍半步驱动",
+      "note": "ULN2003A 功率放大"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电运行",
+      "feedback": "步进电机以默认档位节奏转动"
+    },
+    {
+      "trigger": "按下 K1",
+      "feedback": "每拍延时改变，电机切换高速/低速，声音与相序 LED 节奏变化"
+    },
+    {
+      "trigger": "再次按下 K1",
+      "feedback": "切回另一档速度"
     }
   ]
 }

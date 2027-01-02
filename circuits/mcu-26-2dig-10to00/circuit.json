@@ -1,7 +1,7 @@
 {
   "id": "mcu-26-2dig-10to00",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "51 单片机双位数码管 10~00 发射倒计时器",
   "subtitle": "10 秒自动倒数归零并重装",
   "category": "mcu-8051",
@@ -27,6 +27,38 @@
     {
       "file": "01-mcu-26-2dig-10to00.png",
       "label": "51 单片机双位数码管 10~00 发射倒计时器"
+    }
+  ],
+  "logicAnalysis": "从 10 递减倒数至 00 后自动重新装载 10，适合做交通灯/倒计时课程模块。 从 10 开始每秒减 1，减到 00 后自动重装 10 继续倒计时，两级数码管动态扫描显示。",
+  "formulas": [
+    {
+      "name": "倒计时",
+      "expression": "n = n−1；n<0 ⇒ n=10",
+      "note": "10→00 自动重装"
+    },
+    {
+      "name": "显示",
+      "expression": "十位=n/10，个位=n%10",
+      "note": "动态扫描"
+    },
+    {
+      "name": "时基",
+      "expression": "1s 减 1 次",
+      "note": "延时/定时器"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电运行",
+      "feedback": "数码管从 10 开始逐秒倒数"
+    },
+    {
+      "trigger": "显示到 00",
+      "feedback": "自动重装 10 开始下一轮倒计时"
+    },
+    {
+      "trigger": "持续运行",
+      "feedback": "10→00 循环重复"
     }
   ]
 }

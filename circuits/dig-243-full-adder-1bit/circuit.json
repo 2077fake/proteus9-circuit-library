@@ -30,5 +30,37 @@
       "file": "01-dig-243-full-adder-1bit.png",
       "label": "一位全加器（S = A⊕B⊕Cin, Cout = AB+(A⊕B)Cin）"
     }
+  ],
+  "logicAnalysis": "两片 74LS86 串联求 S=A⊕B⊕Cin；A⊕B 与 Cin 经 74LS08 得到辅助进位，AB 经另一 74LS08 得到直接进位，两者经 74LS32 或门合成 Cout=AB+Cin(A⊕B)。",
+  "formulas": [
+    {
+      "name": "本位和",
+      "expression": "S = A⊕B⊕Cin",
+      "note": "74LS86 级联"
+    },
+    {
+      "name": "进位",
+      "expression": "Cout = AB + Cin·(A⊕B)",
+      "note": "74LS08 + 74LS32"
+    },
+    {
+      "name": "算术",
+      "expression": "A+B+Cin = 2·Cout + S",
+      "note": "可级联多位"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "输入中 1 的个数为奇数",
+      "feedback": "S=1；为偶数 S=0"
+    },
+    {
+      "trigger": "输入中至少两个 1",
+      "feedback": "Cout=1，向高位进位"
+    },
+    {
+      "trigger": "三输入全 0",
+      "feedback": "S=0、Cout=0"
+    }
   ]
 }

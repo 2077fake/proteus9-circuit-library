@@ -1,7 +1,7 @@
 {
   "id": "mcu-17-led-sos-morse",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "51 单片机 SOS 摩尔斯电码求救闪烁灯",
   "subtitle": "三短三长三短 · 经典时序编码实验",
   "category": "mcu-8051",
@@ -27,6 +27,38 @@
     {
       "file": "01-mcu-17-led-sos-morse.png",
       "label": "51 单片机 SOS 摩尔斯电码求救闪烁灯"
+    }
+  ],
+  "logicAnalysis": "以 8 路彩灯同步编码国际通用求救信号 SOS（... --- ...）摩尔斯闪烁节拍。 固件把 SOS 编码为“... --- ...”：每拍按点(短)/划(长)/间隔延时输出，三短后暂停、三长后暂停、再三短，循环发送；8 路 LED 可同步显示节拍。",
+  "formulas": [
+    {
+      "name": "摩尔斯编码",
+      "expression": "S = ···（3 短），O = −−−（3 长）；SOS = ··· −−− ···",
+      "note": "国际求救码"
+    },
+    {
+      "name": "时间比例",
+      "expression": "划 = 3·点；字符内间隔 = 1·点；字符间 = 3·点",
+      "note": "标准时序"
+    },
+    {
+      "name": "输出",
+      "expression": "P1 口 LED 随键控通断",
+      "note": "节拍由延时实现"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电运行",
+      "feedback": "LED 按三短三长三短的节拍闪烁"
+    },
+    {
+      "trigger": "短码阶段",
+      "feedback": "快速闪 3 次（···）"
+    },
+    {
+      "trigger": "长码阶段",
+      "feedback": "持续亮 3 次较长时间（−−−），随后重复 SOS"
     }
   ]
 }

@@ -30,5 +30,37 @@
       "file": "01-ana-80-cmp-0v8-noninv.png",
       "label": "LM741 同相阈值比较器（Vref = 0.8V）"
     }
+  ],
+  "logicAnalysis": "LM741 工作于开环（无反馈）非线性区，反相/同相输入端分别接 Vref=0.8V 基准与可切换输入信号。运放开环增益极大，输入差只要略微过零输出就饱和到正/负电源轨：V+ > V− 输出正饱和（约 +10.8V），反之负饱和。本电路为同相阈值比较器，阈值 Vref=0.8V，输出状态由 LED 指示。",
+  "formulas": [
+    {
+      "name": "阈值条件",
+      "expression": "Vref = 0.8 V（输入切换 0.2V / 2.5V）",
+      "note": "比较器门限"
+    },
+    {
+      "name": "输出逻辑",
+      "expression": "Vin > 0.8V ⇒ Vo = +Usat；Vin < 0.8V ⇒ Vo = −Usat",
+      "note": "同相比较"
+    },
+    {
+      "name": "开环判断",
+      "expression": "Vo = Aol·(V+ − V−) → ±Usat",
+      "note": "Aol 极大，输出仅两种饱和态"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "输入切到高电平 2.5V（> Vref=0.8V）",
+      "feedback": "同相端高于反相端，输出正饱和（约 +10.8V），对应指示灯亮"
+    },
+    {
+      "trigger": "输入切到低电平 0.2V（< Vref）",
+      "feedback": "输出翻负饱和（约 −10.8V），指示灯熄灭"
+    },
+    {
+      "trigger": "输入移过阈值附近",
+      "feedback": "输出在临界点快速翻转，无线性放大区"
+    }
   ]
 }

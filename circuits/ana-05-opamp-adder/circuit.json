@@ -1,7 +1,7 @@
 {
   "id": "ana-05-opamp-adder",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "LM741 反相求和运算电路（加权模拟加法器）",
   "subtitle": "模电信号运算必考题 · Vo = -(2V1 + V2) 虚地法验证",
   "category": "analog-555",
@@ -32,6 +32,38 @@
     {
       "file": "01-反相求和运算.png",
       "label": "反相求和电路输出电压实测"
+    }
+  ],
+  "logicAnalysis": "LM741 反相求和放大器：各输入经各自电阻 R1、R2 汇入反相输入端，反馈电阻 Rf 形成深度负反馈，反相端虚地使各支路电流互不影响，总电流流过 Rf 产生输出 Vo=−(Rf/R1·V1 + Rf/R2·V2)。本电路对应权重 g1=2、g2=1。 V2=2V 固定，V1 在 1V/2V 之间切换，对应输出约 -4V/-6V。",
+  "formulas": [
+    {
+      "name": "反相求和",
+      "expression": "Vo = −[(Rf/R1)·V1 + (Rf/R2)·V2]",
+      "note": "g1=Rf/R1=2，g2=Rf/R2=1"
+    },
+    {
+      "name": "本电路算式",
+      "expression": "Vo = −(2·V1 + 1·V2)",
+      "note": "V2=2V 固定，V1 在 1V/2V 之间切换，对应输出约 -4V/-6V"
+    },
+    {
+      "name": "输出验算",
+      "expression": "Vo1≈-4 V；Vo2≈-6 V",
+      "note": "由当前输入档位决定"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "SW1 使 V1=1V（V2=2V）",
+      "feedback": "Vo = −(2×1 + 1×2) ≈ -4V"
+    },
+    {
+      "trigger": "SW1 使 V1=2V（V2=2V）",
+      "feedback": "Vo = −(2×2 + 1×2) ≈ -6V"
+    },
+    {
+      "trigger": "运放反相端虚地",
+      "feedback": "两路输入电流独立经 Ri 汇入虚地节点、互不串扰，输出按权重线性叠加"
     }
   ]
 }

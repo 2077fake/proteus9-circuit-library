@@ -30,5 +30,37 @@
       "file": "01-dig-244-bcd-invalid-detect.png",
       "label": "8421 BCD 非法码检测器（识别 10~15 越界态）"
     }
+  ],
+  "logicAnalysis": "8421 BCD 合法码为 0000~1001，输入落入 1010~1111 时非法。检测逻辑 F=B3B2+B3B1=B3(B2+B1)：最高位 B3=1 且低三位至少有一个 1 即判非法，10~15 全覆盖，8、9 合法不误报。",
+  "formulas": [
+    {
+      "name": "非法检测",
+      "expression": "F = B3·B2 + B3·B1 = B3·(B2+B1)",
+      "note": "74LS 与/或门实现"
+    },
+    {
+      "name": "非法范围",
+      "expression": "F=1 ⇔ B3B2B1B0 ∈ {1010~1111}",
+      "note": "Σm(10..15)"
+    },
+    {
+      "name": "合法范围",
+      "expression": "F=0 ⇔ 0000~1001",
+      "note": "BCD 0~9"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "输入 1010~1111",
+      "feedback": "F=1 报警探针亮，合法码探针为 0"
+    },
+    {
+      "trigger": "输入 0000~1001",
+      "feedback": "F=0，合法码指示正常"
+    },
+    {
+      "trigger": "输入 1000 或 1001（8/9）",
+      "feedback": "B3=1 但 B2=B1=0，F 保持 0"
+    }
   ]
 }

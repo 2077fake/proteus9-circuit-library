@@ -1,7 +1,7 @@
 {
   "id": "dig-06-johnson-74ls194",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "74LS194 扭环形（Johnson）八进制计数器",
   "subtitle": "哈工大/北邮/东南数电经典考题 · 移位寄存器反馈计数",
   "category": "digital-logic",
@@ -37,6 +37,38 @@
     {
       "file": "02-扭环形计数回退.png",
       "label": "Q3 反相反馈后逐位清空阶段"
+    }
+  ],
+  "logicAnalysis": "74LS194 设为右移模式（S1S0=01），末级 Q3 经 74LS04 反相后反馈到右移串行输入 SR=~Q3，构成扭环形（Johnson）计数器。从 0000 起依次移入 1，经过 1111 后再移入 0，共 8 个有效状态后回到起点。",
+  "formulas": [
+    {
+      "name": "反馈方程",
+      "expression": "SR = ~Q3；Q(next) = {SR, Q3, Q2, Q1}",
+      "note": "右移模式 S1S0=01"
+    },
+    {
+      "name": "状态数",
+      "expression": "N = 2n = 2×4 = 8",
+      "note": "n 位 Johnson 计数器"
+    },
+    {
+      "name": "分频比",
+      "expression": "f_Q3 = f_clk / 8",
+      "note": "每 8 个时钟完成一个循环"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "每个时钟上升沿（S1S0=01）",
+      "feedback": "寄存器右移一位，序列 0000→1000→1100→…→1111→0111→…→0000"
+    },
+    {
+      "trigger": "Q3 由 0 变 1 或由 1 变 0",
+      "feedback": "反馈输入 SR 随 ~Q3 翻转，决定下一拍移入 0 还是 1"
+    },
+    {
+      "trigger": "观察 Q0~Q3 探针",
+      "feedback": "四位依次出现流水波浪状态，共 8 拍循环"
     }
   ]
 }

@@ -32,5 +32,37 @@
       "file": "01-ana-105-555-astable-4p09hz.png",
       "label": "NE555 多谐振荡器（≈ 4.09Hz 双色闪烁）"
     }
+  ],
+  "logicAnalysis": "NE555 接成无稳态多谐振荡器：上电后 C1 经 R1+R2 充电，电压升到 2/3 VCC（约 3.33V）时内部比较器翻转，OUT 变低、放电管导通；随后 C1 经 R2 放电到 1/3 VCC（约 1.67V）时再次翻转，OUT 变高。如此周而复始，输出方波经限流电阻互补驱动红/绿 LED 交替闪烁。",
+  "formulas": [
+    {
+      "name": "振荡频率",
+      "expression": "f ≈ 1.44 / ((R1 + 2R2)·C)",
+      "note": "代入 R1=15kΩ, R2=30kΩ, C=4.7µF ⇒ f≈4.09 Hz（标称 4.09 Hz）"
+    },
+    {
+      "name": "高/低电平时间",
+      "expression": "T_high ≈ 0.693·(R1+R2)·C；T_low ≈ 0.693·R2·C",
+      "note": "T_high≈146.6 ms，T_low≈97.7 ms"
+    },
+    {
+      "name": "周期与占空比",
+      "expression": "T = T_high + T_low = 1/f；D = (R1+R2)/(R1+2R2)",
+      "note": "T≈244.8 ms，D≈60%"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电运行",
+      "feedback": "OUT(Pin3) 输出约 4.09 Hz 方波，红/绿 LED 按周期交替闪烁"
+    },
+    {
+      "trigger": "C1 充电到 2/3 VCC（约 3.33V）",
+      "feedback": "555 翻转，输出变低、放电管导通，C1 开始经 R2 放电"
+    },
+    {
+      "trigger": "C1 放电到 1/3 VCC（约 1.67V）",
+      "feedback": "输出重新变高，C1 再次经 R1+R2 充电，进入下一周期"
+    }
   ]
 }

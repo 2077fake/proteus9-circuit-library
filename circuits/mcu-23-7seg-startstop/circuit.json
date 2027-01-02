@@ -1,7 +1,7 @@
 {
   "id": "mcu-23-7seg-startstop",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "51 单片机单键启停 0~9 秒表计数器",
   "subtitle": "K1 一键暂停/继续 + 无阻塞轮询",
   "category": "mcu-8051",
@@ -27,6 +27,38 @@
     {
       "file": "01-mcu-23-7seg-startstop.png",
       "label": "51 单片机单键启停 0~9 秒表计数器"
+    }
+  ],
+  "logicAnalysis": "按下 K1 按键即可实时暂停或恢复 0~9 自动计数，模拟简易电子秒表控制逻辑。 主循环无阻塞轮询 K1：置位 running 标志则每 1 秒计数 0~9 循环，按下 K1 消抖后翻转 running，暂停时保持当前数字，继续后从原值接着计。",
+  "formulas": [
+    {
+      "name": "状态",
+      "expression": "running ∈ {0,1}，K1 翻转",
+      "note": "单键启停"
+    },
+    {
+      "name": "计数",
+      "expression": "running=1 时每 1s idx=(idx+1) mod 10",
+      "note": "0~9 秒表"
+    },
+    {
+      "name": "暂停",
+      "expression": "running=0 保持显示值",
+      "note": "无阻塞轮询"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电运行",
+      "feedback": "计数启动，数码管每秒递增 0~9"
+    },
+    {
+      "trigger": "按下 K1",
+      "feedback": "暂停计数，当前数字保持点亮"
+    },
+    {
+      "trigger": "再按 K1",
+      "feedback": "恢复计数，从暂停值继续递增"
     }
   ]
 }

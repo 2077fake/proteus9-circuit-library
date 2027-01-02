@@ -1,7 +1,7 @@
 {
   "id": "ana-44-wheatstone-bridge",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "惠斯通电桥（平衡 vs 失衡切换实验）",
   "subtitle": "传感器测量必考母题 · R1·R4 = R2·R3",
   "category": "analog-555",
@@ -29,6 +29,38 @@
     {
       "file": "01-惠斯通电桥.png",
       "label": "惠斯通电桥（平衡 vs 失衡切换实验）"
+    }
+  ],
+  "logicAnalysis": "惠斯通电桥由四个桥臂电阻组成，电源加在对角两端，输出取自另外两个中点之差。SW1 把右下臂从 10kΩ 切换到 20kΩ：四臂对称时两中点电位相等输出为 0（平衡）；一臂增大后电桥失衡，中点亮起压差。",
+  "formulas": [
+    {
+      "name": "电桥平衡条件",
+      "expression": "R1·R4 = R2·R3 ⇔ Vout = 0",
+      "note": "四臂比例相等"
+    },
+    {
+      "name": "输出压差",
+      "expression": "Vout = Vin·[R2/(R1+R2) − R4/(R3+R4)]",
+      "note": "两分压中点之差"
+    },
+    {
+      "name": "本电路验算",
+      "expression": "平衡：VA=VB=5.00V；失衡（20k）：VB=6.67V，ΔV≈1.67V",
+      "note": "12V 供电"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "SW1 切到 10kΩ 平衡支路",
+      "feedback": "两中点均为 5.00V，输出压差为 0，指示灯/表头平衡"
+    },
+    {
+      "trigger": "SW1 切到 20kΩ 支路",
+      "feedback": "VB 跃升至 6.67V，输出约 1.67V 失衡信号"
+    },
+    {
+      "trigger": "微调任一桥臂电阻",
+      "feedback": "输出压差随之连续变化，可测微小阻值变化"
     }
   ]
 }

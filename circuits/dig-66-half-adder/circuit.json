@@ -1,7 +1,7 @@
 {
   "id": "dig-66-half-adder",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "经典一位半加器（74LS86 + 74LS08）",
   "subtitle": "S = A⊕B, C = A·B · 算术逻辑起点",
   "category": "digital-logic",
@@ -29,6 +29,38 @@
     {
       "file": "01-半加器.png",
       "label": "经典一位半加器（74LS86 + 74LS08）"
+    }
+  ],
+  "logicAnalysis": "异或门 74LS86 计算本位和 S=A⊕B，与门 74LS08 计算进位 C=A·B，两者并行组成一位半加器，无低位进位输入。",
+  "formulas": [
+    {
+      "name": "和数",
+      "expression": "S = A⊕B",
+      "note": "74LS86"
+    },
+    {
+      "name": "进位",
+      "expression": "C = A·B",
+      "note": "74LS08"
+    },
+    {
+      "name": "算术关系",
+      "expression": "A + B = 2C + S",
+      "note": "0+0=0, 0+1=1, 1+0=1, 1+1=10₂"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "A=1、B=1",
+      "feedback": "S=0、C=1（进位点亮）"
+    },
+    {
+      "trigger": "A、B 恰有一个为 1",
+      "feedback": "S=1、C=0"
+    },
+    {
+      "trigger": "A=B=0",
+      "feedback": "S=0、C=0"
     }
   ]
 }

@@ -28,5 +28,28 @@
       "file": "01-dig-238-nand4-xor.png",
       "label": "纯与非门异或电路（四片 74LS00 构建 XOR）"
     }
+  ],
+  "logicAnalysis": "四个二输入与非门按标准连接实现异或：中间门产生 NAND(A,B)，上下两门分别把 A、B 与该中间结果再与非，末级与非合并输出 A⊕B。",
+  "formulas": [
+    {
+      "name": "异或",
+      "expression": "Y = A⊕B",
+      "note": "四与非门 74LS00"
+    },
+    {
+      "name": "与非展开",
+      "expression": "Y = NAND(NAND(A,NAND(A,B)), NAND(B,NAND(A,B)))",
+      "note": "全与非实现"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "A≠B",
+      "feedback": "Y=1"
+    },
+    {
+      "trigger": "A=B",
+      "feedback": "Y=0"
+    }
   ]
 }

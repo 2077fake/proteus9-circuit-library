@@ -14,6 +14,9 @@
 - [x] `gate` 增加电路清单指纹（`manifestFingerprint`）与器件类型一致性检查：`circuit.json` 改动后未重建站点、BOM 芯片未出现在 SDF `*PARTLIST` 都会报错；顺带修正 `dig-04-quiz-buzzer` 清单里多余的 74LS04
 - [x] 站点完整性摘要校验：`gate --with-site` 校对 `styles.css?v=` / `app.js?v=` / `circuits.json?v=` 与磁盘内容哈希
 - [x] 隐私规则与 atelier-51 对齐：共用 `RULES_VERSION = "1.0.0"`，补充 WSL 挂载路径与 UNC 共享路径脱敏/检测
+- [x] 全库 500 电路元器件几何重叠审查（pin 包围盒 + 最小体宽两两相交扫描），修复 `ifc-19` / `ifc-41` 中 R3 与 LED 的实体遮挡并重新实机仿真截图
+- [x] 全库 500 电路教学解析：`circuit.json` 新增 `logicAnalysis` / `formulas` / `triggerFeedback`，由 `scripts/enrich_analysis.py` 按家族和真实参数生成；详情弹窗新增「逻辑分析 / 计算公式 / 行为触发与反馈」三区块（桌面双栏、手机单栏），同步写入 ZIP `README.txt` 并纳入指纹、站点比对与门禁校验
+- [x] 详情页主题化解析组件：新增 SVG 图标与 CSS 变量样式，深浅主题、桌面与 360/375 手机端无横向溢出
 
 ## 下一阶段（Q2 2027）
 

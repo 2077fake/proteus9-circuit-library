@@ -1,7 +1,7 @@
 {
   "id": "mcu-19-led-btn-shift",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "51 单片机按键移位彩灯（每按左移 1 位）",
   "subtitle": "RL 循环左移指令 + 按键消抖实战",
   "category": "mcu-8051",
@@ -27,6 +27,38 @@
     {
       "file": "01-mcu-19-led-btn-shift.png",
       "label": "51 单片机按键移位彩灯（每按左移 1 位）"
+    }
+  ],
+  "logicAnalysis": "按下 K1 按键后 P1 口单灯严格循环左移 1 位，直观掌握 RL 指令与消抖。 主循环检测 K1 按键，消抖确认后对单灯掩码执行 RL 循环左移一条指令，输出到 P1 口；每按一次仅移动一位，松开不重复。",
+  "formulas": [
+    {
+      "name": "移位",
+      "expression": "mask = RL(mask,1)（循环左移 1 位）",
+      "note": "8051 RL 指令"
+    },
+    {
+      "name": "单灯",
+      "expression": "mask 初值只有一个 1，共 8 个位置循环",
+      "note": "8 拍回到起点"
+    },
+    {
+      "name": "消抖",
+      "expression": "按下延时确认，等待释放后再响应",
+      "note": "一次按键移一位"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电运行",
+      "feedback": "单颗 LED 停在初始位置"
+    },
+    {
+      "trigger": "按下 K1 并松开",
+      "feedback": "LED 左移一位，仅移动一格"
+    },
+    {
+      "trigger": "连续按 8 次",
+      "feedback": "LED 循环回到初始位置"
     }
   ]
 }

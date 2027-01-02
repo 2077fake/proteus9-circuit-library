@@ -1,7 +1,7 @@
 {
   "id": "mcu-02-lcd1602",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-29",
+  "updated": "2027-01-02",
   "title": "LCD1602 字符液晶双页显示",
   "subtitle": "AT89C51 + LM016L 16×2 字符液晶 + 上拉排阻 + 翻页按键",
   "category": "mcu-8051",
@@ -39,6 +39,47 @@
     {
       "file": "03-LCD按键翻页.png",
       "label": "按下 K1 切换第 2 页"
+    }
+  ],
+  "logicAnalysis": "演示 8051 单片机通过 P0 口（配 RESPACK-8 10k 上拉排阻）8 位并行总线驱动经典 HD44780 控制器 LM016L 16×2 字符液晶，完成初始化、双行字符串写入与 K1 按键实时翻页。 固件按 HD44780 时序初始化 LM016L：设置 8 位总线、2 行显示、开显示关光标，然后写入两页字符串；P0 口外接 10k 上拉排阻提供高电平驱动能力。主循环检测 K1 按键并消抖，每次按下翻页并清屏写入另一页内容。",
+  "formulas": [
+    {
+      "name": "指令/数据周期",
+      "expression": "使能脉冲 E 高电平宽度 ≥450ns，整条指令 ≈37µs",
+      "note": "HD44780 8 位模式"
+    },
+    {
+      "name": "字符显示",
+      "expression": "LM016L = 16×2 字符，DDRAM 两行各 16 字节",
+      "note": "共 32 字符"
+    },
+    {
+      "name": "键消抖",
+      "expression": "检测到低电平后延时 10~20ms 再确认",
+      "note": "防止机械抖动误翻页"
+    },
+    {
+      "name": "P0 上拉",
+      "expression": "RESPACK-8 10kΩ 提供高电平输出能力",
+      "note": "8051 P0 为开漏"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电复位",
+      "feedback": "LCD 初始化后显示第一页两行字符串"
+    },
+    {
+      "trigger": "按下 K1 按键",
+      "feedback": "消抖识别后清屏并写入下一页内容"
+    },
+    {
+      "trigger": "再次按下 K1",
+      "feedback": "页面循环切换回第一页"
+    },
+    {
+      "trigger": "观察 P0 与 E/RS/RW 波形（调试时）",
+      "feedback": "按 HD44780 时序逐字节输出"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "mcu-13-led-bin-down",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "51 单片机 8 位二进制 LED 减法计数器",
   "subtitle": "P1 口 11111111→00000000 递减显示",
   "category": "mcu-8051",
@@ -27,6 +27,38 @@
     {
       "file": "01-mcu-13-led-bin-down.png",
       "label": "51 单片机 8 位二进制 LED 减法计数器"
+    }
+  ],
+  "logicAnalysis": "8 位二进制 LED 递减计数器，直观理解无符号字节下溢回绕（00H→FFH）。 8 位计数变量从 0xFF 递减到 0x00，下溢后自动回绕到 0xFF，取反送 P1 显示，演示无符号字节下溢行为。",
+  "formulas": [
+    {
+      "name": "计数范围",
+      "expression": "255→0，mod 256 递减",
+      "note": "8 位无符号"
+    },
+    {
+      "name": "显示映射",
+      "expression": "P1 = ~count",
+      "note": "低有效 LED"
+    },
+    {
+      "name": "节拍",
+      "expression": "每 T_delay 减 1",
+      "note": "延时决定速度"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电运行",
+      "feedback": "LED 由全亮 11111111 开始递减熄灭"
+    },
+    {
+      "trigger": "计数到 0 后下一拍",
+      "feedback": "无符号下溢回绕到 0xFF，LED 重新全亮"
+    },
+    {
+      "trigger": "观察过程",
+      "feedback": "8 位二进制按递减规律变化"
     }
   ]
 }

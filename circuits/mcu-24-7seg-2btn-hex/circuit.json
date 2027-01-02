@@ -1,7 +1,7 @@
 {
   "id": "mcu-24-7seg-2btn-hex",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "51 单片机双键加减十六进制设定器（0~F）",
   "subtitle": "K1 加一 / K2 减一 · 掩码 0FH 自动回绕",
   "category": "mcu-8051",
@@ -27,6 +27,42 @@
     {
       "file": "01-mcu-24-7seg-2btn-hex.png",
       "label": "51 单片机双键加减十六进制设定器（0~F）"
+    }
+  ],
+  "logicAnalysis": "通过两只独立按键在 0~F 范围内自由递增或递减调整数值，经典参数设定界面原型。 主循环分别检测 K1/K2 并消抖：K1 使设定值加 1、K2 减 1，结果与 0x0F 按位与自动回绕 0~F，送共阳数码管显示。",
+  "formulas": [
+    {
+      "name": "设定范围",
+      "expression": "value = (value ± 1) & 0x0F",
+      "note": "0~F 掩码回绕"
+    },
+    {
+      "name": "按键",
+      "expression": "K1 加一 / K2 减一",
+      "note": "独立消抖"
+    },
+    {
+      "name": "显示",
+      "expression": "P0 = TABLE[value]",
+      "note": "十六进制字符"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电运行",
+      "feedback": "数码管显示初始设定值"
+    },
+    {
+      "trigger": "按 K1",
+      "feedback": "数值加 1，F→0 自动回绕"
+    },
+    {
+      "trigger": "按 K2",
+      "feedback": "数值减 1，0→F 自动回绕"
+    },
+    {
+      "trigger": "持续按键",
+      "feedback": "在 0~F 范围内自由设定"
     }
   ]
 }

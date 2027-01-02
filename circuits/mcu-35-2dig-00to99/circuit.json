@@ -1,7 +1,7 @@
 {
   "id": "mcu-35-2dig-00to99",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "51 单片机双位数码管 00~99 自动计数器",
   "subtitle": "全量程两位数码管动态扫描",
   "category": "mcu-8051",
@@ -27,6 +27,38 @@
     {
       "file": "01-mcu-35-2dig-00to99.png",
       "label": "51 单片机双位数码管 00~99 自动计数器"
+    }
+  ],
+  "logicAnalysis": "AT89C51 动态扫描两位共阳数码管实现 00→99 连续快速计数。 主循环计数 0→99 循环，拆成十位/个位后两位共阳数码管动态扫描，提供全量程两位计数显示。",
+  "formulas": [
+    {
+      "name": "计数",
+      "expression": "count = (count+1) mod 100",
+      "note": "00~99"
+    },
+    {
+      "name": "拆位",
+      "expression": "十位=count/10，个位=count%10",
+      "note": "动态扫描"
+    },
+    {
+      "name": "刷新",
+      "expression": "两位轮流点亮，刷新率 ≥50Hz",
+      "note": "无闪烁"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电运行",
+      "feedback": "两位数码管从 00 开始快速递增"
+    },
+    {
+      "trigger": "到 99 后下一拍",
+      "feedback": "回绕到 00 继续计数"
+    },
+    {
+      "trigger": "观察显示",
+      "feedback": "00~99 全量程循环"
     }
   ]
 }

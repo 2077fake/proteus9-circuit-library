@@ -1,7 +1,7 @@
 {
   "id": "mcu-27-2dig-00to23",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "51 单片机双位数码管 00~23 小时计数器",
   "subtitle": "24 小时制数字钟小时模块原型",
   "category": "mcu-8051",
@@ -27,6 +27,38 @@
     {
       "file": "01-mcu-27-2dig-00to23.png",
       "label": "51 单片机双位数码管 00~23 小时计数器"
+    }
+  ],
+  "logicAnalysis": "双位共阳数码管按 00→23→00 模 24 循环走时。 小时变量按 00→23→00 模 24 递增，拆位后两位动态扫描显示，模拟 24 小时制数字钟的小时模块。",
+  "formulas": [
+    {
+      "name": "计数",
+      "expression": "hour = (hour+1) mod 24",
+      "note": "00~23"
+    },
+    {
+      "name": "显示拆位",
+      "expression": "十位=hour/10，个位=hour%10",
+      "note": "动态扫描"
+    },
+    {
+      "name": "时基",
+      "expression": "每 1 小时等效计时单位 +1",
+      "note": "仿真中加速显示"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电运行",
+      "feedback": "两位数码管按小时递增显示"
+    },
+    {
+      "trigger": "显示到 23 后",
+      "feedback": "下一拍回到 00，完成 24 小时循环"
+    },
+    {
+      "trigger": "持续运行",
+      "feedback": "00→23 模 24 计数"
     }
   ]
 }

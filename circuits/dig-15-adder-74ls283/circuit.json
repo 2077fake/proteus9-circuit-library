@@ -1,7 +1,7 @@
 {
   "id": "dig-15-adder-74ls283",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "74LS283 四位超前进位二进制加法器",
   "subtitle": "数电与计组核心算术器件 · 并行求和 + BCD 数码管 + 四位探针",
   "category": "digital-logic",
@@ -30,6 +30,38 @@
     {
       "file": "01-四位加法器_5加3等于8.png",
       "label": "A=101₂(5) + B=011₂(3) = 8（1000₂）"
+    }
+  ],
+  "logicAnalysis": "74LS283 四位超前进位加法器有 A3~A0、B3~B0 两组 4 位加数输入和最低位进位 C0，全部由交互开关/拨码输入。内部先行进位逻辑并行算出各位进位，四位全加结果 S3~S0 实时送入 BCD 数码管与二进制探针，C4 指示和数 ≥16 时的进位。组合逻辑无时钟，任何一侧输入改变，和数与进位立即更新。",
+  "formulas": [
+    {
+      "name": "四位加法",
+      "expression": "S = (A + B + C0) mod 16",
+      "note": "A、B 各 0~15，C0=0/1"
+    },
+    {
+      "name": "进位输出",
+      "expression": "C4 = 1 当 A + B + C0 ≥ 16，否则 0",
+      "note": "超前进位并行计算"
+    },
+    {
+      "name": "结果范围",
+      "expression": "S3~S0 ∈ 0000~1111（0~15）",
+      "note": "BCD 数码管与探针同时显示"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "拨动 A3~A0 或 B3~B0 输入开关",
+      "feedback": "和数 S3~S0 实时改变，数码管与四位探针同步更新"
+    },
+    {
+      "trigger": "使 A + B + C0 ≥ 16",
+      "feedback": "进位探针 C4=1，和数显示低 4 位 (A+B+C0−16)"
+    },
+    {
+      "trigger": "使 A + B + C0 < 16",
+      "feedback": "C4=0，结果直接以二进制与十进制数码管显示"
     }
   ]
 }

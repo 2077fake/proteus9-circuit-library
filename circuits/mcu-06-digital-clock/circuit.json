@@ -1,7 +1,7 @@
 {
   "id": "mcu-06-digital-clock",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-29",
+  "updated": "2027-01-02",
   "title": "六位数码管多功能数字时钟",
   "subtitle": "AT89C51 + 7SEG-MPX6-CA + 四键调时 + 秒点闪烁",
   "category": "mcu-8051",
@@ -39,6 +39,47 @@
     {
       "file": "08-确认后走时.png",
       "label": "调时完成并正常进位走时"
+    }
+  ],
+  "logicAnalysis": "完整的 24 小时制数字电子时钟：Timer0 定时中断计时与 0.5 s 秒点闪烁，6 位共阳数码管动态扫描显示 HH.MM.SS，配备选择/加/减/确认四按键实现选中位闪烁调时与边界回绕。 Timer0 产生基准定时中断，固件在其中累计 500ms 翻转秒点标志、每 1 秒秒加 1 并处理进位（秒 60→分、分 60→时、时 24→0）；主循环动态扫描 6 位共阳数码管显示 HH.MM.SS，四按键分别为选择位、加、减、确认，选中位闪烁提示当前调时对象。",
+  "formulas": [
+    {
+      "name": "计时基准",
+      "expression": "1s = N_tick × T_tick；0.5s 翻转冒号/秒点",
+      "note": "Timer0 中断分频"
+    },
+    {
+      "name": "进制回绕",
+      "expression": "秒、分：mod 60；时：mod 24",
+      "note": "边界自动回绕"
+    },
+    {
+      "name": "扫描刷新",
+      "expression": "每位点亮时间 1~2ms，整屏刷新 ≥50Hz",
+      "note": "6 位动态扫描无闪烁"
+    },
+    {
+      "name": "调时",
+      "expression": "加/减键对选中位 ±1 并按进制回绕",
+      "note": "选择键切换位置"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电运行",
+      "feedback": "6 位共阳数码管按 24 小时制走时，秒点每秒闪烁"
+    },
+    {
+      "trigger": "按选择键",
+      "feedback": "选中位（时/分/秒）开始闪烁，进入调时状态"
+    },
+    {
+      "trigger": "按加/减键",
+      "feedback": "选中位数值 ±1，越界按 60/24 回绕"
+    },
+    {
+      "trigger": "按确认键",
+      "feedback": "保存并退出调时，时钟从新值继续走时"
     }
   ]
 }

@@ -28,5 +28,28 @@
       "file": "01-dig-241-or4-tree.png",
       "label": "四输入或门级联逻辑（三片 74LS32 两级树）"
     }
+  ],
+  "logicAnalysis": "三片 74LS32 组成树形或逻辑：Y=(A+B)+(C+D)=A+B+C+D，任一输入为 1 输出即高。",
+  "formulas": [
+    {
+      "name": "四输入或",
+      "expression": "Y = A+B+C+D",
+      "note": "两级或门树"
+    },
+    {
+      "name": "真值",
+      "expression": "仅 0000 时 Y=0",
+      "note": "其余 15 组为 1"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "任一输入为 1",
+      "feedback": "输出 Y=1"
+    },
+    {
+      "trigger": "四路全 0",
+      "feedback": "输出 Y=0"
+    }
   ]
 }

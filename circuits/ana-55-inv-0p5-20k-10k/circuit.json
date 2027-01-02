@@ -31,5 +31,37 @@
       "file": "01-ana-55-inv-0p5-20k-10k.png",
       "label": "LM741 反相比例放大器（Av = -0.5）"
     }
+  ],
+  "logicAnalysis": "LM741 构成反相比例放大器：同相端接地，输入信号经 Rin=20kΩ 加到反相端，反馈电阻 Rf=10kΩ 跨接在输出与反相端之间形成深度负反馈。由于反相端≈虚地（0V），输入电流几乎全部流过 Rf，因此输出与输入反相且按 −Rf/Rin 比例放大；双电源供电保证正负输出电压都能线性摆动。",
+  "formulas": [
+    {
+      "name": "闭环电压增益",
+      "expression": "Av = −Rf / Rin",
+      "note": "= −10k / 20k = -0.5（标称 -0.5）"
+    },
+    {
+      "name": "输出关系",
+      "expression": "Vout = Av · Vin = −(Rf/Rin)·Vin",
+      "note": "输入 3V / 8V ⇒ 输出 -1.5V / -4V"
+    },
+    {
+      "name": "输入电阻",
+      "expression": "Ri ≈ Rin",
+      "note": "≈ 20 kΩ"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "SW1 切换到输入 3V",
+      "feedback": "输出实时变为 -1.5V（Av=-0.5）"
+    },
+    {
+      "trigger": "SW1 切换到输入 8V",
+      "feedback": "输出实时变为 -4V，与输入反相"
+    },
+    {
+      "trigger": "改变输入或反馈电阻（若替换参数）",
+      "feedback": "按 Av=-Rf/Rin 重新确定输出幅值，线性区由 ±12V 电源限制"
+    }
   ]
 }

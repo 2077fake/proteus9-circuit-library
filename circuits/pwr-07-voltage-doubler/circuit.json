@@ -1,7 +1,7 @@
 {
   "id": "pwr-07-voltage-doubler",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "二倍压整流升压电路（Greinacher 电荷泵倍压器）",
   "subtitle": "模电拓展高频考题 · 12Vrms 交流无电感升压至 ~31V DC",
   "category": "power-supply",
@@ -31,6 +31,38 @@
     {
       "file": "01-二倍压整流升压31V.png",
       "label": "12Vrms 交流经二倍压整流升压至 ~31V DC"
+    }
+  ],
+  "logicAnalysis": "Greinacher 二倍压电路由两只二极管与两只电容组成：负半周 D1 导通把 C1 充到交流峰值，正半周交流源与 C1 叠加经 D2 给 C2 充到约两倍峰值；理想空载输出约 2√2·Vrms 减二极管压降，12Vrms 理论约 31V DC，适合无电感倍压升压演示。",
+  "formulas": [
+    {
+      "name": "二倍压输出",
+      "expression": "Vout ≈ 2·√2·Vrms − 2·Vd",
+      "note": "≈ 2×16.97 − 1.4 ≈ 32.5V（空载）"
+    },
+    {
+      "name": "标称实测",
+      "expression": "12Vrms 50Hz ⇒ 约 31V DC",
+      "note": "带载略降"
+    },
+    {
+      "name": "电容耐压",
+      "expression": "C1、C2 需承受 ≥ Vpeak×2",
+      "note": "实际选 ≥50V"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "接通 12Vrms 交流输入",
+      "feedback": "电容逐周期电荷泵升压，输出升至约 31V DC"
+    },
+    {
+      "trigger": "带上负载",
+      "feedback": "输出略下降且纹波增大，倍压关系仍成立"
+    },
+    {
+      "trigger": "观察两只二极管交替导通",
+      "feedback": "负半周 C1 充电，正半周叠压向 C2 充电"
     }
   ]
 }

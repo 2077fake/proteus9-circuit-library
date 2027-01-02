@@ -30,5 +30,37 @@
       "file": "01-dig-203-ls283-sa2.png",
       "label": "74LS283 四位加 2 常数加法器"
     }
+  ],
+  "logicAnalysis": "74LS283 执行 4 位二进制加法 S = A + B + C0。本电路 B3~B0 固定接为 0010₂（2），C0=0，输入 A 由拨码开关给出：每一位全加器把 Ai、Bi 与低位进位相加，产生本位和 Si 与高位进位，因此 S3~S0 = (A + 2 + 0) mod 16，C4 为和数超出 15 时的进位。",
+  "formulas": [
+    {
+      "name": "四位加法",
+      "expression": "S = (A + B + C0) mod 16；C4 = 1 当 A + B + C0 ≥ 16",
+      "note": "B=0010₂，C0=0"
+    },
+    {
+      "name": "本电路算式",
+      "expression": "S = A + 2 + 0（mod 16）",
+      "note": "B3~B0 固定接线"
+    },
+    {
+      "name": "初值验算",
+      "expression": "A₀ = 5 ⇒ S = 5 + 2 + 0 = 7 ⇒ S=7，C4=0",
+      "note": "数码管与探针同时显示"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "拨动 A3~A0 输入开关",
+      "feedback": "和数 S3~S0 实时变为 (A + 2 + 0) mod 16，进位 C4 同步更新"
+    },
+    {
+      "trigger": "输入 A 使总和 ≥ 16",
+      "feedback": "C4 进位探针变 1，数码管显示低 4 位结果"
+    },
+    {
+      "trigger": "输入 A 使总和 < 16",
+      "feedback": "C4=0，结果直接以二进制与 BCD 数码管显示"
+    }
   ]
 }

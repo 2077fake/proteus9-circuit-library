@@ -1,7 +1,7 @@
 {
   "id": "ana-28-adder-avg",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "LM741 反相平均值电路（Vo = -(V1+V2)/2）",
   "subtitle": "R1=R2=20kΩ, Rf=10kΩ · 模拟均值计算",
   "category": "analog-555",
@@ -30,6 +30,38 @@
     {
       "file": "01-反相均值电路.png",
       "label": "LM741 反相平均值电路（Vo = -(V1+V2)/2）"
+    }
+  ],
+  "logicAnalysis": "LM741 反相求和放大器：各输入经各自电阻 R1、R2 汇入反相输入端，反馈电阻 Rf 形成深度负反馈，反相端虚地使各支路电流互不影响，总电流流过 Rf 产生输出 Vo=−(Rf/R1·V1 + Rf/R2·V2)。本电路对应权重 g1=0.5、g2=0.5。",
+  "formulas": [
+    {
+      "name": "反相求和",
+      "expression": "Vo = −[(Rf/R1)·V1 + (Rf/R2)·V2]",
+      "note": "每路权重 Rf/Ri = 10k/20k = 0.5"
+    },
+    {
+      "name": "平均值关系",
+      "expression": "Vo = −(V1 + V2)/2 = −0.5·(V1+V2)",
+      "note": "反相平均器，本质是等权求和再除以 2"
+    },
+    {
+      "name": "示例验算",
+      "expression": "V1=V2=2V ⇒ Vo=−2.00V；V1=2V、V2=0V ⇒ Vo=−1.00V",
+      "note": "输出始终为两输入负平均值"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "两输入均为 2V",
+      "feedback": "输出 −0.5×(2+2) = −2.00V"
+    },
+    {
+      "trigger": "V1=2V、V2=0V（或任一路单独变化）",
+      "feedback": "输出 −0.5×(2+0) = −1.00V，体现平均关系"
+    },
+    {
+      "trigger": "任一输入电压变化",
+      "feedback": "输出按两输入负平均值连续更新，两路权重各 0.5"
     }
   ]
 }

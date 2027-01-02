@@ -1,7 +1,7 @@
 {
   "id": "ifc-13-irlz44n-buzzer",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "IRLZ44N MOSFET 低边蜂鸣器驱动",
   "subtitle": "逻辑电平 MOSFET 驱动报警器",
   "category": "motor-interface",
@@ -27,6 +27,43 @@
     {
       "file": "01-MOSFET蜂鸣器.png",
       "label": "IRLZ44N MOSFET 低边蜂鸣器驱动"
+    }
+  ],
+  "logicAnalysis": "IRLZ44N 是逻辑电平 N 沟道功率 MOSFET，5V 逻辑电压即可使栅极充分增强。采用低边开关接法：负载接 12V 与漏极之间，源极接地，逻辑高电平加到栅极（经栅极电阻）时 RDS(on) 很低（毫欧级），负载电流流过；栅极低电平时沟道关断，负载断电。感性负载（电机/继电器）并联 1N4007 续流二极管吸收反峰。",
+  "formulas": [
+    {
+      "name": "导通条件",
+      "expression": "VGS > VGS(th)（IRLZ44N 约 1~2V，5V 充分导通）",
+      "note": "逻辑电平直接驱动"
+    },
+    {
+      "name": "导通压降/电流",
+      "expression": "VDS ≈ ID·RDS(on)（RDS(on)≈0.022Ω）",
+      "note": "大电流下损耗远低于三极管"
+    },
+    {
+      "name": "负载电流",
+      "expression": "ID ≈ (12 − VDS)/Rload",
+      "note": "由负载阻抗决定"
+    },
+    {
+      "name": "栅极驱动",
+      "expression": "静态栅极电流≈0，仅在开关瞬间充放电 Qg",
+      "note": "可串小电阻抑制振荡"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "GATE/CTRL 开关置 1（5V 高电平）",
+      "feedback": "VGS 升高使 MOSFET 导通，负载（电机/灯/蜂鸣器/LED）得电工作"
+    },
+    {
+      "trigger": "GATE/CTRL 开关置 0（0V）",
+      "feedback": "沟道关断，负载断电；电机/继电器能量经续流二极管释放"
+    },
+    {
+      "trigger": "切换感性负载的瞬间",
+      "feedback": "续流二极管导通钳位漏极反峰，保护 MOSFET"
     }
   ]
 }

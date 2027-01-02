@@ -31,5 +31,42 @@
       "file": "01-pwr-61-zener-5v1-390.png",
       "label": "1N4733A 并联稳压（5.1V，Rs=390Ω 限流优化）"
     }
+  ],
+  "logicAnalysis": "稳压二极管 1N47xx 反向并联在输出端，阳极接地、阴极经限流电阻 Rs=390Ω 接输入电源。当输入高于稳压值 Vz=5.1V 时二极管进入反向击穿区，端电压被钳位在 5.1V 附近：输入升高时 Rs 上压降增大、电流增大，而负载电压基本不变；输入过低或限流电阻过大导致电流小于维持电流时则失去稳压。",
+  "formulas": [
+    {
+      "name": "输出钳位",
+      "expression": "Vout ≈ Vz = 5.1 V（当 Vin > Vz 且 Iz 足够）",
+      "note": "反向击穿并联稳压"
+    },
+    {
+      "name": "稳压管电流",
+      "expression": "Iz ≈ (Vin − Vz)/Rs − Vz/RL",
+      "note": "Vin=15V 时 Iz≈23.1 mA"
+    },
+    {
+      "name": "稳压管功耗",
+      "expression": "Pz = Vz·Iz",
+      "note": "≈ 117.6 mW（选型需留裕量）"
+    },
+    {
+      "name": "输入波动对比",
+      "expression": "输入 9V 或 15V，输出均钳位约 5.1V",
+      "note": "负载变化由稳压管电流补偿"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "输入电源从 9V 切换到 15V",
+      "feedback": "输出电压表仍稳定在约 5.1V，多余电压落在 Rs 上"
+    },
+    {
+      "trigger": "输入低于 Vz（若可调至更低）",
+      "feedback": "稳压管截止，输出跟随输入（失去稳压）"
+    },
+    {
+      "trigger": "负载电阻改变",
+      "feedback": "负载电流由 Iz 与 Rs 电流自动重新分配，输出近似不变"
+    }
   ]
 }

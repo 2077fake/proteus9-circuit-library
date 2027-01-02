@@ -1,7 +1,7 @@
 {
   "id": "ana-02-opamp-inverting",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-29",
+  "updated": "2027-01-02",
   "title": "LM741 运算放大器反相比例放大电路",
   "subtitle": "双电源 ±12V 供电，Rin=10k / Rf=30k（Av = -3.0，双 DC 电压表实时读数）",
   "category": "analog-555",
@@ -34,6 +34,38 @@
     {
       "file": "02-仿真读数.png",
       "label": "实时仿真电压表读数（+2.00V → -6.00V）"
+    }
+  ],
+  "logicAnalysis": "LM741 构成反相比例放大器：同相端接地，输入信号经 Rin=10kΩ 加到反相端，反馈电阻 Rf=30kΩ 跨接在输出与反相端之间形成深度负反馈。由于反相端≈虚地（0V），输入电流几乎全部流过 Rf，因此输出与输入反相且按 −Rf/Rin 比例放大；双电源供电保证正负输出电压都能线性摆动。",
+  "formulas": [
+    {
+      "name": "闭环电压增益",
+      "expression": "Av = −Rf / Rin",
+      "note": "= −30k / 10k = -3（标称 -3）"
+    },
+    {
+      "name": "输出关系",
+      "expression": "Vout = Av · Vin = −(Rf/Rin)·Vin",
+      "note": "输入 2V / 5V ⇒ 输出 -6V / -15V"
+    },
+    {
+      "name": "输入电阻",
+      "expression": "Ri ≈ Rin",
+      "note": "≈ 10 kΩ"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "SW1 切换到输入 2V",
+      "feedback": "输出实时变为 -6V（Av=-3）"
+    },
+    {
+      "trigger": "SW1 切换到输入 5V",
+      "feedback": "输出实时变为 -15V，与输入反相"
+    },
+    {
+      "trigger": "改变输入或反馈电阻（若替换参数）",
+      "feedback": "按 Av=-Rf/Rin 重新确定输出幅值，线性区由 ±12V 电源限制"
     }
   ]
 }

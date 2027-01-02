@@ -31,5 +31,37 @@
       "file": "01-pwr-65-lm317-2p50v-5p00v.png",
       "label": "LM317T 可调稳压电源（2.50V ↔ 5.00V）"
     }
+  ],
+  "logicAnalysis": "LM317T 是三端可调线性稳压器，在输出端 OUT 与调整端 ADJ 之间维持 1.25V 基准电压，输出电压由外部分压电阻设定。本电路 R1=240Ω 固定，通过开关在 R2=240Ω 与 R3=720Ω 之间切换，从而把输出在 2.5V 与 5V 两档间调节；输入 VIN=12V 必须比输出高约 2~3V 才能维持稳压。",
+  "formulas": [
+    {
+      "name": "LM317 调压公式",
+      "expression": "Vout = 1.25·(1 + R2/R1) + Iadj·R2",
+      "note": "忽略 Iadj·R2（≈50µA×R2 很小）得 1.25·(1+R2/R1)"
+    },
+    {
+      "name": "两档输出",
+      "expression": "R2=240Ω ⇒ Vout≈2.5V；R3=720Ω ⇒ Vout≈5V",
+      "note": "标称 2.5V / 5V"
+    },
+    {
+      "name": "压差与功耗",
+      "expression": "稳压条件 Vin − Vout ≥ 2V；Pd ≈ (Vin−Vout)·Iout",
+      "note": "当前 Vin=12V，最坏压差约 9.5V"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "拨动档位开关接入 R2 支路",
+      "feedback": "ADJ 分压变化，输出电压表升至约 2.5V"
+    },
+    {
+      "trigger": "拨动档位开关接入 R3 支路",
+      "feedback": "输出电压切换为约 5V"
+    },
+    {
+      "trigger": "输入电压降低接近输出电压",
+      "feedback": "压差不足进入 dropout，输出不再稳压并随输入下降"
+    }
   ]
 }

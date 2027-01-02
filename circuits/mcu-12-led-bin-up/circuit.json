@@ -1,7 +1,7 @@
 {
   "id": "mcu-12-led-bin-up",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "51 单片机 8 位二进制 LED 加法计数器",
   "subtitle": "P1 口 00000000→11111111 递增显示",
   "category": "mcu-8051",
@@ -27,6 +27,38 @@
     {
       "file": "01-mcu-12-led-bin-up.png",
       "label": "51 单片机 8 位二进制 LED 加法计数器"
+    }
+  ],
+  "logicAnalysis": "经典的 51 单片机二进制 LED 计数器，实时将 0~255 计数以取反低有效方式映射到 8 路彩灯。 主循环把 8 位计数变量从 0x00 加到 0xFF 后回绕，取反后送 P1 口以低有效驱动 8 路 LED，LED 二进制亮度直观对应 0~255。",
+  "formulas": [
+    {
+      "name": "计数范围",
+      "expression": "0~255（0x00~0xFF），mod 256",
+      "note": "8 位无符号"
+    },
+    {
+      "name": "显示映射",
+      "expression": "P1 = ~count（低有效点亮）",
+      "note": "LED 亮灭对应二进制位"
+    },
+    {
+      "name": "节拍",
+      "expression": "计数值每 T_delay 加 1",
+      "note": "延时控制速度"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电运行",
+      "feedback": "LED 按 00000000→11111111 二进制递增闪烁"
+    },
+    {
+      "trigger": "计数值到 255",
+      "feedback": "下一拍回绕到 0，重新开始"
+    },
+    {
+      "trigger": "观察 8 路 LED",
+      "feedback": "各位按 2^0~2^7 权值依次增亮"
     }
   ]
 }

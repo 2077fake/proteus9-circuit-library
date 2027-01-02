@@ -98,6 +98,9 @@ REQUIRED_META = (
     "components",
     "tags",
     "usageNote",
+    "logicAnalysis",
+    "formulas",
+    "triggerFeedback",
     "images",
     "updated",
 )
@@ -303,6 +306,25 @@ class Gate:
                 isinstance(x, str) and x.strip() for x in value
             ):
                 self.error(cid, "manifest", f"{key} must be a non-empty list of strings")
+        if not isinstance(meta.get("logicAnalysis"), str) or not meta.get("logicAnalysis", "").strip():
+            self.error(cid, "manifest", "logicAnalysis must be a non-empty string")
+        formulas = meta.get("formulas")
+        if not isinstance(formulas, list) or not formulas or not all(
+            isinstance(x, dict)
+            and isinstance(x.get("name"), str) and x.get("name", "").strip()
+            and isinstance(x.get("expression"), str) and x.get("expression", "").strip()
+            and isinstance(x.get("note", ""), str)
+            for x in formulas
+        ):
+            self.error(cid, "manifest", "formulas must be a non-empty list of {name, expression, note}")
+        triggers = meta.get("triggerFeedback")
+        if not isinstance(triggers, list) or not triggers or not all(
+            isinstance(x, dict)
+            and isinstance(x.get("trigger"), str) and x.get("trigger", "").strip()
+            and isinstance(x.get("feedback"), str) and x.get("feedback", "").strip()
+            for x in triggers
+        ):
+            self.error(cid, "manifest", "triggerFeedback must be a non-empty list of {trigger, feedback}")
         images = meta.get("images")
         if not isinstance(images, list) or not images:
             self.error(cid, "manifest", "images must be a non-empty list")
@@ -540,7 +562,10 @@ class Gate:
         if meta is not None:
             if entry.get("manifestFingerprint") != catalog_contract.manifest_fingerprint(meta):
                 self.error(cid, "site", "manifestFingerprint is stale — run pipeline.py catalog")
-            for field in ("title", "category", "difficulty", "components", "tags", "summary", "highlights"):
+            for field in (
+                "title", "category", "difficulty", "components", "tags", "summary", "highlights",
+                "logicAnalysis", "formulas", "triggerFeedback",
+            ):
                 if entry.get(field) != meta.get(field):
                     self.error(cid, "site", f"site entry field {field!r} differs from circuit.json — run catalog")
             has_fw_files = bool(

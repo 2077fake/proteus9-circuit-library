@@ -1,7 +1,7 @@
 {
   "id": "mcu-21-7seg-9to0",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "51 单片机共阳数码管 9~0 倒计时显示",
   "subtitle": "简易红绿灯/发射倒计时原型",
   "category": "mcu-8051",
@@ -27,6 +27,38 @@
     {
       "file": "01-mcu-21-7seg-9to0.png",
       "label": "51 单片机共阳数码管 9~0 倒计时显示"
+    }
+  ],
+  "logicAnalysis": "共阳数码管查表倒序显示 9→8→...→0→9 循环倒计时。 段码表按倒序查表：9→8→…→0→9 循环，适合做倒计时/发射前显示演示。",
+  "formulas": [
+    {
+      "name": "倒序",
+      "expression": "idx = (idx−1) mod 10，初值 9",
+      "note": "倒计时序列"
+    },
+    {
+      "name": "段码",
+      "expression": "P0 = TABLE[idx]（共阳）",
+      "note": "0~9 显示"
+    },
+    {
+      "name": "节拍",
+      "expression": "每 T 秒切换一位",
+      "note": "延时控制"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电运行",
+      "feedback": "数码管从 9 开始倒序显示"
+    },
+    {
+      "trigger": "显示到 0 后",
+      "feedback": "自动回到 9 开始下一轮倒计时"
+    },
+    {
+      "trigger": "持续运行",
+      "feedback": "9→0→9 循环"
     }
   ]
 }

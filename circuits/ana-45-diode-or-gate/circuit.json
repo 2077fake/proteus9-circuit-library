@@ -1,7 +1,7 @@
 {
   "id": "ana-45-diode-or-gate",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "二极管“或”门逻辑电路（2×1N4148）",
   "subtitle": "数电分立元件入门考题 · 正极钳位取大值",
   "category": "analog-555",
@@ -29,6 +29,38 @@
     {
       "file": "01-二极管或门.png",
       "label": "二极管“或”门逻辑电路（2×1N4148）"
+    }
+  ],
+  "logicAnalysis": "两只 1N4148 二极管正极分别接输入、负极并接输出，输出端经 10kΩ 下拉电阻到地，构成二极管“或”门。任一输入为高时对应二极管正偏导通，把输出钳位在输入高电平减去一个管压降；两输入都低时输出被下拉为 0。",
+  "formulas": [
+    {
+      "name": "输出逻辑",
+      "expression": "Vout ≈ max(V1, V2) − 0.7 V",
+      "note": "二极管正向压降 VF≈0.7V"
+    },
+    {
+      "name": "逻辑真值",
+      "expression": "任一输入高 ⇒ 输出高；全低 ⇒ 输出低",
+      "note": "正逻辑或"
+    },
+    {
+      "name": "下拉电流",
+      "expression": "I = Vout/10kΩ",
+      "note": "保证全低时可靠输出 0V"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "输入变为 5V（另一路 0V）",
+      "feedback": "对应二极管导通，输出约 4.3V 高电平"
+    },
+    {
+      "trigger": "两路输入均为 0V",
+      "feedback": "两只二极管截止，下拉电阻把输出拉为 0V"
+    },
+    {
+      "trigger": "两路同时为高",
+      "feedback": "输出由较高一路钳位，约高输入减 0.7V"
     }
   ]
 }

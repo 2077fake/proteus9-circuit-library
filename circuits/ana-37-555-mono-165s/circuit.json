@@ -1,7 +1,7 @@
 {
   "id": "ana-37-555-mono-165s",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "NE555 单稳态触发器（脉宽 1.65s）",
   "subtitle": "R2=150k, C2=10uF · Tw ≈ 1.1RC = 1.65s",
   "category": "analog-555",
@@ -31,6 +31,38 @@
     {
       "file": "01-555单稳态_1.65s.png",
       "label": "NE555 单稳态触发器（脉宽 1.65s）"
+    }
+  ],
+  "logicAnalysis": "NE555 接成单稳态触发器：静态时 OUT 为低，C 放电完毕。TRIG 端收到低于 1/3 VCC 的负脉冲后，内部触发器置位，OUT 立即翻高（约 4.9V）点亮绿灯，同时内部放电管截止，C 经 R 按指数规律充电；当电容电压上升到 2/3 VCC（约 3.33V）时，比较器使触发器复位，OUT 回到低电平、C 迅速放电，输出一个宽度固定的单脉冲。",
+  "formulas": [
+    {
+      "name": "单稳态脉宽",
+      "expression": "Tw ≈ 1.1·R·C",
+      "note": "R=150kΩ，C=10µF ⇒ Tw≈1.65 s（标称 1.65 s）"
+    },
+    {
+      "name": "充电规律",
+      "expression": "Vc(t) = VCC·(1 − e^(−t/(R·C)))",
+      "note": "充到 2/3 VCC 时翻转"
+    },
+    {
+      "name": "阈值条件",
+      "expression": "Vc = (2/3)·VCC ≈ 3.33 V（VCC=5V）",
+      "note": "比较器翻转点"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "按下 TRIG 触发键（TRIG < 1/3 VCC）",
+      "feedback": "OUT 立即跳高（约 4.9V），绿灯点亮，进入暂稳态"
+    },
+    {
+      "trigger": "经过 Tw 后 C 电压达到 2/3 VCC",
+      "feedback": "比较器复位，OUT 自动回低，绿灯熄灭"
+    },
+    {
+      "trigger": "暂稳态期间再次触发",
+      "feedback": "单稳态被重新计时/保持，输出脉宽不叠加"
     }
   ]
 }

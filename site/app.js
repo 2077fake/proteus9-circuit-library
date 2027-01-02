@@ -638,6 +638,42 @@
     const playCmd = `python scripts/pipeline.py play ${item.id}`;
 
     const thumbs = images.map((im, idx) => `<button type="button" class="g-thumb${idx === 0 ? " active" : ""}" data-idx="${idx}" aria-label="查看第 ${idx + 1} 张图：${esc(im.label)}"><img src="${esc(im.src)}" alt="" loading="lazy" /></button>`).join("");
+    const analysisFormulas = Array.isArray(item.formulas) ? item.formulas : [];
+    const analysisTriggers = Array.isArray(item.triggerFeedback) ? item.triggerFeedback : [];
+    const analysisHtml = `
+      <div class="analysis-grid">
+        <section class="analysis-panel analysis-logic">
+          <div class="analysis-head">
+            <span class="analysis-icon">${icon("cpu")}</span>
+            <div><span class="analysis-kicker">LOGIC ANALYSIS</span><h4>逻辑分析</h4></div>
+          </div>
+          <p class="analysis-text">${esc(item.logicAnalysis || "暂无逻辑分析")}</p>
+        </section>
+        <section class="analysis-panel analysis-formulas">
+          <div class="analysis-head">
+            <span class="analysis-icon">${icon("calculator")}</span>
+            <div><span class="analysis-kicker">KEY FORMULAS</span><h4>计算公式</h4></div>
+          </div>
+          <div class="formula-list">${analysisFormulas.map((f) => `
+            <div class="formula-item">
+              <div class="formula-name">${esc(f.name || "")}</div>
+              <div class="formula-expr">${esc(f.expression || "")}</div>
+              ${f.note ? `<div class="formula-note">${esc(f.note)}</div>` : ""}
+            </div>`).join("")}</div>
+        </section>
+      </div>
+      <section class="analysis-panel analysis-triggers">
+        <div class="analysis-head">
+          <span class="analysis-icon">${icon("spark")}</span>
+          <div><span class="analysis-kicker">TRIGGER &amp; FEEDBACK</span><h4>行为触发与反馈</h4></div>
+        </div>
+        <div class="tf-list">${analysisTriggers.map((t, idx) => `
+          <div class="tf-row">
+            <div class="tf-cell tf-trigger"><span class="tf-badge">触发 ${idx + 1}</span><span>${esc(t.trigger || "")}</span></div>
+            <div class="tf-arrow" aria-hidden="true">→</div>
+            <div class="tf-cell tf-feedback"><span class="tf-badge tf-badge-fb">反馈</span><span>${esc(t.feedback || "")}</span></div>
+          </div>`).join("")}</div>
+      </section>`;
 
     els.modalContent.innerHTML = `
       <div class="modal-header" style="--cat-color:${cat.accent}">
@@ -692,6 +728,7 @@
           <div class="bom-chips">${(item.components || []).map((c) => `<span class="bom-chip">${esc(c)}</span>`).join("")}</div>
         </div>
       </div>
+      ${analysisHtml}
       ${item.sourceCode ? `<div class="code-panel">
         <div class="code-head"><span>51 单片机固件源码（${esc(item.sourceFile || "main.c / main.asm")}）</span><button type="button" class="copy-code-btn" id="copyCodeBtn">复制源码</button></div>
         <pre><code id="codeBlock">${esc(item.sourceCode)}</code></pre>
@@ -1025,7 +1062,7 @@
   /* ---------------- 启动 ---------------- */
   initCustomSelect(els.familySelect);
   initCustomSelect(els.sortSelect);
-  fetch("data/circuits.json?v=eeb26711")
+  fetch("data/circuits.json?v=25001efd")
     .then((r) => {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();

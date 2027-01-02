@@ -29,5 +29,28 @@
       "file": "01-dig-237-eq2-74ls266.png",
       "label": "两位二进制相等比较器（双 XNOR + AND）"
     }
+  ],
+  "logicAnalysis": "两位分别用同或门比较得 E1=~(A1⊕B1)、E0=~(A0⊕B0)，再经 74LS08 与门合并：EQUAL=E1·E0，只有两位都相等时输出 1。",
+  "formulas": [
+    {
+      "name": "两位判等",
+      "expression": "EQUAL = (A1⊙B1)·(A0⊙B0)",
+      "note": "双 XNOR + AND"
+    },
+    {
+      "name": "等价",
+      "expression": "EQUAL=1 ⇔ A1B1 = A0B0",
+      "note": "两位完全相同"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "两位输入都对应相等",
+      "feedback": "EQUAL=1"
+    },
+    {
+      "trigger": "任一位不相等",
+      "feedback": "EQUAL=0"
+    }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "ana-06-opamp-subtractor",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "LM741 差分减法运算电路（Vo = V2 - V1）",
   "subtitle": "模电传感器电桥调理核心考题 · 四等阻对称差分放大",
   "category": "analog-555",
@@ -30,6 +30,38 @@
     {
       "file": "01-差分减法运算.png",
       "label": "四等阻差分减法器输出电压实测"
+    }
+  ],
+  "logicAnalysis": "LM741 差分减法放大器：同相支路与反相支路电阻按 Rf/R 匹配，利用叠加定理与虚短虚断可得输出只与两输入之差有关：Vo = (Rf/R)·(V2 − V1)。本电路比例系数 Av=1，四电阻对称匹配保证共模抑制；V1=3V 固定，V2 在 4V/2V 切换，双极性输出由 ±12V 双电源支持。",
+  "formulas": [
+    {
+      "name": "差分输出",
+      "expression": "Vo = (Rf/R)·(V2 − V1)",
+      "note": "本电路 Vo = 1·(V2 − V1)"
+    },
+    {
+      "name": "输入组合",
+      "expression": "V1=3V 固定，V2 在 4V/2V 切换",
+      "note": "经单刀双掷开关切换"
+    },
+    {
+      "name": "输出验算",
+      "expression": "Vo ≈ 1 V / -1 V",
+      "note": "与双电压表读数一致"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "V2 切到较高档",
+      "feedback": "Vo 立即变为 1V（= 1×(V2−V1)）"
+    },
+    {
+      "trigger": "V2 切到较低档",
+      "feedback": "Vo 立即变为 -1V，可能进入负半周"
+    },
+    {
+      "trigger": "两输入相等（若可调到 V1=V2）",
+      "feedback": "输出为 0V，体现差模放大与共模抑制"
     }
   ]
 }

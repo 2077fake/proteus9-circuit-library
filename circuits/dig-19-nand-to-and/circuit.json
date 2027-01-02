@@ -1,7 +1,7 @@
 {
   "id": "dig-19-nand-to-and",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "双与非门 74LS00 构建与门（AND）",
   "subtitle": "德摩根等价转换 · 与非-非级联",
   "category": "digital-logic",
@@ -28,6 +28,29 @@
     {
       "file": "01-与非转与门.png",
       "label": "双与非门 74LS00 构建与门（AND）"
+    }
+  ],
+  "logicAnalysis": "前级与非门产生 (A·B)'，后级与非门两输入短接当作反相器，二次取反得到 Y = (A·B)'' = A·B。",
+  "formulas": [
+    {
+      "name": "与关系",
+      "expression": "Y = (A·B)'' = A·B",
+      "note": "两级 74LS00"
+    },
+    {
+      "name": "真值",
+      "expression": "仅 A=B=1 时 Y=1",
+      "note": "其余输出 0"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "A=1 且 B=1",
+      "feedback": "输出探针 Y=1"
+    },
+    {
+      "trigger": "A、B 任一为 0",
+      "feedback": "输出探针 Y=0"
     }
   ]
 }

@@ -28,5 +28,28 @@
       "file": "01-dig-240-and4-tree.png",
       "label": "四输入与门级联逻辑（三片 74LS08 两级树）"
     }
+  ],
+  "logicAnalysis": "三片 74LS08 组成两级平衡与树：前级两个门分别算 A·B 与 C·D，末级与门合并 Y=ABCD。",
+  "formulas": [
+    {
+      "name": "四输入与",
+      "expression": "Y = (A·B)·(C·D) = A·B·C·D",
+      "note": "两级与门树"
+    },
+    {
+      "name": "真值",
+      "expression": "仅 1111 时 Y=1",
+      "note": "其余 15 组为 0"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "四路输入全部为 1",
+      "feedback": "输出 Y=1"
+    },
+    {
+      "trigger": "任一输入为 0",
+      "feedback": "输出 Y=0"
+    }
   ]
 }

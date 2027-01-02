@@ -1,7 +1,7 @@
 {
   "id": "mcu-14-led-gray-code",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "51 单片机格雷码 LED 计数器",
   "subtitle": "相邻步仅翻转 1 颗 LED · 0~15 格雷序列",
   "category": "mcu-8051",
@@ -27,6 +27,38 @@
     {
       "file": "01-mcu-14-led-gray-code.png",
       "label": "51 单片机格雷码 LED 计数器"
+    }
+  ],
+  "logicAnalysis": "利用查表输出 4 位反射格雷码（每次仅改变 1 位），直观对比自然二进制码与格雷码区别。 固件用查表输出 4 位反射格雷码序列（0,1,3,2,6,7,5,4,12,13,15,14,10,11,9,8），任意相邻状态仅一位变化，与普通二进制计数形成对比。",
+  "formulas": [
+    {
+      "name": "格雷码",
+      "expression": "G = B ⊕ (B>>1)",
+      "note": "反射格雷码"
+    },
+    {
+      "name": "序列",
+      "expression": "0~15 共 16 个状态循环",
+      "note": "每步仅 1 位翻转"
+    },
+    {
+      "name": "显示",
+      "expression": "4 位输出映射到 LED",
+      "note": "低有效按电路定义"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电运行",
+      "feedback": "4 路 LED 按格雷序列循环点亮"
+    },
+    {
+      "trigger": "每一步计数",
+      "feedback": "与上一步相比仅一颗 LED 翻转，无多位竞争"
+    },
+    {
+      "trigger": "循环到 15 后",
+      "feedback": "回到 0 继续循环"
     }
   ]
 }

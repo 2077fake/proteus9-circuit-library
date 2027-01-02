@@ -1,7 +1,7 @@
 {
   "id": "pwr-02-bridge-rectifier",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "单相桥式整流与电容滤波切换实验",
   "subtitle": "同济/华科/交大模电直流电源必考母题 · 12Vrms 50Hz",
   "category": "power-supply",
@@ -34,6 +34,38 @@
     {
       "file": "01-电容滤波直流输出.png",
       "label": "接入 470µF 滤波电容后的平滑直流输出"
+    }
+  ],
+  "logicAnalysis": "单相桥式整流电路利用四只 1N4007 组成全波整流桥，12Vrms 50Hz 交流输入在正负半周分别有两只二极管导通，把交流变为脉动直流；并联滤波电容后，电容在峰值附近充电、其余时间向负载放电，输出趋于平滑直流（带载时叠加纹波）。",
+  "formulas": [
+    {
+      "name": "整流输出（无滤波）",
+      "expression": "Vdc ≈ 0.9·Vrms = 0.9×12 ≈ 10.8V",
+      "note": "全波/桥式整流"
+    },
+    {
+      "name": "带滤波峰值",
+      "expression": "Vpeak ≈ √2·Vrms − 2·Vd ≈ 1.414×12 − 1.4 ≈ 15.6V",
+      "note": "二极管压降 2×0.7V"
+    },
+    {
+      "name": "纹波估算",
+      "expression": "Vr ≈ Iload/(2·f·C)",
+      "note": "f=50Hz，全波 100Hz 脉动"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "接通 12Vrms 交流输入",
+      "feedback": "整流桥输出脉动直流，电压表建立读数"
+    },
+    {
+      "trigger": "接入滤波电容",
+      "feedback": "输出抬升并平滑，纹波明显减小"
+    },
+    {
+      "trigger": "改变负载/滤波切换开关",
+      "feedback": "比较滤波前后波形与电压表读数差异"
     }
   ]
 }

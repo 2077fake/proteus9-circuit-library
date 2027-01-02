@@ -1,7 +1,7 @@
 {
   "id": "mcu-07-pwm-motor",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "51 单片机定时器 PWM 三档直流电机调速",
   "subtitle": "高校单片机课程设计经典题 · AT89C51 + IRLZ44N MOSFET + 档位数码管",
   "category": "mcu-8051",
@@ -35,6 +35,47 @@
     {
       "file": "01-一档低速PWM调速.png",
       "label": "上电默认 1 档（30% 占空比）平稳低速运行"
+    }
+  ],
+  "logicAnalysis": "高校《单片机原理及应用》期末大作业高频经典题：AT89C51 利用 Timer0 定时中断生成 200 Hz 软件 PWM 信号（30% / 60% / 100% 三档占空比），驱动逻辑电平功率 MOSFET IRLZ44N 与续流二极管 1N4007 控制 12V 直流电机无级平滑调速，并同步通过共阳数码管与绿/黄/红三色 LED 指示当前档位。 Timer0 定时中断以 200Hz 频率运行，每个周期计数 0~4（5 个时隙），根据当前档位占空比 30%/60%/100% 在高电平计数值时输出 PWM=1、其余输出 0，经 IRLZ44N 驱动 12V 电机；档位同时用共阳数码管与绿/黄/红 LED 指示，K1 按键循环切换三档。",
+  "formulas": [
+    {
+      "name": "PWM 频率",
+      "expression": "f_PWM = 1/(T_pwm) = 200 Hz（定时中断周期 5ms）",
+      "note": "软件 PWM 由 Timer0 产生"
+    },
+    {
+      "name": "占空比",
+      "expression": "D = T_on/T_pwm = 30% / 60% / 100%",
+      "note": "三档速度"
+    },
+    {
+      "name": "平均电压/转速",
+      "expression": "V_avg = D·12V；n ≈ K·(V_avg − Ia·Ra)",
+      "note": "转速随 D 增大而升高"
+    },
+    {
+      "name": "档位指示",
+      "expression": "数码管 1/2/3 + 绿/黄/红 LED",
+      "note": "同步显示当前档"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电运行",
+      "feedback": "默认 1 档 30% 占空比，电机低速转动，绿灯亮、数码管显示 1"
+    },
+    {
+      "trigger": "按下 K1",
+      "feedback": "切换到 2 档 60%，平均电压升高、转速加快，黄灯亮"
+    },
+    {
+      "trigger": "再按 K1",
+      "feedback": "切换到 3 档 100%，电机全速转动，红灯亮"
+    },
+    {
+      "trigger": "继续按 K1",
+      "feedback": "循环回到 1 档 30%"
     }
   ]
 }

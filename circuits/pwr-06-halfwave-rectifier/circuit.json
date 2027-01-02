@@ -1,7 +1,7 @@
 {
   "id": "pwr-06-halfwave-rectifier",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "单相半波整流与电容滤波对比电路",
   "subtitle": "模电整流滤波基础对照题 · 12Vrms 50Hz + 单二极管 1N4007",
   "category": "power-supply",
@@ -32,6 +32,38 @@
     {
       "file": "01-半波整流电容滤波.png",
       "label": "单相半波整流接 470µF 滤波输出"
+    }
+  ],
+  "logicAnalysis": "单相半波整流只使用一只 1N4007：交流正半周二极管导通给电容充电/向负载供电，负半周截止由电容维持输出；滤波电容使输出接近峰值但纹波较大，适合与桥式整流对比理解导通角与纹波频率。",
+  "formulas": [
+    {
+      "name": "半波整流平均值",
+      "expression": "Vdc ≈ 0.45·Vrms ≈ 0.45×12 ≈ 5.4V",
+      "note": "无滤波"
+    },
+    {
+      "name": "峰值",
+      "expression": "Vpeak ≈ √2·Vrms − Vd ≈ 16.3V",
+      "note": "单管压降约 0.7V"
+    },
+    {
+      "name": "纹波",
+      "expression": "Vr ≈ Iload/(f·C)，f=50Hz",
+      "note": "半波脉动频率 50Hz"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "接通 12Vrms 输入",
+      "feedback": "正半周导通，输出建立约半波整流电压"
+    },
+    {
+      "trigger": "接入滤波电容",
+      "feedback": "输出接近峰值 16V 但 50Hz 纹波较桥式大"
+    },
+    {
+      "trigger": "切换滤波/负载对比开关",
+      "feedback": "观察带载后电压下降与纹波增大"
     }
   ]
 }

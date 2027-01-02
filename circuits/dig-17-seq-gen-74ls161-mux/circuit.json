@@ -1,7 +1,7 @@
 {
   "id": "dig-17-seq-gen-74ls161-mux",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "74LS161 + 74LS151 序列信号发生器（10110010）",
   "subtitle": "西电/成电/华科数电考研经典大题 · 计数器 + 数据选择器联合设计",
   "category": "digital-logic",
@@ -32,6 +32,38 @@
     {
       "file": "01-序列信号发生器运行.png",
       "label": "74LS161 扫描 74LS151 循环输出 10110010 序列"
+    }
+  ],
+  "logicAnalysis": "74LS161 的低三位 Q2Q1Q0 作为 74LS151 的地址 A2A1A0，每来一个时钟地址从 000 递增到 111，数据端 X0~X7 按目标序列 10110010 固定接 1 或 0；74LS151 将当前地址选中的数据直接送到输出，因此每 8 个时钟循环输出一遍 10110010。",
+  "formulas": [
+    {
+      "name": "序列长度",
+      "expression": "N = 8 位，f_out = f_clk / 8",
+      "note": "计数器低 3 位作地址"
+    },
+    {
+      "name": "输出方程",
+      "expression": "Y(t) = X[Q2Q1Q0(t)]，X = 1,0,1,1,0,0,1,0",
+      "note": "X0~X7 固定接 VCC/GND"
+    },
+    {
+      "name": "地址周期",
+      "expression": "Q2Q1Q0：000→001→…→111→000",
+      "note": "74LS161 低三位"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "每个时钟上升沿",
+      "feedback": "地址加 1，输出切换到下一位序列值"
+    },
+    {
+      "trigger": "地址为 0/2/3/6",
+      "feedback": "选中 Xi=1，输出探针高、绿灯亮"
+    },
+    {
+      "trigger": "地址为 1/4/5/7",
+      "feedback": "选中 Xi=0，输出探针低、绿灯灭，8 拍后重复"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "ana-40-emitter-follower",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "2N2222 射极跟随器（共集电极缓冲）",
   "subtitle": "Av ≈ 1 · Ve ≈ Vb - 0.7V 压降实测",
   "category": "analog-555",
@@ -29,6 +29,38 @@
     {
       "file": "01-射极跟随器.png",
       "label": "2N2222 射极跟随器（共集电极缓冲）"
+    }
+  ],
+  "logicAnalysis": "2N2222 集电极接 VCC、输出取自发射极，构成共集电极（射极跟随器）电路。基极电位被输入钳位在 Vin，发射极电位始终比基极低一个 VBE≈0.7V，因此 Av≈1 且输入输出同相，具有高输入阻抗、低输出阻抗，适合做缓冲隔离。",
+  "formulas": [
+    {
+      "name": "电压增益",
+      "expression": "Av = Ve/Vb ≈ 1（略小于 1）",
+      "note": "射极跟随"
+    },
+    {
+      "name": "发射极电位",
+      "expression": "Ve ≈ Vb − 0.7 V",
+      "note": "硅管 VBE≈0.7V"
+    },
+    {
+      "name": "输入输出",
+      "expression": "输入 5V/8V ⇒ 输出约 4.3V/7.3V",
+      "note": "实时电压表验证"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "输入切换到 5V",
+      "feedback": "VE 电压表约 4.3V，跟随输入"
+    },
+    {
+      "trigger": "输入切换到 8V",
+      "feedback": "VE 约 7.3V，仍保持 0.7V 压降"
+    },
+    {
+      "trigger": "负载变化",
+      "feedback": "射极跟随器输出阻抗低，输出电压基本不变"
     }
   ]
 }
