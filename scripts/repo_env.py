@@ -26,7 +26,6 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES_DIR = REPO_ROOT / "assets" / "templates"
 CACHE_ENGINE_DIR = REPO_ROOT / ".cache" / "atelier-51"
-LEGACY_ENGINE_DIR = Path(r"F:\相关项目\数字IC设计\keil-proteus-8051-lab")
 
 ENGINE_GIT_URL = "https://github.com/2077fake/atelier-51.git"
 ENGINE_ZIP_URL = "https://codeload.github.com/2077fake/atelier-51/zip/refs/heads/main"
@@ -122,7 +121,7 @@ def is_engine_root(path: Path) -> bool:
     )
 
 
-def find_engine(*, allow_legacy: bool = True) -> Path | None:
+def find_engine(*, allow_legacy: bool = False) -> Path | None:  # noqa: ARG001
     env_root = os.environ.get("ATELIER51_ROOT")
     candidates: list[Path] = []
     if env_root:
@@ -143,8 +142,6 @@ def find_engine(*, allow_legacy: bool = True) -> Path | None:
                 return root
     except Exception:
         pass
-    if allow_legacy and is_engine_root(LEGACY_ENGINE_DIR):
-        return LEGACY_ENGINE_DIR.resolve()
     return None
 
 

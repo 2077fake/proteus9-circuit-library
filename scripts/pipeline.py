@@ -32,12 +32,10 @@
 from __future__ import annotations
 
 import argparse
-import difflib
 import hashlib
 import importlib
-import platform
 import json
-import os
+import platform
 import re
 import subprocess
 import sys
@@ -1026,8 +1024,26 @@ def cmd_doctor(args: argparse.Namespace) -> int:
             ok(f"ProPilot MCP 端口 {port}", "空闲可用（脚本启动 Proteus 时会自动接管）")
 
     counts = {"OK": 0, "FIXED": 0, "WARN": 0, "FAIL": 0}
-    for status, label, detail in checks:
+    for status, _label, _detail in checks:
         counts[status] += 1
+    if getattr(args, "json", False):
+        print(
+            json.dumps(
+                {
+                    "ok": counts["FAIL"] == 0,
+                    "counts": counts,
+                    "checks": [
+                        {"status": status, "label": label, "detail": detail}
+                        for status, label, detail in checks
+                    ],
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+        )
+        return 1 if counts["FAIL"] else 0
+
+    for status, label, detail in checks:
         suffix = f"  —  {detail}" if detail else ""
         print(f"  [{status:5}] {label}{suffix}")
     print(
@@ -1190,7 +1206,7 @@ def cmd_play(args: argparse.Namespace) -> int:
             else:
                 page = mc51_run.page_map(session)
                 for idx, item in enumerate(actions[: args.max_actions or len(actions)], start=1):
-                    click_pt, settle_s, hold_ms = item[0], float(item[1]), int(item[2])
+                    click_pt, settle_s = item[0], float(item[1])
                     session.run()
                     if click_pt is not None:
                         px, py = page.to_pixel(*click_pt)
@@ -1370,6 +1386,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_doc = sub.add_parser("doctor", help="环境体检：Proteus 路径/版本、ProPilot MCP、引擎、模板")
     p_doc.add_argument("--fix", action="store_true", help="自动拉取缺失引擎到 .cache/ 并开启注册表 ProPilot MCP")
+    p_doc.add_argument("--json", action="store_true", help="输出 JSON 报告")
     p_doc.set_defaults(func=cmd_doctor)
 
     p_play = sub.add_parser("play", help="在 Proteus 9.1 中打开并运行电路（默认保持窗口打开交给你玩）")

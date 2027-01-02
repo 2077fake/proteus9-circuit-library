@@ -14,18 +14,13 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
-import sys
 import time
 from pathlib import Path
 
 import privacy
+import repo_env
 
-ENGINE_ROOT = Path(
-    os.environ.get("ATELIER51_ROOT", r"F:\相关项目\数字IC设计\keil-proteus-8051-lab")
-)
-sys.path.insert(0, str(ENGINE_ROOT))
-sys.path.insert(0, str(ENGINE_ROOT / "scripts"))
+ENGINE_ROOT = repo_env.ensure_engine(fetch=False)
 
 import mc51_board
 import mc51_run
@@ -35,12 +30,8 @@ from pds9_automatic_api.project.board import Board
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CIRCUITS_DIR = REPO_ROOT / "circuits"
-MASTER_DIR = Path(
-    os.environ.get("MC51_MASTER_DIR", r"F:\相关项目\数字IC设计\单片机实验作业\_母版")
-)
-BLANK = MASTER_DIR / "空白工程.pdsprj"
-DONOR = MASTER_DIR / "模板.pdsprj"
-MASTER = MASTER_DIR / "母版.pdsprj"
+BLANK, MASTER = repo_env.templates()
+DONOR = MASTER
 
 
 def _ensure_master() -> Path:
@@ -290,7 +281,6 @@ def build_dig06_johnson_74ls194(project: Path, *, blank: Path, master: Path) -> 
     for qname, _ldev, _lref, rref, py in led_specs:
         qtip = board.tip("U1", qname)
         xc = x_cols[qname]
-        node_pt = (1950.0, py)
         # Note: LOGICPROBE D0 is on left at (1750 - 200 = 1550) or (1750)? Let's connect via P_x.D0 and R.1
         # Actually put node at (1550, py) BEFORE P_x and R! Wait: let's check tip positions cleanly:
         ptip = board.tip(f"P_{qname}", "D0")
@@ -361,7 +351,7 @@ def build_dig07_mux151_majority(project: Path, *, blank: Path, master: Path) -> 
     board.link_to("D1", "K", board.ground((d1_k[0], d1_k[1] - 200.0)), points=[d1_k, (d1_k[0], d1_k[1] - 200.0)])
 
     # Select inputs A, B, C -> U1.A, U1.B, U1.C (orthogonal non-crossing)
-    a_t, b_t, c_t = board.tip("U1", "A"), board.tip("U1", "B"), board.tip("U1", "C")
+    b_t, c_t = board.tip("U1", "B"), board.tip("U1", "C")
     board.link(("SW_A", "Q0"), ("U1", "A"))
     board.link(("SW_B", "Q0"), ("U1", "B"), points=[board.tip("SW_B", "Q0"), (-900.0, -900.0), (-900.0, b_t[1]), b_t])
     board.link(("SW_C", "Q0"), ("U1", "C"), points=[board.tip("SW_C", "Q0"), (-700.0, -1200.0), (-700.0, c_t[1]), c_t])

@@ -515,7 +515,7 @@ def _make_mux151(minterms: tuple[int, ...], init_abc: tuple[str, str, str] = ("1
                    labels={"COMPONENT ID": (120.0, 120.0), "COMPONENT VALUE": (80.0, -1580.0)})
         for ref, val, st, sy in (("SW_A", "A", init_abc[0], -600.0), ("SW_B", "B", init_abc[1], -900.0), ("SW_C", "C", init_abc[2], -1200.0)):
             _sw(board, ref, val, st, (-1750.0, sy))
-        a_t, b_t, c_t = board.tip("U1", "A"), board.tip("U1", "B"), board.tip("U1", "C")
+        b_t, c_t = board.tip("U1", "B"), board.tip("U1", "C")
         board.link(("SW_A", "Q0"), ("U1", "A"))
         board.link(("SW_B", "Q0"), ("U1", "B"), points=[board.tip("SW_B", "Q0"), (-950.0, -900.0), (-950.0, b_t[1]), b_t])
         board.link(("SW_C", "Q0"), ("U1", "C"), points=[board.tip("SW_C", "Q0"), (-750.0, -1200.0), (-750.0, c_t[1]), c_t])

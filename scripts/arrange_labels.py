@@ -313,7 +313,6 @@ class LabelLayout:
                 continue
             body = self.record_bodies.get(id(rec)) or Box(rec.origin[0] - 60, rec.origin[1] - 60,
                                                           rec.origin[0] + 60, rec.origin[1] + 60)
-            attrs = [a for a in LABEL_ATTRS if a in labels]
             # Always model both slots when both exist; otherwise one slim line.
             attrs_use = [a for a in LABEL_ATTRS if a in labels]
             if len(attrs_use) == 1:

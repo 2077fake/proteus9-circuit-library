@@ -2,18 +2,14 @@
 
 from __future__ import annotations
 
-import os
 import sys
 import time
 from pathlib import Path
 
 import privacy
+import repo_env
 
-ENGINE_ROOT = Path(
-    os.environ.get("ATELIER51_ROOT", r"F:\相关项目\数字IC设计\keil-proteus-8051-lab")
-)
-sys.path.insert(0, str(ENGINE_ROOT))
-sys.path.insert(0, str(ENGINE_ROOT / "scripts"))
+ENGINE_ROOT = repo_env.ensure_engine(fetch=False)
 
 import mc51_board
 import mc51_run
@@ -23,12 +19,8 @@ from pds9_automatic_api.project.board import Board
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CIRCUITS_DIR = REPO_ROOT / "circuits"
-MASTER_DIR = Path(
-    os.environ.get("MC51_MASTER_DIR", r"F:\相关项目\数字IC设计\单片机实验作业\_母版")
-)
-BLANK = MASTER_DIR / "空白工程.pdsprj"
-DONOR = MASTER_DIR / "模板.pdsprj"
-MASTER = MASTER_DIR / "母版.pdsprj"
+BLANK, MASTER = repo_env.templates()
+DONOR = MASTER
 
 
 def _ensure_master() -> Path:

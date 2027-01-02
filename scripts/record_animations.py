@@ -9,7 +9,6 @@ a sequence of frames, strips Proteus UI chrome using ONE locked circuit bounding
 from __future__ import annotations
 
 import argparse
-import os
 import sys
 import time
 from pathlib import Path

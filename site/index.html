@@ -7,9 +7,10 @@
   <meta name="theme-color" content="#0b1220" />
   <title>Proteus 9.1 电路库 · 500 个实机验证电路与自动化仿真工具链</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310b981'/%3E%3Cpath d='M9 11h14M9 16h14M9 21h10' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=9ed589d0" />
+  <link rel="stylesheet" href="styles.css?v=a73a5003" />
 </head>
 <body>
+  <a class="skip-link" href="#catalog">跳到电路检索主内容</a>
   <!-- SVG 线性图标库 -->
   <svg xmlns="http://www.w3.org/2000/svg" class="svg-defs" aria-hidden="true">
     <defs>
@@ -40,6 +41,7 @@
       <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></symbol>
       <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
       <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="i-chev-u" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
     </defs>
   </svg>
 
@@ -211,7 +213,7 @@ python scripts/pipeline.py play dig-02-decoder-74ls138</pre>
           <div class="filter-topbar">
             <div class="filter-title-wrap">
               <h2>电路检索与筛选</h2>
-              <span class="result-count" id="resultCount">加载中...</span>
+              <span class="result-count" id="resultCount" role="status" aria-live="polite" aria-atomic="true">加载中...</span>
             </div>
             <div class="view-tools">
               <button type="button" class="reset-btn" id="resetFilters"><svg class="icon"><use href="#i-refresh"/></svg>重置筛选</button>
@@ -329,14 +331,19 @@ python scripts/pipeline.py play dig-02-decoder-74ls138</pre>
         <ul>
           <li>验证平台：Proteus 9.1 SP2 (Build 42460)</li>
           <li>仿真精度：64-bit SDF 网表 &amp; 0 斜线连接</li>
-          <li><span id="statUpdated">更新于 2027-01-02</span></li>
+          <li><span id="statUpdated">数据更新：2027-01-03</span></li>
         </ul>
       </div>
     </div>
   </footer>
 
+  <!-- 返回顶部按钮 -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="返回顶部" title="返回顶部">
+    <svg class="icon" aria-hidden="true"><use href="#i-chev-u"/></svg>
+  </button>
+
   <!-- 详情弹窗 -->
-  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
     <div class="modal-panel">
       <button class="modal-close" id="modalClose" type="button" aria-label="关闭详情"><svg class="icon"><use href="#i-close"/></svg></button>
       <div class="modal-body" id="modalContent"></div>
@@ -344,7 +351,7 @@ python scripts/pipeline.py play dig-02-decoder-74ls138</pre>
   </div>
 
   <!-- 大图预览 Lightbox -->
-  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="大图预览">
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="大图预览">
     <div class="lightbox-toolbar">
       <button type="button" class="lightbox-btn" id="lightboxZoom">放大看细节</button>
       <button type="button" class="lightbox-btn lightbox-close-btn" id="lightboxClose">关闭 ✕</button>
@@ -355,6 +362,6 @@ python scripts/pipeline.py play dig-02-decoder-74ls138</pre>
     <div class="lightbox-caption" id="lightboxCaption"></div>
   </div>
 
-  <script src="app.js?v=875031c5"></script>
+  <script src="app.js?v=defcd52b"></script>
 </body>
 </html>

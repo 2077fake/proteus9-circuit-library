@@ -15,12 +15,11 @@ It automatically:
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
-import os
 import re
 import shutil
-import sys
 import zipfile
 from datetime import date
 from pathlib import Path
@@ -29,12 +28,9 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 from catalog_contract import manifest_fingerprint
+import repo_env
 
-ENGINE_ROOT = Path(
-    os.environ.get("ATELIER51_ROOT", r"F:\相关项目\数字IC设计\keil-proteus-8051-lab")
-)
-if str(ENGINE_ROOT) not in sys.path:
-    sys.path.insert(0, str(ENGINE_ROOT))
+ENGINE_ROOT = repo_env.ensure_engine(fetch=False)
 
 from pds9_automatic_api.canvas import detect_frame
 from pds9_automatic_api.errors import UiBlocked
@@ -398,7 +394,13 @@ def build_catalog() -> dict:
     }
     DATA_PATH.write_text(json.dumps(catalog, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
 
-    # Stamp content hashes onto styles.css, app.js, and circuits.json URLs so
+    data_hash = stamp_site_hashes()
+    print(f"Built catalog: {len(entries)} circuits -> {DATA_PATH} (v={data_hash})")
+    return catalog
+
+
+def stamp_site_hashes() -> str:
+    """Stamp content hashes onto styles.css, app.js, and circuits.json URLs."""
     # GitHub Pages CDN and browsers always pick up the newest build immediately.
     data_hash = hashlib.sha256(DATA_PATH.read_bytes()).hexdigest()[:8]
     css_hash = hashlib.sha256((SITE_DIR / "styles.css").read_bytes()).hexdigest()[:8]
@@ -425,10 +427,19 @@ def build_catalog() -> dict:
         index_text,
     )
     index_path.write_text(index_text, encoding="utf-8", newline="\n")
-
-    print(f"Built catalog: {len(entries)} circuits -> {DATA_PATH} (v={data_hash})")
-    return catalog
+    return data_hash
 
 
 if __name__ == "__main__":
-    build_catalog()
+    parser = argparse.ArgumentParser(description="Build catalog data, previews, ZIPs, and cache hashes")
+    parser.add_argument(
+        "--stamp-only",
+        action="store_true",
+        help="Only refresh ?v= content hashes on app.js/index.html without rebuilding ZIPs or images",
+    )
+    args = parser.parse_args()
+    if args.stamp_only:
+        data_hash = stamp_site_hashes()
+        print(f"Stamped site asset hashes (data v={data_hash})")
+    else:
+        build_catalog()
