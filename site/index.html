@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0b1220" />
   <title>Proteus 9.1 电路库 · 500 个实机验证电路与自动化仿真工具链</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310b981'/%3E%3Cpath d='M9 11h14M9 16h14M9 21h10' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=0e2d5be1" />
+  <link rel="stylesheet" href="styles.css?v=384b231f" />
 </head>
 <body>
   <!-- SVG 线性图标库 -->
@@ -51,9 +51,10 @@
         </span>
       </a>
       <nav class="top-nav" aria-label="站内导航">
+        <a href="#quickstart">快速上手</a>
+        <a href="#paths">学习路径</a>
         <a href="#categories">分类导览</a>
         <a href="#catalog">电路检索</a>
-        <a href="#quickstart">快速上手</a>
       </nav>
       <div class="topbar-actions">
         <a class="ghost-btn ghost-engine" href="https://github.com/2077fake/proteus9-circuit-library" target="_blank" rel="noopener" title="查看 GitHub 开源仓库与自动化脚本">
@@ -82,6 +83,7 @@
           <div class="hero-search" role="search">
             <svg class="icon search-icon"><use href="#i-search"/></svg>
             <input type="search" id="searchInput" placeholder="搜索电路名称、芯片型号或功能（如 NE555、LM741、74LS138、7805）" autocomplete="off" aria-label="搜索电路" />
+            <kbd class="search-kbd" title="按 / 键快速聚焦搜索框">/</kbd>
             <button id="clearSearch" type="button" aria-label="清空搜索" title="清空搜索"><svg class="icon"><use href="#i-close"/></svg></button>
           </div>
           <div class="hot-searches" aria-label="热门器件直达">
@@ -168,6 +170,20 @@ python scripts/pipeline.py play dig-02-decoder-74ls138</pre>
             <div class="mini-cmd"><code id="stepCmd">python scripts/pipeline.py play pwr-01-7805-regulator</code><button type="button" class="mini-copy" data-copy-target="stepCmd">复制</button></div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- 学习路径导览 -->
+    <section class="paths-section" id="paths">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>学习路径：从课程实验到综合设计</h2>
+            <p>4 条路径按「基础验证 → 典型应用 → 进阶设计」排好顺序，每一步都对应一个真实可运行的 Proteus 工程；点任意一步直接打开实机演示与下载，也可以按路径进入对应门类继续探索。</p>
+          </div>
+          <span class="section-tag">4 条路径 · 24 个精选电路</span>
+        </div>
+        <div class="paths-grid" id="learningPaths"></div>
       </div>
     </section>
 
@@ -336,6 +352,6 @@ python scripts/pipeline.py play dig-02-decoder-74ls138</pre>
     <div class="lightbox-caption" id="lightboxCaption"></div>
   </div>
 
-  <script src="app.js?v=351c9453"></script>
+  <script src="app.js?v=4bac4ec1"></script>
 </body>
 </html>

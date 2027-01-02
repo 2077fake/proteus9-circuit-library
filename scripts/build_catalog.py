@@ -28,6 +28,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
 
+from catalog_contract import manifest_fingerprint
+
 ENGINE_ROOT = Path(
     os.environ.get("ATELIER51_ROOT", r"F:\相关项目\数字IC设计\keil-proteus-8051-lab")
 )
@@ -337,6 +339,7 @@ def build_catalog() -> dict:
         static_cover = images_meta[cover_offset + raw_cover_idx]["src"]
         entries.append({
             "id": cid,
+            "manifestFingerprint": manifest_fingerprint(meta),
             "title": meta["title"],
             "subtitle": meta.get("subtitle", ""),
             "category": meta["category"],

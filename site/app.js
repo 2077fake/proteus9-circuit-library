@@ -59,6 +59,74 @@
   };
 
   const DIFF_RANK = { "入门": 1, "中级": 2, "进阶": 3, "综合": 4 };
+
+  // 学习路径：按「基础验证 → 典型应用 → 进阶设计」组织的精选电路（步骤均引用真实存在的 circuit id）
+  const LEARNING_PATHS = [
+    {
+      id: "digital-basics",
+      title: "数字电路实验入门",
+      badge: "数字逻辑 · 6 步",
+      accent: "#38bdf8",
+      category: "digital-logic",
+      desc: "从门电路搭异或、全加器，到译码器、数码管驱动和数值比较，覆盖数电实验最常考的中规模组合逻辑。",
+      steps: [
+        { id: "dig-01-nand-to-xor", note: "用 74LS00 四与非门搭出异或门，核对真值表" },
+        { id: "dig-08-half-full-adder", note: "双半加器级联成一位全加器，观察本位和与进位" },
+        { id: "dig-07-mux-74ls151-majority", note: "74LS151 八选一实现三人表决器" },
+        { id: "dig-02-decoder-74ls138", note: "74LS138 + 74LS20 实现最小项之和逻辑函数" },
+        { id: "dig-09-bcd-7seg-74ls48", note: "74LS48 驱动七段数码管显示 BCD 码" },
+        { id: "dig-10-comparator-74ls85", note: "74LS85 四位二进制数值比较" },
+      ],
+    },
+    {
+      id: "analog-timer",
+      title: "模拟电路与定时",
+      badge: "模拟 · 555 · 6 步",
+      accent: "#a78bfa",
+      category: "analog-555",
+      desc: "先看 NE555 振荡与单稳态延时，再练 LM741 比例、求和与滞回比较，把模电里的经典电路全部跑一遍。",
+      steps: [
+        { id: "ana-01-ne555-astable", note: "NE555 多谐振荡器驱动双色 LED 交替闪烁" },
+        { id: "ana-03-555-monostable", note: "单稳态触发器输出约 1.1 秒延时脉冲" },
+        { id: "ana-02-opamp-inverting", note: "LM741 反相比例放大，验证 Av = -Rf/Rin" },
+        { id: "ana-04-opamp-noninverting", note: "同相比例放大电路（Av = +4）" },
+        { id: "ana-05-opamp-adder", note: "反相求和电路实现加权模拟加法" },
+        { id: "ana-08-opamp-hysteresis", note: "反相滞回比较器（双门限施密特触发器）" },
+      ],
+    },
+    {
+      id: "power-interface",
+      title: "电源与驱动实战",
+      badge: "电源 · 接口 · 6 步",
+      accent: "#f59e0b",
+      category: "power-supply",
+      desc: "从整流滤波、三端稳压到 LM317 可调电源，再进入继电器与 L293D 电机驱动，串起强电与负载接口。",
+      steps: [
+        { id: "pwr-02-bridge-rectifier", note: "单相桥式整流 + 电容滤波，观察纹波变化" },
+        { id: "pwr-01-7805-regulator", note: "7805 三端线性稳压输出 5V" },
+        { id: "pwr-04-dual-7812-7912", note: "7812 / 7912 组成正负对称双 12V 电源" },
+        { id: "pwr-05-lm317-adjustable", note: "LM317T 可调稳压 5V / 9V 档位切换" },
+        { id: "ifc-02-bjt-relay-driver", note: "NPN 三极管 + 继电器驱动与续流保护" },
+        { id: "ifc-01-l293d-dc-motor", note: "L293D H 桥控制直流电机正反转与制动" },
+      ],
+    },
+    {
+      id: "mcu-8051",
+      title: "51 单片机实训",
+      badge: "AT89C51 · 带源码 · 6 步",
+      accent: "#10b981",
+      category: "mcu-8051",
+      desc: "从流水灯、二进制计数器到矩阵键盘、LCD1602、步进电机和数字钟，每一步都附带 51 固件源码与 HEX。",
+      steps: [
+        { id: "mcu-11-water-light-modes", note: "四模式彩色花样流水灯（带模式数码管）" },
+        { id: "mcu-12-led-bin-up", note: "8 位二进制 LED 加法计数器" },
+        { id: "mcu-08-keypad-7seg", note: "4×4 矩阵键盘扫描与数码管键值显示" },
+        { id: "mcu-02-lcd1602", note: "LCD1602 字符液晶双页显示" },
+        { id: "mcu-04-stepper-motor", note: "四相八拍步进电机驱动" },
+        { id: "mcu-06-digital-clock", note: "六位数码管多功能数字时钟" },
+      ],
+    },
+  ];
   const isMobile = window.matchMedia("(max-width: 768px)").matches;
 
   const state = {
@@ -80,6 +148,7 @@
   const $ = (id) => document.getElementById(id);
   const els = {
     searchInput: $("searchInput"), clearSearch: $("clearSearch"),
+    learningPaths: $("learningPaths"),
     categoryTabs: $("categoryTabs"), categoryCards: $("categoryCards"),
     familySelect: $("familySelect"), sortSelect: $("sortSelect"),
     difficultyFilters: $("difficultyFilters"), firmwareFilters: $("firmwareFilters"),
@@ -155,6 +224,23 @@
     return state.query.toLowerCase().split(/\s+/).filter(Boolean).every((tok) => hay.includes(tok));
   }
 
+  function queryTokens() {
+    return state.query.toLowerCase().split(/\s+/).filter(Boolean);
+  }
+
+  // 搜索命中高亮：按空格分词、忽略大小写，先转义 HTML 再包裹 <mark>
+  function highlightText(text) {
+    const raw = String(text == null ? "" : text);
+    const tokens = queryTokens();
+    if (!tokens.length) return esc(raw);
+    const pattern = tokens
+      .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+      .sort((a, b) => b.length - a.length)
+      .join("|");
+    const re = new RegExp(`(${pattern})`, "gi");
+    return raw.split(re).map((part, idx) => (idx % 2 ? `<mark class="q-mark">${esc(part)}</mark>` : esc(part))).join("");
+  }
+
   function filteredCircuits() {
     if (!state.catalog) return [];
     const list = state.catalog.circuits.filter((item) => {
@@ -222,6 +308,34 @@
     }).join("");
   }
 
+  function renderLearningPaths() {
+    if (!els.learningPaths || !state.catalog) return;
+    const byId = new Map(state.catalog.circuits.map((c) => [c.id, c]));
+    els.learningPaths.innerHTML = LEARNING_PATHS.map((path, pi) => {
+      const steps = path.steps.map((st, si) => {
+        const item = byId.get(st.id);
+        const title = item ? item.title : st.id;
+        const diff = item ? item.difficulty : "";
+        return `<button type="button" class="path-step" data-path-open="${esc(st.id)}" title="点击打开：${esc(title)}">
+          <span class="path-step-no">${String(si + 1).padStart(2, "0")}</span>
+          <span class="path-step-text"><strong>${esc(title)}</strong><small>${esc(st.note)}</small></span>
+          ${diff ? `<span class="diff-pill diff-${esc(diff)}">${esc(diff)}</span>` : ""}
+          ${icon("chev-r", "icon path-step-arrow")}
+        </button>`;
+      }).join("");
+      return `<article class="path-card" style="--path-accent:${path.accent}">
+        <div class="path-head">
+          <span class="path-index">路径 ${String(pi + 1).padStart(2, "0")}</span>
+          <span class="path-badge">${esc(path.badge)}</span>
+        </div>
+        <h3>${esc(path.title)}</h3>
+        <p class="path-desc">${esc(path.desc)}</p>
+        <div class="path-steps">${steps}</div>
+        <button type="button" class="path-more" data-path-cat="${esc(path.category)}">进入「${esc(catMeta(path.category).name)}」门类 ${icon("arrow-right")}</button>
+      </article>`;
+    }).join("");
+  }
+
   function renderFamilySelect() {
     const counts = {};
     state.catalog.circuits.forEach((item) => {
@@ -271,8 +385,8 @@
           <span class="cat-chip">${esc(catMeta(item.category).name)}</span>
           <span class="diff-pill diff-${esc(item.difficulty)}">${esc(item.difficulty)}</span>
         </div>
-        <h3 class="card-title" data-open title="${esc(item.title)}">${esc(item.title)}</h3>
-        <p class="card-sub">${esc(item.subtitle || item.summary)}</p>
+        <h3 class="card-title" data-open title="${esc(item.title)}">${highlightText(item.title)}</h3>
+        <p class="card-sub">${highlightText(item.subtitle || item.summary)}</p>
         <div class="card-tags">
           <span class="fam-chip">${esc(famLabel)}</span>
           ${tags}
@@ -557,6 +671,18 @@
     if (card) selectCategory(card.dataset.cat, true);
   });
 
+  if (els.learningPaths) {
+    els.learningPaths.addEventListener("click", (e) => {
+      const step = e.target.closest("[data-path-open]");
+      if (step) { openDetail(step.dataset.pathOpen); return; }
+      const more = e.target.closest("[data-path-cat]");
+      if (more) selectCategory(more.dataset.pathCat, true);
+    });
+  }
+  document.querySelectorAll(".search-kbd").forEach((kbd) => {
+    kbd.addEventListener("click", () => els.searchInput.focus());
+  });
+
   els.familySelect.addEventListener("change", () => {
     state.family = els.familySelect.value;
     state.preset = "";
@@ -746,7 +872,7 @@
   });
 
   /* ---------------- 启动 ---------------- */
-  fetch("data/circuits.json?v=fa955057")
+  fetch("data/circuits.json?v=3a95a4b1")
     .then((r) => {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
@@ -762,6 +888,7 @@
       $("catSummaryTag").textContent = `共 ${data.totalCircuits} 个电路 · ${catCount} 大门类`;
       $("statUpdated").textContent = `数据更新：${data.generatedAt || "2027-01-02"}`;
 
+      renderLearningPaths();
       renderCategoryCards();
       renderCategories(false);
       renderFamilySelect();

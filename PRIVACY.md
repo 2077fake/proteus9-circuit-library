@@ -29,6 +29,14 @@
 - `play` / `adjust` 会把电路复制到 `out/play/`、`out/adjust/` 隔离目录运行，原 `circuits/` 不被修改。
 - 自动下载引擎只访问公开的 GitHub 仓库 `2077fake/atelier-51` 与 PyPI，不包含遥测。
 
+## 门禁里的隐私与完整性检查
+
+- 隐私规则版本 `RULES_VERSION = "1.0.0"`（`scripts/privacy.py`），与配套引擎仓库 atelier-51 的
+  `pds9_automatic_api/redact.py` 共用同一版本号；覆盖 Windows 用户目录、Linux/WSL 挂载路径
+  （`/mnt/<盘符>/Users/<用户>/...`）、UNC 共享路径（`\\server\Users\<用户>\...`）、个人邮箱与令牌形态。
+- `pipeline.py gate` 会检查敏感信息，并核对 `site/` 资源版本哈希、每个电路的
+  `manifestFingerprint`（`circuit.json` 改动后未重建站点即报错）以及 BOM 芯片型号是否真的出现在 SDF 网表里。
+
 ## 清理你自己本地的隐私痕迹
 
 如果你基于本仓库改造并准备公开自己的副本，建议按顺序执行：

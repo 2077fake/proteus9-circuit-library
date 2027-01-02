@@ -89,6 +89,7 @@
   "circuits": [
     {
       "id": "ana-01-ne555-astable",
+      "manifestFingerprint": "136ccacbde6b6c6a",
       "title": "NE555 多谐振荡器双色 LED 交替闪烁",
       "subtitle": "经典 555 无稳态振荡电路（R1=10k / R2=47k / C1=10µF，f≈1.38 Hz）",
       "category": "analog-555",
@@ -150,6 +151,7 @@
     },
     {
       "id": "ana-02-opamp-inverting",
+      "manifestFingerprint": "6572fa15c169c19a",
       "title": "LM741 运算放大器反相比例放大电路",
       "subtitle": "双电源 ±12V 供电，Rin=10k / Rf=30k（Av = -3.0，双 DC 电压表实时读数）",
       "category": "analog-555",
@@ -201,6 +203,7 @@
     },
     {
       "id": "ana-03-555-monostable",
+      "manifestFingerprint": "3fd3af76fb0956d3",
       "title": "NE555 单稳态触发器（1.1 秒脉冲延时）",
       "subtitle": "清华/西电/北邮数模交叉必考题 · Tw = 1.1RC 实测验证",
       "category": "analog-555",
@@ -256,6 +259,7 @@
     },
     {
       "id": "ana-04-opamp-noninverting",
+      "manifestFingerprint": "7f201db3cd515e25",
       "title": "LM741 同相比例运算放大电路（Av = +4）",
       "subtitle": "模电运放线性应用必考母题 · 电压串联负反馈 + 双表直读",
       "category": "analog-555",
@@ -309,6 +313,7 @@
     },
     {
       "id": "ana-05-opamp-adder",
+      "manifestFingerprint": "a97280ab746554d3",
       "title": "LM741 反相求和运算电路（加权模拟加法器）",
       "subtitle": "模电信号运算必考题 · Vo = -(2V1 + V2) 虚地法验证",
       "category": "analog-555",
@@ -362,6 +367,7 @@
     },
     {
       "id": "ana-06-opamp-subtractor",
+      "manifestFingerprint": "ce4bc42d35551e5e",
       "title": "LM741 差分减法运算电路（Vo = V2 - V1）",
       "subtitle": "模电传感器电桥调理核心考题 · 四等阻对称差分放大",
       "category": "analog-555",
@@ -413,6 +419,7 @@
     },
     {
       "id": "ana-07-opamp-comparator",
+      "manifestFingerprint": "1ebba2257c8c953c",
       "title": "LM741 单门限过压电压比较器（红灯报警）",
       "subtitle": "模电运放非线性应用高频考题 · Vref = 3.0V 阈值判别",
       "category": "analog-555",
@@ -465,6 +472,7 @@
     },
     {
       "id": "ana-08-opamp-hysteresis",
+      "manifestFingerprint": "a6f3eefd9209cf16",
       "title": "LM741 反相滞回比较器（双门限施密特触发器）",
       "subtitle": "模电考研高频压轴考点 · 正反馈双门限 Ut = ±R1/(R1+R2)·Uz",
       "category": "analog-555",
@@ -518,6 +526,7 @@
     },
     {
       "id": "ana-09-555-schmitt",
+      "manifestFingerprint": "e810fbeaea217449",
       "title": "NE555 施密特触发器（双阈值波形整形电路）",
       "subtitle": "数电 555 三大经典应用全补齐 · Vt+ = 3.33V / Vt- = 1.67V",
       "category": "analog-555",
@@ -571,6 +580,7 @@
     },
     {
       "id": "ana-10-bjt-ce-bias",
+      "manifestFingerprint": "c4c56d5d9496500c",
       "title": "2N2222 共射极分压式偏置放大电路（静态工作点 Q 实测）",
       "subtitle": "模电三极管章节必考母题 · 三路 DC 电压表直读 VB / VE / VC",
       "category": "analog-555",
@@ -620,6 +630,7 @@
     },
     {
       "id": "ana-100-555-astable-1p46hz",
+      "manifestFingerprint": "02e1ca3797fd9c39",
       "title": "NE555 多谐振荡器（≈ 1.46Hz 双色闪烁）",
       "subtitle": "R1=4.7k, R2=47k, C=10uF · 周期约 685ms",
       "category": "analog-555",
@@ -672,6 +683,7 @@
     },
     {
       "id": "ana-101-555-astable-1p24hz",
+      "manifestFingerprint": "127a3081d7f5c696",
       "title": "NE555 多谐振荡器（≈ 1.24Hz 双色闪烁）",
       "subtitle": "R1=22k, R2=47k, C=10uF · 周期约 806ms",
       "category": "analog-555",
@@ -724,6 +736,7 @@
     },
     {
       "id": "ana-102-555-astable-2p93hz",
+      "manifestFingerprint": "d20630adb1cedcce",
       "title": "NE555 多谐振荡器（≈ 2.93Hz 双色闪烁）",
       "subtitle": "R1=5.1k, R2=22k, C=10uF · 周期约 341ms",
       "category": "analog-555",
@@ -776,6 +789,7 @@
     },
     {
       "id": "ana-103-555-astable-2p15hz",
+      "manifestFingerprint": "9425b2505a7905c8",
       "title": "NE555 多谐振荡器（≈ 2.15Hz 双色闪烁）",
       "subtitle": "R1=47k, R2=10k, C=10uF · 周期约 465ms",
       "category": "analog-555",
@@ -828,6 +842,7 @@
     },
     {
       "id": "ana-104-555-astable-1p64hz",
+      "manifestFingerprint": "36f63cc52fe466df",
       "title": "NE555 多谐振荡器（≈ 1.64Hz 双色闪烁）",
       "subtitle": "R1=10k, R2=15k, C=22uF · 周期约 610ms",
       "category": "analog-555",
@@ -880,6 +895,7 @@
     },
     {
       "id": "ana-105-555-astable-4p09hz",
+      "manifestFingerprint": "541dc7429d42c4c5",
       "title": "NE555 多谐振荡器（≈ 4.09Hz 双色闪烁）",
       "subtitle": "R1=15k, R2=30k, C=4.7uF · 周期约 244ms",
       "category": "analog-555",
@@ -932,6 +948,7 @@
     },
     {
       "id": "ana-11-rc-charge-discharge",
+      "manifestFingerprint": "636f3314801dd20c",
       "title": "一阶 RC 充放电动态响应电路（τ = RC = 1.0s）",
       "subtitle": "电路原理/考研一阶动态电路必考母题 · 零状态与零输入响应实测",
       "category": "analog-555",
@@ -984,6 +1001,7 @@
     },
     {
       "id": "ana-12-inv-amp-g1",
+      "manifestFingerprint": "d50ebdfa38b549e3",
       "title": "LM741 反相比例放大器（Av = -1）",
       "subtitle": "Rin=10k, Rf=10k · 2V/5V 输入切换",
       "category": "analog-555",
@@ -1035,6 +1053,7 @@
     },
     {
       "id": "ana-13-inv-amp-g2",
+      "manifestFingerprint": "089582ce604a18cb",
       "title": "LM741 反相比例放大器（Av = -2）",
       "subtitle": "Rin=10k, Rf=20k · 1V/3V 输入切换",
       "category": "analog-555",
@@ -1086,6 +1105,7 @@
     },
     {
       "id": "ana-14-inv-amp-g5",
+      "manifestFingerprint": "c8ed1d764ebecd87",
       "title": "LM741 反相比例放大器（Av = -5）",
       "subtitle": "Rin=10k, Rf=50k · 1V/2V 输入切换",
       "category": "analog-555",
@@ -1137,6 +1157,7 @@
     },
     {
       "id": "ana-15-inv-amp-g10",
+      "manifestFingerprint": "75f40a30dcaa191f",
       "title": "LM741 反相比例放大器（Av = -10）",
       "subtitle": "Rin=10k, Rf=100k · 0.5V/1V 输入切换",
       "category": "analog-555",
@@ -1188,6 +1209,7 @@
     },
     {
       "id": "ana-16-voltage-follower",
+      "manifestFingerprint": "ef48a291af172f8d",
       "title": "LM741 电压跟随器（缓冲器 Av = +1）",
       "subtitle": "高输入阻抗低输出阻抗隔离 · Vout = Vin",
       "category": "analog-555",
@@ -1237,6 +1259,7 @@
     },
     {
       "id": "ana-17-noninv-amp-g2",
+      "manifestFingerprint": "b58dcc7a9a211346",
       "title": "LM741 同相比例放大器（Av = +2）",
       "subtitle": "R1=10k, Rf=10k · 2V/4V 输入切换",
       "category": "analog-555",
@@ -1288,6 +1311,7 @@
     },
     {
       "id": "ana-18-noninv-amp-g3",
+      "manifestFingerprint": "f4d8e20125b45118",
       "title": "LM741 同相比例放大器（Av = +3）",
       "subtitle": "R1=10k, Rf=20k · 1V/3V 输入切换",
       "category": "analog-555",
@@ -1339,6 +1363,7 @@
     },
     {
       "id": "ana-19-noninv-amp-g5",
+      "manifestFingerprint": "40867294552d4c13",
       "title": "LM741 同相比例放大器（Av = +5）",
       "subtitle": "R1=10k, Rf=40k · 1V/2V 输入切换",
       "category": "analog-555",
@@ -1390,6 +1415,7 @@
     },
     {
       "id": "ana-20-noninv-amp-g11",
+      "manifestFingerprint": "03d13a4d1132dd78",
       "title": "LM741 同相比例放大器（Av = +11）",
       "subtitle": "R1=1k, Rf=10k · 0.5V/0.9V 输入切换",
       "category": "analog-555",
@@ -1441,6 +1467,7 @@
     },
     {
       "id": "ana-21-cmp-1v5",
+      "manifestFingerprint": "470a0c7078f7fa97",
       "title": "LM741 电压比较器（Vref = 1.5V）",
       "subtitle": "参考阈值 1.5V · 3V/0.5V 输入切换",
       "category": "analog-555",
@@ -1492,6 +1519,7 @@
     },
     {
       "id": "ana-22-cmp-2v0",
+      "manifestFingerprint": "63ecbed4d49b203e",
       "title": "LM741 电压比较器（Vref = 2.0V）",
       "subtitle": "参考阈值 2.0V · 4V/1V 输入切换",
       "category": "analog-555",
@@ -1543,6 +1571,7 @@
     },
     {
       "id": "ana-23-cmp-2v5",
+      "manifestFingerprint": "30efd42e75e79f55",
       "title": "LM741 电压比较器（Vref = 2.5V）",
       "subtitle": "参考阈值 2.5V · 5V/1V 输入切换",
       "category": "analog-555",
@@ -1594,6 +1623,7 @@
     },
     {
       "id": "ana-24-cmp-4v0",
+      "manifestFingerprint": "8fd50595f97097a7",
       "title": "LM741 电压比较器（Vref = 4.0V）",
       "subtitle": "参考阈值 4.0V · 6V/2V 输入切换",
       "category": "analog-555",
@@ -1645,6 +1675,7 @@
     },
     {
       "id": "ana-25-cmp-inverting",
+      "manifestFingerprint": "d851059490dbbff4",
       "title": "LM741 反相过压比较器（VIN>2.5V 翻负）",
       "subtitle": "参考阈值 2.5V · 5V/1V 输入切换",
       "category": "analog-555",
@@ -1696,6 +1727,7 @@
     },
     {
       "id": "ana-26-noninv-hysteresis",
+      "manifestFingerprint": "5c291eccbb6f416a",
       "title": "LM741 同相滞回比较器（双门限施密特）",
       "subtitle": "正反馈同相输入 · ±6V 切换验证翻转",
       "category": "analog-555",
@@ -1748,6 +1780,7 @@
     },
     {
       "id": "ana-27-adder-equal",
+      "manifestFingerprint": "16c6e1defd9b0342",
       "title": "LM741 等权反相加法器（Vo = -(V1+V2)）",
       "subtitle": "R1=R2=Rf=10kΩ · 实时切换相加",
       "category": "analog-555",
@@ -1798,6 +1831,7 @@
     },
     {
       "id": "ana-28-adder-avg",
+      "manifestFingerprint": "eed56f48cbde79e5",
       "title": "LM741 反相平均值电路（Vo = -(V1+V2)/2）",
       "subtitle": "R1=R2=20kΩ, Rf=10kΩ · 模拟均值计算",
       "category": "analog-555",
@@ -1849,6 +1883,7 @@
     },
     {
       "id": "ana-29-subtractor-g2",
+      "manifestFingerprint": "8b9ccf21f3a38b04",
       "title": "LM741 差分减法器（Av = 2, Vo = 2(V2-V1)）",
       "subtitle": "R1=R2=10kΩ, R3=R4=20kΩ",
       "category": "analog-555",
@@ -1900,6 +1935,7 @@
     },
     {
       "id": "ana-30-subtractor-g5",
+      "manifestFingerprint": "b592e51949fd5988",
       "title": "LM741 差分减法器（Av = 5, Vo = 5(V2-V1)）",
       "subtitle": "R1=R2=10kΩ, R3=R4=50kΩ",
       "category": "analog-555",
@@ -1951,6 +1987,7 @@
     },
     {
       "id": "ana-31-555-astable-07hz",
+      "manifestFingerprint": "71f673cb38e059d1",
       "title": "NE555 多谐振荡器（≈ 0.69Hz 双色闪烁）",
       "subtitle": "R1=10k, R2=100k, C2=10uF · f = 1.44/((R1+2R2)C)",
       "category": "analog-555",
@@ -2003,6 +2040,7 @@
     },
     {
       "id": "ana-32-555-astable-1hz",
+      "manifestFingerprint": "6ceced2f2587ef6d",
       "title": "NE555 多谐振荡器（≈ 0.99Hz 双色闪烁）",
       "subtitle": "R1=10k, R2=68k, C2=10uF · f = 1.44/((R1+2R2)C)",
       "category": "analog-555",
@@ -2055,6 +2093,7 @@
     },
     {
       "id": "ana-33-555-astable-2hz",
+      "manifestFingerprint": "f1e51580ead5b780",
       "title": "NE555 多谐振荡器（≈ 1.90Hz 双色闪烁）",
       "subtitle": "R1=10k, R2=33k, C2=10uF · f = 1.44/((R1+2R2)C)",
       "category": "analog-555",
@@ -2107,6 +2146,7 @@
     },
     {
       "id": "ana-34-555-astable-3hz",
+      "manifestFingerprint": "5bbaaef669cf6aff",
       "title": "NE555 多谐振荡器（≈ 2.88Hz 双色闪烁）",
       "subtitle": "R1=10k, R2=20k, C2=10uF · f = 1.44/((R1+2R2)C)",
       "category": "analog-555",
@@ -2159,6 +2199,7 @@
     },
     {
       "id": "ana-35-555-astable-5hz",
+      "manifestFingerprint": "a818b5ae695ad78a",
       "title": "NE555 多谐振荡器（≈ 4.80Hz 双色闪烁）",
       "subtitle": "R1=10k, R2=10k, C2=10uF · f = 1.44/((R1+2R2)C)",
       "category": "analog-555",
@@ -2211,6 +2252,7 @@
     },
     {
       "id": "ana-36-555-mono-055s",
+      "manifestFingerprint": "92f0768ebe9cb326",
       "title": "NE555 单稳态触发器（脉宽 0.55s）",
       "subtitle": "R2=50k, C2=10uF · Tw ≈ 1.1RC = 0.55s",
       "category": "analog-555",
@@ -2263,6 +2305,7 @@
     },
     {
       "id": "ana-37-555-mono-165s",
+      "manifestFingerprint": "4cc959dab9da03fd",
       "title": "NE555 单稳态触发器（脉宽 1.65s）",
       "subtitle": "R2=150k, C2=10uF · Tw ≈ 1.1RC = 1.65s",
       "category": "analog-555",
@@ -2315,6 +2358,7 @@
     },
     {
       "id": "ana-38-555-mono-220s",
+      "manifestFingerprint": "50d260d721506eeb",
       "title": "NE555 单稳态触发器（脉宽 2.20s）",
       "subtitle": "R2=200k, C2=10uF · Tw ≈ 1.1RC = 2.20s",
       "category": "analog-555",
@@ -2367,6 +2411,7 @@
     },
     {
       "id": "ana-39-555-mono-330s",
+      "manifestFingerprint": "c98640dd37d6ff16",
       "title": "NE555 单稳态触发器（脉宽 3.30s）",
       "subtitle": "R2=300k, C2=10uF · Tw ≈ 1.1RC = 3.30s",
       "category": "analog-555",
@@ -2419,6 +2464,7 @@
     },
     {
       "id": "ana-40-emitter-follower",
+      "manifestFingerprint": "ce6abd52b5795e31",
       "title": "2N2222 射极跟随器（共集电极缓冲）",
       "subtitle": "Av ≈ 1 · Ve ≈ Vb - 0.7V 压降实测",
       "category": "analog-555",
@@ -2469,6 +2515,7 @@
     },
     {
       "id": "ana-41-divider-1to1",
+      "manifestFingerprint": "0b1525a972bbc389",
       "title": "电阻分压电路（1:1 等分 → 5.00V）",
       "subtitle": "电路原理入门母题 · Vout = Vin·R2/(R1+R2)",
       "category": "analog-555",
@@ -2512,6 +2559,7 @@
     },
     {
       "id": "ana-42-divider-1to2",
+      "manifestFingerprint": "4d8d5dc6dce69577",
       "title": "电阻分压电路（1:2 → 8.00V）",
       "subtitle": "12V 直流源分压至 8.00V 实测",
       "category": "analog-555",
@@ -2556,6 +2604,7 @@
     },
     {
       "id": "ana-43-divider-3to1",
+      "manifestFingerprint": "a41a16bc1a1848c1",
       "title": "电阻分压电路（3:1 → 3.00V）",
       "subtitle": "12V 采样分压至 3.00V ADC 量程原型",
       "category": "analog-555",
@@ -2600,6 +2649,7 @@
     },
     {
       "id": "ana-44-wheatstone-bridge",
+      "manifestFingerprint": "b49dfc829425cd6a",
       "title": "惠斯通电桥（平衡 vs 失衡切换实验）",
       "subtitle": "传感器测量必考母题 · R1·R4 = R2·R3",
       "category": "analog-555",
@@ -2650,6 +2700,7 @@
     },
     {
       "id": "ana-45-diode-or-gate",
+      "manifestFingerprint": "32a06790e900b06b",
       "title": "二极管“或”门逻辑电路（2×1N4148）",
       "subtitle": "数电分立元件入门考题 · 正极钳位取大值",
       "category": "analog-555",
@@ -2700,6 +2751,7 @@
     },
     {
       "id": "ana-46-inv-2p13-4p7k-10k",
+      "manifestFingerprint": "e55f6a03d94da7ce",
       "title": "LM741 反相比例放大器（Av = -2.13）",
       "subtitle": "Rin=4.7k, Rf=10k · 1V/3V 输入切换 · 输出 -2.13V/-6.38V",
       "category": "analog-555",
@@ -2751,6 +2803,7 @@
     },
     {
       "id": "ana-47-inv-4p55-2p2k-10k",
+      "manifestFingerprint": "1e2dfa8600e00c9f",
       "title": "LM741 反相比例放大器（Av = -4.55）",
       "subtitle": "Rin=2.2k, Rf=10k · 0.5V/1V 输入切换 · 输出 -2.27V/-4.55V",
       "category": "analog-555",
@@ -2802,6 +2855,7 @@
     },
     {
       "id": "ana-48-inv-2p94-5p1k-15k",
+      "manifestFingerprint": "b70171bf46bf06ac",
       "title": "LM741 反相比例放大器（Av = -2.94）",
       "subtitle": "Rin=5.1k, Rf=15k · 0.8V/1.5V 输入切换 · 输出 -2.35V/-4.41V",
       "category": "analog-555",
@@ -2853,6 +2907,7 @@
     },
     {
       "id": "ana-49-inv-1p5-10k-15k",
+      "manifestFingerprint": "70d10ca95ccd8871",
       "title": "LM741 反相比例放大器（Av = -1.5）",
       "subtitle": "Rin=10k, Rf=15k · 2V/4V 输入切换 · 输出 -3.00V/-6.00V",
       "category": "analog-555",
@@ -2904,6 +2959,7 @@
     },
     {
       "id": "ana-50-inv-3p3-10k-33k",
+      "manifestFingerprint": "5f1ad85239d87876",
       "title": "LM741 反相比例放大器（Av = -3.3）",
       "subtitle": "Rin=10k, Rf=33k · 1V/2V 输入切换 · 输出 -3.30V/-6.60V",
       "category": "analog-555",
@@ -2955,6 +3011,7 @@
     },
     {
       "id": "ana-51-inv-2p2-10k-22k",
+      "manifestFingerprint": "04dca851117c6382",
       "title": "LM741 反相比例放大器（Av = -2.2）",
       "subtitle": "Rin=10k, Rf=22k · 1V/4V 输入切换 · 输出 -2.20V/-8.80V",
       "category": "analog-555",
@@ -3006,6 +3063,7 @@
     },
     {
       "id": "ana-52-inv-4p7-10k-47k",
+      "manifestFingerprint": "cad1faf1d277a15b",
       "title": "LM741 反相比例放大器（Av = -4.7）",
       "subtitle": "Rin=10k, Rf=47k · 1V/1.5V 输入切换 · 输出 -4.70V/-7.05V",
       "category": "analog-555",
@@ -3057,6 +3115,7 @@
     },
     {
       "id": "ana-53-inv-6p8-10k-68k",
+      "manifestFingerprint": "a5c9302da5441f77",
       "title": "LM741 反相比例放大器（Av = -6.8）",
       "subtitle": "Rin=10k, Rf=68k · 0.5V/1V 输入切换 · 输出 -3.40V/-6.80V",
       "category": "analog-555",
@@ -3108,6 +3167,7 @@
     },
     {
       "id": "ana-54-inv-1-20k-20k",
+      "manifestFingerprint": "c93ee0a79aac5352",
       "title": "LM741 反相比例放大器（Av = -1）",
       "subtitle": "Rin=20k, Rf=20k · 1.5V/4V 输入切换 · 输出 -1.50V/-4.00V",
       "category": "analog-555",
@@ -3159,6 +3219,7 @@
     },
     {
       "id": "ana-55-inv-0p5-20k-10k",
+      "manifestFingerprint": "f6c3fba6f5463a8b",
       "title": "LM741 反相比例放大器（Av = -0.5）",
       "subtitle": "Rin=20k, Rf=10k · 3V/8V 输入切换 · 输出 -1.50V/-4.00V",
       "category": "analog-555",
@@ -3210,6 +3271,7 @@
     },
     {
       "id": "ana-56-inv-4p68-4p7k-22k",
+      "manifestFingerprint": "9f352f990f81dd8a",
       "title": "LM741 反相比例放大器（Av = -4.68）",
       "subtitle": "Rin=4.7k, Rf=22k · 1V/1.8V 输入切换 · 输出 -4.68V/-8.43V",
       "category": "analog-555",
@@ -3261,6 +3323,7 @@
     },
     {
       "id": "ana-57-inv-5p1-1k-5p1k",
+      "manifestFingerprint": "df87cff75af78955",
       "title": "LM741 反相比例放大器（Av = -5.1）",
       "subtitle": "Rin=1k, Rf=5.1k · 0.8V/1.4V 输入切换 · 输出 -4.08V/-7.14V",
       "category": "analog-555",
@@ -3312,6 +3375,7 @@
     },
     {
       "id": "ana-58-inv-3p03-33k-100k",
+      "manifestFingerprint": "0fd11423f43e649a",
       "title": "LM741 反相比例放大器（Av = -3.03）",
       "subtitle": "Rin=33k, Rf=100k · 1V/2.5V 输入切换 · 输出 -3.03V/-7.58V",
       "category": "analog-555",
@@ -3363,6 +3427,7 @@
     },
     {
       "id": "ana-59-inv-2-15k-30k",
+      "manifestFingerprint": "f8bd4dc3a46582d0",
       "title": "LM741 反相比例放大器（Av = -2）",
       "subtitle": "Rin=15k, Rf=30k · 2.5V/4.5V 输入切换 · 输出 -5.00V/-9.00V",
       "category": "analog-555",
@@ -3414,6 +3479,7 @@
     },
     {
       "id": "ana-60-noninv-01-1",
+      "manifestFingerprint": "32901f9ce212ab0b",
       "title": "LM741 电压跟随器（Av = +1，缓冲隔离）",
       "subtitle": "输入 1V/7V 切换 · 输出 1.00V / 7.00V",
       "category": "analog-555",
@@ -3462,6 +3528,7 @@
     },
     {
       "id": "ana-61-noninv-02-3p13",
+      "manifestFingerprint": "abe816fe384a97e0",
       "title": "LM741 同相比例放大器（Av = +3.13）",
       "subtitle": "R1=4.7k, Rf=10k · 输入 1V/2.5V 切换 · 输出 3.13V / 7.82V",
       "category": "analog-555",
@@ -3512,6 +3579,7 @@
     },
     {
       "id": "ana-62-noninv-03-5p55",
+      "manifestFingerprint": "1d4d166447b1d6a4",
       "title": "LM741 同相比例放大器（Av = +5.55）",
       "subtitle": "R1=2.2k, Rf=10k · 输入 1V/1.5V 切换 · 输出 5.55V / 8.32V",
       "category": "analog-555",
@@ -3562,6 +3630,7 @@
     },
     {
       "id": "ana-63-noninv-04-4",
+      "manifestFingerprint": "afb1d257c329670a",
       "title": "LM741 同相比例放大器（Av = +4）",
       "subtitle": "R1=10k, Rf=30k · 输入 1.5V/2V 切换 · 输出 6.00V / 8.00V",
       "category": "analog-555",
@@ -3612,6 +3681,7 @@
     },
     {
       "id": "ana-64-noninv-05-11",
+      "manifestFingerprint": "c1c5d4006195abed",
       "title": "LM741 同相比例放大器（Av = +11）",
       "subtitle": "R1=10k, Rf=100k · 输入 0.6V/0.9V 切换 · 输出 6.60V / 9.90V",
       "category": "analog-555",
@@ -3662,6 +3732,7 @@
     },
     {
       "id": "ana-65-noninv-06-2",
+      "manifestFingerprint": "f8e417c461431c35",
       "title": "LM741 同相比例放大器（Av = +2）",
       "subtitle": "R1=20k, Rf=20k · 输入 1.5V/4.5V 切换 · 输出 3.00V / 9.00V",
       "category": "analog-555",
@@ -3712,6 +3783,7 @@
     },
     {
       "id": "ana-66-noninv-07-4p92",
+      "manifestFingerprint": "16d20dfe83d23c12",
       "title": "LM741 同相比例放大器（Av = +4.92）",
       "subtitle": "R1=5.1k, Rf=20k · 输入 1V/1.8V 切换 · 输出 4.92V / 8.86V",
       "category": "analog-555",
@@ -3762,6 +3834,7 @@
     },
     {
       "id": "ana-67-noninv-08-1p51",
+      "manifestFingerprint": "8c57aeb58c364a83",
       "title": "LM741 同相比例放大器（Av = +1.51）",
       "subtitle": "R1=10k, Rf=5.1k · 输入 3V/6V 切换 · 输出 4.53V / 9.06V",
       "category": "analog-555",
@@ -3812,6 +3885,7 @@
     },
     {
       "id": "ana-68-noninv-09-3p2",
+      "manifestFingerprint": "0cb3be20052be863",
       "title": "LM741 同相比例放大器（Av = +3.2）",
       "subtitle": "R1=1k, Rf=2.2k · 输入 1.2V/3V 切换 · 输出 3.84V / 9.60V",
       "category": "analog-555",
@@ -3862,6 +3936,7 @@
     },
     {
       "id": "ana-69-noninv-10-2",
+      "manifestFingerprint": "c64ff962bd047157",
       "title": "LM741 同相比例放大器（Av = +2）",
       "subtitle": "R1=47k, Rf=47k · 输入 3V/4.8V 切换 · 输出 6.00V / 9.60V",
       "category": "analog-555",
@@ -3912,6 +3987,7 @@
     },
     {
       "id": "ana-70-noninv-11-3p06",
+      "manifestFingerprint": "cb3b943324d20cee",
       "title": "LM741 同相比例放大器（Av = +3.06）",
       "subtitle": "R1=3.3k, Rf=6.8k · 输入 1.5V/2.8V 切换 · 输出 4.59V / 8.57V",
       "category": "analog-555",
@@ -3962,6 +4038,7 @@
     },
     {
       "id": "ana-71-noninv-12-1",
+      "manifestFingerprint": "c86177bbf988a06e",
       "title": "LM741 电压跟随器（Av = +1，缓冲隔离）",
       "subtitle": "输入 0.5V/9V 切换 · 输出 0.50V / 9.00V",
       "category": "analog-555",
@@ -4010,6 +4087,7 @@
     },
     {
       "id": "ana-72-cmp-1-noninv",
+      "manifestFingerprint": "7fd66f9acb1b9801",
       "title": "LM741 同相阈值比较器（Vref = 1V）",
       "subtitle": "基准 1V · 输入 0.2V/3.3V 两档切换 · LED-GREEN",
       "category": "analog-555",
@@ -4060,6 +4138,7 @@
     },
     {
       "id": "ana-73-cmp-3v0-noninv",
+      "manifestFingerprint": "152206e3acc17d53",
       "title": "LM741 同相阈值比较器（Vref = 3.0V）",
       "subtitle": "基准 3.0V · 输入 1.5V/6V 两档切换 · LED-RED",
       "category": "analog-555",
@@ -4110,6 +4189,7 @@
     },
     {
       "id": "ana-74-cmp-3v3-noninv",
+      "manifestFingerprint": "ef52d5b11284953e",
       "title": "LM741 同相阈值比较器（Vref = 3.3V）",
       "subtitle": "基准 3.3V · 输入 2V/5V 两档切换 · LED-YELLOW",
       "category": "analog-555",
@@ -4160,6 +4240,7 @@
     },
     {
       "id": "ana-75-cmp-5v0-noninv",
+      "manifestFingerprint": "b231fadc424980fa",
       "title": "LM741 同相阈值比较器（Vref = 5.0V）",
       "subtitle": "基准 5.0V · 输入 3V/8V 两档切换 · LED-BLUE",
       "category": "analog-555",
@@ -4210,6 +4291,7 @@
     },
     {
       "id": "ana-76-cmp-6v0-noninv",
+      "manifestFingerprint": "09b0c1ac0c411584",
       "title": "LM741 同相阈值比较器（Vref = 6.0V）",
       "subtitle": "基准 6.0V · 输入 4V/9V 两档切换 · LED-RED",
       "category": "analog-555",
@@ -4260,6 +4342,7 @@
     },
     {
       "id": "ana-77-cmp-1v8-inv",
+      "manifestFingerprint": "5b62aa314bc8aace",
       "title": "LM741 反相过压/欠压比较器（Vref = 1.8V）",
       "subtitle": "基准 1.8V · 输入 1V/4V 两档切换 · LED-GREEN",
       "category": "analog-555",
@@ -4310,6 +4393,7 @@
     },
     {
       "id": "ana-78-cmp-3v0-inv",
+      "manifestFingerprint": "a521ad996ee820cb",
       "title": "LM741 反相过压/欠压比较器（Vref = 3.0V）",
       "subtitle": "基准 3.0V · 输入 1V/6V 两档切换 · LED-YELLOW",
       "category": "analog-555",
@@ -4360,6 +4444,7 @@
     },
     {
       "id": "ana-79-cmp-4v5-inv",
+      "manifestFingerprint": "8a2e2665587c1974",
       "title": "LM741 反相过压/欠压比较器（Vref = 4.5V）",
       "subtitle": "基准 4.5V · 输入 2.5V/8V 两档切换 · LED-BLUE",
       "category": "analog-555",
@@ -4410,6 +4495,7 @@
     },
     {
       "id": "ana-80-cmp-0v8-noninv",
+      "manifestFingerprint": "4b462cf2e8445f71",
       "title": "LM741 同相阈值比较器（Vref = 0.8V）",
       "subtitle": "基准 0.8V · 输入 0.2V/2.5V 两档切换 · LED-RED",
       "category": "analog-555",
@@ -4460,6 +4546,7 @@
     },
     {
       "id": "ana-81-cmp-3v6-noninv",
+      "manifestFingerprint": "69a2646e1b2f9823",
       "title": "LM741 同相阈值比较器（Vref = 3.6V）",
       "subtitle": "基准 3.6V · 输入 1.8V/6V 两档切换 · LED-GREEN",
       "category": "analog-555",
@@ -4510,6 +4597,7 @@
     },
     {
       "id": "ana-82-adder-20k-10k-10k",
+      "manifestFingerprint": "a5415fa2450b8fdd",
       "title": "LM741 加权反相加法器（g1=0.50, g2=1.00）",
       "subtitle": "R1=20k, R2=10k, Rf=10k · Vo=-3.00V / -5.00V",
       "category": "analog-555",
@@ -4560,6 +4648,7 @@
     },
     {
       "id": "ana-83-adder-10k-20k-10k",
+      "manifestFingerprint": "361e1199eab507e4",
       "title": "LM741 加权反相加法器（g1=1.00, g2=0.50）",
       "subtitle": "R1=10k, R2=20k, Rf=10k · Vo=-2.50V / -5.50V",
       "category": "analog-555",
@@ -4610,6 +4699,7 @@
     },
     {
       "id": "ana-84-adder-10k-10k-20k",
+      "manifestFingerprint": "d934918324357c32",
       "title": "LM741 加权反相加法器（g1=2.00, g2=2.00）",
       "subtitle": "R1=10k, R2=10k, Rf=20k · Vo=-5.00V / -9.00V",
       "category": "analog-555",
@@ -4660,6 +4750,7 @@
     },
     {
       "id": "ana-85-adder-20k-20k-20k",
+      "manifestFingerprint": "c13cd774d928cdcf",
       "title": "LM741 加权反相加法器（g1=1.00, g2=1.00）",
       "subtitle": "R1=20k, R2=20k, Rf=20k · Vo=-3.50V / -7.50V",
       "category": "analog-555",
@@ -4710,6 +4801,7 @@
     },
     {
       "id": "ana-86-adder-10k-5p1k-5p1k",
+      "manifestFingerprint": "5e92e9afbcc669d9",
       "title": "LM741 加权反相加法器（g1=0.51, g2=1.00）",
       "subtitle": "R1=10k, R2=5.1k, Rf=5.1k · Vo=-2.02V / -3.55V",
       "category": "analog-555",
@@ -4760,6 +4852,7 @@
     },
     {
       "id": "ana-87-adder-10k-30k-10k",
+      "manifestFingerprint": "dbd0d09eb3907a55",
       "title": "LM741 加权反相加法器（g1=1.00, g2=0.33）",
       "subtitle": "R1=10k, R2=30k, Rf=10k · Vo=-1.33V / -4.33V",
       "category": "analog-555",
@@ -4810,6 +4903,7 @@
     },
     {
       "id": "ana-88-adder-4p7k-10k-10k",
+      "manifestFingerprint": "d3f09c77ed0a7c96",
       "title": "LM741 加权反相加法器（g1=2.13, g2=1.00）",
       "subtitle": "R1=4.7k, R2=10k, Rf=10k · Vo=-3.06V / -6.26V",
       "category": "analog-555",
@@ -4860,6 +4954,7 @@
     },
     {
       "id": "ana-89-adder-15k-15k-30k",
+      "manifestFingerprint": "a426c55e5af25eae",
       "title": "LM741 加权反相加法器（g1=2.00, g2=2.00）",
       "subtitle": "R1=15k, R2=15k, Rf=30k · Vo=-6.00V / -10.00V",
       "category": "analog-555",
@@ -4910,6 +5005,7 @@
     },
     {
       "id": "ana-90-adder-10k-10k-20k",
+      "manifestFingerprint": "d3ff9dc39c36f425",
       "title": "LM741 加权反相加法器（g1=2.00, g2=2.00）",
       "subtitle": "R1=10k, R2=10k, Rf=20k · Vo=-5.00V / -7.00V",
       "category": "analog-555",
@@ -4960,6 +5056,7 @@
     },
     {
       "id": "ana-91-adder-33k-22k-11k",
+      "manifestFingerprint": "3dbc4e64478699fb",
       "title": "LM741 加权反相加法器（g1=0.33, g2=0.50）",
       "subtitle": "R1=33k, R2=22k, Rf=11k · Vo=-1.83V / -2.83V",
       "category": "analog-555",
@@ -5010,6 +5107,7 @@
     },
     {
       "id": "ana-92-sub-10k-10k",
+      "manifestFingerprint": "e85f6a3563d4e104",
       "title": "LM741 差分减法器（Av = +1）",
       "subtitle": "Rin=10k, Rf=10k · V1=1V · V2=4V/2.5V · Vo=3.00V/1.50V",
       "category": "analog-555",
@@ -5060,6 +5158,7 @@
     },
     {
       "id": "ana-93-sub-20k-10k",
+      "manifestFingerprint": "47de7e838acafe43",
       "title": "LM741 差分减法器（Av = +0.5）",
       "subtitle": "Rin=20k, Rf=10k · V1=2V · V2=5V/3.5V · Vo=1.50V/0.75V",
       "category": "analog-555",
@@ -5110,6 +5209,7 @@
     },
     {
       "id": "ana-94-sub-10k-30k",
+      "manifestFingerprint": "6daccb67fe70baf2",
       "title": "LM741 差分减法器（Av = +3）",
       "subtitle": "Rin=10k, Rf=30k · V1=1V · V2=2.5V/1.5V · Vo=4.50V/1.50V",
       "category": "analog-555",
@@ -5160,6 +5260,7 @@
     },
     {
       "id": "ana-95-sub-20k-40k",
+      "manifestFingerprint": "3009a9791d7b82ce",
       "title": "LM741 差分减法器（Av = +2）",
       "subtitle": "Rin=20k, Rf=40k · V1=1.5V · V2=3V/0.5V · Vo=3.00V/-2.00V",
       "category": "analog-555",
@@ -5210,6 +5311,7 @@
     },
     {
       "id": "ana-96-sub-4p7k-10k",
+      "manifestFingerprint": "f81e7ecad7bb9370",
       "title": "LM741 差分减法器（Av = +2.13）",
       "subtitle": "Rin=4.7k, Rf=10k · V1=2V · V2=5V/3V · Vo=6.38V/2.13V",
       "category": "analog-555",
@@ -5260,6 +5362,7 @@
     },
     {
       "id": "ana-97-sub-5p1k-10k",
+      "manifestFingerprint": "a691e213bb9de031",
       "title": "LM741 差分减法器（Av = +1.96）",
       "subtitle": "Rin=5.1k, Rf=10k · V1=0.5V · V2=2V/1.2V · Vo=2.94V/1.37V",
       "category": "analog-555",
@@ -5310,6 +5413,7 @@
     },
     {
       "id": "ana-98-sub-10k-22k",
+      "manifestFingerprint": "eb8f7286ce8ebe5f",
       "title": "LM741 差分减法器（Av = +2.2）",
       "subtitle": "Rin=10k, Rf=22k · V1=1V · V2=3V/2V · Vo=4.40V/2.20V",
       "category": "analog-555",
@@ -5360,6 +5464,7 @@
     },
     {
       "id": "ana-99-sub-15k-30k",
+      "manifestFingerprint": "9127a0c0ac2ef581",
       "title": "LM741 差分减法器（Av = +2）",
       "subtitle": "Rin=15k, Rf=30k · V1=2V · V2=4.5V/3.5V · Vo=5.00V/3.00V",
       "category": "analog-555",
@@ -5410,6 +5515,7 @@
     },
     {
       "id": "dig-01-nand-to-xor",
+      "manifestFingerprint": "1cf4c8b56023b025",
       "title": "74LS00 四与非门构建异或门",
       "subtitle": "纯硬件 TTL 数字逻辑变换 + LOGICSTATE 开关 + LOGICPROBE 探针",
       "category": "digital-logic",
@@ -5465,6 +5571,7 @@
     },
     {
       "id": "dig-02-decoder-74ls138",
+      "manifestFingerprint": "c674dd090afab9dc",
       "title": "74LS138 译码器实现组合逻辑函数",
       "subtitle": "3-8 线译码器 74LS138 + 四输入与非门 74LS20 实现 Z=Σm(1,4,6,7)",
       "category": "digital-logic",
@@ -5521,6 +5628,7 @@
     },
     {
       "id": "dig-03-counter-mod60",
+      "manifestFingerprint": "876a59df48d8976c",
       "title": "双片 74LS90 级联六十进制计数器",
       "subtitle": "十进制 + 六进制反馈清零级联 + 双 BCD 七段数码管显示（00~59）",
       "category": "digital-logic",
@@ -5581,6 +5689,7 @@
     },
     {
       "id": "dig-04-quiz-buzzer",
+      "manifestFingerprint": "6e4ac4b81b9fd925",
       "title": "四路智力竞赛抢答器（带优先封锁）",
       "subtitle": "74LS175 四 D 触发器 + 门控封锁逻辑 + 主持人一键清零",
       "category": "digital-logic",
@@ -5600,7 +5709,6 @@
         "74LS175",
         "74LS20",
         "74LS00",
-        "74LS04",
         "LED ×4",
         "交互按键开关"
       ],
@@ -5643,6 +5751,7 @@
     },
     {
       "id": "dig-05-counter-74ls161-mod12",
+      "manifestFingerprint": "e912a1f70829b041",
       "title": "74LS161 同步置数法十二进制计数器",
       "subtitle": "清华/华科/西电数电高频考题 · 反馈置数无毛刺设计",
       "category": "digital-logic",
@@ -5700,6 +5809,7 @@
     },
     {
       "id": "dig-06-johnson-74ls194",
+      "manifestFingerprint": "7a3633f813007c92",
       "title": "74LS194 扭环形（Johnson）八进制计数器",
       "subtitle": "哈工大/北邮/东南数电经典考题 · 移位寄存器反馈计数",
       "category": "digital-logic",
@@ -5758,6 +5868,7 @@
     },
     {
       "id": "dig-07-mux-74ls151-majority",
+      "manifestFingerprint": "fded0940cd094ea5",
       "title": "74LS151 八选一数据选择器实现三人表决器",
       "subtitle": "浙大/成电/西电数电组合逻辑必考题 · F = Σm(3,5,6,7)",
       "category": "digital-logic",
@@ -5811,6 +5922,7 @@
     },
     {
       "id": "dig-08-half-full-adder",
+      "manifestFingerprint": "310ff8551dab7a92",
       "title": "经典一位二进制全加器（双半加器级联）",
       "subtitle": "数电算术电路入门母题 · 74LS86 + 74LS08 + 74LS32",
       "category": "digital-logic",
@@ -5864,6 +5976,7 @@
     },
     {
       "id": "dig-09-bcd-7seg-74ls48",
+      "manifestFingerprint": "7bc5f9d24ebb5f8a",
       "title": "74LS48 BCD-七段显示译码驱动电路",
       "subtitle": "数电显示译码必考题 · 8421 BCD 驱动共阴数码管",
       "category": "digital-logic",
@@ -5915,6 +6028,7 @@
     },
     {
       "id": "dig-10-comparator-74ls85",
+      "manifestFingerprint": "2a7e05da223a28b9",
       "title": "74LS85 四位二进制数值比较器",
       "subtitle": "数电 MSI 组合逻辑高频考题 · 红黄绿三灯判别大小",
       "category": "digital-logic",
@@ -5968,6 +6082,7 @@
     },
     {
       "id": "dig-100-mux151-f-0-2-5",
+      "manifestFingerprint": "f778f38621b9e169",
       "title": "74LS151 实现组合逻辑函数 Σm(0, 2, 5)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 + B' · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -6019,6 +6134,7 @@
     },
     {
       "id": "dig-101-mux151-f-0-2-6",
+      "manifestFingerprint": "e98229e78426d921",
       "title": "74LS151 实现组合逻辑函数 Σm(0, 2, 6)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = A' + B' · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -6070,6 +6186,7 @@
     },
     {
       "id": "dig-102-mux151-f-0-2-7",
+      "manifestFingerprint": "db5f4bbdb4dbebcf",
       "title": "74LS151 实现组合逻辑函数 Σm(0, 2, 7)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 + B' · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -6121,6 +6238,7 @@
     },
     {
       "id": "dig-103-mux151-f-0-3-4",
+      "manifestFingerprint": "582533d618082046",
       "title": "74LS151 实现组合逻辑函数 Σm(0, 3, 4)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 + A' · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -6172,6 +6290,7 @@
     },
     {
       "id": "dig-104-mux151-f-0-3-5",
+      "manifestFingerprint": "28cd25101b28941b",
       "title": "74LS151 实现组合逻辑函数 Σm(0, 3, 5)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -6223,6 +6342,7 @@
     },
     {
       "id": "dig-105-mux151-f-0-3-7",
+      "manifestFingerprint": "527751c6b64419f2",
       "title": "74LS151 实现组合逻辑函数 Σm(0, 3, 7)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 + A' · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -6274,6 +6394,7 @@
     },
     {
       "id": "dig-106-mux151-f-0-4-5",
+      "manifestFingerprint": "6c3220301b8cdee5",
       "title": "74LS151 实现组合逻辑函数 Σm(0, 4, 5)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = A' + C' · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -6325,6 +6446,7 @@
     },
     {
       "id": "dig-107-mux151-f-0-4-6",
+      "manifestFingerprint": "c756348a495974b6",
       "title": "74LS151 实现组合逻辑函数 Σm(0, 4, 6)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = A' + B' · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -6376,6 +6498,7 @@
     },
     {
       "id": "dig-108-mux151-f-0-4-7",
+      "manifestFingerprint": "5eca30336330d1e1",
       "title": "74LS151 实现组合逻辑函数 Σm(0, 4, 7)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 + A' · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -6427,6 +6550,7 @@
     },
     {
       "id": "dig-109-mux151-f-0-5-6",
+      "manifestFingerprint": "ea6503d3e09466db",
       "title": "74LS151 实现组合逻辑函数 Σm(0, 5, 6)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -6478,6 +6602,7 @@
     },
     {
       "id": "dig-11-counter-74ls160-mod24",
+      "manifestFingerprint": "bcb4fd9dee0e929f",
       "title": "双片 74LS160 二十四进制电子钟小时计数器",
       "subtitle": "清华/西电/东南数电考研压轴母题 · 同步级联 + 00~23 反馈置数",
       "category": "digital-logic",
@@ -6534,6 +6659,7 @@
     },
     {
       "id": "dig-110-mux151-f-0-5-7",
+      "manifestFingerprint": "aa652f0c92ee9cb4",
       "title": "74LS151 实现组合逻辑函数 Σm(0, 5, 7)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 + B' · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -6585,6 +6711,7 @@
     },
     {
       "id": "dig-111-mux151-f-1-2-3",
+      "manifestFingerprint": "0e01c56fe2056125",
       "title": "74LS151 实现组合逻辑函数 Σm(1, 2, 3)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = B' + C' · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -6636,6 +6763,7 @@
     },
     {
       "id": "dig-112-mux151-f-1-2-5",
+      "manifestFingerprint": "edd5cb8c078f1e6e",
       "title": "74LS151 实现组合逻辑函数 Σm(1, 2, 5)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 + A' · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -6687,6 +6815,7 @@
     },
     {
       "id": "dig-113-mux151-f-1-2-6",
+      "manifestFingerprint": "53dfd1a75eb51bc8",
       "title": "74LS151 实现组合逻辑函数 Σm(1, 2, 6)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 + A' · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -6738,6 +6867,7 @@
     },
     {
       "id": "dig-114-mux151-f-1-2-7",
+      "manifestFingerprint": "ee9a4460b3022f4b",
       "title": "74LS151 实现组合逻辑函数 Σm(1, 2, 7)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -6789,6 +6919,7 @@
     },
     {
       "id": "dig-115-mux151-f-1-3-4",
+      "manifestFingerprint": "46b8a9a9e5810241",
       "title": "74LS151 实现组合逻辑函数 Σm(1, 3, 4)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 + B' · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -6840,6 +6971,7 @@
     },
     {
       "id": "dig-116-74ls161-0to3-mod4",
+      "manifestFingerprint": "b5daa767021cc83a",
       "title": "74LS161 计数器（0~3 循环 / 4 进制）",
       "subtitle": "预置初值 0 · 译码 3（Q0·Q1）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -6891,6 +7023,7 @@
     },
     {
       "id": "dig-117-74ls161-0to7-mod8",
+      "manifestFingerprint": "c0aab85968721027",
       "title": "74LS161 计数器（0~7 循环 / 8 进制）",
       "subtitle": "预置初值 0 · 译码 7（Q0·Q1·Q2）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -6942,6 +7075,7 @@
     },
     {
       "id": "dig-118-74ls161-0to11-mod12",
+      "manifestFingerprint": "2ccfa3b1a092259b",
       "title": "74LS161 计数器（0~11 循环 / 12 进制）",
       "subtitle": "预置初值 0 · 译码 11（Q0·Q1·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -6993,6 +7127,7 @@
     },
     {
       "id": "dig-119-74ls161-1to6-mod6",
+      "manifestFingerprint": "c646fc5eb44dcd18",
       "title": "74LS161 计数器（1~6 循环 / 6 进制）",
       "subtitle": "预置初值 1 · 译码 6（Q1·Q2）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -7044,6 +7179,7 @@
     },
     {
       "id": "dig-12-jk-div4-74ls76",
+      "manifestFingerprint": "aa589a716755cf54",
       "title": "74LS76 双 JK 触发器四分频异步计数器",
       "subtitle": "数电触发器与时序分析必考题 · 下降沿级联 T' 触发器",
       "category": "digital-logic",
@@ -7094,6 +7230,7 @@
     },
     {
       "id": "dig-120-74ls161-1to9-mod9",
+      "manifestFingerprint": "d57d6173c487b154",
       "title": "74LS161 计数器（1~9 循环 / 9 进制）",
       "subtitle": "预置初值 1 · 译码 9（Q0·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -7145,6 +7282,7 @@
     },
     {
       "id": "dig-121-74ls161-2to9-mod8",
+      "manifestFingerprint": "5e9223258ddd4e68",
       "title": "74LS161 计数器（2~9 循环 / 8 进制）",
       "subtitle": "预置初值 2 · 译码 9（Q0·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -7196,6 +7334,7 @@
     },
     {
       "id": "dig-122-74ls161-3to7-mod5",
+      "manifestFingerprint": "1f640c6c3e2d4d4b",
       "title": "74LS161 计数器（3~7 循环 / 5 进制）",
       "subtitle": "预置初值 3 · 译码 7（Q0·Q1·Q2）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -7247,6 +7386,7 @@
     },
     {
       "id": "dig-123-74ls161-3to11-mod9",
+      "manifestFingerprint": "925963688a96986a",
       "title": "74LS161 计数器（3~11 循环 / 9 进制）",
       "subtitle": "预置初值 3 · 译码 11（Q0·Q1·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -7298,6 +7438,7 @@
     },
     {
       "id": "dig-124-74ls161-4to9-mod6",
+      "manifestFingerprint": "9329fc7f9f7093bd",
       "title": "74LS161 计数器（4~9 循环 / 6 进制）",
       "subtitle": "预置初值 4 · 译码 9（Q0·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -7349,6 +7490,7 @@
     },
     {
       "id": "dig-125-74ls161-4to11-mod8",
+      "manifestFingerprint": "4eae4b117b751448",
       "title": "74LS161 计数器（4~11 循环 / 8 进制）",
       "subtitle": "预置初值 4 · 译码 11（Q0·Q1·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -7400,6 +7542,7 @@
     },
     {
       "id": "dig-126-74ls161-4to13-mod10",
+      "manifestFingerprint": "122bea852358fcde",
       "title": "74LS161 计数器（4~13 循环 / 10 进制）",
       "subtitle": "预置初值 4 · 译码 13（Q0·Q2·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -7451,6 +7594,7 @@
     },
     {
       "id": "dig-127-74ls161-5to11-mod7",
+      "manifestFingerprint": "d58cbc3da9f39a14",
       "title": "74LS161 计数器（5~11 循环 / 7 进制）",
       "subtitle": "预置初值 5 · 译码 11（Q0·Q1·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -7502,6 +7646,7 @@
     },
     {
       "id": "dig-128-74ls161-5to13-mod9",
+      "manifestFingerprint": "ddecc43fffa48794",
       "title": "74LS161 计数器（5~13 循环 / 9 进制）",
       "subtitle": "预置初值 5 · 译码 13（Q0·Q2·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -7553,6 +7698,7 @@
     },
     {
       "id": "dig-129-74ls161-6to13-mod8",
+      "manifestFingerprint": "be904c3a01fd0975",
       "title": "74LS161 计数器（6~13 循环 / 8 进制）",
       "subtitle": "预置初值 6 · 译码 13（Q0·Q2·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -7604,6 +7750,7 @@
     },
     {
       "id": "dig-13-ring-counter-74ls74",
+      "manifestFingerprint": "32aec9ef36016600",
       "title": "74LS74 四位自启动环形计数器（节拍分配器）",
       "subtitle": "北邮/哈工大/华科数电考研高频题 · 自启动反馈逻辑设计",
       "category": "digital-logic",
@@ -7656,6 +7803,7 @@
     },
     {
       "id": "dig-130-74ls161-6to11-mod6",
+      "manifestFingerprint": "8d334c23a7ad9f54",
       "title": "74LS161 计数器（6~11 循环 / 6 进制）",
       "subtitle": "预置初值 6 · 译码 11（Q0·Q1·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -7707,6 +7855,7 @@
     },
     {
       "id": "dig-131-74ls161-7to14-mod8",
+      "manifestFingerprint": "f531fb6ed7510415",
       "title": "74LS161 计数器（7~14 循环 / 8 进制）",
       "subtitle": "预置初值 7 · 译码 14（Q1·Q2·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -7758,6 +7907,7 @@
     },
     {
       "id": "dig-132-74ls161-7to11-mod5",
+      "manifestFingerprint": "ade5dd172b5086d7",
       "title": "74LS161 计数器（7~11 循环 / 5 进制）",
       "subtitle": "预置初值 7 · 译码 11（Q0·Q1·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -7809,6 +7959,7 @@
     },
     {
       "id": "dig-133-74ls161-8to14-mod7",
+      "manifestFingerprint": "7e91b318be7d206b",
       "title": "74LS161 计数器（8~14 循环 / 7 进制）",
       "subtitle": "预置初值 8 · 译码 14（Q1·Q2·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -7860,6 +8011,7 @@
     },
     {
       "id": "dig-134-74ls161-8to13-mod6",
+      "manifestFingerprint": "fe3b897f780ac0a6",
       "title": "74LS161 计数器（8~13 循环 / 6 进制）",
       "subtitle": "预置初值 8 · 译码 13（Q0·Q2·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -7911,6 +8063,7 @@
     },
     {
       "id": "dig-135-74ls161-9to12-mod4",
+      "manifestFingerprint": "657b958d071ea33d",
       "title": "74LS161 计数器（9~12 循环 / 4 进制）",
       "subtitle": "预置初值 9 · 译码 12（Q2·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -7962,6 +8115,7 @@
     },
     {
       "id": "dig-136-74ls161-9to14-mod6",
+      "manifestFingerprint": "d172109ce5d24f2f",
       "title": "74LS161 计数器（9~14 循环 / 6 进制）",
       "subtitle": "预置初值 9 · 译码 14（Q1·Q2·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -8013,6 +8167,7 @@
     },
     {
       "id": "dig-137-74ls161-10to14-mod5",
+      "manifestFingerprint": "26d9d8ac284019fa",
       "title": "74LS161 计数器（10~14 循环 / 5 进制）",
       "subtitle": "预置初值 10 · 译码 14（Q1·Q2·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -8064,6 +8219,7 @@
     },
     {
       "id": "dig-138-74ls161-10to13-mod4",
+      "manifestFingerprint": "b7c7c14412754015",
       "title": "74LS161 计数器（10~13 循环 / 4 进制）",
       "subtitle": "预置初值 10 · 译码 13（Q0·Q2·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -8115,6 +8271,7 @@
     },
     {
       "id": "dig-139-74ls161-1to12-mod12",
+      "manifestFingerprint": "80ff2686f01b3b2e",
       "title": "74LS161 计数器（1~12 循环 / 12 进制）",
       "subtitle": "预置初值 1 · 译码 12（Q2·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -8166,6 +8323,7 @@
     },
     {
       "id": "dig-14-priority-enc-74ls148",
+      "manifestFingerprint": "cc316b9775e5afea",
       "title": "74LS148 八线-三线优先编码器（中断优先级）",
       "subtitle": "数电编码器必考题 · 低电平有效 + 高位抢占优先权演示",
       "category": "digital-logic",
@@ -8216,6 +8374,7 @@
     },
     {
       "id": "dig-140-74ls161-2to11-mod10",
+      "manifestFingerprint": "c49f823e443e66a5",
       "title": "74LS161 计数器（2~11 循环 / 10 进制）",
       "subtitle": "预置初值 2 · 译码 11（Q0·Q1·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -8267,6 +8426,7 @@
     },
     {
       "id": "dig-141-74ls161-2to14-mod13",
+      "manifestFingerprint": "2cf0a031ee992f2a",
       "title": "74LS161 计数器（2~14 循环 / 13 进制）",
       "subtitle": "预置初值 2 · 译码 14（Q1·Q2·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -8318,6 +8478,7 @@
     },
     {
       "id": "dig-142-74ls161-3to12-mod10",
+      "manifestFingerprint": "fb72aaecb5004fd8",
       "title": "74LS161 计数器（3~12 循环 / 10 进制）",
       "subtitle": "预置初值 3 · 译码 12（Q2·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -8369,6 +8530,7 @@
     },
     {
       "id": "dig-143-74ls161-5to14-mod10",
+      "manifestFingerprint": "02eae404ef081fc6",
       "title": "74LS161 计数器（5~14 循环 / 10 进制）",
       "subtitle": "预置初值 5 · 译码 14（Q1·Q2·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -8420,6 +8582,7 @@
     },
     {
       "id": "dig-144-74ls160-0to2-mod3",
+      "manifestFingerprint": "ff07ed01ee92ee6d",
       "title": "74LS160 计数器（0~2 循环 / 3 进制）",
       "subtitle": "预置初值 0 · 译码 2（Q1）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -8471,6 +8634,7 @@
     },
     {
       "id": "dig-145-74ls160-0to8-mod9",
+      "manifestFingerprint": "3f5055730d5a51f2",
       "title": "74LS160 计数器（0~8 循环 / 9 进制）",
       "subtitle": "预置初值 0 · 译码 8（Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -8522,6 +8686,7 @@
     },
     {
       "id": "dig-146-74ls160-1to5-mod5",
+      "manifestFingerprint": "9ab5eb07599a9137",
       "title": "74LS160 计数器（1~5 循环 / 5 进制）",
       "subtitle": "预置初值 1 · 译码 5（Q0·Q2）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -8573,6 +8738,7 @@
     },
     {
       "id": "dig-147-74ls160-2to6-mod5",
+      "manifestFingerprint": "101c439399a77153",
       "title": "74LS160 计数器（2~6 循环 / 5 进制）",
       "subtitle": "预置初值 2 · 译码 6（Q1·Q2）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -8624,6 +8790,7 @@
     },
     {
       "id": "dig-148-74ls160-3to8-mod6",
+      "manifestFingerprint": "925f4b325a97f272",
       "title": "74LS160 计数器（3~8 循环 / 6 进制）",
       "subtitle": "预置初值 3 · 译码 8（Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -8675,6 +8842,7 @@
     },
     {
       "id": "dig-149-74ls160-4to9-mod6",
+      "manifestFingerprint": "4b61c459a5aa85f2",
       "title": "74LS160 计数器（4~9 循环 / 6 进制）",
       "subtitle": "预置初值 4 · 译码 9（Q0·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -8726,6 +8894,7 @@
     },
     {
       "id": "dig-15-adder-74ls283",
+      "manifestFingerprint": "b829ac102ea76e9d",
       "title": "74LS283 四位超前进位二进制加法器",
       "subtitle": "数电与计组核心算术器件 · 并行求和 + BCD 数码管 + 四位探针",
       "category": "digital-logic",
@@ -8777,6 +8946,7 @@
     },
     {
       "id": "dig-150-74ls163-0to11-mod12",
+      "manifestFingerprint": "4a3819d5bebd3585",
       "title": "74LS163 计数器（0~11 循环 / 12 进制）",
       "subtitle": "预置初值 0 · 译码 11（Q0·Q1·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -8828,6 +8998,7 @@
     },
     {
       "id": "dig-151-74ls163-0to5-mod6",
+      "manifestFingerprint": "39ea4d75a6485310",
       "title": "74LS163 计数器（0~5 循环 / 6 进制）",
       "subtitle": "预置初值 0 · 译码 5（Q0·Q2）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -8879,6 +9050,7 @@
     },
     {
       "id": "dig-152-74ls163-1to8-mod8",
+      "manifestFingerprint": "ab4c14fa568133ce",
       "title": "74LS163 计数器（1~8 循环 / 8 进制）",
       "subtitle": "预置初值 1 · 译码 8（Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -8930,6 +9102,7 @@
     },
     {
       "id": "dig-153-74ls163-2to10-mod9",
+      "manifestFingerprint": "dce4938da90765e5",
       "title": "74LS163 计数器（2~10 循环 / 9 进制）",
       "subtitle": "预置初值 2 · 译码 10（Q1·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -8981,6 +9154,7 @@
     },
     {
       "id": "dig-154-74ls163-3to12-mod10",
+      "manifestFingerprint": "42a1b80c2f82043b",
       "title": "74LS163 计数器（3~12 循环 / 10 进制）",
       "subtitle": "预置初值 3 · 译码 12（Q2·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -9032,6 +9206,7 @@
     },
     {
       "id": "dig-155-74ls163-4to14-mod11",
+      "manifestFingerprint": "12b28d726e89c811",
       "title": "74LS163 计数器（4~14 循环 / 11 进制）",
       "subtitle": "预置初值 4 · 译码 14（Q1·Q2·Q3）同步置数无毛刺切换",
       "category": "digital-logic",
@@ -9083,6 +9258,7 @@
     },
     {
       "id": "dig-156-ls138-f-0-1-2-4",
+      "manifestFingerprint": "a592c641de491e0b",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 1, 2, 4)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = A' + B' + C'（含使能开关）",
       "category": "digital-logic",
@@ -9135,6 +9311,7 @@
     },
     {
       "id": "dig-157-ls138-f-0-1-2-5",
+      "manifestFingerprint": "a1da48fda24b35aa",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 1, 2, 5)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = A' + B'（含使能开关）",
       "category": "digital-logic",
@@ -9187,6 +9364,7 @@
     },
     {
       "id": "dig-158-ls138-f-0-1-2-6",
+      "manifestFingerprint": "02b7c28f380996a6",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 1, 2, 6)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = A' + C'（含使能开关）",
       "category": "digital-logic",
@@ -9239,6 +9417,7 @@
     },
     {
       "id": "dig-159-ls138-f-0-1-2-7",
+      "manifestFingerprint": "33f499541dbde3c7",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 1, 2, 7)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = 1 + B' + C'（含使能开关）",
       "category": "digital-logic",
@@ -9291,6 +9470,7 @@
     },
     {
       "id": "dig-16-updown-74ls192",
+      "manifestFingerprint": "bfc2482b7bc6cdf6",
       "title": "74LS192 十进制可逆（加/减）计数器",
       "subtitle": "数电倒计时/双向计数高频考题 · 单刀双掷切换加减方向",
       "category": "digital-logic",
@@ -9344,6 +9524,7 @@
     },
     {
       "id": "dig-160-ls138-f-0-1-3-4",
+      "manifestFingerprint": "112d3b6f135db9af",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 1, 3, 4)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = A' + B'（含使能开关）",
       "category": "digital-logic",
@@ -9396,6 +9577,7 @@
     },
     {
       "id": "dig-161-ls138-f-0-1-3-5",
+      "manifestFingerprint": "0b67abbe2e604b31",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 1, 3, 5)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = A' + B' + C'（含使能开关）",
       "category": "digital-logic",
@@ -9448,6 +9630,7 @@
     },
     {
       "id": "dig-162-ls138-f-0-1-3-6",
+      "manifestFingerprint": "aca13ad074176ffe",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 1, 3, 6)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = 1 + B' + C'（含使能开关）",
       "category": "digital-logic",
@@ -9500,6 +9683,7 @@
     },
     {
       "id": "dig-163-ls138-f-0-1-3-7",
+      "manifestFingerprint": "08122fde85f9daf1",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 1, 3, 7)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = A' + C'（含使能开关）",
       "category": "digital-logic",
@@ -9552,6 +9736,7 @@
     },
     {
       "id": "dig-164-ls138-f-0-1-4-6",
+      "manifestFingerprint": "94e2f05a4332481c",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 1, 4, 6)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = B' + C'（含使能开关）",
       "category": "digital-logic",
@@ -9604,6 +9789,7 @@
     },
     {
       "id": "dig-165-ls138-f-0-1-4-7",
+      "manifestFingerprint": "fd84f4e0078fc6b6",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 1, 4, 7)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = 1 + A' + C'（含使能开关）",
       "category": "digital-logic",
@@ -9656,6 +9842,7 @@
     },
     {
       "id": "dig-166-ls138-f-0-1-5-6",
+      "manifestFingerprint": "becc9ed385634fa7",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 1, 5, 6)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = 1 + A' + C'（含使能开关）",
       "category": "digital-logic",
@@ -9708,6 +9895,7 @@
     },
     {
       "id": "dig-167-ls138-f-0-1-5-7",
+      "manifestFingerprint": "22cfc8029dd2d515",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 1, 5, 7)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = B' + C'（含使能开关）",
       "category": "digital-logic",
@@ -9760,6 +9948,7 @@
     },
     {
       "id": "dig-168-ls138-f-0-2-3-4",
+      "manifestFingerprint": "35d203c50eb9210c",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 2, 3, 4)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = A' + C'（含使能开关）",
       "category": "digital-logic",
@@ -9812,6 +10001,7 @@
     },
     {
       "id": "dig-169-ls138-f-0-2-3-5",
+      "manifestFingerprint": "57a58709321d3c83",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 2, 3, 5)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = 1 + B' + C'（含使能开关）",
       "category": "digital-logic",
@@ -9864,6 +10054,7 @@
     },
     {
       "id": "dig-17-seq-gen-74ls161-mux",
+      "manifestFingerprint": "f1b8b0120a9badb3",
       "title": "74LS161 + 74LS151 序列信号发生器（10110010）",
       "subtitle": "西电/成电/华科数电考研经典大题 · 计数器 + 数据选择器联合设计",
       "category": "digital-logic",
@@ -9917,6 +10108,7 @@
     },
     {
       "id": "dig-170-ls138-f-0-2-3-6",
+      "manifestFingerprint": "b6f06cd1a9b132a5",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 2, 3, 6)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = A' + B' + C'（含使能开关）",
       "category": "digital-logic",
@@ -9969,6 +10161,7 @@
     },
     {
       "id": "dig-171-ls138-f-0-2-3-7",
+      "manifestFingerprint": "aa3eaf928a03d3c3",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 2, 3, 7)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = A' + B'（含使能开关）",
       "category": "digital-logic",
@@ -10021,6 +10214,7 @@
     },
     {
       "id": "dig-172-ls138-f-0-2-4-5",
+      "manifestFingerprint": "c857d1d653ca2fad",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 2, 4, 5)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = B' + C'（含使能开关）",
       "category": "digital-logic",
@@ -10073,6 +10267,7 @@
     },
     {
       "id": "dig-173-ls138-f-0-2-4-7",
+      "manifestFingerprint": "7a6ab8e5d42d15f1",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 2, 4, 7)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = 1 + A' + B'（含使能开关）",
       "category": "digital-logic",
@@ -10125,6 +10320,7 @@
     },
     {
       "id": "dig-174-ls138-f-0-2-5-6",
+      "manifestFingerprint": "b9b4fed3125b3d1b",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 2, 5, 6)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = 1 + A' + B'（含使能开关）",
       "category": "digital-logic",
@@ -10177,6 +10373,7 @@
     },
     {
       "id": "dig-175-ls138-f-0-2-6-7",
+      "manifestFingerprint": "06d4fbf994916962",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 2, 6, 7)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = B' + C'（含使能开关）",
       "category": "digital-logic",
@@ -10229,6 +10426,7 @@
     },
     {
       "id": "dig-176-ls138-f-0-3-4-5",
+      "manifestFingerprint": "4b15611a29c2e903",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 3, 4, 5)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = 1 + A' + C'（含使能开关）",
       "category": "digital-logic",
@@ -10281,6 +10479,7 @@
     },
     {
       "id": "dig-177-ls138-f-0-3-4-6",
+      "manifestFingerprint": "104fbd528c2f4c85",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 3, 4, 6)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = 1 + A' + B'（含使能开关）",
       "category": "digital-logic",
@@ -10333,6 +10532,7 @@
     },
     {
       "id": "dig-178-ls138-f-0-3-5-6",
+      "manifestFingerprint": "7e1d2ead854de454",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 3, 5, 6)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = 1（含使能开关）",
       "category": "digital-logic",
@@ -10385,6 +10585,7 @@
     },
     {
       "id": "dig-179-ls138-f-0-3-5-7",
+      "manifestFingerprint": "ae414a243fb86e0a",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 3, 5, 7)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = 1 + A' + B'（含使能开关）",
       "category": "digital-logic",
@@ -10437,6 +10638,7 @@
     },
     {
       "id": "dig-18-nand-to-not",
+      "manifestFingerprint": "aee7db848cd6b6cf",
       "title": "与非门 74LS00 构建非门（NOT）",
       "subtitle": "数电门电路等价转换基础 · 双输入短接法",
       "category": "digital-logic",
@@ -10486,6 +10688,7 @@
     },
     {
       "id": "dig-180-ls138-f-0-3-6-7",
+      "manifestFingerprint": "aab8483d718b895d",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 3, 6, 7)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = 1 + A' + C'（含使能开关）",
       "category": "digital-logic",
@@ -10538,6 +10741,7 @@
     },
     {
       "id": "dig-181-ls138-f-0-4-5-6",
+      "manifestFingerprint": "f4cf726f97df274c",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 4, 5, 6)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = A' + B' + C'（含使能开关）",
       "category": "digital-logic",
@@ -10590,6 +10794,7 @@
     },
     {
       "id": "dig-182-ls138-f-0-4-5-7",
+      "manifestFingerprint": "19928316aea2e43f",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 4, 5, 7)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = A' + B'（含使能开关）",
       "category": "digital-logic",
@@ -10642,6 +10847,7 @@
     },
     {
       "id": "dig-183-ls138-f-0-4-6-7",
+      "manifestFingerprint": "26d4906d66d23a06",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 4, 6, 7)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = A' + C'（含使能开关）",
       "category": "digital-logic",
@@ -10694,6 +10900,7 @@
     },
     {
       "id": "dig-184-ls138-f-0-5-6-7",
+      "manifestFingerprint": "674c3d1a48c423ff",
       "title": "74LS138 + 74LS20 实现组合函数 Σm(0, 5, 6, 7)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS20 · F = 1 + B' + C'（含使能开关）",
       "category": "digital-logic",
@@ -10746,6 +10953,7 @@
     },
     {
       "id": "dig-185-ls138-f-0-1-2",
+      "manifestFingerprint": "7016825f26df9dec",
       "title": "74LS138 + 74LS10 实现组合函数 Σm(0, 1, 2)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS10 · F = B' + C'（含使能开关）",
       "category": "digital-logic",
@@ -10798,6 +11006,7 @@
     },
     {
       "id": "dig-186-ls138-f-0-1-3",
+      "manifestFingerprint": "085994f44f7c1b6c",
       "title": "74LS138 + 74LS10 实现组合函数 Σm(0, 1, 3)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS10 · F = B' + C'（含使能开关）",
       "category": "digital-logic",
@@ -10850,6 +11059,7 @@
     },
     {
       "id": "dig-187-ls138-f-0-1-4",
+      "manifestFingerprint": "c88a3cad2f669338",
       "title": "74LS138 + 74LS10 实现组合函数 Σm(0, 1, 4)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS10 · F = A' + C'（含使能开关）",
       "category": "digital-logic",
@@ -10902,6 +11112,7 @@
     },
     {
       "id": "dig-188-ls138-f-0-1-5",
+      "manifestFingerprint": "dc87b7c09d036da4",
       "title": "74LS138 + 74LS10 实现组合函数 Σm(0, 1, 5)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS10 · F = A' + C'（含使能开关）",
       "category": "digital-logic",
@@ -10954,6 +11165,7 @@
     },
     {
       "id": "dig-189-ls138-f-0-1-6",
+      "manifestFingerprint": "7e33f551a5a7ac4e",
       "title": "74LS138 + 74LS10 实现组合函数 Σm(0, 1, 6)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS10 · F = 1 + C'（含使能开关）",
       "category": "digital-logic",
@@ -11006,6 +11218,7 @@
     },
     {
       "id": "dig-19-nand-to-and",
+      "manifestFingerprint": "cae67a3ce498e183",
       "title": "双与非门 74LS00 构建与门（AND）",
       "subtitle": "德摩根等价转换 · 与非-非级联",
       "category": "digital-logic",
@@ -11055,6 +11268,7 @@
     },
     {
       "id": "dig-190-ls138-f-0-1-7",
+      "manifestFingerprint": "b06eec3502190368",
       "title": "74LS138 + 74LS10 实现组合函数 Σm(0, 1, 7)",
       "subtitle": "3-8 译码器最小项扩展法 + 74LS10 · F = 1 + C'（含使能开关）",
       "category": "digital-logic",
@@ -11107,6 +11321,7 @@
     },
     {
       "id": "dig-191-decoder-138-1",
+      "manifestFingerprint": "9146b39e161c801f",
       "title": "74LS138 3-8 线译码器（固定使能默认地址1）",
       "subtitle": "8 路低有效独热输出 ~Y0~Y7 探针直读 · 地址/使能逻辑验证",
       "category": "digital-logic",
@@ -11156,6 +11371,7 @@
     },
     {
       "id": "dig-192-decoder-138-2",
+      "manifestFingerprint": "d45a5ad35bbb2e15",
       "title": "74LS138 3-8 线译码器（固定使能默认地址4）",
       "subtitle": "8 路低有效独热输出 ~Y0~Y7 探针直读 · 地址/使能逻辑验证",
       "category": "digital-logic",
@@ -11205,6 +11421,7 @@
     },
     {
       "id": "dig-193-decoder-138-3",
+      "manifestFingerprint": "847590dd7119cefc",
       "title": "74LS138 3-8 线译码器（带使能禁止默认地址6）",
       "subtitle": "8 路低有效独热输出 ~Y0~Y7 探针直读 · 地址/使能逻辑验证",
       "category": "digital-logic",
@@ -11254,6 +11471,7 @@
     },
     {
       "id": "dig-194-decoder-138-4",
+      "manifestFingerprint": "7aa4fca22d534994",
       "title": "74LS138 3-8 线译码器（低有效使能默认地址5）",
       "subtitle": "8 路低有效独热输出 ~Y0~Y7 探针直读 · 地址/使能逻辑验证",
       "category": "digital-logic",
@@ -11303,6 +11521,7 @@
     },
     {
       "id": "dig-195-ls85-threshold-0",
+      "manifestFingerprint": "9df2bbfd63057fff",
       "title": "74LS85 四位数值比较器（阈值判别 A ≷ 0）",
       "subtitle": "交互输入 A(0~15) 与固定阈值 0 比较 · 红/黄/绿三色 LED 指示",
       "category": "digital-logic",
@@ -11354,6 +11573,7 @@
     },
     {
       "id": "dig-196-ls85-threshold-2",
+      "manifestFingerprint": "a66b501d7039c14c",
       "title": "74LS85 四位数值比较器（阈值判别 A ≷ 2）",
       "subtitle": "交互输入 A(0~15) 与固定阈值 2 比较 · 红/黄/绿三色 LED 指示",
       "category": "digital-logic",
@@ -11405,6 +11625,7 @@
     },
     {
       "id": "dig-197-ls85-threshold-3",
+      "manifestFingerprint": "20719dd752d360a9",
       "title": "74LS85 四位数值比较器（阈值判别 A ≷ 3）",
       "subtitle": "交互输入 A(0~15) 与固定阈值 3 比较 · 红/黄/绿三色 LED 指示",
       "category": "digital-logic",
@@ -11456,6 +11677,7 @@
     },
     {
       "id": "dig-198-ls85-threshold-5",
+      "manifestFingerprint": "0a34ae32de6a6982",
       "title": "74LS85 四位数值比较器（阈值判别 A ≷ 5）",
       "subtitle": "交互输入 A(0~15) 与固定阈值 5 比较 · 红/黄/绿三色 LED 指示",
       "category": "digital-logic",
@@ -11507,6 +11729,7 @@
     },
     {
       "id": "dig-199-ls85-threshold-7",
+      "manifestFingerprint": "c6c657e79439286c",
       "title": "74LS85 四位数值比较器（阈值判别 A ≷ 7）",
       "subtitle": "交互输入 A(0~15) 与固定阈值 7 比较 · 红/黄/绿三色 LED 指示",
       "category": "digital-logic",
@@ -11558,6 +11781,7 @@
     },
     {
       "id": "dig-20-nand-to-or",
+      "manifestFingerprint": "eb14528996373bf9",
       "title": "三与非门 74LS00 构建或门（OR）",
       "subtitle": "德摩根定律经典验证 · ~(~A·~B) = A+B",
       "category": "digital-logic",
@@ -11607,6 +11831,7 @@
     },
     {
       "id": "dig-200-ls85-threshold-10",
+      "manifestFingerprint": "97cc71943557640e",
       "title": "74LS85 四位数值比较器（阈值判别 A ≷ 10）",
       "subtitle": "交互输入 A(0~15) 与固定阈值 10 比较 · 红/黄/绿三色 LED 指示",
       "category": "digital-logic",
@@ -11658,6 +11883,7 @@
     },
     {
       "id": "dig-201-ls85-threshold-12",
+      "manifestFingerprint": "3434e75f41a26cfd",
       "title": "74LS85 四位数值比较器（阈值判别 A ≷ 12）",
       "subtitle": "交互输入 A(0~15) 与固定阈值 12 比较 · 红/黄/绿三色 LED 指示",
       "category": "digital-logic",
@@ -11709,6 +11935,7 @@
     },
     {
       "id": "dig-202-ls85-threshold-15",
+      "manifestFingerprint": "6d1beedcf58b26eb",
       "title": "74LS85 四位数值比较器（阈值判别 A ≷ 15）",
       "subtitle": "交互输入 A(0~15) 与固定阈值 15 比较 · 红/黄/绿三色 LED 指示",
       "category": "digital-logic",
@@ -11760,6 +11987,7 @@
     },
     {
       "id": "dig-203-ls283-sa2",
+      "manifestFingerprint": "26dab3757ebf4d70",
       "title": "74LS283 四位加 2 常数加法器",
       "subtitle": "S = A + 2 · A初值=5 · B=0010₂ · 数码管+探针双显",
       "category": "digital-logic",
@@ -11810,6 +12038,7 @@
     },
     {
       "id": "dig-204-ls283-sa3",
+      "manifestFingerprint": "573e766e6df8aeba",
       "title": "74LS283 四位加 3 常数加法器",
       "subtitle": "S = A + 3 · A初值=5 · B=0011₂ · 数码管+探针双显",
       "category": "digital-logic",
@@ -11860,6 +12089,7 @@
     },
     {
       "id": "dig-205-ls283-sa5",
+      "manifestFingerprint": "184a6b65f9e333c4",
       "title": "74LS283 四位加 5 常数加法器",
       "subtitle": "S = A + 5 · A初值=3 · B=0101₂ · 数码管+探针双显",
       "category": "digital-logic",
@@ -11910,6 +12140,7 @@
     },
     {
       "id": "dig-206-ls283-sa7",
+      "manifestFingerprint": "3823612a89dd0e70",
       "title": "74LS283 四位加 7 常数加法器",
       "subtitle": "S = A + 7 · A初值=2 · B=0111₂ · 数码管+探针双显",
       "category": "digital-logic",
@@ -11960,6 +12191,7 @@
     },
     {
       "id": "dig-207-ls283-sa8",
+      "manifestFingerprint": "98e5817f3bc66268",
       "title": "74LS283 四位加 8 常数加法器",
       "subtitle": "S = A + 8 · A初值=1 · B=1000₂ · 数码管+探针双显",
       "category": "digital-logic",
@@ -12010,6 +12242,7 @@
     },
     {
       "id": "dig-208-ls283-sa5cin",
+      "manifestFingerprint": "c60cd6ce921a66f4",
       "title": "74LS283 带进位输入加法器（A + 5 + 1）",
       "subtitle": "S = A + 5 + C0 · A初值=2 · B=0101₂ · 数码管+探针双显",
       "category": "digital-logic",
@@ -12060,6 +12293,7 @@
     },
     {
       "id": "dig-209-ls283-sa-2",
+      "manifestFingerprint": "a507de4ae7bff522",
       "title": "74LS283 补码减法器（A - 2）",
       "subtitle": "S = A - 2 · A初值=5 · B=1101₂ · 数码管+探针双显",
       "category": "digital-logic",
@@ -12110,6 +12344,7 @@
     },
     {
       "id": "dig-21-nand-to-nor",
+      "manifestFingerprint": "6a27e368795f9d72",
       "title": "四与非门 74LS00 构建或非门（NOR）",
       "subtitle": "全与非门通用完备性验证 · Y = ~(A+B)",
       "category": "digital-logic",
@@ -12159,6 +12394,7 @@
     },
     {
       "id": "dig-210-ls283-sa-4",
+      "manifestFingerprint": "b4bc4a79d63217af",
       "title": "74LS283 补码减法器（A - 4）",
       "subtitle": "S = A - 4 · A初值=8 · B=1011₂ · 数码管+探针双显",
       "category": "digital-logic",
@@ -12209,6 +12445,7 @@
     },
     {
       "id": "dig-211-ls283-sa-6",
+      "manifestFingerprint": "4c9c9fd84bcc10e4",
       "title": "74LS283 补码减法器（A - 6）",
       "subtitle": "S = A - 6 · A初值=11 · B=1001₂ · 数码管+探针双显",
       "category": "digital-logic",
@@ -12259,6 +12496,7 @@
     },
     {
       "id": "dig-212-ls283-sa-8",
+      "manifestFingerprint": "6ee7b2f840b80623",
       "title": "74LS283 补码减法器（A - 8）",
       "subtitle": "S = A - 8 · A初值=14 · B=0111₂ · 数码管+探针双显",
       "category": "digital-logic",
@@ -12309,6 +12547,7 @@
     },
     {
       "id": "dig-213-ls157-bus-1100-0011-0-0",
+      "manifestFingerprint": "d649d291a4bf9125",
       "title": "74LS157 四路二选一总线选择器（1100与0011切换）",
       "subtitle": "默认 SEL=0、~E=0 · 四位 A/B 输入均可独立拨动",
       "category": "digital-logic",
@@ -12358,6 +12597,7 @@
     },
     {
       "id": "dig-214-ls157-bus-1111-0000-1-0",
+      "manifestFingerprint": "577bff31362588ba",
       "title": "74LS157 四路二选一总线选择器（全1与全0切换）",
       "subtitle": "默认 SEL=1、~E=0 · 四位 A/B 输入均可独立拨动",
       "category": "digital-logic",
@@ -12407,6 +12647,7 @@
     },
     {
       "id": "dig-215-ls157-bus-0110-1001-0-0",
+      "manifestFingerprint": "e10cb8dd46a9ff8d",
       "title": "74LS157 四路二选一总线选择器（0110与1001互补选择）",
       "subtitle": "默认 SEL=0、~E=0 · 四位 A/B 输入均可独立拨动",
       "category": "digital-logic",
@@ -12456,6 +12697,7 @@
     },
     {
       "id": "dig-216-ls157-bus-1001-0111-1-1",
+      "manifestFingerprint": "1b0ce487e47a68e7",
       "title": "74LS157 四路二选一总线选择器（默认禁止使能门控）",
       "subtitle": "默认 SEL=1、~E=1 · 四位 A/B 输入均可独立拨动",
       "category": "digital-logic",
@@ -12505,6 +12747,7 @@
     },
     {
       "id": "dig-217-jk-t-div2-2hz",
+      "manifestFingerprint": "811d5007a8b88392",
       "title": "74LS112 JK 触发器二分频器（2Hz 时钟 T' 接法）",
       "subtitle": "J=K=1 翻转态 · S/R 接高 · 输出 2Hz 二分频",
       "category": "digital-logic",
@@ -12554,6 +12797,7 @@
     },
     {
       "id": "dig-218-jk-t-div2-5hz",
+      "manifestFingerprint": "e9e99b01e3687850",
       "title": "74LS112 JK 触发器二分频器（5Hz 时钟 T' 接法）",
       "subtitle": "J=K=1 翻转态 · S/R 接高 · 输出 5Hz 二分频",
       "category": "digital-logic",
@@ -12603,6 +12847,7 @@
     },
     {
       "id": "dig-219-jk-t-div2-10hz",
+      "manifestFingerprint": "ea7922cc73a3176e",
       "title": "74LS112 JK 触发器二分频器（10Hz 时钟 T' 接法）",
       "subtitle": "J=K=1 翻转态 · S/R 接高 · 输出 10Hz 二分频",
       "category": "digital-logic",
@@ -12652,6 +12897,7 @@
     },
     {
       "id": "dig-22-nor-to-not",
+      "manifestFingerprint": "ae3fbf85fed0d812",
       "title": "或非门 74LS02 构建非门（NOT）",
       "subtitle": "或非门等价转换基础 · ~(A+A) = ~A",
       "category": "digital-logic",
@@ -12701,6 +12947,7 @@
     },
     {
       "id": "dig-220-jk-func",
+      "manifestFingerprint": "54855c9ff0a18dd9",
       "title": "74LS112 JK 触发器功能表验证（J/K 交互输入）",
       "subtitle": "边沿触发器动作特性 · Q 与 ~Q 互补探针观测",
       "category": "digital-logic",
@@ -12750,6 +12997,7 @@
     },
     {
       "id": "dig-221-d-div2-3hz",
+      "manifestFingerprint": "b379f0de561486ba",
       "title": "74LS74 D 触发器二分频电路（~Q 反馈法 3Hz）",
       "subtitle": "边沿触发器动作特性 · Q 与 ~Q 互补探针观测",
       "category": "digital-logic",
@@ -12799,6 +13047,7 @@
     },
     {
       "id": "dig-222-d-div2-6hz",
+      "manifestFingerprint": "8bc3bdd6ef904ed8",
       "title": "74LS74 D 触发器二分频电路（~Q 反馈法 6Hz）",
       "subtitle": "边沿触发器动作特性 · Q 与 ~Q 互补探针观测",
       "category": "digital-logic",
@@ -12848,6 +13097,7 @@
     },
     {
       "id": "dig-223-d-func-async",
+      "manifestFingerprint": "fbdd8fb317be2619",
       "title": "74LS74 D 触发器含异步清零功能演示",
       "subtitle": "边沿触发器动作特性 · Q 与 ~Q 互补探针观测",
       "category": "digital-logic",
@@ -12897,6 +13147,7 @@
     },
     {
       "id": "dig-224-d-func-async-alt",
+      "manifestFingerprint": "71736bbadf81dd3d",
       "title": "74LS74 D 触发器清零优先与数据恢复验证",
       "subtitle": "边沿触发器动作特性 · Q 与 ~Q 互补探针观测",
       "category": "digital-logic",
@@ -12946,6 +13197,7 @@
     },
     {
       "id": "dig-225-shift194-sr-right",
+      "manifestFingerprint": "50db0ed491176523",
       "title": "74LS194 四位串行右移移位寄存器",
       "subtitle": "S1=0,S0=1 右移模式 · SR 串行输入可拨动",
       "category": "digital-logic",
@@ -12996,6 +13248,7 @@
     },
     {
       "id": "dig-226-shift194-sr-left",
+      "manifestFingerprint": "70a4c86ee74cac62",
       "title": "74LS194 四位串行左移移位寄存器",
       "subtitle": "S1=1,S0=0 左移模式 · SL 串行输入可拨动",
       "category": "digital-logic",
@@ -13046,6 +13299,7 @@
     },
     {
       "id": "dig-227-shift194-sr-hold-bidir",
+      "manifestFingerprint": "9732b1a75c9230af",
       "title": "74LS194 并行装载转右移双向控制实验",
       "subtitle": "默认 S1=S0=1 装载 1010 · 拨动 S0/S1 切模式",
       "category": "digital-logic",
@@ -13096,6 +13350,7 @@
     },
     {
       "id": "dig-228-shift194-sr-right-alt",
+      "manifestFingerprint": "8612ea52b9f3e6b3",
       "title": "74LS194 带交互模式选择的串行移位器",
       "subtitle": "S0/S1/SR/SL 四路独立控制开关全开放",
       "category": "digital-logic",
@@ -13146,6 +13401,7 @@
     },
     {
       "id": "dig-229-ls175-reg-0101",
+      "manifestFingerprint": "0fa7acc4e8bc1710",
       "title": "74LS175 四位 D 触发器数据锁存寄存器（预置 0101）",
       "subtitle": "公共时钟 2Hz 采样 · ~MR 清零开关 · Q/~Q 双探针",
       "category": "digital-logic",
@@ -13196,6 +13452,7 @@
     },
     {
       "id": "dig-23-nor-to-or",
+      "manifestFingerprint": "2eb494b56046ec7b",
       "title": "双或非门 74LS02 构建或门（OR）",
       "subtitle": "或非门二次取反 · ~~(A+B) = A+B",
       "category": "digital-logic",
@@ -13245,6 +13502,7 @@
     },
     {
       "id": "dig-230-ls175-reg-1100",
+      "manifestFingerprint": "16208f79ead09583",
       "title": "74LS175 四路并行数据寄存器（预置 1100）",
       "subtitle": "公共时钟 4Hz 采样 · ~MR 清零开关 · Q/~Q 双探针",
       "category": "digital-logic",
@@ -13295,6 +13553,7 @@
     },
     {
       "id": "dig-231-ls175-reg-1001",
+      "manifestFingerprint": "4bb863b93db8b2bf",
       "title": "74LS175 带异步清零的四位锁存器（预置 1001）",
       "subtitle": "公共时钟 1Hz 采样 · ~MR 清零开关 · Q/~Q 双探针",
       "category": "digital-logic",
@@ -13345,6 +13604,7 @@
     },
     {
       "id": "dig-232-ls90-bcd",
+      "manifestFingerprint": "64d715d571031905",
       "title": "74LS90 异步 BCD 十进制计数器（8421 码）",
       "subtitle": "Q0→CKB 级联成十进制 · 四路探针显示 0~9 二进制码",
       "category": "digital-logic",
@@ -13394,6 +13654,7 @@
     },
     {
       "id": "dig-233-ls90-mod6",
+      "manifestFingerprint": "631153c2f0d2a6d0",
       "title": "74LS90 反馈清零六进制计数器（0~5 循环）",
       "subtitle": "R0(1)←Q2、R0(2)←Q1 异步清零译码状态 6",
       "category": "digital-logic",
@@ -13443,6 +13704,7 @@
     },
     {
       "id": "dig-234-ls90-mod5",
+      "manifestFingerprint": "e4554f574de2e40c",
       "title": "74LS90 内部模 5 计数器（Q3~Q1 输出）",
       "subtitle": "时钟直接送入 CKB · 内部五分频链路独立计数",
       "category": "digital-logic",
@@ -13492,6 +13754,7 @@
     },
     {
       "id": "dig-235-xor-3gate-4bit",
+      "manifestFingerprint": "9e1c7eb7c4284147",
       "title": "四位奇校验产生器（74LS86 异或树 A⊕B⊕C⊕D）",
       "subtitle": "多门组合逻辑经典结构 · 全正交实测验证",
       "category": "digital-logic",
@@ -13540,6 +13803,7 @@
     },
     {
       "id": "dig-236-xor-xnor-not",
+      "manifestFingerprint": "d193cb9baa898edc",
       "title": "74LS86 + 74LS04 构建一位同或判等器（XNOR）",
       "subtitle": "多门组合逻辑经典结构 · 全正交实测验证",
       "category": "digital-logic",
@@ -13589,6 +13853,7 @@
     },
     {
       "id": "dig-237-eq2-74ls266",
+      "manifestFingerprint": "710e9e05de15dccf",
       "title": "两位二进制相等比较器（双 XNOR + AND）",
       "subtitle": "多门组合逻辑经典结构 · 全正交实测验证",
       "category": "digital-logic",
@@ -13638,6 +13903,7 @@
     },
     {
       "id": "dig-238-nand4-xor",
+      "manifestFingerprint": "3c53deffdea648b4",
       "title": "纯与非门异或电路（四片 74LS00 构建 XOR）",
       "subtitle": "多门组合逻辑经典结构 · 全正交实测验证",
       "category": "digital-logic",
@@ -13686,6 +13952,7 @@
     },
     {
       "id": "dig-239-nand5-xnor",
+      "manifestFingerprint": "b057932ac4f50e13",
       "title": "纯与非门同或电路（五片 74LS00 构建 XNOR）",
       "subtitle": "多门组合逻辑经典结构 · 全正交实测验证",
       "category": "digital-logic",
@@ -13734,6 +14001,7 @@
     },
     {
       "id": "dig-24-nor-to-and",
+      "manifestFingerprint": "a16f929533804156",
       "title": "三或非门 74LS02 构建与门（AND）",
       "subtitle": "德摩根对偶变换 · ~(~A+~B) = A·B",
       "category": "digital-logic",
@@ -13783,6 +14051,7 @@
     },
     {
       "id": "dig-240-and4-tree",
+      "manifestFingerprint": "1bd37620f087ff2f",
       "title": "四输入与门级联逻辑（三片 74LS08 两级树）",
       "subtitle": "多门组合逻辑经典结构 · 全正交防短路实测",
       "category": "digital-logic",
@@ -13831,6 +14100,7 @@
     },
     {
       "id": "dig-241-or4-tree",
+      "manifestFingerprint": "d035ebf48c72dbb1",
       "title": "四输入或门级联逻辑（三片 74LS32 两级树）",
       "subtitle": "多门组合逻辑经典结构 · 全正交防短路实测",
       "category": "digital-logic",
@@ -13879,6 +14149,7 @@
     },
     {
       "id": "dig-242-majority3-tree",
+      "manifestFingerprint": "7709252cc7b6d9ed",
       "title": "三人多数表决器（A·B + C·(A+B) 与或组合）",
       "subtitle": "多门组合逻辑经典结构 · 全正交防短路实测",
       "category": "digital-logic",
@@ -13928,6 +14199,7 @@
     },
     {
       "id": "dig-243-full-adder-1bit",
+      "manifestFingerprint": "10b5e82dd707aaed",
       "title": "一位全加器（S = A⊕B⊕Cin, Cout = AB+(A⊕B)Cin）",
       "subtitle": "多门组合逻辑经典结构 · 全正交防短路实测",
       "category": "digital-logic",
@@ -13978,6 +14250,7 @@
     },
     {
       "id": "dig-244-bcd-invalid-detect",
+      "manifestFingerprint": "507fcb0a0ebdbd59",
       "title": "8421 BCD 非法码检测器（识别 10~15 越界态）",
       "subtitle": "多门组合逻辑经典结构 · 全正交防短路实测",
       "category": "digital-logic",
@@ -14028,6 +14301,7 @@
     },
     {
       "id": "dig-245-priority-enc-4to2",
+      "manifestFingerprint": "bbe24ac4871f4d2c",
       "title": "4 线-2 线优先编码器（I3 最高优先级）",
       "subtitle": "多门组合逻辑经典结构 · 全正交防短路实测",
       "category": "digital-logic",
@@ -14078,6 +14352,7 @@
     },
     {
       "id": "dig-25-xnor-74ls266",
+      "manifestFingerprint": "b529c4908701f342",
       "title": "74LS266 同或门（XNOR 一位相等比较器）",
       "subtitle": "数字相等判别基础 · 相同出 1 相异出 0",
       "category": "digital-logic",
@@ -14127,6 +14402,7 @@
     },
     {
       "id": "dig-26-and3-74ls11",
+      "manifestFingerprint": "60e80315b55577b9",
       "title": "74LS11 三输入与门逻辑验证",
       "subtitle": "多输入基本门电路 · 全 1 出 1",
       "category": "digital-logic",
@@ -14176,6 +14452,7 @@
     },
     {
       "id": "dig-27-nor3-74ls27",
+      "manifestFingerprint": "102b669c92053317",
       "title": "74LS27 三输入或非门逻辑验证",
       "subtitle": "多输入基本门电路 · 全 0 出 1",
       "category": "digital-logic",
@@ -14225,6 +14502,7 @@
     },
     {
       "id": "dig-28-mod3-74ls161",
+      "manifestFingerprint": "e6ee85cda9a73eee",
       "title": "74LS161 同步置数法 3 进制计数器",
       "subtitle": "数电考研高频母题 · 译码 2 (Q1) 同步归零",
       "category": "digital-logic",
@@ -14276,6 +14554,7 @@
     },
     {
       "id": "dig-29-mod5-74ls161",
+      "manifestFingerprint": "efe939bddf5b7f03",
       "title": "74LS161 同步置数法 5 进制计数器",
       "subtitle": "数电考研高频母题 · 译码 4 (Q2) 同步归零",
       "category": "digital-logic",
@@ -14327,6 +14606,7 @@
     },
     {
       "id": "dig-30-mod6-74ls161",
+      "manifestFingerprint": "e6af183a2eced64b",
       "title": "74LS161 同步置数法 6 进制计数器",
       "subtitle": "数电考研高频母题 · 译码 5 (Q2·Q0) 同步归零",
       "category": "digital-logic",
@@ -14378,6 +14658,7 @@
     },
     {
       "id": "dig-31-mod7-74ls161",
+      "manifestFingerprint": "cf85678a6a0fcf9a",
       "title": "74LS161 同步置数法 7 进制计数器",
       "subtitle": "数电考研高频母题 · 译码 6 (Q2·Q1) 同步归零",
       "category": "digital-logic",
@@ -14429,6 +14710,7 @@
     },
     {
       "id": "dig-32-mod9-74ls161",
+      "manifestFingerprint": "0075d6bb3c89667f",
       "title": "74LS161 同步置数法 9 进制计数器",
       "subtitle": "数电考研高频母题 · 译码 8 (Q3) 同步归零",
       "category": "digital-logic",
@@ -14480,6 +14762,7 @@
     },
     {
       "id": "dig-33-mod10-74ls161",
+      "manifestFingerprint": "6e85ab356a0e3acc",
       "title": "74LS161 同步置数法 10 进制计数器",
       "subtitle": "数电考研高频母题 · 译码 9 (Q3·Q0) 同步归零",
       "category": "digital-logic",
@@ -14531,6 +14814,7 @@
     },
     {
       "id": "dig-34-mod11-74ls161",
+      "manifestFingerprint": "eba77e2f55601134",
       "title": "74LS161 同步置数法 11 进制计数器",
       "subtitle": "数电考研高频母题 · 译码 10 (Q3·Q1) 同步归零",
       "category": "digital-logic",
@@ -14581,6 +14865,7 @@
     },
     {
       "id": "dig-35-mod13-74ls161",
+      "manifestFingerprint": "f93272c1a91c57c3",
       "title": "74LS161 同步置数法 13 进制计数器",
       "subtitle": "数电考研高频母题 · 译码 12 (Q3·Q2) 同步归零",
       "category": "digital-logic",
@@ -14631,6 +14916,7 @@
     },
     {
       "id": "dig-36-mod14-74ls161",
+      "manifestFingerprint": "606f6c9b10ecc85a",
       "title": "74LS161 同步置数法 14 进制计数器",
       "subtitle": "数电考研高频母题 · 译码 13 (Q3·Q2·Q0) 同步归零",
       "category": "digital-logic",
@@ -14681,6 +14967,7 @@
     },
     {
       "id": "dig-37-mod15-74ls161",
+      "manifestFingerprint": "241af9761fc819ce",
       "title": "74LS161 同步置数法 15 进制计数器",
       "subtitle": "数电考研高频母题 · 译码 14 (Q3·Q2·Q1) 同步归零",
       "category": "digital-logic",
@@ -14731,6 +15018,7 @@
     },
     {
       "id": "dig-38-mod4-74ls160",
+      "manifestFingerprint": "9743a929bc6633ac",
       "title": "74LS160 同步置数法 4 进制计数器",
       "subtitle": "十进制计数器模数定制 · 译码 3 (Q1·Q0) 无毛刺归零",
       "category": "digital-logic",
@@ -14782,6 +15070,7 @@
     },
     {
       "id": "dig-39-mod5-74ls160",
+      "manifestFingerprint": "10668ec8f6a460bc",
       "title": "74LS160 同步置数法 5 进制计数器",
       "subtitle": "十进制计数器模数定制 · 译码 4 (Q2) 无毛刺归零",
       "category": "digital-logic",
@@ -14833,6 +15122,7 @@
     },
     {
       "id": "dig-40-mod6-74ls160",
+      "manifestFingerprint": "e18c7b5d2bd7fffc",
       "title": "74LS160 同步置数法 6 进制计数器",
       "subtitle": "十进制计数器模数定制 · 译码 5 (Q2·Q0) 无毛刺归零",
       "category": "digital-logic",
@@ -14884,6 +15174,7 @@
     },
     {
       "id": "dig-41-mod7-74ls160",
+      "manifestFingerprint": "ad68b38a1d6a4998",
       "title": "74LS160 同步置数法 7 进制计数器",
       "subtitle": "十进制计数器模数定制 · 译码 6 (Q2·Q1) 无毛刺归零",
       "category": "digital-logic",
@@ -14935,6 +15226,7 @@
     },
     {
       "id": "dig-42-mod8-74ls160",
+      "manifestFingerprint": "2a6c62cbcf67bfe3",
       "title": "74LS160 同步置数法 8 进制计数器",
       "subtitle": "十进制计数器模数定制 · 译码 7 (Q2·Q1·Q0) 无毛刺归零",
       "category": "digital-logic",
@@ -14986,6 +15278,7 @@
     },
     {
       "id": "dig-43-offset-mod6-74ls161",
+      "manifestFingerprint": "1013a3345a42f453",
       "title": "74LS161 预置偏移 6 进制计数器（2~7）",
       "subtitle": "考研进阶题型 · 预置初值 0010₂(2) 译码 0111₂(7)",
       "category": "digital-logic",
@@ -15037,6 +15330,7 @@
     },
     {
       "id": "dig-44-offset-mod5-74ls161",
+      "manifestFingerprint": "2f23662ee1af8568",
       "title": "74LS161 预置偏移 5 进制计数器（5~9）",
       "subtitle": "考研进阶题型 · 预置初值 0101₂(5) 译码 1001₂(9)",
       "category": "digital-logic",
@@ -15088,6 +15382,7 @@
     },
     {
       "id": "dig-45-offset-mod8-74ls161",
+      "manifestFingerprint": "45b71ab1bd6738f3",
       "title": "74LS161 预置偏移 8 进制计数器（1~8）",
       "subtitle": "考研进阶题型 · 预置初值 0001₂(1) 译码 1000₂(8)",
       "category": "digital-logic",
@@ -15139,6 +15434,7 @@
     },
     {
       "id": "dig-46-offset-mod7-74ls161",
+      "manifestFingerprint": "c3a5189f4a7760f0",
       "title": "74LS161 预置偏移 7 进制计数器（3~9）",
       "subtitle": "考研进阶题型 · 预置初值 0011₂(3) 译码 1001₂(9)",
       "category": "digital-logic",
@@ -15190,6 +15486,7 @@
     },
     {
       "id": "dig-47-offset-mod4-74ls161",
+      "manifestFingerprint": "4be698d279cf397f",
       "title": "74LS161 预置偏移 4 进制计数器（6~9）",
       "subtitle": "考研进阶题型 · 预置初值 0110₂(6) 译码 1001₂(9)",
       "category": "digital-logic",
@@ -15241,6 +15538,7 @@
     },
     {
       "id": "dig-48-counter-74ls163-mod16",
+      "manifestFingerprint": "a672c7bb95678c62",
       "title": "74LS163 四位同步二进制模 16 计数器",
       "subtitle": "同步清零计数器标准演示 · 四色 LED + 二进制探针",
       "category": "digital-logic",
@@ -15292,6 +15590,7 @@
     },
     {
       "id": "dig-49-counter-74ls163-mod10",
+      "manifestFingerprint": "57e01a9d3106a2cc",
       "title": "74LS163 同步置数法十进制 BCD 计数器",
       "subtitle": "二进制改十进制经典题 · 译码 1001₂(9) 同步归零",
       "category": "digital-logic",
@@ -15343,6 +15642,7 @@
     },
     {
       "id": "dig-50-updown-74ls193",
+      "manifestFingerprint": "1191274653e846f0",
       "title": "74LS193 四位二进制可逆（加/减）计数器",
       "subtitle": "双时钟二进制加减计数 · SPDT 切换方向",
       "category": "digital-logic",
@@ -15394,6 +15694,7 @@
     },
     {
       "id": "dig-51-jk-div4-74ls112",
+      "manifestFingerprint": "6f618ff352a5fdbb",
       "title": "74LS112 双 JK 触发器四分频电路",
       "subtitle": "下降沿 JK 触发器异步级联 · f/2 与 f/4 输出",
       "category": "digital-logic",
@@ -15443,6 +15744,7 @@
     },
     {
       "id": "dig-52-decoder-74ls139",
+      "manifestFingerprint": "6d83202fa8672056",
       "title": "74LS139 二线-四线译码器（含使能端）",
       "subtitle": "MSI 地址译码基础 · 低电平有效独热输出",
       "category": "digital-logic",
@@ -15492,6 +15794,7 @@
     },
     {
       "id": "dig-53-mux-74ls157",
+      "manifestFingerprint": "23afa5bdfb655c45",
       "title": "74LS157 四路二选一数据选择器",
       "subtitle": "双总线切换经典芯片 · 1010 vs 0101 实时切换",
       "category": "digital-logic",
@@ -15541,6 +15844,7 @@
     },
     {
       "id": "dig-54-parity-74ls280",
+      "manifestFingerprint": "f8fdad77df8ee83c",
       "title": "74LS280 奇偶校验产生与检测器",
       "subtitle": "通信差错校验经典器件 · EVEN / ODD 实时翻转",
       "category": "digital-logic",
@@ -15590,6 +15894,7 @@
     },
     {
       "id": "dig-55-inc-74ls283",
+      "manifestFingerprint": "16cd772cd2738624",
       "title": "74LS283 四位二进制加一器（A + 1）",
       "subtitle": "计组 PC 自增单元原型 · C0=1, B=0000 巧用法",
       "category": "digital-logic",
@@ -15639,6 +15944,7 @@
     },
     {
       "id": "dig-56-mux-odd-parity",
+      "manifestFingerprint": "cbab98525decf106",
       "title": "74LS151 实现三变量奇校验（异或链）",
       "subtitle": "F = A⊕B⊕C = Σm(1,2,4,7)",
       "category": "digital-logic",
@@ -15690,6 +15996,7 @@
     },
     {
       "id": "dig-57-mux-even-parity",
+      "manifestFingerprint": "1811a20325bb8690",
       "title": "74LS151 实现三变量偶校验（同或链）",
       "subtitle": "F = ~(A⊕B⊕C) = Σm(0,3,5,6)",
       "category": "digital-logic",
@@ -15741,6 +16048,7 @@
     },
     {
       "id": "dig-58-mux-prime3",
+      "manifestFingerprint": "8e511971147e703e",
       "title": "74LS151 实现三位质数判别器",
       "subtitle": "F = Σm(2,3,5,7)（2,3,5,7 亮灯）",
       "category": "digital-logic",
@@ -15792,6 +16100,7 @@
     },
     {
       "id": "dig-59-mux-div3",
+      "manifestFingerprint": "1f158ea481551d89",
       "title": "74LS151 实现三位被 3 整除检测器",
       "subtitle": "F = Σm(0,3,6)（0,3,6 亮灯）",
       "category": "digital-logic",
@@ -15843,6 +16152,7 @@
     },
     {
       "id": "dig-60-mux-one-hot",
+      "manifestFingerprint": "1a6c20ae937c508c",
       "title": "74LS151 实现恰好一位为 1 检测器",
       "subtitle": "F = Σm(1,2,4) 独热码检验",
       "category": "digital-logic",
@@ -15894,6 +16204,7 @@
     },
     {
       "id": "dig-61-mux-two-hot",
+      "manifestFingerprint": "e9db344308b263b9",
       "title": "74LS151 实现恰好两位为 1 检测器",
       "subtitle": "F = Σm(3,5,6) 双高判别",
       "category": "digital-logic",
@@ -15945,6 +16256,7 @@
     },
     {
       "id": "dig-62-mux-alarm-gate",
+      "manifestFingerprint": "b3108779843db428",
       "title": "74LS151 实现逻辑函数 A·(B+C)",
       "subtitle": "F = Σm(5,6,7) 主控门限报警",
       "category": "digital-logic",
@@ -15996,6 +16308,7 @@
     },
     {
       "id": "dig-63-mux-range1to5",
+      "manifestFingerprint": "c4c70e4833b38e08",
       "title": "74LS151 实现数值范围 1≤N≤5 检测",
       "subtitle": "F = Σm(1,2,3,4,5) 区间判别",
       "category": "digital-logic",
@@ -16047,6 +16360,7 @@
     },
     {
       "id": "dig-64-mux-even-val",
+      "manifestFingerprint": "15d87169e934ff09",
       "title": "74LS151 实现三位偶数检测器",
       "subtitle": "F = Σm(0,2,4,6) 末位判偶",
       "category": "digital-logic",
@@ -16098,6 +16412,7 @@
     },
     {
       "id": "dig-65-mux-func-0257",
+      "manifestFingerprint": "d3d94a12aa05e527",
       "title": "74LS151 实现组合函数 Σm(0,2,5,7)",
       "subtitle": "经典考研 MSI 真值表直连法",
       "category": "digital-logic",
@@ -16149,6 +16464,7 @@
     },
     {
       "id": "dig-66-half-adder",
+      "manifestFingerprint": "569bc0d70c09ade0",
       "title": "经典一位半加器（74LS86 + 74LS08）",
       "subtitle": "S = A⊕B, C = A·B · 算术逻辑起点",
       "category": "digital-logic",
@@ -16199,6 +16515,7 @@
     },
     {
       "id": "dig-67-half-subtractor",
+      "manifestFingerprint": "6cc7efa3bcbc0648",
       "title": "经典一位半减器（差值与借位）",
       "subtitle": "D = A⊕B, Bout = ~A·B · 减法基础单元",
       "category": "digital-logic",
@@ -16250,6 +16567,7 @@
     },
     {
       "id": "dig-68-bin-to-gray3",
+      "manifestFingerprint": "5812156610195162",
       "title": "三位二进制转格雷码电路（Binary → Gray）",
       "subtitle": "高频面试/考研码制转换 · G2=B2, G1=B2⊕B1, G0=B1⊕B0",
       "category": "digital-logic",
@@ -16299,6 +16617,7 @@
     },
     {
       "id": "dig-69-gray-to-bin3",
+      "manifestFingerprint": "d763f3431152325b",
       "title": "三位格雷码转二进制电路（Gray → Binary）",
       "subtitle": "高频面试/考研码制转换 · B2=G2, B1=B2⊕G1, B0=B1⊕G0",
       "category": "digital-logic",
@@ -16348,6 +16667,7 @@
     },
     {
       "id": "dig-70-controlled-inv",
+      "manifestFingerprint": "51b93340809cd22e",
       "title": "三位可控反相器（异或门补码电路核心）",
       "subtitle": "ALU 加减法切换核心 · INV=0 直通 / INV=1 按位取反",
       "category": "digital-logic",
@@ -16397,6 +16717,7 @@
     },
     {
       "id": "dig-71-mux151-f-0-1-2-7",
+      "manifestFingerprint": "cebc787e515d865f",
       "title": "74LS151 实现组合逻辑函数 Σm(0, 1, 2, 7)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 + B' + C' · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -16448,6 +16769,7 @@
     },
     {
       "id": "dig-72-mux151-f-3-5-6-7",
+      "manifestFingerprint": "00e7e81181b4628d",
       "title": "74LS151 实现组合逻辑函数 Σm(3, 5, 6, 7)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = A' + B' + C' · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -16499,6 +16821,7 @@
     },
     {
       "id": "dig-73-mux151-f-1-2-4-6",
+      "manifestFingerprint": "c9c0c91c73eb63e0",
       "title": "74LS151 实现组合逻辑函数 Σm(1, 2, 4, 6)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 + A' + B' · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -16550,6 +16873,7 @@
     },
     {
       "id": "dig-74-mux151-f-1-4",
+      "manifestFingerprint": "a3507719df278779",
       "title": "74LS151 实现组合逻辑函数 Σm(1, 4)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -16601,6 +16925,7 @@
     },
     {
       "id": "dig-75-mux151-f-2-5",
+      "manifestFingerprint": "788df266c8ba57f2",
       "title": "74LS151 实现组合逻辑函数 Σm(2, 5)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -16652,6 +16977,7 @@
     },
     {
       "id": "dig-76-mux151-f-0-7",
+      "manifestFingerprint": "221e7f2e12c47d30",
       "title": "74LS151 实现组合逻辑函数 Σm(0, 7)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -16703,6 +17029,7 @@
     },
     {
       "id": "dig-77-mux151-f-0-1-2-3-7",
+      "manifestFingerprint": "c0c5ba6d9a2792cf",
       "title": "74LS151 实现组合逻辑函数 Σm(0, 1, 2, 3, 7)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = A' + B'C' · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -16754,6 +17081,7 @@
     },
     {
       "id": "dig-78-mux151-f-2-4-5-7",
+      "manifestFingerprint": "b8f6cade23265d75",
       "title": "74LS151 实现组合逻辑函数 Σm(2, 4, 5, 7)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 + B' + C' · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -16805,6 +17133,7 @@
     },
     {
       "id": "dig-79-mux151-f-0-3",
+      "manifestFingerprint": "117da3ca04c844b4",
       "title": "74LS151 实现组合逻辑函数 Σm(0, 3)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -16856,6 +17185,7 @@
     },
     {
       "id": "dig-80-mux151-f-0-5",
+      "manifestFingerprint": "68d9d449f6ac73d5",
       "title": "74LS151 实现组合逻辑函数 Σm(0, 5)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -16907,6 +17237,7 @@
     },
     {
       "id": "dig-81-mux151-f-0-6",
+      "manifestFingerprint": "998892ec880e3676",
       "title": "74LS151 实现组合逻辑函数 Σm(0, 6)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -16958,6 +17289,7 @@
     },
     {
       "id": "dig-82-mux151-f-1-2",
+      "manifestFingerprint": "a482d2c67e79b71a",
       "title": "74LS151 实现组合逻辑函数 Σm(1, 2)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -17009,6 +17341,7 @@
     },
     {
       "id": "dig-83-mux151-f-1-6",
+      "manifestFingerprint": "918f93fb5e2283f6",
       "title": "74LS151 实现组合逻辑函数 Σm(1, 6)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -17060,6 +17393,7 @@
     },
     {
       "id": "dig-84-mux151-f-1-7",
+      "manifestFingerprint": "61a70be51f3f4af6",
       "title": "74LS151 实现组合逻辑函数 Σm(1, 7)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -17111,6 +17445,7 @@
     },
     {
       "id": "dig-85-mux151-f-2-4",
+      "manifestFingerprint": "4db1db10e6a94ad5",
       "title": "74LS151 实现组合逻辑函数 Σm(2, 4)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -17162,6 +17497,7 @@
     },
     {
       "id": "dig-86-mux151-f-2-7",
+      "manifestFingerprint": "aeb4d7be153858cc",
       "title": "74LS151 实现组合逻辑函数 Σm(2, 7)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -17213,6 +17549,7 @@
     },
     {
       "id": "dig-87-mux151-f-3-4",
+      "manifestFingerprint": "84861bfdf30100b8",
       "title": "74LS151 实现组合逻辑函数 Σm(3, 4)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -17264,6 +17601,7 @@
     },
     {
       "id": "dig-88-mux151-f-3-5",
+      "manifestFingerprint": "2e83f1f128906932",
       "title": "74LS151 实现组合逻辑函数 Σm(3, 5)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -17315,6 +17653,7 @@
     },
     {
       "id": "dig-89-mux151-f-3-6",
+      "manifestFingerprint": "078b4ffb7a695f33",
       "title": "74LS151 实现组合逻辑函数 Σm(3, 6)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -17366,6 +17705,7 @@
     },
     {
       "id": "dig-90-mux151-f-4-7",
+      "manifestFingerprint": "e24d3705a22437db",
       "title": "74LS151 实现组合逻辑函数 Σm(4, 7)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -17417,6 +17757,7 @@
     },
     {
       "id": "dig-91-mux151-f-5-6",
+      "manifestFingerprint": "d7c05c26ddd77c96",
       "title": "74LS151 实现组合逻辑函数 Σm(5, 6)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -17468,6 +17809,7 @@
     },
     {
       "id": "dig-92-mux151-f-0-1-2",
+      "manifestFingerprint": "eb0edd666bb01a19",
       "title": "74LS151 实现组合逻辑函数 Σm(0, 1, 2)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = B' + C' · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -17519,6 +17861,7 @@
     },
     {
       "id": "dig-93-mux151-f-0-1-3",
+      "manifestFingerprint": "7f5c22b30e92acf6",
       "title": "74LS151 实现组合逻辑函数 Σm(0, 1, 3)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = B' + C' · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -17570,6 +17913,7 @@
     },
     {
       "id": "dig-94-mux151-f-0-1-4",
+      "manifestFingerprint": "27c7c7ce62ea20a8",
       "title": "74LS151 实现组合逻辑函数 Σm(0, 1, 4)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = A' + C' · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -17621,6 +17965,7 @@
     },
     {
       "id": "dig-95-mux151-f-0-1-5",
+      "manifestFingerprint": "3d883b699f6eb513",
       "title": "74LS151 实现组合逻辑函数 Σm(0, 1, 5)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = A' + C' · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -17672,6 +18017,7 @@
     },
     {
       "id": "dig-96-mux151-f-0-1-6",
+      "manifestFingerprint": "b7e59f6e513f857a",
       "title": "74LS151 实现组合逻辑函数 Σm(0, 1, 6)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 + C' · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -17723,6 +18069,7 @@
     },
     {
       "id": "dig-97-mux151-f-0-1-7",
+      "manifestFingerprint": "e9147c82b9abbc2b",
       "title": "74LS151 实现组合逻辑函数 Σm(0, 1, 7)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = 1 + C' · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -17774,6 +18121,7 @@
     },
     {
       "id": "dig-98-mux151-f-0-2-3",
+      "manifestFingerprint": "2d62f04129a99ce4",
       "title": "74LS151 实现组合逻辑函数 Σm(0, 2, 3)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = B' + C' · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -17825,6 +18173,7 @@
     },
     {
       "id": "dig-99-mux151-f-0-2-4",
+      "manifestFingerprint": "26cf3394a2724312",
       "title": "74LS151 实现组合逻辑函数 Σm(0, 2, 4)",
       "subtitle": "8选1 MUX 数据选择器 · 化简式 F = A' + B' · 接 VCC 最小项直连法",
       "category": "digital-logic",
@@ -17876,6 +18225,7 @@
     },
     {
       "id": "ifc-01-l293d-dc-motor",
+      "manifestFingerprint": "9cc41fa678eee2a1",
       "title": "L293D H 桥直流电机正反转与制动驱动",
       "subtitle": "L293D 集成双 H 桥 + 12V 直流电机 + 逻辑/功率双电源 + 交互换向开关",
       "category": "motor-interface",
@@ -17933,6 +18283,7 @@
     },
     {
       "id": "ifc-02-bjt-relay-driver",
+      "manifestFingerprint": "c51df8a90f0ec2a8",
       "title": "NPN 三极管 + 12V 继电器驱动与续流保护电路",
       "subtitle": "单片机弱电控强电必考接口 · 2N2222 + 1N4007 续流 + NC/NO 切换",
       "category": "motor-interface",
@@ -17986,6 +18337,7 @@
     },
     {
       "id": "ifc-03-optocoupler-pc817",
+      "manifestFingerprint": "d9a325f369e0b0b1",
       "title": "PC817 光电耦合器 5V→12V 电气隔离驱动电路",
       "subtitle": "工控/嵌入式高低压隔离经典电路 · 红外光耦隔离 + VCE 实时监测",
       "category": "motor-interface",
@@ -18040,6 +18392,7 @@
     },
     {
       "id": "ifc-04-mosfet-switch",
+      "manifestFingerprint": "92d45edfd7e420b7",
       "title": "IRLZ44N 逻辑电平功率 MOSFET 低边电机开关",
       "subtitle": "电力电子/嵌入式大电流开关经典电路 · 5V 栅极直驱 12V 直流电机",
       "category": "motor-interface",
@@ -18093,6 +18446,7 @@
     },
     {
       "id": "ifc-05-2n2222-lamp",
+      "manifestFingerprint": "ed73919f9531930d",
       "title": "2N2222 三极管驱动 12V 照明灯",
       "subtitle": "5V 逻辑控 12V 灯泡开关",
       "category": "motor-interface",
@@ -18142,6 +18496,7 @@
     },
     {
       "id": "ifc-06-2n2222-buzzer",
+      "manifestFingerprint": "a442a9de7fc46840",
       "title": "2N2222 三极管驱动有源蜂鸣器",
       "subtitle": "单片机报警声响接口经典电路",
       "category": "motor-interface",
@@ -18191,6 +18546,7 @@
     },
     {
       "id": "ifc-07-2n2222-led-array",
+      "manifestFingerprint": "3245f647ab639074",
       "title": "2N2222 三极管并联双路 LED 扩流驱动",
       "subtitle": "弱信号扩流同时驱动多路指示灯",
       "category": "motor-interface",
@@ -18240,6 +18596,7 @@
     },
     {
       "id": "ifc-08-2n3904-relay",
+      "manifestFingerprint": "81389d44a69d0cf6",
       "title": "2N3904 三极管 + 12V 继电器续流驱动",
       "subtitle": "通用小信号 NPN 继电器驱动对标",
       "category": "motor-interface",
@@ -18289,6 +18646,7 @@
     },
     {
       "id": "ifc-09-tip122-motor",
+      "manifestFingerprint": "ded7159673055e59",
       "title": "TIP122 达林顿管驱动 12V 直流电机",
       "subtitle": "高增益大电流驱动 · 4.7kΩ 即可饱和",
       "category": "motor-interface",
@@ -18338,6 +18696,7 @@
     },
     {
       "id": "ifc-10-tip122-lamp",
+      "manifestFingerprint": "52208a04db6738b0",
       "title": "TIP122 达林顿管驱动 12V 大功率灯",
       "subtitle": "高 β 值小电流控制大功率照明",
       "category": "motor-interface",
@@ -18386,6 +18745,7 @@
     },
     {
       "id": "ifc-11-tip122-relay",
+      "manifestFingerprint": "424fbf75773cef1f",
       "title": "TIP122 达林顿管驱动 12V 电磁继电器",
       "subtitle": "工业级高裕量继电器开关驱动",
       "category": "motor-interface",
@@ -18435,6 +18795,7 @@
     },
     {
       "id": "ifc-12-irlz44n-lamp",
+      "manifestFingerprint": "52c9afffdbcac5eb",
       "title": "IRLZ44N MOSFET 低边 12V 灯泡开关",
       "subtitle": "超低导通电阻压控照明开关",
       "category": "motor-interface",
@@ -18483,6 +18844,7 @@
     },
     {
       "id": "ifc-13-irlz44n-buzzer",
+      "manifestFingerprint": "c7b05f4909c28a4f",
       "title": "IRLZ44N MOSFET 低边蜂鸣器驱动",
       "subtitle": "逻辑电平 MOSFET 驱动报警器",
       "category": "motor-interface",
@@ -18531,6 +18893,7 @@
     },
     {
       "id": "ifc-14-irlz44n-relay",
+      "manifestFingerprint": "d50ae2dddfa0dbf7",
       "title": "IRLZ44N MOSFET 驱动 12V 继电器",
       "subtitle": "零静态栅极电流继电器开关",
       "category": "motor-interface",
@@ -18580,6 +18943,7 @@
     },
     {
       "id": "ifc-15-irlz44n-led-strip",
+      "manifestFingerprint": "5322c5b7a07f9746",
       "title": "IRLZ44N MOSFET 双路 12V LED 灯带开关",
       "subtitle": "大电流 LED 灯条低边开关原型",
       "category": "motor-interface",
@@ -18629,6 +18993,7 @@
     },
     {
       "id": "ifc-16-4n25-iso",
+      "manifestFingerprint": "9aac594c6a32ce18",
       "title": "4N25 光耦 5V→12V 电气隔离驱动",
       "subtitle": "通用 DIP-6 光耦高低压信号隔离",
       "category": "motor-interface",
@@ -18679,6 +19044,7 @@
     },
     {
       "id": "ifc-17-pc817-24v",
+      "manifestFingerprint": "3f216a3ffae79ae9",
       "title": "PC817 光耦 5V→24V 工业级隔离接口",
       "subtitle": "PLC / 工控 24V 侧隔离电平转换",
       "category": "motor-interface",
@@ -18729,6 +19095,7 @@
     },
     {
       "id": "ifc-18-pc817-mosfet-motor",
+      "manifestFingerprint": "59fcfe9beb08b0ce",
       "title": "PC817 光耦隔离驱动 MOSFET 电机",
       "subtitle": "抗干扰强弱电隔离电机控制链",
       "category": "motor-interface",
@@ -18778,6 +19145,7 @@
     },
     {
       "id": "ifc-19-pc817-npn-cascade",
+      "manifestFingerprint": "5d25643831c68472",
       "title": "PC817 光耦 + 2N2222 二级放大驱动",
       "subtitle": "光耦输出扩流级联拓扑",
       "category": "motor-interface",
@@ -18827,6 +19195,7 @@
     },
     {
       "id": "ifc-20-l293d-enable",
+      "manifestFingerprint": "27ca940686dbfa7b",
       "title": "L293D H 桥直流电机（含使能 EN1 控制）",
       "subtitle": "方向 IN1/IN2 + 使能 EN1 三态控制",
       "category": "motor-interface",
@@ -18876,6 +19245,7 @@
     },
     {
       "id": "ifc-21-2n2222-rb470-motor",
+      "manifestFingerprint": "8a1b7dd0fbc71497",
       "title": "2N2222 低边驱动启停电机电路（Rb=470Ω）",
       "subtitle": "小基极电阻强饱和驱动 · 5V 逻辑控 12V 直流电机负载（含续流二极管）",
       "category": "motor-interface",
@@ -18925,6 +19295,7 @@
     },
     {
       "id": "ifc-22-2n2222-rb680-motor",
+      "manifestFingerprint": "a8ba06b8198f397c",
       "title": "2N2222 低边驱动启停电机电路（Rb=680Ω）",
       "subtitle": "中基极电流电机驱动 · 5V 逻辑控 12V 直流电机负载（含续流二极管）",
       "category": "motor-interface",
@@ -18974,6 +19345,7 @@
     },
     {
       "id": "ifc-23-2n3904-rb1k-lamp",
+      "manifestFingerprint": "87beb6601f97084b",
       "title": "2N3904 低边驱动开关灯电路（Rb=1kΩ）",
       "subtitle": "小信号 NPN 灯控 · 5V 逻辑控 12V 灯泡负载",
       "category": "motor-interface",
@@ -19023,6 +19395,7 @@
     },
     {
       "id": "ifc-24-2n3904-rb1k-buzzer",
+      "manifestFingerprint": "fabcc22dada7d461",
       "title": "2N3904 低边驱动启停蜂鸣器电路（Rb=1kΩ）",
       "subtitle": "2N3904 报警驱动 · 5V 逻辑控 12V 蜂鸣器负载",
       "category": "motor-interface",
@@ -19072,6 +19445,7 @@
     },
     {
       "id": "ifc-25-2n3904-rb1k-dual-led",
+      "manifestFingerprint": "e9f4d0f36af421e3",
       "title": "2N3904 低边驱动同时开关双路 LED电路（Rb=1kΩ）",
       "subtitle": "2N3904 双灯扩流 · 5V 逻辑控 12V 双路 LED 负载",
       "category": "motor-interface",
@@ -19121,6 +19495,7 @@
     },
     {
       "id": "ifc-26-2n3904-rb1k-motor",
+      "manifestFingerprint": "1fe3b7c282561994",
       "title": "2N3904 低边驱动启停电机电路（Rb=1kΩ）",
       "subtitle": "2N3904 小功率电机 · 5V 逻辑控 12V 直流电机负载（含续流二极管）",
       "category": "motor-interface",
@@ -19170,6 +19545,7 @@
     },
     {
       "id": "ifc-27-tip122-rb2p2k-motor",
+      "manifestFingerprint": "11375ac9cc69ab6a",
       "title": "TIP122 低边驱动启停电机电路（Rb=2.2kΩ）",
       "subtitle": "达林顿管低基流电机驱动 · 5V 逻辑控 12V 直流电机负载（含续流二极管）",
       "category": "motor-interface",
@@ -19219,6 +19595,7 @@
     },
     {
       "id": "ifc-28-tip122-rb2p2k-buzzer",
+      "manifestFingerprint": "a824ad5b97583ea2",
       "title": "TIP122 低边驱动启停蜂鸣器电路（Rb=2.2kΩ）",
       "subtitle": "达林顿管蜂鸣器驱动 · 5V 逻辑控 12V 蜂鸣器负载",
       "category": "motor-interface",
@@ -19268,6 +19645,7 @@
     },
     {
       "id": "ifc-29-tip122-rb2p2k-dual-led",
+      "manifestFingerprint": "da2ab89ff236ed0d",
       "title": "TIP122 低边驱动同时开关双路 LED电路（Rb=2.2kΩ）",
       "subtitle": "达林顿管双路指示灯 · 5V 逻辑控 12V 双路 LED 负载",
       "category": "motor-interface",
@@ -19317,6 +19695,7 @@
     },
     {
       "id": "ifc-30-tip122-rb6p8k-lamp",
+      "manifestFingerprint": "6c6004a8ce7c789f",
       "title": "TIP122 低边驱动开关灯电路（Rb=6.8kΩ）",
       "subtitle": "高基极电阻达林顿灯控 · 5V 逻辑控 12V 灯泡负载",
       "category": "motor-interface",
@@ -19366,6 +19745,7 @@
     },
     {
       "id": "ifc-31-2n2222-rb2p2k-lamp",
+      "manifestFingerprint": "d0063f5dc04cb9ef",
       "title": "2N2222 低边驱动开关灯电路（Rb=2.2kΩ）",
       "subtitle": "较大基极电阻压降对比 · 5V 逻辑控 12V 灯泡负载",
       "category": "motor-interface",
@@ -19415,6 +19795,7 @@
     },
     {
       "id": "ifc-32-2n2222-rb3p3k-dual-led",
+      "manifestFingerprint": "04444fcf35622b7d",
       "title": "2N2222 低边驱动同时开关双路 LED电路（Rb=3.3kΩ）",
       "subtitle": "限流基极电阻驱动双灯 · 5V 逻辑控 12V 双路 LED 负载",
       "category": "motor-interface",
@@ -19464,6 +19845,7 @@
     },
     {
       "id": "ifc-33-relay-2n2222-rb1k",
+      "manifestFingerprint": "6f6303955dab7573",
       "title": "2N2222 继电器开关接口（Rb=1kΩ，含续流保护）",
       "subtitle": "2N2222 继电器线圈驱动 · NC/NO 双触点红绿灯互锁指示",
       "category": "motor-interface",
@@ -19515,6 +19897,7 @@
     },
     {
       "id": "ifc-34-relay-2n2222-rb680",
+      "manifestFingerprint": "f7444598009e3c25",
       "title": "2N2222 继电器开关接口（Rb=680Ω，含续流保护）",
       "subtitle": "强基流快速吸合继电器 · NC/NO 双触点红绿灯互锁指示",
       "category": "motor-interface",
@@ -19566,6 +19949,7 @@
     },
     {
       "id": "ifc-35-relay-2n3904-rb2p2k",
+      "manifestFingerprint": "732d3af387d29766",
       "title": "2N3904 继电器开关接口（Rb=2.2kΩ，含续流保护）",
       "subtitle": "2N3904 继电器驱动 · NC/NO 双触点红绿灯互锁指示",
       "category": "motor-interface",
@@ -19617,6 +20001,7 @@
     },
     {
       "id": "ifc-36-relay-tip122-rb10k",
+      "manifestFingerprint": "2208638c81bf9ef0",
       "title": "TIP122 继电器开关接口（Rb=10kΩ，含续流保护）",
       "subtitle": "达林顿管微弱电流驱动继电器 · NC/NO 双触点红绿灯互锁指示",
       "category": "motor-interface",
@@ -19668,6 +20053,7 @@
     },
     {
       "id": "ifc-37-opto-4n25-led-24v",
+      "manifestFingerprint": "b98dbc2494283560",
       "title": "4N25 隔离 24V 指示灯（24V 侧）",
       "subtitle": "电气隔离 · 负载侧电源 24V · 4N25 隔离",
       "category": "motor-interface",
@@ -19717,6 +20103,7 @@
     },
     {
       "id": "ifc-38-opto-4n25-led-12v",
+      "manifestFingerprint": "c7ff3f43c701d7cd",
       "title": "4N25 隔离 12V 负载与 VCE 表（12V 侧）",
       "subtitle": "电气隔离 · 负载侧电源 12V · 4N25 隔离",
       "category": "motor-interface",
@@ -19766,6 +20153,7 @@
     },
     {
       "id": "ifc-39-opto-pc817-led-12v",
+      "manifestFingerprint": "ec92b24e68fd7f81",
       "title": "PC817 低限流电阻隔离灯控（12V 侧）",
       "subtitle": "电气隔离 · 负载侧电源 12V · PC817 隔离",
       "category": "motor-interface",
@@ -19815,6 +20203,7 @@
     },
     {
       "id": "ifc-40-opto-4n25-mosfet-motor-12v",
+      "manifestFingerprint": "6d21b13828d7d414",
       "title": "4N25 光耦反相驱动 IRLZ44N 隔离电机（12V 侧）",
       "subtitle": "电气隔离 · 负载侧电源 12V · 光耦-MOS 电机",
       "category": "motor-interface",
@@ -19864,6 +20253,7 @@
     },
     {
       "id": "ifc-41-opto-4n25-npn-led-12v",
+      "manifestFingerprint": "868653f949486676",
       "title": "4N25 光耦级联 2N2222 反相灯控（12V 侧）",
       "subtitle": "电气隔离 · 负载侧电源 12V · 4N25 隔离",
       "category": "motor-interface",
@@ -19913,6 +20303,7 @@
     },
     {
       "id": "ifc-42-l293d-init-fwd-stop",
+      "manifestFingerprint": "36cb8c44242821b0",
       "title": "L293D 正转初始态与停机切换演示",
       "subtitle": "初始 EN1=1/IN1=1/IN2=0 正转，点击 EN1 停机",
       "category": "motor-interface",
@@ -19962,6 +20353,7 @@
     },
     {
       "id": "ifc-43-l293d-init-rev-dir",
+      "manifestFingerprint": "bb0b33828ea02ba7",
       "title": "L293D 反转初始态与转向切换演示",
       "subtitle": "初始 EN1=1/IN1=0/IN2=1 反转，点击 IN1 正转",
       "category": "motor-interface",
@@ -20011,6 +20403,7 @@
     },
     {
       "id": "ifc-44-l293d-init-en-off",
+      "manifestFingerprint": "c9e03945cde41f16",
       "title": "L293D 使能关闭初始态门控演示",
       "subtitle": "初始 EN1=0 封锁输出，开启 EN1 后恢复正转",
       "category": "motor-interface",
@@ -20060,6 +20453,7 @@
     },
     {
       "id": "ifc-45-l293d-init-brake-in",
+      "manifestFingerprint": "2a5a12874c364f06",
       "title": "L293D 同向刹车输入初始态演示",
       "subtitle": "初始 EN1=1/IN1=1/IN2=1 刹车态，拨动方向验证",
       "category": "motor-interface",
@@ -20109,6 +20503,7 @@
     },
     {
       "id": "mcu-01-traffic-light",
+      "manifestFingerprint": "fd0ce9acda5eb03f",
       "title": "十字路口智能交通灯控制器",
       "subtitle": "AT89C51 + 双向红黄绿 LED + 两位数码管倒计时 + INT0 应急",
       "category": "mcu-8051",
@@ -20173,6 +20568,7 @@
     },
     {
       "id": "mcu-02-lcd1602",
+      "manifestFingerprint": "10e77f495dec8071",
       "title": "LCD1602 字符液晶双页显示",
       "subtitle": "AT89C51 + LM016L 16×2 字符液晶 + 上拉排阻 + 翻页按键",
       "category": "mcu-8051",
@@ -20234,6 +20630,7 @@
     },
     {
       "id": "mcu-03-shift4094",
+      "manifestFingerprint": "70a33827342d7f08",
       "title": "CD4094 三线串转并扩展 8 路多色 LED",
       "subtitle": "AT89C51 + CMOS 4094 移位锁存器 + 8 路红黄绿蓝 LED",
       "category": "mcu-8051",
@@ -20295,6 +20692,7 @@
     },
     {
       "id": "mcu-04-stepper-motor",
+      "manifestFingerprint": "74b5618540199193",
       "title": "四相八拍步进电机驱动电路",
       "subtitle": "AT89C51 + ULN2003A 达林顿阵列 + MOTOR-STEPPER + 相序灯",
       "category": "mcu-8051",
@@ -20356,6 +20754,7 @@
     },
     {
       "id": "mcu-05-uart-terminal",
+      "manifestFingerprint": "0a26b8f371bf70d1",
       "title": "8051 串行口通讯与终端控制",
       "subtitle": "AT89C51 + Virtual Terminal (9600bps) + 命令解析与 LED 控制",
       "category": "mcu-8051",
@@ -20417,6 +20816,7 @@
     },
     {
       "id": "mcu-06-digital-clock",
+      "manifestFingerprint": "dbf06b00b5e15210",
       "title": "六位数码管多功能数字时钟",
       "subtitle": "AT89C51 + 7SEG-MPX6-CA + 四键调时 + 秒点闪烁",
       "category": "mcu-8051",
@@ -20477,6 +20877,7 @@
     },
     {
       "id": "mcu-07-pwm-motor",
+      "manifestFingerprint": "9126617df250674c",
       "title": "51 单片机定时器 PWM 三档直流电机调速",
       "subtitle": "高校单片机课程设计经典题 · AT89C51 + IRLZ44N MOSFET + 档位数码管",
       "category": "mcu-8051",
@@ -20533,6 +20934,7 @@
     },
     {
       "id": "mcu-08-keypad-7seg",
+      "manifestFingerprint": "1594226f197b17cf",
       "title": "51 单片机 4×4 矩阵键盘扫描与数码管键值显示",
       "subtitle": "高校单片机课设高频核心模块 · 逐行扫描 + 0~F 十六进制显示",
       "category": "mcu-8051",
@@ -20585,6 +20987,7 @@
     },
     {
       "id": "mcu-09-adc0808-voltmeter",
+      "manifestFingerprint": "d5c285e210691a10",
       "title": "51 单片机 + ADC0808 数字电压表（0.0~5.0V）",
       "subtitle": "高校单片机 A/D 转换压轴必考题 · 8 位逐次逼近采样 + 小数点数码管",
       "category": "mcu-8051",
@@ -20638,6 +21041,7 @@
     },
     {
       "id": "mcu-10-ext-int-counter",
+      "manifestFingerprint": "50cdb511bd89f24a",
       "title": "51 单片机双外部中断（INT0/INT1）双向计数器",
       "subtitle": "高校 51 单片机中断系统必考母题 · 下降沿触发 00~99 加减计数",
       "category": "mcu-8051",
@@ -20691,6 +21095,7 @@
     },
     {
       "id": "mcu-11-water-light-modes",
+      "manifestFingerprint": "6ccc8a2610d42068",
       "title": "51 单片机四模式彩色花样流水灯（带模式数码管）",
       "subtitle": "高校 51 单片机入门第一课经典大实验 · 查表法驱动 8 路彩灯",
       "category": "mcu-8051",
@@ -20744,6 +21149,7 @@
     },
     {
       "id": "mcu-12-led-bin-up",
+      "manifestFingerprint": "66fc6eef74b394cf",
       "title": "51 单片机 8 位二进制 LED 加法计数器",
       "subtitle": "P1 口 00000000→11111111 递增显示",
       "category": "mcu-8051",
@@ -20792,6 +21198,7 @@
     },
     {
       "id": "mcu-13-led-bin-down",
+      "manifestFingerprint": "f06a4bb3214870ab",
       "title": "51 单片机 8 位二进制 LED 减法计数器",
       "subtitle": "P1 口 11111111→00000000 递减显示",
       "category": "mcu-8051",
@@ -20840,6 +21247,7 @@
     },
     {
       "id": "mcu-14-led-gray-code",
+      "manifestFingerprint": "6c804df90a3e4b0c",
       "title": "51 单片机格雷码 LED 计数器",
       "subtitle": "相邻步仅翻转 1 颗 LED · 0~15 格雷序列",
       "category": "mcu-8051",
@@ -20888,6 +21296,7 @@
     },
     {
       "id": "mcu-15-led-knight-rider",
+      "manifestFingerprint": "1a1b1464de16c570",
       "title": "51 单片机霹雳游侠往返扫描灯",
       "subtitle": "8 路彩灯左右来回乒乓扫描效果",
       "category": "mcu-8051",
@@ -20936,6 +21345,7 @@
     },
     {
       "id": "mcu-16-led-vu-bar",
+      "manifestFingerprint": "a753b3cb89117ca2",
       "title": "51 单片机进度条 / VU 音量柱彩灯",
       "subtitle": "渐进点亮与渐进熄灭对称柱状灯",
       "category": "mcu-8051",
@@ -20984,6 +21394,7 @@
     },
     {
       "id": "mcu-17-led-sos-morse",
+      "manifestFingerprint": "24ec50d34768401b",
       "title": "51 单片机 SOS 摩尔斯电码求救闪烁灯",
       "subtitle": "三短三长三短 · 经典时序编码实验",
       "category": "mcu-8051",
@@ -21032,6 +21443,7 @@
     },
     {
       "id": "mcu-18-led-alt-4x4",
+      "manifestFingerprint": "f54ccff0ea835ebf",
       "title": "51 单片机多组奇偶/半字节交替闪烁灯",
       "subtitle": "0F/F0 · AA/55 · 33/CC · C3/3C 组合",
       "category": "mcu-8051",
@@ -21080,6 +21492,7 @@
     },
     {
       "id": "mcu-19-led-btn-shift",
+      "manifestFingerprint": "3850c0d10788a93d",
       "title": "51 单片机按键移位彩灯（每按左移 1 位）",
       "subtitle": "RL 循环左移指令 + 按键消抖实战",
       "category": "mcu-8051",
@@ -21128,6 +21541,7 @@
     },
     {
       "id": "mcu-20-7seg-0to9",
+      "manifestFingerprint": "f876dbb392cf06d6",
       "title": "51 单片机共阳数码管 0~9 自动循环计数",
       "subtitle": "单片机数码管第一课 · P0 口查表驱动",
       "category": "mcu-8051",
@@ -21176,6 +21590,7 @@
     },
     {
       "id": "mcu-21-7seg-9to0",
+      "manifestFingerprint": "15afdf553460c7c3",
       "title": "51 单片机共阳数码管 9~0 倒计时显示",
       "subtitle": "简易红绿灯/发射倒计时原型",
       "category": "mcu-8051",
@@ -21224,6 +21639,7 @@
     },
     {
       "id": "mcu-22-7seg-hex-0tof",
+      "manifestFingerprint": "a66ec1521e177036",
       "title": "51 单片机十六进制 0~F 数码管循环显示",
       "subtitle": "完整 16 字节段码表（含 A/b/C/d/E/F）",
       "category": "mcu-8051",
@@ -21272,6 +21688,7 @@
     },
     {
       "id": "mcu-23-7seg-startstop",
+      "manifestFingerprint": "eaf74359b08bab2d",
       "title": "51 单片机单键启停 0~9 秒表计数器",
       "subtitle": "K1 一键暂停/继续 + 无阻塞轮询",
       "category": "mcu-8051",
@@ -21320,6 +21737,7 @@
     },
     {
       "id": "mcu-24-7seg-2btn-hex",
+      "manifestFingerprint": "0ffe647e3e6f3f7f",
       "title": "51 单片机双键加减十六进制设定器（0~F）",
       "subtitle": "K1 加一 / K2 减一 · 掩码 0FH 自动回绕",
       "category": "mcu-8051",
@@ -21368,6 +21786,7 @@
     },
     {
       "id": "mcu-25-2dig-00to59",
+      "manifestFingerprint": "cd528b50cea116d3",
       "title": "51 单片机双位数码管 00~59 秒计数器",
       "subtitle": "动态扫描 + 除法拆位（DIV AB）经典实验",
       "category": "mcu-8051",
@@ -21416,6 +21835,7 @@
     },
     {
       "id": "mcu-26-2dig-10to00",
+      "manifestFingerprint": "1ab3a40faae0834f",
       "title": "51 单片机双位数码管 10~00 发射倒计时器",
       "subtitle": "10 秒自动倒数归零并重装",
       "category": "mcu-8051",
@@ -21464,6 +21884,7 @@
     },
     {
       "id": "mcu-27-2dig-00to23",
+      "manifestFingerprint": "ee7109c7482ba57e",
       "title": "51 单片机双位数码管 00~23 小时计数器",
       "subtitle": "24 小时制数字钟小时模块原型",
       "category": "mcu-8051",
@@ -21512,6 +21933,7 @@
     },
     {
       "id": "mcu-28-cd4094-binary",
+      "manifestFingerprint": "a77f8c4b751763a9",
       "title": "51 单片机 + CD4094 三线串行二进制计数器",
       "subtitle": "3 根 I/O 口扩展 8 位二进制 LED 显示",
       "category": "mcu-8051",
@@ -21560,6 +21982,7 @@
     },
     {
       "id": "mcu-29-stepper-cwccw",
+      "manifestFingerprint": "46aadcc00378d8a7",
       "title": "51 单片机 + ULN2003A 步进电机正反转切换",
       "subtitle": "K1 一键反转 · 四相八拍相序 LED 指示",
       "category": "mcu-8051",
@@ -21608,6 +22031,7 @@
     },
     {
       "id": "mcu-30-stepper-2speed",
+      "manifestFingerprint": "8684f35b8352a8ff",
       "title": "51 单片机 + ULN2003A 步进电机双速切换",
       "subtitle": "K1 切换高速 / 低速两档步进节拍",
       "category": "mcu-8051",
@@ -21656,6 +22080,7 @@
     },
     {
       "id": "mcu-31-int-alarm-latch",
+      "manifestFingerprint": "6fd0caea0f5d9bfc",
       "title": "51 单片机双外部中断报警锁存与复位",
       "subtitle": "INT0 触发红灯报警 · INT1 一键解除回绿灯",
       "category": "mcu-8051",
@@ -21704,6 +22129,7 @@
     },
     {
       "id": "mcu-32-led-dual-chase",
+      "manifestFingerprint": "2a1c075a6ed7a1d3",
       "title": "51 单片机双灯同步流水彩灯",
       "subtitle": "相邻两颗彩灯同步循环移位",
       "category": "mcu-8051",
@@ -21752,6 +22178,7 @@
     },
     {
       "id": "mcu-33-led-center-out",
+      "manifestFingerprint": "e83425fb7e6115bf",
       "title": "51 单片机中心扩散/汇聚脉冲灯",
       "subtitle": "由中间向两侧绽放再收回中心",
       "category": "mcu-8051",
@@ -21800,6 +22227,7 @@
     },
     {
       "id": "mcu-34-7seg-even-odd",
+      "manifestFingerprint": "59a6bec18893d012",
       "title": "51 单片机偶数列/奇数列数码管序列显示",
       "subtitle": "0-2-4-6-8-1-3-5-7-9 分组轮播",
       "category": "mcu-8051",
@@ -21848,6 +22276,7 @@
     },
     {
       "id": "mcu-35-2dig-00to99",
+      "manifestFingerprint": "e9bf67c0363e10a9",
       "title": "51 单片机双位数码管 00~99 自动计数器",
       "subtitle": "全量程两位数码管动态扫描",
       "category": "mcu-8051",
@@ -21896,6 +22325,7 @@
     },
     {
       "id": "pwr-01-7805-regulator",
+      "manifestFingerprint": "616dfe247e3f6dbd",
       "title": "7805 三端线性稳压 5V 直流电源",
       "subtitle": "12V 输入 → 5.00V 稳压输出 + 双 100µF 滤波 + 电源指示灯 + 双电压表",
       "category": "power-supply",
@@ -21949,6 +22379,7 @@
     },
     {
       "id": "pwr-02-bridge-rectifier",
+      "manifestFingerprint": "80de2d5f54f5a5b0",
       "title": "单相桥式整流与电容滤波切换实验",
       "subtitle": "同济/华科/交大模电直流电源必考母题 · 12Vrms 50Hz",
       "category": "power-supply",
@@ -22004,6 +22435,7 @@
     },
     {
       "id": "pwr-03-zener-regulator",
+      "manifestFingerprint": "16193378c5ad808a",
       "title": "1N4733A 稳压二极管（5.1V）并联稳压电路",
       "subtitle": "模电二极管应用必考母题 · 输入 9V/12V 波动 vs 输出稳压对比",
       "category": "power-supply",
@@ -22056,6 +22488,7 @@
     },
     {
       "id": "pwr-04-dual-7812-7912",
+      "manifestFingerprint": "5a7446c141f3a7c0",
       "title": "7812 / 7912 正负双 12V 对称线性稳压电源",
       "subtitle": "模电运放/功放双电源母板 · ±15V 输入 → ±12.0V 精准输出",
       "category": "power-supply",
@@ -22103,6 +22536,7 @@
     },
     {
       "id": "pwr-05-lm317-adjustable",
+      "manifestFingerprint": "d89dea6236bca878",
       "title": "LM317T 可调直流稳压电源（5V / 9V 档位切换）",
       "subtitle": "模电三端可调稳压器必考题 · Vo = 1.25(1 + R2/R1) 实测验证",
       "category": "power-supply",
@@ -22157,6 +22591,7 @@
     },
     {
       "id": "pwr-06-halfwave-rectifier",
+      "manifestFingerprint": "a2077da39222c052",
       "title": "单相半波整流与电容滤波对比电路",
       "subtitle": "模电整流滤波基础对照题 · 12Vrms 50Hz + 单二极管 1N4007",
       "category": "power-supply",
@@ -22210,6 +22645,7 @@
     },
     {
       "id": "pwr-07-voltage-doubler",
+      "manifestFingerprint": "79a54a29d7550948",
       "title": "二倍压整流升压电路（Greinacher 电荷泵倍压器）",
       "subtitle": "模电拓展高频考题 · 12Vrms 交流无电感升压至 ~31V DC",
       "category": "power-supply",
@@ -22262,6 +22698,7 @@
     },
     {
       "id": "pwr-08-7806-regulator",
+      "manifestFingerprint": "5e066e2b6c612cab",
       "title": "7806 三端正稳压电源（12V → +6.0V）",
       "subtitle": "78xx 线性稳压系列 · 输入 12V 稳压至 +6.0V + 绿灯指示",
       "category": "power-supply",
@@ -22308,6 +22745,7 @@
     },
     {
       "id": "pwr-09-7808-regulator",
+      "manifestFingerprint": "a21c59bb5f97c1c1",
       "title": "7808 三端正稳压电源（12V → +8.0V）",
       "subtitle": "78xx 线性稳压系列 · 输入 12V 稳压至 +8.0V + 绿灯指示",
       "category": "power-supply",
@@ -22354,6 +22792,7 @@
     },
     {
       "id": "pwr-10-7809-regulator",
+      "manifestFingerprint": "57346a5dc7d49188",
       "title": "7809 三端正稳压电源（12V → +9.0V）",
       "subtitle": "78xx 线性稳压系列 · 输入 12V 稳压至 +9.0V + 绿灯指示",
       "category": "power-supply",
@@ -22400,6 +22839,7 @@
     },
     {
       "id": "pwr-11-7815-regulator",
+      "manifestFingerprint": "937dbf75a004365c",
       "title": "7815 三端正稳压电源（20V → +15.0V）",
       "subtitle": "78xx 线性稳压系列 · 输入 20V 稳压至 +15.0V + 绿灯指示",
       "category": "power-supply",
@@ -22446,6 +22886,7 @@
     },
     {
       "id": "pwr-12-7818-regulator",
+      "manifestFingerprint": "550b51804a96d8c4",
       "title": "7818 三端正稳压电源（24V → +18.0V）",
       "subtitle": "78xx 线性稳压系列 · 输入 24V 稳压至 +18.0V + 绿灯指示",
       "category": "power-supply",
@@ -22492,6 +22933,7 @@
     },
     {
       "id": "pwr-13-7824-regulator",
+      "manifestFingerprint": "0aa12c41be05366e",
       "title": "7824 三端正稳压电源（30V → +24.0V）",
       "subtitle": "78xx 线性稳压系列 · 输入 30V 稳压至 +24.0V + 绿灯指示",
       "category": "power-supply",
@@ -22538,6 +22980,7 @@
     },
     {
       "id": "pwr-14-7905-regulator",
+      "manifestFingerprint": "1b7daa4228c4f42c",
       "title": "7905 三端负稳压电源（-9V → -5.0V）",
       "subtitle": "79xx 线性负稳压系列 · 输入 -9V 稳压至 -5.0V",
       "category": "power-supply",
@@ -22582,6 +23025,7 @@
     },
     {
       "id": "pwr-15-7908-regulator",
+      "manifestFingerprint": "c437c0e5cb8ead33",
       "title": "7908 三端负稳压电源（-12V → -8.0V）",
       "subtitle": "79xx 线性负稳压系列 · 输入 -12V 稳压至 -8.0V",
       "category": "power-supply",
@@ -22626,6 +23070,7 @@
     },
     {
       "id": "pwr-16-7909-regulator",
+      "manifestFingerprint": "47a8a84800d3a055",
       "title": "7909 三端负稳压电源（-12V → -9.0V）",
       "subtitle": "79xx 线性负稳压系列 · 输入 -12V 稳压至 -9.0V",
       "category": "power-supply",
@@ -22670,6 +23115,7 @@
     },
     {
       "id": "pwr-17-7915-regulator",
+      "manifestFingerprint": "e1d132ed6231680c",
       "title": "7915 三端负稳压电源（-20V → -15.0V）",
       "subtitle": "79xx 线性负稳压系列 · 输入 -20V 稳压至 -15.0V",
       "category": "power-supply",
@@ -22714,6 +23160,7 @@
     },
     {
       "id": "pwr-18-dual-7805-7905",
+      "manifestFingerprint": "adee3057578f29a7",
       "title": "7805 / 7905 正负对称 ±5V 双电源",
       "subtitle": "模拟系统双极性供电母板 · ±9V → ±5V",
       "category": "power-supply",
@@ -22759,6 +23206,7 @@
     },
     {
       "id": "pwr-19-dual-7809-7909",
+      "manifestFingerprint": "b51b76b90765ba06",
       "title": "7809 / 7909 正负对称 ±9V 双电源",
       "subtitle": "模拟系统双极性供电母板 · ±12V → ±9V",
       "category": "power-supply",
@@ -22804,6 +23252,7 @@
     },
     {
       "id": "pwr-20-dual-7815-7915",
+      "manifestFingerprint": "33ba1806b6673fae",
       "title": "7815 / 7915 正负对称 ±15V 双电源",
       "subtitle": "模拟系统双极性供电母板 · ±20V → ±15V",
       "category": "power-supply",
@@ -22849,6 +23298,7 @@
     },
     {
       "id": "pwr-21-zener-3v3",
+      "manifestFingerprint": "76ab3d3e80ee29d5",
       "title": "1N4728A 稳压二极管（3.3V）并联稳压电路",
       "subtitle": "输入 6V/9V 波动 vs 输出钳位 3.3V",
       "category": "power-supply",
@@ -22900,6 +23350,7 @@
     },
     {
       "id": "pwr-22-zener-4v7",
+      "manifestFingerprint": "c236e9e41d4864d8",
       "title": "1N4732A 稳压二极管（4.7V）并联稳压电路",
       "subtitle": "输入 9V/12V 波动 vs 输出钳位 4.7V",
       "category": "power-supply",
@@ -22951,6 +23402,7 @@
     },
     {
       "id": "pwr-23-zener-6v2",
+      "manifestFingerprint": "cd899db3f6525d3c",
       "title": "1N4735A 稳压二极管（6.2V）并联稳压电路",
       "subtitle": "输入 10V/15V 波动 vs 输出钳位 6.2V",
       "category": "power-supply",
@@ -23002,6 +23454,7 @@
     },
     {
       "id": "pwr-24-zener-6v8",
+      "manifestFingerprint": "8594126a9196853b",
       "title": "1N4736A 稳压二极管（6.8V）并联稳压电路",
       "subtitle": "输入 10V/15V 波动 vs 输出钳位 6.8V",
       "category": "power-supply",
@@ -23053,6 +23506,7 @@
     },
     {
       "id": "pwr-25-zener-9v1",
+      "manifestFingerprint": "a3880e389792721d",
       "title": "1N4739A 稳压二极管（9.1V）并联稳压电路",
       "subtitle": "输入 12V/18V 波动 vs 输出钳位 9.1V",
       "category": "power-supply",
@@ -23104,6 +23558,7 @@
     },
     {
       "id": "pwr-26-zener-12v",
+      "manifestFingerprint": "a66371479b25881b",
       "title": "1N4742A 稳压二极管（12V）并联稳压电路",
       "subtitle": "输入 16V/22V 波动 vs 输出钳位 12V",
       "category": "power-supply",
@@ -23155,6 +23610,7 @@
     },
     {
       "id": "pwr-27-lm317-3v3-5v",
+      "manifestFingerprint": "c6656c28e9e80dd0",
       "title": "LM317T 可调稳压电源（3.3V ↔ 5.0V）",
       "subtitle": "公式验证 Vo ≈ 1.25(1+R2/R1) · R1=240Ω",
       "category": "power-supply",
@@ -23207,6 +23663,7 @@
     },
     {
       "id": "pwr-28-lm317-5v-12v",
+      "manifestFingerprint": "3307dd5b946c155e",
       "title": "LM317T 可调稳压电源（5.0V ↔ 11.9V）",
       "subtitle": "公式验证 Vo ≈ 1.25(1+R2/R1) · R1=240Ω",
       "category": "power-supply",
@@ -23259,6 +23716,7 @@
     },
     {
       "id": "pwr-29-lm317-6v-9v",
+      "manifestFingerprint": "465732187f4d62ba",
       "title": "LM317T 可调稳压电源（6.0V ↔ 9.1V）",
       "subtitle": "公式验证 Vo ≈ 1.25(1+R2/R1) · R1=240Ω",
       "category": "power-supply",
@@ -23311,6 +23769,7 @@
     },
     {
       "id": "pwr-30-lm317-3v3-9v",
+      "manifestFingerprint": "607f1241b6e53cd1",
       "title": "LM317T 可调稳压电源（3.3V ↔ 9.1V）",
       "subtitle": "公式验证 Vo ≈ 1.25(1+R2/R1) · R1=240Ω",
       "category": "power-supply",
@@ -23363,6 +23822,7 @@
     },
     {
       "id": "pwr-31-7805-9v-in",
+      "manifestFingerprint": "01ab659a324fef1a",
       "title": "7805 正稳压电路（9V → +5.0V）",
       "subtitle": "输入 9V · 标称输出 +5.0V · 线性稳压电源",
       "category": "power-supply",
@@ -23408,6 +23868,7 @@
     },
     {
       "id": "pwr-32-7805-14v-in",
+      "manifestFingerprint": "f191f8800250e538",
       "title": "7805 正稳压电路（14V → +5.0V）",
       "subtitle": "输入 14V · 标称输出 +5.0V · 线性稳压电源",
       "category": "power-supply",
@@ -23453,6 +23914,7 @@
     },
     {
       "id": "pwr-33-7805-15v-in",
+      "manifestFingerprint": "2437628f2fd71b17",
       "title": "7805 正稳压电路（15V → +5.0V）",
       "subtitle": "输入 15V · 标称输出 +5.0V · 线性稳压电源",
       "category": "power-supply",
@@ -23498,6 +23960,7 @@
     },
     {
       "id": "pwr-34-7805-6v-in",
+      "manifestFingerprint": "c54e2b8760165942",
       "title": "7805 正稳压电路（6V → +5.0V · 欠压演示）",
       "subtitle": "输入 6V · 标称输出 +5.0V · 欠压临界测试",
       "category": "power-supply",
@@ -23543,6 +24006,7 @@
     },
     {
       "id": "pwr-35-7806-9v-in",
+      "manifestFingerprint": "1bff7e87d99054ed",
       "title": "7806 正稳压电路（9V → +6.0V）",
       "subtitle": "输入 9V · 标称输出 +6.0V · 线性稳压电源",
       "category": "power-supply",
@@ -23588,6 +24052,7 @@
     },
     {
       "id": "pwr-36-7806-8v-in",
+      "manifestFingerprint": "e1fbf5f17dced8a2",
       "title": "7806 正稳压电路（8V → +6.0V · 欠压演示）",
       "subtitle": "输入 8V · 标称输出 +6.0V · 欠压临界测试",
       "category": "power-supply",
@@ -23633,6 +24098,7 @@
     },
     {
       "id": "pwr-37-7808-10v-in",
+      "manifestFingerprint": "1d369608be5284c4",
       "title": "7808 正稳压电路（10V → +8.0V · 欠压演示）",
       "subtitle": "输入 10V · 标称输出 +8.0V · 欠压临界测试",
       "category": "power-supply",
@@ -23678,6 +24144,7 @@
     },
     {
       "id": "pwr-38-7808-14v-in",
+      "manifestFingerprint": "235a603b99569a0a",
       "title": "7808 正稳压电路（14V → +8.0V）",
       "subtitle": "输入 14V · 标称输出 +8.0V · 线性稳压电源",
       "category": "power-supply",
@@ -23723,6 +24190,7 @@
     },
     {
       "id": "pwr-39-7809-11v-in",
+      "manifestFingerprint": "fa000a65f08ff32b",
       "title": "7809 正稳压电路（11V → +9.0V · 欠压演示）",
       "subtitle": "输入 11V · 标称输出 +9.0V · 欠压临界测试",
       "category": "power-supply",
@@ -23768,6 +24236,7 @@
     },
     {
       "id": "pwr-40-7809-15v-in",
+      "manifestFingerprint": "1005a92cf137c3d9",
       "title": "7809 正稳压电路（15V → +9.0V）",
       "subtitle": "输入 15V · 标称输出 +9.0V · 线性稳压电源",
       "category": "power-supply",
@@ -23813,6 +24282,7 @@
     },
     {
       "id": "pwr-41-7812-15v-in",
+      "manifestFingerprint": "f42dedf7e87b07b9",
       "title": "7812 正稳压电路（15V → +12.0V）",
       "subtitle": "输入 15V · 标称输出 +12.0V · 线性稳压电源",
       "category": "power-supply",
@@ -23858,6 +24328,7 @@
     },
     {
       "id": "pwr-42-7812-18v-in",
+      "manifestFingerprint": "5c3bc333f9509e1d",
       "title": "7812 正稳压电路（18V → +12.0V）",
       "subtitle": "输入 18V · 标称输出 +12.0V · 线性稳压电源",
       "category": "power-supply",
@@ -23903,6 +24374,7 @@
     },
     {
       "id": "pwr-43-7815-18v-in",
+      "manifestFingerprint": "b334cd865c4fed77",
       "title": "7815 正稳压电路（18V → +15.0V）",
       "subtitle": "输入 18V · 标称输出 +15.0V · 线性稳压电源",
       "category": "power-supply",
@@ -23948,6 +24420,7 @@
     },
     {
       "id": "pwr-44-7815-24v-in",
+      "manifestFingerprint": "4481be07e5e8051c",
       "title": "7815 正稳压电路（24V → +15.0V）",
       "subtitle": "输入 24V · 标称输出 +15.0V · 线性稳压电源",
       "category": "power-supply",
@@ -23993,6 +24466,7 @@
     },
     {
       "id": "pwr-45-7818-21v-in",
+      "manifestFingerprint": "9df63ad344d5098e",
       "title": "7818 正稳压电路（21V → +18.0V）",
       "subtitle": "输入 21V · 标称输出 +18.0V · 线性稳压电源",
       "category": "power-supply",
@@ -24038,6 +24512,7 @@
     },
     {
       "id": "pwr-46-7824-28v-in",
+      "manifestFingerprint": "6804c2cbd46b964d",
       "title": "7824 正稳压电路（28V → +24.0V）",
       "subtitle": "输入 28V · 标称输出 +24.0V · 线性稳压电源",
       "category": "power-supply",
@@ -24083,6 +24558,7 @@
     },
     {
       "id": "pwr-47-7905-11v-in",
+      "manifestFingerprint": "2782bf4a08e7a8ae",
       "title": "7905 负稳压电源（输入 -11V → 输出 -5.0V）",
       "subtitle": "负电源轨 · 输入幅值 11V · 输出 -5.0V",
       "category": "power-supply",
@@ -24126,6 +24602,7 @@
     },
     {
       "id": "pwr-48-7905-12v-in",
+      "manifestFingerprint": "a702d5b8861759bf",
       "title": "7905 负稳压电源（输入 -12V → 输出 -5.0V）",
       "subtitle": "负电源轨 · 输入幅值 12V · 输出 -5.0V",
       "category": "power-supply",
@@ -24169,6 +24646,7 @@
     },
     {
       "id": "pwr-49-7908-10v-in",
+      "manifestFingerprint": "845de53aa390e7c0",
       "title": "7908 负稳压电源（输入 -10V → 输出 -8.0V）",
       "subtitle": "负电源轨 · 输入幅值 10V · 输出 -8.0V",
       "category": "power-supply",
@@ -24212,6 +24690,7 @@
     },
     {
       "id": "pwr-50-7908-15v-in",
+      "manifestFingerprint": "b5b7ff42d3597c0d",
       "title": "7908 负稳压电源（输入 -15V → 输出 -8.0V）",
       "subtitle": "负电源轨 · 输入幅值 15V · 输出 -8.0V",
       "category": "power-supply",
@@ -24255,6 +24734,7 @@
     },
     {
       "id": "pwr-51-7909-11v-in",
+      "manifestFingerprint": "85188cc22e784a9f",
       "title": "7909 负稳压电源（输入 -11V → 输出 -9.0V）",
       "subtitle": "负电源轨 · 输入幅值 11V · 输出 -9.0V",
       "category": "power-supply",
@@ -24298,6 +24778,7 @@
     },
     {
       "id": "pwr-52-7909-15v-in",
+      "manifestFingerprint": "509e31492aac71f2",
       "title": "7909 负稳压电源（输入 -15V → 输出 -9.0V）",
       "subtitle": "负电源轨 · 输入幅值 15V · 输出 -9.0V",
       "category": "power-supply",
@@ -24341,6 +24822,7 @@
     },
     {
       "id": "pwr-53-7915-18v-in",
+      "manifestFingerprint": "652ede149fbc4349",
       "title": "7915 负稳压电源（输入 -18V → 输出 -15.0V）",
       "subtitle": "负电源轨 · 输入幅值 18V · 输出 -15.0V",
       "category": "power-supply",
@@ -24384,6 +24866,7 @@
     },
     {
       "id": "pwr-54-7915-24v-in",
+      "manifestFingerprint": "e69367be510f7df2",
       "title": "7915 负稳压电源（输入 -24V → 输出 -15.0V）",
       "subtitle": "负电源轨 · 输入幅值 24V · 输出 -15.0V",
       "category": "power-supply",
@@ -24427,6 +24910,7 @@
     },
     {
       "id": "pwr-55-dual-7805-7905",
+      "manifestFingerprint": "80d5617b7d8729b7",
       "title": "7805 / 7905 对称 ±5V 双路稳压电源",
       "subtitle": "±12V 输入生成 ±5V 双极性模拟电源轨",
       "category": "power-supply",
@@ -24472,6 +24956,7 @@
     },
     {
       "id": "pwr-56-dual-7808-7908",
+      "manifestFingerprint": "e0387669b89bdcb5",
       "title": "7808 / 7908 对称 ±8V 双路稳压电源",
       "subtitle": "±14V 输入生成 ±8V 双极性模拟电源轨",
       "category": "power-supply",
@@ -24517,6 +25002,7 @@
     },
     {
       "id": "pwr-57-dual-7809-7909",
+      "manifestFingerprint": "eb08af6550a4e732",
       "title": "7809 / 7909 对称 ±9V 双路稳压电源",
       "subtitle": "±15V 输入生成 ±9V 双极性模拟电源轨",
       "category": "power-supply",
@@ -24562,6 +25048,7 @@
     },
     {
       "id": "pwr-58-dual-7815-7915",
+      "manifestFingerprint": "155804b2143061c1",
       "title": "7815 / 7915 对称 ±15V 双路稳压电源",
       "subtitle": "±24V 输入生成 ±15V 双极性模拟电源轨",
       "category": "power-supply",
@@ -24607,6 +25094,7 @@
     },
     {
       "id": "pwr-59-zener-3v3-220",
+      "manifestFingerprint": "8db923652ff10a39",
       "title": "1N4728A 并联稳压（3.3V，Rs=220Ω 限流优化）",
       "subtitle": "输入 5V/8V 波动 vs 输出钳位 3.3V · RL=1kΩ",
       "category": "power-supply",
@@ -24658,6 +25146,7 @@
     },
     {
       "id": "pwr-60-zener-4v7-330",
+      "manifestFingerprint": "88666e07fa63e9ab",
       "title": "1N4732A 并联稳压（4.7V，Rs=330Ω 限流优化）",
       "subtitle": "输入 8V/11V 波动 vs 输出钳位 4.7V · RL=2.2kΩ",
       "category": "power-supply",
@@ -24709,6 +25198,7 @@
     },
     {
       "id": "pwr-61-zener-5v1-390",
+      "manifestFingerprint": "c3cf9adff85be68f",
       "title": "1N4733A 并联稳压（5.1V，Rs=390Ω 限流优化）",
       "subtitle": "输入 9V/15V 波动 vs 输出钳位 5.1V · RL=2.2kΩ",
       "category": "power-supply",
@@ -24760,6 +25250,7 @@
     },
     {
       "id": "pwr-62-zener-6v2-390",
+      "manifestFingerprint": "2155df84e445e95c",
       "title": "1N4735A 并联稳压（6.2V，Rs=390Ω 限流优化）",
       "subtitle": "输入 12V/16V 波动 vs 输出钳位 6.2V · RL=3.3kΩ",
       "category": "power-supply",
@@ -24811,6 +25302,7 @@
     },
     {
       "id": "pwr-63-zener-6v8-470",
+      "manifestFingerprint": "38ad9cb4be930ae4",
       "title": "1N4736A 并联稳压（6.8V，Rs=470Ω 限流优化）",
       "subtitle": "输入 12V/18V 波动 vs 输出钳位 6.8V · RL=3.3kΩ",
       "category": "power-supply",
@@ -24862,6 +25354,7 @@
     },
     {
       "id": "pwr-64-zener-9v1-470",
+      "manifestFingerprint": "8ad3f8fa2dd7bd1c",
       "title": "1N4739A 并联稳压（9.1V，Rs=470Ω 限流优化）",
       "subtitle": "输入 15V/20V 波动 vs 输出钳位 9.1V · RL=4.7kΩ",
       "category": "power-supply",
@@ -24913,6 +25406,7 @@
     },
     {
       "id": "pwr-65-lm317-2p50v-5p00v",
+      "manifestFingerprint": "a1878486358de06e",
       "title": "LM317T 可调稳压电源（2.50V ↔ 5.00V）",
       "subtitle": "输入 12V · R1=240Ω 固定，R2=240Ω / R3=720Ω 切换",
       "category": "power-supply",
@@ -24964,6 +25458,7 @@
     },
     {
       "id": "pwr-66-lm317-2p97v-6p46v",
+      "manifestFingerprint": "b34dd0a7066d4dba",
       "title": "LM317T 可调稳压电源（2.97V ↔ 6.46V）",
       "subtitle": "输入 15V · R1=240Ω 固定，R2=330Ω / R3=1kΩ 切换",
       "category": "power-supply",
@@ -25015,6 +25510,7 @@
     },
     {
       "id": "pwr-67-lm317-4p17v-9p06v",
+      "manifestFingerprint": "14b1591ff9eaf1d9",
       "title": "LM317T 可调稳压电源（4.17V ↔ 9.06V）",
       "subtitle": "输入 18V · R1=240Ω 固定，R2=560Ω / R3=1.5kΩ 切换",
       "category": "power-supply",
@@ -25066,6 +25562,7 @@
     },
     {
       "id": "pwr-68-lm317-1p88v-4p79v",
+      "manifestFingerprint": "b39102e8a64efa10",
       "title": "LM317T 可调稳压电源（1.88V ↔ 4.79V）",
       "subtitle": "输入 15V · R1=240Ω 固定，R2=120Ω / R3=680Ω 切换",
       "category": "power-supply",
@@ -25117,6 +25614,7 @@
     },
     {
       "id": "pwr-69-lm317-5p52v-13p75v",
+      "manifestFingerprint": "a4751d762adda2d8",
       "title": "LM317T 可调稳压电源（5.52V ↔ 13.75V）",
       "subtitle": "输入 24V · R1=240Ω 固定，R2=820Ω / R3=2.4kΩ 切换",
       "category": "power-supply",
@@ -25168,6 +25666,7 @@
     },
     {
       "id": "pwr-70-lm317-2p19v-4p17v",
+      "manifestFingerprint": "ff9f518e58015d80",
       "title": "LM317T 可调稳压电源（2.19V ↔ 4.17V）",
       "subtitle": "输入 9V · R1=240Ω 固定，R2=180Ω / R3=560Ω 切换",
       "category": "power-supply",
