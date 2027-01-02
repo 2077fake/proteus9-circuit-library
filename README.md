@@ -62,6 +62,7 @@ python scripts/pipeline.py play dig-20-nand-to-or --actions --close-after 3
 | 实战改参 | `python scripts/pipeline.py adjust <id> --sweep REF=v1,v2,v3` 或 `--set REF=VAL [--set REF2=VAL2]` | 在 `out/adjust/` 隔离副本上同时改写工程 DSN 与 CDB 里的器件值，逐档在实机 Proteus 跑稳后读取真实电压表与工作点电压，输出对比表格、`adjust_report.json` 和各档 `live.png` |
 | 离线门禁 | `python scripts/pipeline.py gate` | 逐电路校验 `circuit.json`、`.pdsprj` 容器与 0 斜线、`simulation.log` / `.sdf` 证据、PNG 截图与 LIVE 动画（960×600、多帧、确有画面变化），约 25 秒 |
 | 教学解析生成 | `python scripts/enrich_analysis.py [--check]` | 按电路家族与真实参数为每个 `circuit.json` 生成/刷新 `logicAnalysis`（逻辑分析）、`formulas`（计算公式）与 `triggerFeedback`（触发→反馈）；改后需重跑 `catalog` 与门禁 |
+| 丝印自动排版 | `python scripts/arrange_labels.py [--check\|--apply] [id ...]` | 扫描 `.pdsprj` 中位号/参数标签，按器件外形与导线/元件/其他标签避让重排，消除标签压线、遮挡符号；`simulate` 重建电路时会自动调用，改后需 `catalog` 重新生成预览与下载包 |
 | 站点同步门禁 | `python scripts/pipeline.py gate --with-site` | 追加核对 `site/data/circuits.json`、站点预览资源与 500 个 ZIP 下载包是否与 `circuits/` 逐成员一致（PNG / WebP / `.pdsprj` 逐字节，SDF / 日志 / 源码去 CR 换行后比对） |
 | 规格预览 | `python scripts/pipeline.py render [id ...] [--all]` | 不启动 Proteus，把指定或全部 486 条构建规格重建到临时目录并校验 0 斜线，不改动仓库文件 |
 | 实机流水线 | `python scripts/pipeline.py simulate [id ...] [--out-dir 目录] [--force] [--keep-open]` | 生成原理图 → Proteus 9.1 归一化 → 实机仿真 → 截图 / LIVE 动画 → 日志 / SDF / `circuit.json`；默认跳过已完整的工件，加 `--out-dir out/try` 可在隔离目录试跑而不改动 `circuits/` |
@@ -106,6 +107,6 @@ python scripts/pipeline.py play dig-20-nand-to-or --actions --close-after 3
 ## 说明
 
 - 所有电路均在 **Proteus 9.1 SP2 (Build 42460)** 中实机运行并截屏/录屏验证，且全库执行 **0 斜线正交布线门禁**。
-- 站点支持一键切换 **LIVE 实操动画**（卡片预览与详情大图均默认播放真实仿真动图，可随时切回静态原理图）。
+- 全库 500 电路已用 `scripts/arrange_labels.py` 重排位号与参数丝印，标签避开导线、器件符号和其他标签；站点卡片与详情首图默认展示静态原理图，可一键切换查看 **LIVE 实操动画** 与其余截图。
 - 含 51 单片机的电路包内均附带 `.A51` 汇编源码与已编译的 `.hex` 文件；打开 `.pdsprj` 后如路径不同，双击 `U1 (AT89C51)` 将 `Program File` 指向压缩包内的 `.hex` 即可运行。
 - 本仓库仅供个人学习、教学演示与仿真实验参考；Proteus 为 Labcenter Electronics Ltd. 的商标。

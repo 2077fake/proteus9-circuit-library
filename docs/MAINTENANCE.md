@@ -11,10 +11,12 @@
    ```
 3. 若改动涉及 `circuits/`（新增、改图、改日志）或 `scripts/build_catalog.py`：
    ```powershell
-   python scripts/enrich_analysis.py       # 同步刷新 500 条逻辑分析/公式/触发反馈，并做结构自检
-   python scripts/pipeline.py catalog      # 重建 circuits.json、预览图、ZIP 与哈希（约 3 分钟）
+   python scripts/arrange_labels.py --check            # 丝印标签是否仍有压线/重叠（0 moved 为通过）
+   python scripts/enrich_analysis.py                   # 同步刷新 500 条逻辑分析/公式/触发反馈，并做结构自检
+   python scripts/pipeline.py catalog                  # 重建 circuits.json、预览图、ZIP 与哈希（约 3 分钟）
    python scripts/pipeline.py gate --with-site
    ```
+   若新增或 `simulate --force` 重建电路后仍有标签贴线，先 `python scripts/arrange_labels.py --apply`，再重新截图/打包。
 4. 涉及页面脚本时另跑 `node --check site/app.js`；
 5. 提交前确认隐私扫描通过（见下节），提交并推送 `main`；
 6. CI（`.github/workflows/pages.yml`）在 `windows-latest` 上先跑同一道门禁，通过后才部署 Pages：

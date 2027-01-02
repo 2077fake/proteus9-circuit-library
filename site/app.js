@@ -139,7 +139,7 @@
     query: "",
     sort: "default",
     view: localStorage.getItem("p9lib_view") || "grid",
-    animateCards: !isMobile,
+    animateCards: false,
     pageSize: isMobile ? 12 : 48,
     shownCount: isMobile ? 12 : 48,
     preset: "",
@@ -1062,7 +1062,7 @@
   /* ---------------- 启动 ---------------- */
   initCustomSelect(els.familySelect);
   initCustomSelect(els.sortSelect);
-  fetch("data/circuits.json?v=25001efd")
+  fetch("data/circuits.json?v=e3a15ff1")
     .then((r) => {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
