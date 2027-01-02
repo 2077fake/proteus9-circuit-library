@@ -714,7 +714,7 @@ def build_dig17_seq_gen(project: Path, *, blank: Path, master: Path) -> Path:
                labels={"COMPONENT ID": (80.0, 90.0)})
     board.part("RESISTOR", "R1", "330", at=(2600.0, -250.0), rotation=270.0, library="ASIMMDLS",
                labels={"COMPONENT ID": (120.0, 40.0), "COMPONENT VALUE": (120.0, -80.0)})
-    board.part("LED-GREEN", "D1", "OUT", at=(2600.0, -750.0), rotation=180.0, library="ACTIVE",
+    board.part("LED-GREEN", "D1", "OUT", at=(2600.0, -1000.0), rotation=0.0, library="ACTIVE",
                labels={"COMPONENT ID": (150.0, 40.0)})
     board.link(("R1", "2"), ("D1", "A"))
     dk = board.tip("D1", "K")

@@ -333,8 +333,8 @@ def _make_555_astable(r1: str, r2: str, c1: str):
         board.link_to("C2", "2", board.ground((c2_2[0], c2_2[1] - 250.0)), points=[c2_2, (c2_2[0], c2_2[1] - 250.0)])
         board.part("RESISTOR", "R3", "330", at=(2100.0, 950.0), rotation=270.0, library="ASIMMDLS",
                    labels={"COMPONENT ID": (120.0, 40.0), "COMPONENT VALUE": (120.0, -80.0)})
-        board.part("LED-RED", "D1", "", at=(2100.0, 450.0), rotation=180.0, library="ACTIVE", labels={"COMPONENT ID": (160.0, 40.0)})
-        board.part("LED-GREEN", "D2", "", at=(2100.0, -150.0), rotation=180.0, library="ACTIVE", labels={"COMPONENT ID": (160.0, 40.0)})
+        board.part("LED-RED", "D1", "", at=(2100.0, 240.0), rotation=0.0, library="ACTIVE", labels={"COMPONENT ID": (160.0, 40.0)})
+        board.part("LED-GREEN", "D2", "", at=(2100.0, -400.0), rotation=0.0, library="ACTIVE", labels={"COMPONENT ID": (160.0, 40.0)})
         board.part("RESISTOR", "R4", "330", at=(2100.0, -650.0), rotation=270.0, library="ASIMMDLS",
                    labels={"COMPONENT ID": (120.0, 40.0), "COMPONENT VALUE": (120.0, -80.0)})
         board.link_to("R3", "1", board.power((board.tip("R3", "1")[0], board.tip("R3", "1")[1] + 250.0), "VCC"),
@@ -351,8 +351,8 @@ def _make_555_astable(r1: str, r2: str, c1: str):
                                       [board.tip("R2", "2"), (1000.0, -400.0)], [board.tip("C2", "1"), (1000.0, -400.0)]],
                    [("U1", "TH"), ("U1", "TR"), ("R2", "2"), ("C2", "1")])
         q = board.tip("U1", "Q")
-        board.node((2100.0, 150.0), [[q, (1650.0, q[1]), (1650.0, 150.0), (2100.0, 150.0)],
-                                     [board.tip("D1", "K"), (2100.0, 150.0)], [board.tip("D2", "A"), (2100.0, 150.0)]],
+        board.node((2100.0, 0.0), [[q, (1650.0, q[1]), (1650.0, 0.0), (2100.0, 0.0)],
+                                    [board.tip("D1", "K"), (2100.0, 0.0)], [board.tip("D2", "A"), (2100.0, 0.0)]],
                    [("U1", "Q"), ("D1", "K"), ("D2", "A")])
         board.sync(); board.save(container); return project
     return builder

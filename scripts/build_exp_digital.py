@@ -204,29 +204,32 @@ def _make_sync_counter(chip: str, detect_bits: tuple[int, ...], preset: int = 0,
         board, container = Board.on(project, blank=blank, template=master)
         board.part(chip, "U1", chip, at=(0.0, 0.0), library="74LS",
                    labels={"COMPONENT ID": (120.0, 120.0), "COMPONENT VALUE": (80.0, -1240.0)})
-        _clk(board, "CLK1", freq, (-1350.0, -800.0))
+        _clk(board, "CLK1", freq, (-1950.0, -800.0))
         board.link(("CLK1", "*"), ("U1", "CLK"))
 
-        # D0..D3 wired to preset bits (GND for 0, VCC for 1) cleanly!
-        g_idx, v_idx = 0, 0
+        # D0..D3 preset ties: one vertical lane per bit above U1, ordered so
+        # none of the four vertical lanes crosses another bit's horizontal
+        # stub (top bit closest to U1, lower bits progressively further left).
+        tie_y = 700.0
         for b in range(4):
             pin = f"D{b}"
             pt = board.tip("U1", pin)
+            xcol = -450.0 - 160.0 * b
             if (preset >> b) & 1:
-                xv = -500.0 - 130.0 * v_idx
-                v_idx += 1
-                board.link_to("U1", pin, board.power((xv, 200.0), "VCC"),
-                              points=[pt, (xv, pt[1]), (xv, 200.0)])
+                term = board.power((xcol, tie_y), "VCC")
             else:
-                xd = -500.0 - 130.0 * g_idx
-                g_idx += 1
-                board.link_to("U1", pin, board.ground((xd, -520.0)),
-                              points=[pt, (xd, pt[1]), (xd, -520.0)])
+                term = board.ground((xcol, tie_y))
+            board.link_to("U1", pin, term, points=[pt, (xcol, pt[1]), (xcol, tie_y)])
 
-        # ENP, ENT, MR -> VCC
-        for pin, xv, yv in (("ENP", -1150.0, -520.0), ("ENT", -1350.0, -520.0), ("MR", -850.0, -1100.0)):
+        # ENP, ENT -> VCC on two lanes left of the preset ladder; MR -> VCC
+        # via a short drop-and-return below the chip so no wire crosses pins.
+        for pin, xv in (("ENP", -1080.0), ("ENT", -1320.0)):
             pt = board.tip("U1", pin)
-            board.link_to("U1", pin, board.power((xv, yv), "VCC"), points=[pt, (xv, pt[1]), (xv, yv)])
+            board.link_to("U1", pin, board.power((xv, tie_y), "VCC"),
+                          points=[pt, (xv, pt[1]), (xv, tie_y)])
+        mr_tip = board.tip("U1", "MR")
+        board.link_to("U1", "MR", board.power((-100.0, -1500.0), "VCC"),
+                      points=[mr_tip, (-260.0, mr_tip[1]), (-260.0, -1500.0), (-100.0, -1500.0)])
 
         # Feedback gate U2: 1 bit -> 74LS04; 2 bits -> 74LS00; 3 bits -> 74LS10
         n = len(detect_bits)
@@ -532,7 +535,7 @@ def _make_mux151(minterms: tuple[int, ...], init_abc: tuple[str, str, str] = ("1
         _probe(board, "P_YN", "~F", (1900.0, -100.0))
         board.part("RESISTOR", "R1", "330", at=(1500.0, -550.0), rotation=270.0, library="ASIMMDLS",
                    labels={"COMPONENT ID": (120.0, 40.0), "COMPONENT VALUE": (120.0, -80.0)})
-        board.part("LED-GREEN", "D1", "F", at=(1500.0, -1050.0), rotation=180.0, library="ACTIVE",
+        board.part("LED-GREEN", "D1", "F", at=(1500.0, -1300.0), rotation=0.0, library="ACTIVE",
                    labels={"COMPONENT ID": (150.0, 40.0)})
         board.link(("R1", "2"), ("D1", "A"))
         dk = board.tip("D1", "K")
