@@ -1,7 +1,7 @@
 {
   "id": "dig-68-bin-to-gray3",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "三位二进制转格雷码电路（Binary → Gray）",
   "subtitle": "高频面试/考研码制转换 · G2=B2, G1=B2⊕B1, G0=B1⊕B0",
   "category": "digital-logic",
@@ -28,6 +28,29 @@
     {
       "file": "01-二进制转格雷码.png",
       "label": "三位二进制转格雷码电路（Binary → Gray）"
+    }
+  ],
+  "logicAnalysis": "二进制到格雷码：最高位不变，其余每位为相邻两二进制位异或；两只 74LS86 完成 G1=B2⊕B1 与 G0=B1⊕B0 的组合转换。",
+  "formulas": [
+    {
+      "name": "变换式",
+      "expression": "G2=B2；G1=B2⊕B1；G0=B1⊕B0",
+      "note": "Binary→Gray"
+    },
+    {
+      "name": "特点",
+      "expression": "相邻两个输出码仅有 1 位变化",
+      "note": "降低翻转毛刺"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "拨动 B2/B1/B0 开关",
+      "feedback": "G2/G1/G0 探针立即输出对应格雷码"
+    },
+    {
+      "trigger": "输入 011₂→100₂ 等跳变",
+      "feedback": "输出格雷码仅改变一位，无多位同时翻转"
     }
   ]
 }

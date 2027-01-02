@@ -1,7 +1,7 @@
 {
   "id": "dig-09-bcd-7seg-74ls48",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "74LS48 BCD-七段显示译码驱动电路",
   "subtitle": "数电显示译码必考题 · 8421 BCD 驱动共阴数码管",
   "category": "digital-logic",
@@ -30,6 +30,38 @@
     {
       "file": "01-74LS48译码显示5.png",
       "label": "输入 0101（8421 BCD）译码显示数字 5"
+    }
+  ],
+  "logicAnalysis": "74LS48 接收 4 位 8421 BCD 码 D/C/B/A，经内部组合译码产生 a~g 七段高有效驱动，点亮共阴极数码管对应字符 0~9。LT、RBI、BI/RBO 按正常显示规范接高电平，不启用试灯、灭零或强制灭灯；字段串联限流电阻防止过流。",
+  "formulas": [
+    {
+      "name": "输入范围",
+      "expression": "DCBA ∈ 0000~1001 ⇒ 显示 0~9",
+      "note": "非法码 1010~1111 按芯片真值显示特殊符号"
+    },
+    {
+      "name": "段电流",
+      "expression": "I_seg ≈ (VOH − V_F − VOL)/(R_limit)",
+      "note": "74LS48 输出经限流电阻驱动共阴段"
+    },
+    {
+      "name": "译码关系",
+      "expression": "seg = f(D,C,B,A)（7 路组合逻辑输出）",
+      "note": "内建上拉适合共阴数码管"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "拨动输入开关改变 BCD 码",
+      "feedback": "数码管立即显示对应十进制数字"
+    },
+    {
+      "trigger": "输入 0000~1001 范围内任意码",
+      "feedback": "a~g 段按标准字形点亮"
+    },
+    {
+      "trigger": "LT/RBI/BI 保持高电平",
+      "feedback": "试灯、灭零、灭灯功能不动作，显示正常"
     }
   ]
 }

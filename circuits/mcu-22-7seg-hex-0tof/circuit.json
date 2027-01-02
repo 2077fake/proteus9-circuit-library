@@ -1,7 +1,7 @@
 {
   "id": "mcu-22-7seg-hex-0tof",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "51 单片机十六进制 0~F 数码管循环显示",
   "subtitle": "完整 16 字节段码表（含 A/b/C/d/E/F）",
   "category": "mcu-8051",
@@ -27,6 +27,38 @@
     {
       "file": "01-mcu-22-7seg-hex-0tof.png",
       "label": "51 单片机十六进制 0~F 数码管循环显示"
+    }
+  ],
+  "logicAnalysis": "覆盖 0~9 与 A、b、C、d、E、F 全部 16 个十六进制字符段码表验证。 固件使用完整 16 字节段码表覆盖 0~9 与 A/b/C/d/E/F，索引 0~15 循环送 P0 共阳数码管显示。",
+  "formulas": [
+    {
+      "name": "十六进制",
+      "expression": "idx = 0~15（0x0~0xF）",
+      "note": "16 字节段码表"
+    },
+    {
+      "name": "字符映射",
+      "expression": "0~9, A, b, C, d, E, F",
+      "note": "共阳段码"
+    },
+    {
+      "name": "循环",
+      "expression": "idx = (idx+1) mod 16",
+      "note": "每 T 秒更新"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电运行",
+      "feedback": "数码管依次显示 0~9"
+    },
+    {
+      "trigger": "继续计数",
+      "feedback": "显示 A、b、C、d、E、F"
+    },
+    {
+      "trigger": "F 之后下一拍",
+      "feedback": "回绕到 0 循环"
     }
   ]
 }

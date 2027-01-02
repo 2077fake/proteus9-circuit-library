@@ -257,14 +257,16 @@ def _opto_iso(opto: str, v_load: str, r_led: str, extra: str = "led"):
                        labels={"COMPONENT ID": (200.0, 60.0), "COMPONENT VALUE": (200.0, -80.0)})
             qe = board.tip("Q1", "E")
             board.link_to("Q1", "E", board.ground((qe[0], qe[1] - 200.0)), points=[qe, (qe[0], qe[1] - 200.0)])
-            board.part("RESISTOR", "R3", "680", at=(2250.0, 850.0), rotation=270.0, library="ASIMMDLS",
+            # Stack R3 -> D1 -> Q1 vertically with clear gaps: D1 rotated so anode is on top
+            # (rot 0) and R3 sits above the LED body; previously both bodies overlapped.
+            board.part("RESISTOR", "R3", "680", at=(2250.0, 1550.0), rotation=270.0, library="ASIMMDLS",
                        labels={"COMPONENT ID": (120.0, 40.0), "COMPONENT VALUE": (120.0, -80.0)})
-            board.part("LED-RED", "D1", "LOAD", at=(2250.0, 500.0), rotation=180.0, library="ACTIVE", labels={"COMPONENT ID": (150.0, 40.0)})
+            board.part("LED-RED", "D1", "LOAD", at=(2250.0, 750.0), rotation=0.0, library="ACTIVE", labels={"COMPONENT ID": (150.0, 40.0)})
             board.link(("R3", "2"), ("D1", "A"))
             board.link(("D1", "K"), ("Q1", "C"))
-            board.node((1850.0, 1350.0), [[board.tip("B1", "+"), (1850.0, 1350.0)],
-                                          [board.tip("R2", "1"), (1050.0, 1350.0), (1850.0, 1350.0)],
-                                          [board.tip("R3", "1"), (2250.0, 1350.0), (1850.0, 1350.0)]],
+            board.node((1850.0, 1750.0), [[board.tip("B1", "+"), (1850.0, 1750.0)],
+                                          [board.tip("R2", "1"), (1050.0, 1750.0), (1850.0, 1750.0)],
+                                          [board.tip("R3", "1"), (2250.0, 1750.0), (1850.0, 1750.0)]],
                        [("B1", "+"), ("R2", "1"), ("R3", "1")])
             board.node((1050.0, 150.0), [[board.tip("R2", "2"), (1050.0, 150.0)], [board.tip("U1", "C"), (1050.0, 150.0)],
                                          [board.tip("Q1", "B"), (1050.0, 150.0)]],

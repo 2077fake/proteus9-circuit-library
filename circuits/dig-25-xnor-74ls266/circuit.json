@@ -1,7 +1,7 @@
 {
   "id": "dig-25-xnor-74ls266",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "74LS266 同或门（XNOR 一位相等比较器）",
   "subtitle": "数字相等判别基础 · 相同出 1 相异出 0",
   "category": "digital-logic",
@@ -28,6 +28,29 @@
     {
       "file": "01-同或门验证.png",
       "label": "74LS266 同或门（XNOR 一位相等比较器）"
+    }
+  ],
+  "logicAnalysis": "74LS266 同或门对 A、B 做相等比较：相同时 Y=1，不同时 Y=0，是数字比较器与判等电路的基本单元。",
+  "formulas": [
+    {
+      "name": "同或",
+      "expression": "Y = A⊙B = ~(A⊕B) = A·B + A'·B'",
+      "note": "74LS266"
+    },
+    {
+      "name": "真值",
+      "expression": "A=B⇒Y=1；A≠B⇒Y=0",
+      "note": "一位相等判别"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "A、B 同时为 0 或同时为 1",
+      "feedback": "输出 Y=1"
+    },
+    {
+      "trigger": "A、B 取值不同",
+      "feedback": "输出 Y=0"
     }
   ]
 }

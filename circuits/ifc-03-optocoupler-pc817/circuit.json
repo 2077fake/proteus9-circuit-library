@@ -1,7 +1,7 @@
 {
   "id": "ifc-03-optocoupler-pc817",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "PC817 光电耦合器 5V→12V 电气隔离驱动电路",
   "subtitle": "工控/嵌入式高低压隔离经典电路 · 红外光耦隔离 + VCE 实时监测",
   "category": "motor-interface",
@@ -33,6 +33,42 @@
     {
       "file": "01-光耦PC817隔离导通.png",
       "label": "IN_5V=1 时 PC817 导通驱动 12V 侧绿灯点亮"
+    }
+  ],
+  "logicAnalysis": "光耦 PC817 把 5V 控制侧与 5V 负载侧隔离：输入 5V 逻辑经 R1=330Ω 限流驱动内部红外 LED，发光强度使输出侧光敏三极管导通（CTR 约 50%~600%）。两侧没有共地直连，信号以光传递，可阻断负载侧浪涌反灌。光耦输出直接/经上拉电阻控制负载支路，输入高电平时负载导通。",
+  "formulas": [
+    {
+      "name": "输入侧 LED 电流",
+      "expression": "IF = (5V − VF)/R1，VF≈1.2V",
+      "note": "R1=330Ω ⇒ IF≈11.5 mA"
+    },
+    {
+      "name": "隔离传输",
+      "expression": "IC ≈ CTR · IF（受 CTR 范围与负载限制）",
+      "note": "CTR 约 50%~600%"
+    },
+    {
+      "name": "输出侧",
+      "expression": "导通时 VCE≈0.1~0.3V（饱和）；截止时 VCE≈Vload（上拉）",
+      "note": "负载电源 5V"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "IN_5V 开关置 1（5V 高电平）",
+      "feedback": "内部 LED 点亮，光敏管导通，VCE 由约 5V 降到约 0.1~0.3V；负载侧指示灯/负载导通"
+    },
+    {
+      "trigger": "IN_5V 开关置 0（0V 低电平）",
+      "feedback": "内部 LED 熄灭，光敏管截止，VCE 回到负载电源电压；负载侧指示灯熄灭"
+    },
+    {
+      "trigger": "切换瞬间观察电压表 VCE",
+      "feedback": "读数在约 5V 与 0.1V 之间翻转，验证隔离传输"
+    },
+    {
+      "trigger": "调整 R1 或负载电阻",
+      "feedback": "IF 与 IC 改变，影响饱和深度与负载亮度/驱动能力"
     }
   ]
 }

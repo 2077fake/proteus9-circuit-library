@@ -29,5 +29,37 @@
       "file": "01-dig-221-d-div2-3hz.png",
       "label": "74LS74 D 触发器二分频电路（~Q 反馈法 3Hz）"
     }
+  ],
+  "logicAnalysis": "74LS74 是上升沿 D 触发器，本电路把反相输出 ~Q 直接反馈到 D 端（D=~Q），使每个时钟有效沿 Q 都取反，构成 T' 触发器实现二分频。",
+  "formulas": [
+    {
+      "name": "反馈连接",
+      "expression": "D = ~Q ⇒ Q(t+1) = ~Q(t)（CLK↑）",
+      "note": "T' 二分频"
+    },
+    {
+      "name": "分频关系",
+      "expression": "f_Q = f_clk / 2",
+      "note": "Q 为对称方波"
+    },
+    {
+      "name": "互补",
+      "expression": "~Q = Q'",
+      "note": "双探针观测"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "每个时钟上升沿",
+      "feedback": "Q 取反一次，输出频率为时钟的一半"
+    },
+    {
+      "trigger": "观察 Q 与 ~Q 探针",
+      "feedback": "两路始终互补，每来一个有效沿同时翻转"
+    },
+    {
+      "trigger": "继续运行",
+      "feedback": "Q 频率始终等于输入的一半"
+    }
   ]
 }

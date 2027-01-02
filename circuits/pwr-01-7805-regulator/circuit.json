@@ -1,7 +1,7 @@
 {
   "id": "pwr-01-7805-regulator",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-29",
+  "updated": "2027-01-02",
   "title": "7805 三端线性稳压 5V 直流电源",
   "subtitle": "12V 输入 → 5.00V 稳压输出 + 双 100µF 滤波 + 电源指示灯 + 双电压表",
   "category": "power-supply",
@@ -36,6 +36,43 @@
     {
       "file": "02-稳压输出5V.png",
       "label": "仿真稳压输出 +5.00V 与电源灯点亮"
+    }
+  ],
+  "logicAnalysis": "7805 是三端固定线性稳压器，内部带隙基准与误差放大器驱动串联调整管，使输出稳定在标称 5V。本电路输入为 12V，输入输出压差约 7V；压差充足（一般需 ≥2V），输出稳定在标称电压。输入/输出端滤波电容用于抑制纹波与改善瞬态响应。",
+  "formulas": [
+    {
+      "name": "输出关系",
+      "expression": "Vout ≈ 5 V（固定稳压）",
+      "note": "7805 标称 5V"
+    },
+    {
+      "name": "稳压压差条件",
+      "expression": "Vin − Vout ≥ Vdo（78/79 系列约 2V）",
+      "note": "当前 |Vin|−|Vout| = 7V（满足）"
+    },
+    {
+      "name": "功耗与效率",
+      "expression": "Pd ≈ (Vin−Vout)·Iout；η ≈ Vout/Vin",
+      "note": "理论效率约 41.7%"
+    },
+    {
+      "name": "滤波电容作用",
+      "expression": "C 抑制输入/输出纹波并改善负载瞬态",
+      "note": "通常取 100µF 电解 + 0.1µF 退耦"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "接通 12V 输入直流源",
+      "feedback": "输出端电压表稳定显示约 5V，电源指示灯亮"
+    },
+    {
+      "trigger": "负载电流变化",
+      "feedback": "调整管压降自动补偿，输出电压基本保持恒定（受散热与压差限制）"
+    },
+    {
+      "trigger": "输入电压变化（若有切换）",
+      "feedback": "只要维持压差条件，输出仍为标称值；低于 dropout 时输出跟随输入下降"
     }
   ]
 }

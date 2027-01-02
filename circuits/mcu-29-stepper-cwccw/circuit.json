@@ -1,7 +1,7 @@
 {
   "id": "mcu-29-stepper-cwccw",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "51 单片机 + ULN2003A 步进电机正反转切换",
   "subtitle": "K1 一键反转 · 四相八拍相序 LED 指示",
   "category": "mcu-8051",
@@ -27,6 +27,38 @@
     {
       "file": "01-mcu-29-stepper-cwccw.png",
       "label": "51 单片机 + ULN2003A 步进电机正反转切换"
+    }
+  ],
+  "logicAnalysis": "AT89C51 驱动 ULN2003A 与四相步进电机，按下 K1 即可在顺时针与逆时针之间平滑换向。 固件维护方向标志 dir，正转按 A→AB→B→BC→C→CD→D→DA 顺序、反转按逆序输出励磁码到 ULN2003A；K1 按键消抖后翻转 dir，使步进电机平滑换向。",
+  "formulas": [
+    {
+      "name": "相序",
+      "expression": "正转 A→AB→…→DA；反转逆序 DA→…→A",
+      "note": "四相八拍"
+    },
+    {
+      "name": "换向",
+      "expression": "dir = !dir，K1 翻转方向标志",
+      "note": "平滑换向"
+    },
+    {
+      "name": "转速",
+      "expression": "每拍延时固定，n ∝ 1/(8·T_step)",
+      "note": "由节拍延时决定"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电运行",
+      "feedback": "步进电机按正序连续顺时针转动，相序 LED 跟随"
+    },
+    {
+      "trigger": "按下 K1",
+      "feedback": "方向标志翻转，励磁相序逆序输出，电机平滑反转"
+    },
+    {
+      "trigger": "再次按下 K1",
+      "feedback": "恢复顺时针转动"
     }
   ]
 }

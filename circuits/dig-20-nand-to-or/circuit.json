@@ -1,7 +1,7 @@
 {
   "id": "dig-20-nand-to-or",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "三与非门 74LS00 构建或门（OR）",
   "subtitle": "德摩根定律经典验证 · ~(~A·~B) = A+B",
   "category": "digital-logic",
@@ -28,6 +28,29 @@
     {
       "file": "01-与非转或门.png",
       "label": "三与非门 74LS00 构建或门（OR）"
+    }
+  ],
+  "logicAnalysis": "先分别用两只输入短接的与非门得到 A'、B'，再送入第三只与非门：Y = (A'·B')' = A+B（德摩根定律）。",
+  "formulas": [
+    {
+      "name": "或关系",
+      "expression": "Y = (A'·B')' = A+B",
+      "note": "三只 74LS00"
+    },
+    {
+      "name": "真值",
+      "expression": "任一输入为 1 则 Y=1，仅 00 时 Y=0",
+      "note": "德摩根验证"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "A=0、B=0",
+      "feedback": "输出 Y=0"
+    },
+    {
+      "trigger": "A 或 B 任一置 1",
+      "feedback": "输出 Y=1"
     }
   ]
 }

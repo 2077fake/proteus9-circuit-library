@@ -1,7 +1,7 @@
 {
   "id": "mcu-33-led-center-out",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "51 单片机中心扩散/汇聚脉冲灯",
   "subtitle": "由中间向两侧绽放再收回中心",
   "category": "mcu-8051",
@@ -27,6 +27,38 @@
     {
       "file": "01-mcu-33-led-center-out.png",
       "label": "51 单片机中心扩散/汇聚脉冲灯"
+    }
+  ],
+  "logicAnalysis": "8 路彩灯以中心两颗为起点对称向外绽放扩散，再平滑汇聚熄灭。 固件以中心两位为起点向两侧对称扩展（0x18→0x3C→0x7E→0xFF）再逆过程收回中心，形成绽放/汇聚脉冲灯。",
+  "formulas": [
+    {
+      "name": "扩散",
+      "expression": "中心 00011000 → 00111100 → 01111110 → 11111111",
+      "note": "向两侧对称扩展"
+    },
+    {
+      "name": "汇聚",
+      "expression": "逆序返回中心，循环",
+      "note": "对称收回"
+    },
+    {
+      "name": "周期",
+      "expression": "8 拍一周期（4 扩 + 4 收）",
+      "note": "T_delay 控制速度"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电运行",
+      "feedback": "LED 从中心两颗开始向两侧点亮"
+    },
+    {
+      "trigger": "达到全亮",
+      "feedback": "再逐层从两侧熄灭收回中心"
+    },
+    {
+      "trigger": "循环运行",
+      "feedback": "形成中心扩散/汇聚脉冲效果"
     }
   ]
 }

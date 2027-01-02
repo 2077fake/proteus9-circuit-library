@@ -1,7 +1,7 @@
 {
   "id": "mcu-25-2dig-00to59",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "51 单片机双位数码管 00~59 秒计数器",
   "subtitle": "动态扫描 + 除法拆位（DIV AB）经典实验",
   "category": "mcu-8051",
@@ -27,6 +27,38 @@
     {
       "file": "01-mcu-25-2dig-00to59.png",
       "label": "51 单片机双位数码管 00~59 秒计数器"
+    }
+  ],
+  "logicAnalysis": "双位共阳数码管动态扫描显示 00→59 循环秒计数，标准单片机秒表模块。 定时/延时每 1 秒使秒计数 0→59 循环；显示部分用 DIV AB 把值拆成十位与个位，分别查段码送 P0/P2 并轮流点亮两位共阳数码管实现动态扫描。",
+  "formulas": [
+    {
+      "name": "计数",
+      "expression": "sec = (sec+1) mod 60",
+      "note": "00~59 秒循环"
+    },
+    {
+      "name": "拆位",
+      "expression": "十位 = sec/10，个位 = sec%10（DIV AB）",
+      "note": "8051 除法指令"
+    },
+    {
+      "name": "动态扫描",
+      "expression": "交替点亮十位/个位，刷新率 ≥50Hz",
+      "note": "视觉暂留"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电运行",
+      "feedback": "两位数码管从 00 开始每秒递增"
+    },
+    {
+      "trigger": "到 59 后下一秒",
+      "feedback": "回绕到 00 重新计数"
+    },
+    {
+      "trigger": "观察显示",
+      "feedback": "动态扫描无明显闪烁/鬼影"
     }
   ]
 }

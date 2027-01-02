@@ -61,6 +61,7 @@ python scripts/pipeline.py play dig-20-nand-to-or --actions --close-after 3
 | 打开试玩 | `python scripts/pipeline.py play <id或.pdsprj或.zip> [--actions] [--close-after 秒]` | 在 Proteus 9.1 中最大化运行电路；默认把窗口留在桌面交给你实操；`--actions` 自动执行该规格的点击演示；按电路 id 运行时自动复制到 `out/play/` 隔离运行 |
 | 实战改参 | `python scripts/pipeline.py adjust <id> --sweep REF=v1,v2,v3` 或 `--set REF=VAL [--set REF2=VAL2]` | 在 `out/adjust/` 隔离副本上同时改写工程 DSN 与 CDB 里的器件值，逐档在实机 Proteus 跑稳后读取真实电压表与工作点电压，输出对比表格、`adjust_report.json` 和各档 `live.png` |
 | 离线门禁 | `python scripts/pipeline.py gate` | 逐电路校验 `circuit.json`、`.pdsprj` 容器与 0 斜线、`simulation.log` / `.sdf` 证据、PNG 截图与 LIVE 动画（960×600、多帧、确有画面变化），约 25 秒 |
+| 教学解析生成 | `python scripts/enrich_analysis.py [--check]` | 按电路家族与真实参数为每个 `circuit.json` 生成/刷新 `logicAnalysis`（逻辑分析）、`formulas`（计算公式）与 `triggerFeedback`（触发→反馈）；改后需重跑 `catalog` 与门禁 |
 | 站点同步门禁 | `python scripts/pipeline.py gate --with-site` | 追加核对 `site/data/circuits.json`、站点预览资源与 500 个 ZIP 下载包是否与 `circuits/` 逐成员一致（PNG / WebP / `.pdsprj` 逐字节，SDF / 日志 / 源码去 CR 换行后比对） |
 | 规格预览 | `python scripts/pipeline.py render [id ...] [--all]` | 不启动 Proteus，把指定或全部 486 条构建规格重建到临时目录并校验 0 斜线，不改动仓库文件 |
 | 实机流水线 | `python scripts/pipeline.py simulate [id ...] [--out-dir 目录] [--force] [--keep-open]` | 生成原理图 → Proteus 9.1 归一化 → 实机仿真 → 截图 / LIVE 动画 → 日志 / SDF / `circuit.json`；默认跳过已完整的工件，加 `--out-dir out/try` 可在隔离目录试跑而不改动 `circuits/` |
@@ -77,7 +78,7 @@ python scripts/pipeline.py play dig-20-nand-to-or --actions --close-after 3
 
 - **隐私**：仓库内 500 个电路与站点静态资源不含本机用户名路径、个人邮箱或令牌；Proteus 仿真日志中的网表临时目录统一脱敏为 `%TEMP%\LISAxxxx.SDF`。站点为纯静态页面，无登录、无第三方统计。详见 [`PRIVACY.md`](PRIVACY.md)。
 - **门禁内置隐私扫描**：`python scripts/pipeline.py gate --with-site` 同时检查电路文本工件与站点数据/脚本；`python scripts/pipeline.py sanitize` 可一键幂等脱敏（改动日志后需重跑 `catalog` 再跑门禁）。
-- **门禁一致性与完整性**：每个站点条目带 `manifestFingerprint`（手动改 `circuit.json` 后未重建站点会直接报错），BOM 里的芯片型号必须真实出现在对应 SDF `*PARTLIST` 中；同时核对 `styles.css?v=` / `app.js?v=` / `circuits.json?v=` 与磁盘内容哈希。隐私规则版本 `RULES_VERSION = "1.0.0"` 与 atelier-51 共用（覆盖 Windows / Linux / WSL / UNC 路径）。
+- **门禁一致性与完整性**：每个站点条目带 `manifestFingerprint`（手动改 `circuit.json` 后未重建站点会直接报错），BOM 里的芯片型号必须真实出现在对应 SDF `*PARTLIST` 中；`logicAnalysis` / `formulas` / `triggerFeedback` 三个教学解析字段纳入清单结构校验、指纹与站点逐字段比对，并写入 ZIP 内 `README.txt` 与详情页弹窗；同时核对 `styles.css?v=` / `app.js?v=` / `circuits.json?v=` 与磁盘内容哈希。隐私规则版本 `RULES_VERSION = "1.0.0"` 与 atelier-51 共用（覆盖 Windows / Linux / WSL / UNC 路径）。
 - **提交前扫描**：`git config core.hooksPath .githooks` 启用 `.githooks/pre-commit`，暂存内容含本机用户目录、个人邮箱或令牌时直接拒绝提交。
 - **安全策略**：漏洞与隐私问题请走 GitHub Security Advisories 私密报告，见 [`SECURITY.md`](SECURITY.md)。
 - **维护与后续计划**：日常改动铁律、备份恢复、泄露应急与路线图见 [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md)、[`docs/ROADMAP.md`](docs/ROADMAP.md)。
@@ -94,7 +95,7 @@ python scripts/pipeline.py play dig-20-nand-to-or --actions --close-after 3
    ```bash
    python scripts/record_animations.py <circuit-id>
    ```
-3. 运行打包脚本自动完成零斜线布线质检、16:10 纯电路裁切、内容哈希防缓存以及 ZIP 下载包更新：
+3. 若为新电路，运行 `python scripts/enrich_analysis.py`（如属新器件家族，在脚本中补充对应规则）生成逻辑分析、公式与触发反馈，再运行打包脚本自动完成零斜线布线质检、16:10 纯电路裁切、内容哈希防缓存以及 ZIP 下载包更新：
    ```bash
    python scripts/build_catalog.py
    ```

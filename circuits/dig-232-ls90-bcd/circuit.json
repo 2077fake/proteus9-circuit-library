@@ -29,5 +29,37 @@
       "file": "01-dig-232-ls90-bcd.png",
       "label": "74LS90 异步 BCD 十进制计数器（8421 码）"
     }
+  ],
+  "logicAnalysis": "74LS90 是异步二-五-十进制计数器，内部含二分频（CKA→Q0）与五分频（CKB→Q3Q2Q1）两部分。本电路外部 3 Hz 时钟从 CKA 输入，再把 Q0 接到 CKB，级联成 8421 BCD 十进制计数器，Q3Q2Q1Q0 按 0000~1001 循环。",
+  "formulas": [
+    {
+      "name": "模值",
+      "expression": "M = 10（8421 BCD 0000~1001）",
+      "note": "Q0 接 CKB 标准接法"
+    },
+    {
+      "name": "分频关系",
+      "expression": "f_Q0 = f_clk / 2；f_Q3 = f_clk / 10",
+      "note": "异步级联"
+    },
+    {
+      "name": "状态编码",
+      "expression": "Q3Q2Q1Q0 = BCD 0~9",
+      "note": "Q3 为最高位"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "每个时钟下降沿（CKA）",
+      "feedback": "计数值加 1，四路探针按 8421 二进制更新"
+    },
+    {
+      "trigger": "计数由 9 回到 0",
+      "feedback": "Q0~Q3 全部翻转回初始态，完成一个十进制周期"
+    },
+    {
+      "trigger": "R0/R9 清零端保持接地",
+      "feedback": "不清零、不置 9，持续十进制计数"
+    }
   ]
 }

@@ -28,5 +28,37 @@
       "file": "01-ana-60-noninv-01-1.png",
       "label": "LM741 电压跟随器（Av = +1，缓冲隔离）"
     }
+  ],
+  "logicAnalysis": "LM741 输出端直接反馈到反相输入端，构成全电压串联负反馈的电压跟随器。运放虚短使反相端电位跟随同相输入，输出电压 ≈ 输入电压（Av=+1），输入阻抗极高、输出阻抗极低，用于信号隔离与阻抗匹配。",
+  "formulas": [
+    {
+      "name": "电压增益",
+      "expression": "Av = 1（单位增益缓冲）",
+      "note": "100% 电压串联负反馈"
+    },
+    {
+      "name": "输出",
+      "expression": "Vout ≈ Vin",
+      "note": "输入 1V / 7V ⇒ 输出约 1V / 7V"
+    },
+    {
+      "name": "阻抗变换",
+      "expression": "Ri → 高阻；Ro → 低阻",
+      "note": "隔离前后级负载效应"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "SW1 切换到输入 1V",
+      "feedback": "输出变为约 1V，与输入同相"
+    },
+    {
+      "trigger": "SW1 切换到输入 7V",
+      "feedback": "输出变为约 7V，按 Av=1 线性放大"
+    },
+    {
+      "trigger": "输入信号超过电源轨允许范围",
+      "feedback": "输出饱和到 ±12V 附近，失去线性关系（本电路输入均在范围内）"
+    }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "dig-54-parity-74ls280",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "74LS280 奇偶校验产生与检测器",
   "subtitle": "通信差错校验经典器件 · EVEN / ODD 实时翻转",
   "category": "digital-logic",
@@ -28,6 +28,38 @@
     {
       "file": "01-74LS280奇偶校验.png",
       "label": "74LS280 奇偶校验产生与检测器"
+    }
+  ],
+  "logicAnalysis": "74LS280 是 9 位奇偶校验器/发生器，本电路取 D0~D3 四位数据输入，其余高位接 0。内部异或树统计输入中 1 的个数：EVEN 输出在偶数个 1 时为 1（偶校验），ODD 输出在奇数个 1 时为 1（奇校验），两输出互补。",
+  "formulas": [
+    {
+      "name": "偶校验",
+      "expression": "EVEN = ~(D3⊕D2⊕D1⊕D0)",
+      "note": "输入含偶数个 1 时为高"
+    },
+    {
+      "name": "奇校验",
+      "expression": "ODD = D3⊕D2⊕D1⊕D0",
+      "note": "输入含奇数个 1 时为高"
+    },
+    {
+      "name": "互补关系",
+      "expression": "EVEN = ~ODD",
+      "note": "两标志永远相反"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "翻转任意一位 D 输入开关",
+      "feedback": "输入中 1 的个数奇偶性改变，EVEN 与 ODD 同时翻转"
+    },
+    {
+      "trigger": "输入含奇数个 1（如 0001）",
+      "feedback": "ODD=1、EVEN=0"
+    },
+    {
+      "trigger": "输入含偶数个 1（如 0011）",
+      "feedback": "EVEN=1、ODD=0"
     }
   ]
 }

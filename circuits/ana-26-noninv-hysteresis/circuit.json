@@ -1,7 +1,7 @@
 {
   "id": "ana-26-noninv-hysteresis",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "LM741 同相滞回比较器（双门限施密特）",
   "subtitle": "正反馈同相输入 · ±6V 切换验证翻转",
   "category": "analog-555",
@@ -31,6 +31,38 @@
     {
       "file": "01-同相滞回比较器.png",
       "label": "LM741 同相滞回比较器（双门限施密特）"
+    }
+  ],
+  "logicAnalysis": "LM741 通过 R1=10kΩ、R2=20kΩ 从输出引入正反馈，加速比较器翻转并产生上下两个门限 ±Ut。输出饱和电压约 ±Uz（约 ±10.8V），反馈分压决定门限 U_t = ±[R1/(R1+R2)]Uz ≈ ±3.6V，回差 ΔUt = 2Ut ≈ 7.2V。输入必须越过相反门限才翻转，因此对门限附近的噪声抖动不敏感。",
+  "formulas": [
+    {
+      "name": "门限电压",
+      "expression": "Ut = ±[R1/(R1+R2)]·Uz",
+      "note": "R1=10kΩ，R2=20kΩ，Uz≈±10.8V ⇒ Ut≈±3.6V"
+    },
+    {
+      "name": "回差宽度",
+      "expression": "ΔUt = 2·Ut",
+      "note": "≈ 7.2 V"
+    },
+    {
+      "name": "翻转方向",
+      "expression": "同相滞回：Vin>+Ut 输出翻正；Vin<−Ut 输出翻负",
+      "note": "输出经正反馈锁定"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "输入升至 +6V（超过 +Ut≈3.6V）",
+      "feedback": "输出翻转到正饱和并保持，对应指示灯亮"
+    },
+    {
+      "trigger": "输入降至 −6V（低于 −Ut≈−3.6V）",
+      "feedback": "输出翻回负饱和，对应指示灯熄灭"
+    },
+    {
+      "trigger": "输入回到 0V（介于两门限之间）",
+      "feedback": "输出保持上一状态不变，体现迟滞记忆与抗抖动"
     }
   ]
 }

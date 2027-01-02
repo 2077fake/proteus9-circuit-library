@@ -1,7 +1,7 @@
 {
   "id": "ifc-10-tip122-lamp",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "TIP122 达林顿管驱动 12V 大功率灯",
   "subtitle": "高 β 值小电流控制大功率照明",
   "category": "motor-interface",
@@ -27,6 +27,47 @@
     {
       "file": "01-TIP122灯泡.png",
       "label": "TIP122 达林顿管驱动 12V 大功率灯"
+    }
+  ],
+  "logicAnalysis": "TIP122 接成低边开关驱动 12V 灯泡/照明灯：5V 控制信号经基极电阻 Rb=1000Ω 注入基极电流 Ib，使发射结正偏、集电极反偏进入饱和导通，集电极-发射极近似短接把负载低端拉到地，灯泡/照明灯得电；控制端回 0 时三极管截止，负载失电。TIP122 达林顿结构电流增益极高，较小基极电流即可驱动更大负载。",
+  "formulas": [
+    {
+      "name": "基极电流",
+      "expression": "Ib = (Vctrl − VBE)/Rb",
+      "note": "=(5−0.7)/1000Ω ≈ 4.3 mA"
+    },
+    {
+      "name": "饱和条件",
+      "expression": "β·Ib ≫ Ic(sat)（β≥1000（达林顿））",
+      "note": "β·Ib 大于负载所需电流时进入饱和"
+    },
+    {
+      "name": "负载电流",
+      "expression": "Ic ≈ (12 − VCE(sat))/R_load（LED 支路另扣 ~2V 正向压降）",
+      "note": "负载类型决定具体电流"
+    },
+    {
+      "name": "管子功耗",
+      "expression": "P ≈ VCE(sat)·Ic（饱和时很小）",
+      "note": "若线性区则会发热"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "CTRL/IN 开关置 1（5V 高电平）",
+      "feedback": "TIP122 饱和导通，12V 灯泡/照明灯得电工作（亮/转/响）"
+    },
+    {
+      "trigger": "CTRL/IN 开关置 0（0V）",
+      "feedback": "基极无电流，TIP122 截止，灯泡/照明灯断电停止"
+    },
+    {
+      "trigger": "对比不同 Rb 档位（若切换）",
+      "feedback": "Rb 越大 Ib 越小；过小 Ib 可能导致饱和不足、负载变弱"
+    },
+    {
+      "trigger": "电机/感性负载关断瞬间",
+      "feedback": "续流二极管导通吸收反峰电压，保护三极管"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "dig-03-counter-mod60",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-29",
+  "updated": "2027-01-02",
   "title": "双片 74LS90 级联六十进制计数器",
   "subtitle": "十进制 + 六进制反馈清零级联 + 双 BCD 七段数码管显示（00~59）",
   "category": "digital-logic",
@@ -38,6 +38,38 @@
     {
       "file": "03-六十进制计数中-阶段2.png",
       "label": "十位自动进位持续计数（阶段 2）"
+    }
+  ],
+  "logicAnalysis": "两片 74LS90 异步级联构成 00~59 六十进制计数：个位片接成 8421 BCD 十进制（0~9），其高位 Q3 下降沿作为十位片时钟；十位片通过反馈清零接成六进制（0~5），两片输出分别驱动 BCD 数码管显示十位与个位。",
+  "formulas": [
+    {
+      "name": "模值",
+      "expression": "个位模 10 × 十位模 6 ⇒ M = 60（00~59）",
+      "note": "级联计数"
+    },
+    {
+      "name": "分频关系",
+      "expression": "f_个位 = f_clk / 10；f_十位 = f_clk / 60",
+      "note": "Q3 下降沿驱动十位"
+    },
+    {
+      "name": "BCD 显示",
+      "expression": "显示值 = 10·B + A，A∈0..9，B∈0..5",
+      "note": "两位 BCD 数码管"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "每 10 个时钟脉冲",
+      "feedback": "个位 9→0，Q3 下降沿使十位加 1"
+    },
+    {
+      "trigger": "显示到 59 后下一个脉冲",
+      "feedback": "十位反馈清零回 0，数码管整体回绕到 00"
+    },
+    {
+      "trigger": "运行中观察个位/十位数码管",
+      "feedback": "两片分别按 BCD 码显示 00~59 循环"
     }
   ]
 }

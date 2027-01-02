@@ -1,7 +1,7 @@
 {
   "id": "mcu-04-stepper-motor",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-29",
+  "updated": "2027-01-02",
   "title": "四相八拍步进电机驱动电路",
   "subtitle": "AT89C51 + ULN2003A 达林顿阵列 + MOTOR-STEPPER + 相序灯",
   "category": "mcu-8051",
@@ -39,6 +39,38 @@
     {
       "file": "03-顺时针持续转动.png",
       "label": "持续转动与相序 LED 同步"
+    }
+  ],
+  "logicAnalysis": "使用 AT89C51 输出四相八拍（半步）励磁脉冲，经 ULN2003A 达林顿管功率放大后驱动四相步进电机平滑转动；P1 口同步挂载 4 路相序状态 LED，P3.2 按键支持实时正反转切换。 固件按四相八拍（半步）相序表依次向 ULN2003A 输出励磁码：A→AB→B→BC→C→CD→D→DA，每拍间隔由延时决定转速；ULN2003A 达林顿阵列把 8051 口线电流放大到足以驱动步进电机绕组，同时 P1 口探针/相序 LED 显示当前励磁相位；K1 按键切换方向。",
+  "formulas": [
+    {
+      "name": "步距角",
+      "expression": "八拍：步距 = 整步角/2（常见 5.625°/半步）",
+      "note": "四相八拍驱动"
+    },
+    {
+      "name": "转速",
+      "expression": "n ∝ 1 / (8·T_step)",
+      "note": "T_step 为每拍延时"
+    },
+    {
+      "name": "相序",
+      "expression": "A→AB→B→BC→C→CD→D→DA 循环",
+      "note": "正序正转、逆序反转"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电运行",
+      "feedback": "ULN2003A 按八拍相序轮流导通，步进电机连续转动"
+    },
+    {
+      "trigger": "每个节拍延时到达",
+      "feedback": "切换到下一拍励磁码，相序 LED 跟随移动"
+    },
+    {
+      "trigger": "按下 K1 方向键",
+      "feedback": "相序表逆序输出，电机平滑反转"
     }
   ]
 }

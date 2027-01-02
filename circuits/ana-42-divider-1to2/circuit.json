@@ -1,7 +1,7 @@
 {
   "id": "ana-42-divider-1to2",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "电阻分压电路（1:2 → 8.00V）",
   "subtitle": "12V 直流源分压至 8.00V 实测",
   "category": "analog-555",
@@ -28,6 +28,38 @@
     {
       "file": "01-分压8V.png",
       "label": "电阻分压电路（1:2 → 8.00V）"
+    }
+  ],
+  "logicAnalysis": "电阻分压器由 R1=10kΩ（上臂）与 R2=20kΩ（下臂）串联在 12V 直流源两端。流过两电阻的电流相同，输出电压取自 R2 两端，按电阻比例分配输入电压；负载阻抗需远大于 R2 才不会明显拉低输出。",
+  "formulas": [
+    {
+      "name": "分压公式",
+      "expression": "Vout = Vin · R2/(R1+R2)",
+      "note": "= 12 × 20/(10+20) = 8 V"
+    },
+    {
+      "name": "分压比",
+      "expression": "k = R2/(R1+R2)",
+      "note": "= 0.667"
+    },
+    {
+      "name": "支路电流",
+      "expression": "I = Vin/(R1+R2)",
+      "note": "≈ 0.4 mA（理想电压表）"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "接通 12V 直流源",
+      "feedback": "输出端电压表稳定显示 8V"
+    },
+    {
+      "trigger": "改变任一电阻比例（若替换元件）",
+      "feedback": "输出按 R2/(R1+R2) 重新分配"
+    },
+    {
+      "trigger": "接入负载",
+      "feedback": "负载与 R2 并联会降低等效下臂电阻，实际输出略低于空载值"
     }
   ]
 }

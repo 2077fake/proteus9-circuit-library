@@ -30,5 +30,41 @@
       "file": "01-dig-245-priority-enc-4to2.png",
       "label": "4 线-2 线优先编码器（I3 最高优先级）"
     }
+  ],
+  "logicAnalysis": "四路请求 I3>I2>I1 优先级（I0 隐含最低）：Y1=I3+I2，Y0=I3+~I2·I1。I3 有效时直接覆盖低位；I3=0、I2=1 时编码 10；I2、I3 均 0 时由 I1 编出 01。",
+  "formulas": [
+    {
+      "name": "编码输出",
+      "expression": "Y1 = I3 + I2；Y0 = I3 + ~I2·I1",
+      "note": "I3 最高优先级"
+    },
+    {
+      "name": "优先级表",
+      "expression": "I3→11，I2→10，I1→01，仅 I0→00",
+      "note": "多路同时有效时取最高"
+    },
+    {
+      "name": "互斥",
+      "expression": "高位为 1 时屏蔽所有低位编码",
+      "note": "中断仲裁"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "I3=1（其余任意）",
+      "feedback": "输出 11，最高优先级抢占"
+    },
+    {
+      "trigger": "I3=0、I2=1",
+      "feedback": "输出 10，I1 被屏蔽"
+    },
+    {
+      "trigger": "I3=I2=0、I1=1",
+      "feedback": "输出 01"
+    },
+    {
+      "trigger": "仅 I0 有效或无有效",
+      "feedback": "输出 00"
+    }
   ]
 }

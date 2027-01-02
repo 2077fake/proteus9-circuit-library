@@ -1,7 +1,7 @@
 {
   "id": "mcu-31-int-alarm-latch",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "51 单片机双外部中断报警锁存与复位",
   "subtitle": "INT0 触发红灯报警 · INT1 一键解除回绿灯",
   "category": "mcu-8051",
@@ -27,6 +27,42 @@
     {
       "file": "01-mcu-31-int-alarm-latch.png",
       "label": "51 单片机双外部中断报警锁存与复位"
+    }
+  ],
+  "logicAnalysis": "工业报警器最小模型：INT0（下降沿）置位红色报警锁存，INT1（下降沿）一键清零恢复正常绿灯。 INT0/INT1 配置为下降沿触发且高优先级：INT0 中断服务程序置报警标志 alarm=1（红灯亮、绿灯灭），INT1 中断服务程序清 alarm=0 恢复正常绿灯；主循环只根据标志刷新 LED。",
+  "formulas": [
+    {
+      "name": "锁存",
+      "expression": "alarm 标志：INT0 中断置 1，INT1 中断清 0",
+      "note": "双中断置位/复位"
+    },
+    {
+      "name": "输出",
+      "expression": "alarm=1 ⇒ 红灯亮；alarm=0 ⇒ 绿灯亮",
+      "note": "互斥指示"
+    },
+    {
+      "name": "触发",
+      "expression": "IT0=IT1=1 下降沿触发",
+      "note": "按钮 K1/K2"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电初始",
+      "feedback": "alarm=0，绿灯亮表示正常"
+    },
+    {
+      "trigger": "点击 K1（INT0）",
+      "feedback": "下降沿触发中断，alarm 置 1，红灯亮报警并锁存"
+    },
+    {
+      "trigger": "报警期间再触发 K1",
+      "feedback": "报警保持，不会自行恢复"
+    },
+    {
+      "trigger": "点击 K2（INT1）",
+      "feedback": "中断清零 alarm，红灯灭、绿灯恢复"
     }
   ]
 }

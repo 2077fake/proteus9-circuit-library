@@ -1,7 +1,7 @@
 {
   "id": "dig-69-gray-to-bin3",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "三位格雷码转二进制电路（Gray → Binary）",
   "subtitle": "高频面试/考研码制转换 · B2=G2, B1=B2⊕G1, B0=B1⊕G0",
   "category": "digital-logic",
@@ -28,6 +28,29 @@
     {
       "file": "01-格雷码转二进制.png",
       "label": "三位格雷码转二进制电路（Gray → Binary）"
+    }
+  ],
+  "logicAnalysis": "格雷码到二进制的逆变换：最高位直接保留，低位逐级异或还原；74LS86 级联实现 B2=G2，B1=B2⊕G1，B0=B1⊕G0。",
+  "formulas": [
+    {
+      "name": "逆变换",
+      "expression": "B2=G2；B1=B2⊕G1；B0=B1⊕G0",
+      "note": "Gray→Binary"
+    },
+    {
+      "name": "级联",
+      "expression": "每一位二进制等于本位及以上所有格雷位的异或",
+      "note": "异或链"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "拨动 G2/G1/G0 输入",
+      "feedback": "B2/B1/B0 立即还原为自然二进制码"
+    },
+    {
+      "trigger": "依次改变一位格雷码",
+      "feedback": "二进制输出仅按权值跳变，与编码电路互逆"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "ana-10-bjt-ce-bias",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "2N2222 共射极分压式偏置放大电路（静态工作点 Q 实测）",
   "subtitle": "模电三极管章节必考母题 · 三路 DC 电压表直读 VB / VE / VC",
   "category": "analog-555",
@@ -33,6 +33,38 @@
     {
       "file": "01-共射极静态工作点实测.png",
       "label": "三路电压表实时读取放大区静态工作点 VB / VE / VC"
+    }
+  ],
+  "logicAnalysis": "2N2222 分压式射极偏置共射放大电路：RB1=33kΩ 与 RB2=10kΩ 对 VCC=12V 分压固定基极电位，RE=1kΩ 引入直流负反馈稳定静态工作点，RC=2.2kΩ 将集电极电流变化转为电压输出。三只 DC 电压表直读 VB、VE、VC，验证 VBE≈0.7V、VCE 位于放大区。",
+  "formulas": [
+    {
+      "name": "基极电位",
+      "expression": "VB ≈ VCC·RB2/(RB1+RB2)",
+      "note": "= 12×10/43 ≈ 2.79 V"
+    },
+    {
+      "name": "射极电流",
+      "expression": "IE = (VB − VBE)/RE",
+      "note": "≈ (2.79−0.7)/1k ≈ 2.09 mA，IC≈IE"
+    },
+    {
+      "name": "集电极/管压降",
+      "expression": "VC = VCC − IC·RC；VCE = VC − IE·RE",
+      "note": "≈ 12−2.09m×2.2k ≈ 7.40V；VCE≈5.31V（>1V 放大区）"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电观察三只电压表",
+      "feedback": "VB≈2.8V、VE≈2.1V、VC≈7.4V，VBE≈0.7V，VCE≈5.3V 处于放大区"
+    },
+    {
+      "trigger": "环境温度变化由 RE 负反馈稳定 IE",
+      "feedback": "VE 略微变化即可调节 VBE，抑制工作点漂移"
+    },
+    {
+      "trigger": "叠加交流小信号到基极",
+      "feedback": "IC 随输入变化，经 RC 转为反相放大的集电极电压输出"
     }
   ]
 }

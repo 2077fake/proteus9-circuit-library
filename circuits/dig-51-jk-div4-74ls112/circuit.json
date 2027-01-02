@@ -1,7 +1,7 @@
 {
   "id": "dig-51-jk-div4-74ls112",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "74LS112 双 JK 触发器四分频电路",
   "subtitle": "下降沿 JK 触发器异步级联 · f/2 与 f/4 输出",
   "category": "digital-logic",
@@ -28,6 +28,38 @@
     {
       "file": "01-74LS112四分频.png",
       "label": "74LS112 双 JK 触发器四分频电路"
+    }
+  ],
+  "logicAnalysis": "使用 74LS112 负边沿触发 JK 触发器搭建 T' 翻转链，同时观察 CLK、f/2、f/4 三级分频探针。 J=K=1 时每个时钟下降沿 Q 翻转一次，因此 Q 输出周期为时钟的 2 倍；多级 T' 触发器把前级 Q 接后级时钟即可实现 2、4 分频。",
+  "formulas": [
+    {
+      "name": "翻转特性",
+      "expression": "J=K=1 ⇒ Q(t+1) = Q'(t)（CLK↓）",
+      "note": "T' 触发器接法"
+    },
+    {
+      "name": "二分频",
+      "expression": "f_Q = f_clk / 2；T_Q = 2·T_clk",
+      "note": "输入时钟二分频"
+    },
+    {
+      "name": "四分频",
+      "expression": "f_Q2 = f_clk / 4（两级级联）",
+      "note": "下降沿触发"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "时钟下降沿到来",
+      "feedback": "Q 翻转一次、~Q 取反，输出频率减半"
+    },
+    {
+      "trigger": "观察两级输出 Q0/Q1",
+      "feedback": "第二级输出约 f/4，同时可看 f/2 与 f/4"
+    },
+    {
+      "trigger": "S/R 保持高电平",
+      "feedback": "异步端无效，分频连续进行"
     }
   ]
 }

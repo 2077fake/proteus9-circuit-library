@@ -29,5 +29,28 @@
       "file": "01-dig-242-majority3-tree.png",
       "label": "三人多数表决器（A·B + C·(A+B) 与或组合）"
     }
+  ],
+  "logicAnalysis": "多数表决：M=AB+C(A+B)，等价于 AB+BC+CA。74LS32 先算 A+B，74LS08 分别算 AB 与 C(A+B)，末级 74LS32 合并；三个输入中至少两个为 1 时输出 1。",
+  "formulas": [
+    {
+      "name": "多数表决",
+      "expression": "M = AB + C(A+B) = AB+BC+CA",
+      "note": "三人表决器"
+    },
+    {
+      "name": "真值",
+      "expression": "输入含 1 的个数 ≥2 ⇒ M=1",
+      "note": "Σm(3,5,6,7)"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "三人中两人或以上为 1",
+      "feedback": "输出 M=1"
+    },
+    {
+      "trigger": "只有一人或无人为 1",
+      "feedback": "输出 M=0"
+    }
   ]
 }

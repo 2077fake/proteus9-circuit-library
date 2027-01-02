@@ -29,5 +29,41 @@
       "file": "01-ifc-43-l293d-init-rev-dir.png",
       "label": "L293D 反转初始态与转向切换演示"
     }
+  ],
+  "logicAnalysis": "L293D 内含双 H 桥功率驱动级，逻辑侧 VSS=5V、功率侧 VS=12V。EN1 为使能端，IN1/IN2 控制半桥上下管组合：EN1=1 且 IN1≠IN2 时电流从 OUT1→OUT2（正转）或反向（反转）；EN1=1 且 IN1=IN2 时两输出同电位实现能耗制动；EN1=0 时输出高阻，电机自由滑行。本电路开关初始状态 EN1=1、IN1=0、IN2=1。",
+  "formulas": [
+    {
+      "name": "输出状态表",
+      "expression": "EN1=1: IN1≠IN2 正/反转；IN1=IN2 刹车；EN1=0 高阻滑行",
+      "note": "H 桥真值表"
+    },
+    {
+      "name": "电机端电压",
+      "expression": "V_M ≈ ±(VS − 2·VCE(sat)) ≈ ±10.4V（VS=12V）",
+      "note": "扣除上下管饱和压降"
+    },
+    {
+      "name": "转速/方向",
+      "expression": "方向由 IN1−IN2 符号决定；平均电压 ∝ EN1 占空比 D",
+      "note": "PWM 调速时 n ∝ D"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "初始状态 EN1=1, IN1=0, IN2=1",
+      "feedback": "电机按对应真值表状态启动（正转/反转/停止/刹车）"
+    },
+    {
+      "trigger": "拨动 IN1/IN2 使两者电平互换",
+      "feedback": "H 桥电流反向，电机转向反转"
+    },
+    {
+      "trigger": "拨动 EN1=0（或使能开关关闭）",
+      "feedback": "输出高阻，电机失去驱动自由滑行；EN1=1 恢复驱动"
+    },
+    {
+      "trigger": "EN1=1 且 IN1=IN2 同高/同低",
+      "feedback": "两端等电位，电机能耗制动迅速停转"
+    }
   ]
 }

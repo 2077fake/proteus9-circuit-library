@@ -1,7 +1,7 @@
 {
   "id": "dig-67-half-subtractor",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "经典一位半减器（差值与借位）",
   "subtitle": "D = A⊕B, Bout = ~A·B · 减法基础单元",
   "category": "digital-logic",
@@ -30,6 +30,38 @@
     {
       "file": "01-半减器.png",
       "label": "经典一位半减器（差值与借位）"
+    }
+  ],
+  "logicAnalysis": "差 D=A⊕B，借位 Bout=~A·B：仅当被减数 A=0、减数 B=1 时需要向高位借位。",
+  "formulas": [
+    {
+      "name": "差值",
+      "expression": "D = A⊕B",
+      "note": "异或门"
+    },
+    {
+      "name": "借位",
+      "expression": "Bout = A'·B",
+      "note": "非门 + 与门"
+    },
+    {
+      "name": "算术",
+      "expression": "A − B = D − 2·Bout",
+      "note": "0−1 时借位 1"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "A=0、B=1",
+      "feedback": "D=1，Bout=1 借位亮"
+    },
+    {
+      "trigger": "A=1、B=0",
+      "feedback": "D=1，Bout=0 不借位"
+    },
+    {
+      "trigger": "A=B",
+      "feedback": "D=0，Bout=0"
     }
   ]
 }

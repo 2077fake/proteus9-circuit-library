@@ -29,5 +29,37 @@
       "file": "01-dig-223-d-func-async.png",
       "label": "74LS74 D 触发器含异步清零功能演示"
     }
+  ],
+  "logicAnalysis": "D 触发器数据端 D 与低有效异步清零 ~CLR(R) 联合演示：异步清零不受时钟控制立即生效，释放为高电平后 Q 在时钟有效沿采样 D。 D 端与低有效异步清零 ~CLR 由开关控制：~CLR=0 时 Q 立即清零；~CLR=1 后，Q 只在时钟有效沿采样 D 端电平并更新，~Q 始终与 Q 互补。",
+  "formulas": [
+    {
+      "name": "特性方程",
+      "expression": "CLK↑：Q(t+1)=D；~CLR=0：Q=0（异步立即）",
+      "note": "清零优先于时钟"
+    },
+    {
+      "name": "Q 与 ~Q",
+      "expression": "~Q = Q'",
+      "note": "互补探针"
+    },
+    {
+      "name": "恢复过程",
+      "expression": "~CLR 由 0→1 后，下一次时钟沿才重新写入 D",
+      "note": "清零释放不立即置位"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "拨动 ~CLR=0",
+      "feedback": "Q 立即变为 0、~Q 变为 1，无需等待时钟"
+    },
+    {
+      "trigger": "~CLR 恢复 1 并设置 D=1/0",
+      "feedback": "输出保持清零后的值直到下一个时钟有效沿"
+    },
+    {
+      "trigger": "时钟有效沿到来",
+      "feedback": "Q 采样并锁存 D 端电平，~Q 同步取反"
+    }
   ]
 }

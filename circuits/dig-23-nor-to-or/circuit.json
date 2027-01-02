@@ -1,7 +1,7 @@
 {
   "id": "dig-23-nor-to-or",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "双或非门 74LS02 构建或门（OR）",
   "subtitle": "或非门二次取反 · ~~(A+B) = A+B",
   "category": "digital-logic",
@@ -28,6 +28,29 @@
     {
       "file": "01-或非转或门.png",
       "label": "双或非门 74LS02 构建或门（OR）"
+    }
+  ],
+  "logicAnalysis": "前级或非门得到 (A+B)'，后级或非门短接输入再取反，得 Y = (A+B)'' = A+B。",
+  "formulas": [
+    {
+      "name": "或关系",
+      "expression": "Y = ((A+B)')' = A+B",
+      "note": "两级 74LS02"
+    },
+    {
+      "name": "真值",
+      "expression": "任一输入 1 ⇒ Y=1",
+      "note": "仅 00 出 0"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "A、B 任一置 1",
+      "feedback": "输出 Y=1"
+    },
+    {
+      "trigger": "A=B=0",
+      "feedback": "输出 Y=0"
     }
   ]
 }

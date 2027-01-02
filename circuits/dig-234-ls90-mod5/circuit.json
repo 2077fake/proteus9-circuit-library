@@ -29,5 +29,37 @@
       "file": "01-dig-234-ls90-mod5.png",
       "label": "74LS90 内部模 5 计数器（Q3~Q1 输出）"
     }
+  ],
+  "logicAnalysis": "74LS90 内部五分频链由 CKB 驱动 Q1、Q2、Q3（Q0 不参与），本电路把时钟直接送入 CKB、CKA 接地，使内部模 5 计数器独立工作，输出 Q3Q2Q1 按 000→001→010→011→100 五个状态循环。",
+  "formulas": [
+    {
+      "name": "模值",
+      "expression": "M = 5（状态 000~100）",
+      "note": "74LS90 内部五分频"
+    },
+    {
+      "name": "分频比",
+      "expression": "f_Q3 = f_clk / 5",
+      "note": "Q3 为五分频输出"
+    },
+    {
+      "name": "计数序列",
+      "expression": "Q3Q2Q1：0→1→2→3→4→0",
+      "note": "CKA 接地、时钟入 CKB"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "每个时钟脉冲输入 CKB",
+      "feedback": "Q1/Q2/Q3 按 000→100 的五状态序列递增"
+    },
+    {
+      "trigger": "状态达到 100（4）后下一脉冲",
+      "feedback": "回到 000，完成五分频循环"
+    },
+    {
+      "trigger": "观察 Q1~Q3 探针",
+      "feedback": "只出现 000、001、010、011、100 五种状态"
+    }
   ]
 }

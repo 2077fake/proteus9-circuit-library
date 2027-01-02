@@ -1,7 +1,7 @@
 {
   "id": "dig-52-decoder-74ls139",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "74LS139 二线-四线译码器（含使能端）",
   "subtitle": "MSI 地址译码基础 · 低电平有效独热输出",
   "category": "digital-logic",
@@ -28,6 +28,38 @@
     {
       "file": "01-74LS139译码.png",
       "label": "74LS139 二线-四线译码器（含使能端）"
+    }
+  ],
+  "logicAnalysis": "74LS139 是双 2-4 线译码器之一，地址 A、B 与低有效使能 ~E 由开关控制。~E=0 时，地址 00/01/10/11 分别使 ~Y0/~Y1/~Y2/~Y3 唯一拉低；~E=1 时所有输出保持高电平。",
+  "formulas": [
+    {
+      "name": "译码",
+      "expression": "~Yi = 0 当 ~E=0 且 BA=i；其余输出 1",
+      "note": "低有效独热"
+    },
+    {
+      "name": "地址",
+      "expression": "i = 2B + A",
+      "note": "2 位地址对应 4 路"
+    },
+    {
+      "name": "禁止",
+      "expression": "~E=1 ⇒ ~Y0~Y3 全为 1",
+      "note": "门控封锁"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "~E=0，切换 A/B 地址",
+      "feedback": "对应一路 ~Yi 变低，其余三路为高"
+    },
+    {
+      "trigger": "~E 拨到 1",
+      "feedback": "四路输出全部为高，无选中通道"
+    },
+    {
+      "trigger": "使能恢复 ~E=0",
+      "feedback": "输出重新按当前地址独热译码"
     }
   ]
 }

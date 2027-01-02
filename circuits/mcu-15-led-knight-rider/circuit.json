@@ -1,7 +1,7 @@
 {
   "id": "mcu-15-led-knight-rider",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "51 单片机霹雳游侠往返扫描灯",
   "subtitle": "8 路彩灯左右来回乒乓扫描效果",
   "category": "mcu-8051",
@@ -27,6 +27,38 @@
     {
       "file": "01-mcu-15-led-knight-rider.png",
       "label": "51 单片机霹雳游侠往返扫描灯"
+    }
+  ],
+  "logicAnalysis": "经典乒乓往返扫描灯光演示，P1 口逐位左移至边界后再平滑右移返回。 主循环用一个 1 位变量在 P1 口左右移位：先左移直到第 8 位，再改为右移回到第 1 位，边界自动反向，形成霹雳游侠式乒乓扫描。",
+  "formulas": [
+    {
+      "name": "扫描",
+      "expression": "每次左移/右移到相邻位，到边界反向",
+      "note": "8 路 LED"
+    },
+    {
+      "name": "往返周期",
+      "expression": "T = 2×(8−1)×T_delay = 14T_delay",
+      "note": "乒乓往返"
+    },
+    {
+      "name": "边界条件",
+      "expression": "bit7→右移，bit0→左移",
+      "note": "避免移出丢失"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电运行",
+      "feedback": "单颗 LED 从左向右逐位扫描"
+    },
+    {
+      "trigger": "到达最右端",
+      "feedback": "方向切换为向左扫描回最左端"
+    },
+    {
+      "trigger": "循环运行",
+      "feedback": "左右往返持续进行，速度由延时决定"
     }
   ]
 }

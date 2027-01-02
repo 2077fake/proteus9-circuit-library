@@ -1,7 +1,7 @@
 {
   "id": "dig-08-half-full-adder",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "经典一位二进制全加器（双半加器级联）",
   "subtitle": "数电算术电路入门母题 · 74LS86 + 74LS08 + 74LS32",
   "category": "digital-logic",
@@ -32,6 +32,38 @@
     {
       "file": "01-全加器仿真_1加1进位.png",
       "label": "A=1, B=1, Cin=0：SUM=0, COUT=1"
+    }
+  ],
+  "logicAnalysis": "第一级半加器（74LS86 + 74LS08）计算 A⊕B 与 AB，第二级把半和 A⊕B 与 Cin 再相加得到本位和 S=A⊕B⊕Cin 与进位 (A⊕B)Cin，最后 74LS32 或门合并两路进位输出 Cout=AB+Cin(A⊕B)。",
+  "formulas": [
+    {
+      "name": "本位和",
+      "expression": "S = A⊕B⊕Cin",
+      "note": "两级半加器"
+    },
+    {
+      "name": "进位输出",
+      "expression": "Cout = A·B + Cin·(A⊕B)",
+      "note": "74LS32 汇总"
+    },
+    {
+      "name": "真值范围",
+      "expression": "Σ 输入为 1 的个数：0/1 个 ⇒ S=该奇偶；≥2 ⇒ Cout=1",
+      "note": "8 组输入验证"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "Cin=0",
+      "feedback": "电路退化为半加器：S=A⊕B，Cout=AB"
+    },
+    {
+      "trigger": "A=B=Cin=1",
+      "feedback": "S=1，Cout=1（1+1+1=11₂）"
+    },
+    {
+      "trigger": "任意输入翻转",
+      "feedback": "S 与 Cout 立即按组合逻辑更新"
     }
   ]
 }

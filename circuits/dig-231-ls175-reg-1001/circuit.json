@@ -30,5 +30,37 @@
       "file": "01-dig-231-ls175-reg-1001.png",
       "label": "74LS175 带异步清零的四位锁存器（预置 1001）"
     }
+  ],
+  "logicAnalysis": "74LS175 内含四个边沿 D 触发器，共用时钟 CLK 和低有效异步清零 MR。本电路 D3~D0 由开关设为 1001₂，时钟为 1Hz；CLOCK 有效沿到来时四位输入被同时锁存到 Q3~Q0，Q 与 ~Q 输出互补。MR 低电平时不受时钟控制立即把 Q 清零。",
+  "formulas": [
+    {
+      "name": "同步锁存",
+      "expression": "CLK↑：Q3Q2Q1Q0 ← D3D2D1D0（同时写入四位）",
+      "note": "预置 D=1001₂，时钟 1Hz"
+    },
+    {
+      "name": "异步清零",
+      "expression": "~MR=0 ⇒ Q3~Q0 = 0000（立即，不等时钟）",
+      "note": "MR 低有效"
+    },
+    {
+      "name": "互补输出",
+      "expression": "~Qi = Qi'",
+      "note": "差分/反相探针观测"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "时钟 1Hz 有效沿到来",
+      "feedback": "输入 1001₂ 被锁存到 Q3~Q0，探针更新"
+    },
+    {
+      "trigger": "拨动 ~CLR 使 MR=0",
+      "feedback": "四位输出立即清零，与时钟无关"
+    },
+    {
+      "trigger": "MR 恢复高电平后改变 D 输入",
+      "feedback": "在下一个有效时钟沿前输出保持原值，时钟沿后才更新"
+    }
   ]
 }

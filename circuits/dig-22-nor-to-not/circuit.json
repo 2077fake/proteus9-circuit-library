@@ -1,7 +1,7 @@
 {
   "id": "dig-22-nor-to-not",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "或非门 74LS02 构建非门（NOT）",
   "subtitle": "或非门等价转换基础 · ~(A+A) = ~A",
   "category": "digital-logic",
@@ -28,6 +28,29 @@
     {
       "file": "01-或非转非门.png",
       "label": "或非门 74LS02 构建非门（NOT）"
+    }
+  ],
+  "logicAnalysis": "二输入或非门两输入短接接 A，则 Y = ~(A+A) = ~A，用 74LS02 实现反相。",
+  "formulas": [
+    {
+      "name": "反相关系",
+      "expression": "Y = ~(A+A) = A'",
+      "note": "双输入短接"
+    },
+    {
+      "name": "真值",
+      "expression": "A=0⇒Y=1；A=1⇒Y=0",
+      "note": "单输入"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "A=1",
+      "feedback": "输出 Y=0"
+    },
+    {
+      "trigger": "A=0",
+      "feedback": "输出 Y=1"
     }
   ]
 }

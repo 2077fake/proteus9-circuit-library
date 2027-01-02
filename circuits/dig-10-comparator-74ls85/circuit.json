@@ -1,7 +1,7 @@
 {
   "id": "dig-10-comparator-74ls85",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "74LS85 四位二进制数值比较器",
   "subtitle": "数电 MSI 组合逻辑高频考题 · 红黄绿三灯判别大小",
   "category": "digital-logic",
@@ -32,6 +32,38 @@
     {
       "file": "01-数值比较A大于B.png",
       "label": "A=10₂(2) > B=01₂(1)：绿灯点亮"
+    }
+  ],
+  "logicAnalysis": "高校《数字电子技术》数值比较器经典题：以 74LS85 为核心，规范配置级联输入端（I(A=B)=1, I(A>B)=I(A<B)=0），通过交互开关实时比较两组二进制数 A 与 B，分别以红（A<B）、黄（A=B）、绿（A>B）三色 LED 与探针给出直观判别结果。 74LS85 从最高位开始逐位比较两组四位二进制数，仅当高位全相等时才由低位决定大小。",
+  "formulas": [
+    {
+      "name": "比较输出",
+      "expression": "A>B、A=B、A<B 三路输出互斥且优先级由高位决定",
+      "note": "级联输入固定为单片模式"
+    },
+    {
+      "name": "相等条件",
+      "expression": "A=B ⇔ Ai=Bi（i=0..3）",
+      "note": "四位逐位相等"
+    },
+    {
+      "name": "LED 指示",
+      "expression": "红=A<B，黄=A=B，绿=A>B",
+      "note": "三色 LED 实时显示"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "拨动 A/B 任意一位开关",
+      "feedback": "三色 LED 与探针立即更新比较结果（组合逻辑）"
+    },
+    {
+      "trigger": "A>B、A=B、A<B 三种情况",
+      "feedback": "分别只有绿、黄、红一路 LED 点亮"
+    },
+    {
+      "trigger": "级联输入保持标准配置",
+      "feedback": "结果仅取决于当前 A、B 数值"
     }
   ]
 }

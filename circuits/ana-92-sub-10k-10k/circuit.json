@@ -30,5 +30,37 @@
       "file": "01-ana-92-sub-10k-10k.png",
       "label": "LM741 差分减法器（Av = +1）"
     }
+  ],
+  "logicAnalysis": "LM741 差分减法放大器：同相支路与反相支路电阻按 Rf/R 匹配，利用叠加定理与虚短虚断可得输出只与两输入之差有关：Vo = (Rf/R)·(V2 − V1)。本电路比例系数 Av=1，四电阻对称匹配保证共模抑制；V1=1V 固定，V2 在 4V/2.5V 切换，双极性输出由 ±12V 双电源支持。",
+  "formulas": [
+    {
+      "name": "差分输出",
+      "expression": "Vo = (Rf/R)·(V2 − V1)",
+      "note": "本电路 Vo = 1·(V2 − V1)"
+    },
+    {
+      "name": "输入组合",
+      "expression": "V1=1V 固定，V2 在 4V/2.5V 切换",
+      "note": "经单刀双掷开关切换"
+    },
+    {
+      "name": "输出验算",
+      "expression": "Vo ≈ 3 V / 1.5 V",
+      "note": "与双电压表读数一致"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "V2 切到较高档",
+      "feedback": "Vo 立即变为 3V（= 1×(V2−V1)）"
+    },
+    {
+      "trigger": "V2 切到较低档",
+      "feedback": "Vo 立即变为 1.5V，可能进入负半周"
+    },
+    {
+      "trigger": "两输入相等（若可调到 V1=V2）",
+      "feedback": "输出为 0V，体现差模放大与共模抑制"
+    }
   ]
 }

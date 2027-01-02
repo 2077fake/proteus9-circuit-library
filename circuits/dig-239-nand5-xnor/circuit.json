@@ -28,5 +28,28 @@
       "file": "01-dig-239-nand5-xnor.png",
       "label": "纯与非门同或电路（五片 74LS00 构建 XNOR）"
     }
+  ],
+  "logicAnalysis": "在四与非门 XOR 拓扑后增加一级与非反相器（两输入短接），把 A⊕B 取反得到同或 Y=~(A⊕B)，共五只 74LS00。",
+  "formulas": [
+    {
+      "name": "同或",
+      "expression": "Y = ~(A⊕B) = A⊙B",
+      "note": "五与非门 74LS00"
+    },
+    {
+      "name": "真值",
+      "expression": "A=B⇒Y=1；A≠B⇒Y=0",
+      "note": "一位判等"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "A=B",
+      "feedback": "Y=1"
+    },
+    {
+      "trigger": "A≠B",
+      "feedback": "Y=0"
+    }
   ]
 }

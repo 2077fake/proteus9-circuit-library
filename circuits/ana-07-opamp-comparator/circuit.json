@@ -1,7 +1,7 @@
 {
   "id": "ana-07-opamp-comparator",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "LM741 单门限过压电压比较器（红灯报警）",
   "subtitle": "模电运放非线性应用高频考题 · Vref = 3.0V 阈值判别",
   "category": "analog-555",
@@ -31,6 +31,38 @@
     {
       "file": "01-过压比较报警.png",
       "label": "过压比较器阈值判别实测"
+    }
+  ],
+  "logicAnalysis": "LM741 工作于开环（无反馈）非线性区，反相/同相输入端分别接 Vref=3V 基准与可切换输入信号。运放开环增益极大，输入差只要略微过零输出就饱和到正/负电源轨：V+ > V− 输出正饱和（约 +10.8V），反之负饱和。本电路为同相阈值比较器，阈值 Vref=3V，输出状态由 LED 指示。",
+  "formulas": [
+    {
+      "name": "阈值条件",
+      "expression": "Vref = 3 V（输入切换 1V / 5V）",
+      "note": "比较器门限"
+    },
+    {
+      "name": "输出逻辑",
+      "expression": "Vin > 3V ⇒ Vo = +Usat；Vin < 3V ⇒ Vo = −Usat",
+      "note": "同相比较"
+    },
+    {
+      "name": "开环判断",
+      "expression": "Vo = Aol·(V+ − V−) → ±Usat",
+      "note": "Aol 极大，输出仅两种饱和态"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "输入切到高电平 5V（> Vref=3V）",
+      "feedback": "同相端高于反相端，输出正饱和（约 +10.8V），对应指示灯亮"
+    },
+    {
+      "trigger": "输入切到低电平 1V（< Vref）",
+      "feedback": "输出翻负饱和（约 −10.8V），指示灯熄灭"
+    },
+    {
+      "trigger": "输入移过阈值附近",
+      "feedback": "输出在临界点快速翻转，无线性放大区"
     }
   ]
 }

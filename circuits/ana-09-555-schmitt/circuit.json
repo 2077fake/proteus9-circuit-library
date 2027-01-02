@@ -1,7 +1,7 @@
 {
   "id": "ana-09-555-schmitt",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "NE555 施密特触发器（双阈值波形整形电路）",
   "subtitle": "数电 555 三大经典应用全补齐 · Vt+ = 3.33V / Vt- = 1.67V",
   "category": "analog-555",
@@ -32,6 +32,38 @@
     {
       "file": "01-555施密特触发器.png",
       "label": "NE555 施密特触发器输入输出实测"
+    }
+  ],
+  "logicAnalysis": "NE555 的触发端 TR 与阈值端 TH 短接作为输入，内部两个比较器阈值分别为 1/3 VCC 与 2/3 VCC。输入升高越过 2/3 VCC 时 OUT 翻低；降低到 1/3 VCC 以下时 OUT 翻高，中间区域保持原态，形成反相施密特回差特性。",
+  "formulas": [
+    {
+      "name": "正向阈值",
+      "expression": "Vt+ = (2/3)·VCC = 3.33 V",
+      "note": "VCC=5V 时"
+    },
+    {
+      "name": "负向阈值",
+      "expression": "Vt− = (1/3)·VCC = 1.67 V",
+      "note": "VCC=5V 时"
+    },
+    {
+      "name": "回差",
+      "expression": "ΔVt = Vt+ − Vt− = (1/3)·VCC = 1.67 V",
+      "note": "抗噪声抖动"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "输入升至 4V（>3.33V）",
+      "feedback": "OUT 翻转低电平，输出指示灯灭"
+    },
+    {
+      "trigger": "输入降到 1V（<1.67V）",
+      "feedback": "OUT 翻转高电平，输出指示灯亮"
+    },
+    {
+      "trigger": "输入停留在 1.67~3.33V 之间",
+      "feedback": "输出保持上一次状态，体现回差记忆"
     }
   ]
 }

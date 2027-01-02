@@ -1,7 +1,7 @@
 {
   "id": "mcu-05-uart-terminal",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-29",
+  "updated": "2027-01-02",
   "title": "8051 串行口通讯与终端控制",
   "subtitle": "AT89C51 + Virtual Terminal (9600bps) + 命令解析与 LED 控制",
   "category": "mcu-8051",
@@ -40,6 +40,42 @@
     {
       "file": "03-命令1点亮LED.png",
       "label": "串口发送指令 '1' 控制 LED"
+    }
+  ],
+  "logicAnalysis": "Timer1 方式 2 波特率发生器（11.0592 MHz 晶振，9600 bit/s 零误差），AT89C51 与 Proteus 虚拟终端全双工通信，支持指令表帮助（?）、串口控制 LED 开关（1/0）与任意字符回显。 Timer1 方式 2（8 位自动重装）产生 9600bps 波特率，SCON 设 8-N-1 串口模式；主循环轮询 RI 接收字节，对 '?' 返回帮助字符串，对 '1'/'0' 控制 LED 亮灭，其余字符原样回显到虚拟终端。",
+  "formulas": [
+    {
+      "name": "波特率",
+      "expression": "f_baud = (2^SMOD/32)·f_osc/(12·(256−TH1))",
+      "note": "11.0592MHz、SMOD=0、TH1=0xFD ⇒ 9600bps 零误差"
+    },
+    {
+      "name": "帧格式",
+      "expression": "1 起始位 + 8 数据位 + 1 停止位",
+      "note": "8-N-1"
+    },
+    {
+      "name": "字符时间",
+      "expression": "T_char = 10/9600 ≈ 1.04 ms",
+      "note": "全双工通信"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "打开虚拟终端并运行",
+      "feedback": "终端显示启动提示，LED 处于初始状态"
+    },
+    {
+      "trigger": "在终端键入 '1'",
+      "feedback": "固件解析命令并点亮受控 LED，可回显确认"
+    },
+    {
+      "trigger": "键入 '0'",
+      "feedback": "熄灭受控 LED"
+    },
+    {
+      "trigger": "键入 '?'",
+      "feedback": "终端返回可用指令帮助；其他字符原样回显"
     }
   ]
 }

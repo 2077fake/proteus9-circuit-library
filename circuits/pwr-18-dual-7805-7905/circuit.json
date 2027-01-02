@@ -1,7 +1,7 @@
 {
   "id": "pwr-18-dual-7805-7905",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "7805 / 7905 正负对称 ±5V 双电源",
   "subtitle": "模拟系统双极性供电母板 · ±9V → ±5V",
   "category": "power-supply",
@@ -29,6 +29,38 @@
     {
       "file": "01-双电源±5V.png",
       "label": "7805 / 7905 正负对称 ±5V 双电源"
+    }
+  ],
+  "logicAnalysis": "正负双电源由正稳压器 7805 与负稳压器 7905 对称组成：输入 ±9V 分别经两只线性稳压器得到稳定的 ±5V 输出轨，公共地连接在一起。正负两路各自独立稳压，为运放、功放等需要双极性供电的电路提供对称电源。",
+  "formulas": [
+    {
+      "name": "正轨输出",
+      "expression": "V+ ≈ +5 V（由 78 系列固定稳压）",
+      "note": "输入 +9V"
+    },
+    {
+      "name": "负轨输出",
+      "expression": "V− ≈ −5 V（由 79 系列固定稳压）",
+      "note": "输入 −9V"
+    },
+    {
+      "name": "压差/功耗",
+      "expression": "Vin − Vout ≥ 2V；Pd ≈ (Vin−Vout)·Iload（每路）",
+      "note": "总压差约 4V"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "接通 ±9V 双路输入",
+      "feedback": "两路输出表分别稳定显示 +5V 与 −5V，地电位为 0V"
+    },
+    {
+      "trigger": "负载电流变化",
+      "feedback": "线性稳压器自动调整调整管压降，输出电压保持稳定（需满足最小压差与散热）"
+    },
+    {
+      "trigger": "输入电压不足或掉电",
+      "feedback": "对应轨输出下降，正负对称性被破坏"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "dig-14-priority-enc-74ls148",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "74LS148 八线-三线优先编码器（中断优先级）",
   "subtitle": "数电编码器必考题 · 低电平有效 + 高位抢占优先权演示",
   "category": "digital-logic",
@@ -29,6 +29,38 @@
     {
       "file": "01-74LS148优先编码_I3有效.png",
       "label": "I3 有效（低电平）：输出 ~A2~A1~A0 = 100（~3），~GS=0"
+    }
+  ],
+  "logicAnalysis": "74LS148 是 8 线-3 线优先编码器，输入 I0~I7 与输出均低有效。EI 接地常使能，当多个请求同时有效时，编号最高（优先级最高）的输入抢占编码，输出其反码 ~A2~A1~A0；~GS=0 表示有有效请求，~EO 用于多片扩展。",
+  "formulas": [
+    {
+      "name": "优先级",
+      "expression": "I7 > I6 > … > I1 > I0",
+      "note": "高位请求自动抢占"
+    },
+    {
+      "name": "编码输出",
+      "expression": "~A2~A1~A0 = 最高有效输入编号的反码（低有效）",
+      "note": "如 I5 有效输出 ~101"
+    },
+    {
+      "name": "状态标志",
+      "expression": "~GS=0 表示至少一路请求有效；无请求时 ~GS=1、~EO=0",
+      "note": "用于中断判别"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "仅 I1 有效（低电平）",
+      "feedback": "~GS=0，输出 I1 编号的反码"
+    },
+    {
+      "trigger": "同时 I3 与 I5 有效",
+      "feedback": "I5 优先级更高，输出 I5 的反码，I3 被屏蔽"
+    },
+    {
+      "trigger": "所有输入均无效（高电平）",
+      "feedback": "~GS=1、各输出高，表示无请求"
     }
   ]
 }

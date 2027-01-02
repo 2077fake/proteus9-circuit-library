@@ -199,6 +199,23 @@ def _package_readme(meta: dict, pdsprj_name: str, hex_name: str | None) -> str:
         lines.append("2. 本电路为纯硬件仿真工程，无需固件，点击左下角运行按钮（Play / F12）即可观察实时仿真效果。")
     lines.extend([
         "",
+        "## 逻辑分析",
+        meta.get("logicAnalysis", ""),
+        "",
+        "## 计算公式",
+    ])
+    for item in meta.get("formulas", []):
+        if isinstance(item, dict):
+            lines.append(f"- **{item.get('name', '')}**：`{item.get('expression', '')}`" + (f" —— {item.get('note')}" if item.get("note") else ""))
+    lines.extend([
+        "",
+        "## 行为触发与反馈",
+    ])
+    for item in meta.get("triggerFeedback", []):
+        if isinstance(item, dict):
+            lines.append(f"- {item.get('trigger', '')} → {item.get('feedback', '')}")
+    lines.extend([
+        "",
         "## 核心器件清单 (BOM)",
         *(f"- {part}" for part in meta.get("components", [])),
         "",
@@ -354,6 +371,9 @@ def build_catalog() -> dict:
             "components": meta.get("components", []),
             "tags": meta.get("tags", []),
             "usageNote": meta.get("usageNote", ""),
+            "logicAnalysis": meta.get("logicAnalysis", ""),
+            "formulas": meta.get("formulas", []),
+            "triggerFeedback": meta.get("triggerFeedback", []),
             "images": images_meta,
             "cover": static_cover,
             "pdsprjFile": pdsprj.name,

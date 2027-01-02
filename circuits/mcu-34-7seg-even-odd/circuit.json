@@ -1,7 +1,7 @@
 {
   "id": "mcu-34-7seg-even-odd",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "51 单片机偶数列/奇数列数码管序列显示",
   "subtitle": "0-2-4-6-8-1-3-5-7-9 分组轮播",
   "category": "mcu-8051",
@@ -27,6 +27,38 @@
     {
       "file": "01-mcu-34-7seg-even-odd.png",
       "label": "51 单片机偶数列/奇数列数码管序列显示"
+    }
+  ],
+  "logicAnalysis": "演示自定义非连续数字序列的查表映射输出（先偶数后奇数）。 固件用查表输出非连续序列：先显示偶数 0、2、4、6、8，再显示奇数 1、3、5、7、9，循环轮播，展示查表映射的灵活性。",
+  "formulas": [
+    {
+      "name": "序列",
+      "expression": "0,2,4,6,8,1,3,5,7,9 循环",
+      "note": "偶数组 + 奇数组"
+    },
+    {
+      "name": "查表",
+      "expression": "P0 = TABLE[idx]",
+      "note": "共阳数码管"
+    },
+    {
+      "name": "节拍",
+      "expression": "每 T 秒切下一数字",
+      "note": "延时控制"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电运行",
+      "feedback": "数码管依次显示 0、2、4、6、8"
+    },
+    {
+      "trigger": "偶数序列结束",
+      "feedback": "自动切换到 1、3、5、7、9"
+    },
+    {
+      "trigger": "10 个数字轮完",
+      "feedback": "回到 0 循环"
     }
   ]
 }

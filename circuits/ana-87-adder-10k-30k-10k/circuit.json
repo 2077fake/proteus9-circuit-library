@@ -30,5 +30,37 @@
       "file": "01-ana-87-adder-10k-30k-10k.png",
       "label": "LM741 加权反相加法器（g1=1.00, g2=0.33）"
     }
+  ],
+  "logicAnalysis": "LM741 反相求和放大器：各输入经各自电阻 R1、R2 汇入反相输入端，反馈电阻 Rf 形成深度负反馈，反相端虚地使各支路电流互不影响，总电流流过 Rf 产生输出 Vo=−(Rf/R1·V1 + Rf/R2·V2)。本电路对应权重 g1=1、g2=0.33。 V2=1V 固定，V1 在 1V/4V 之间切换，对应输出约 -1.33V/-4.33V。",
+  "formulas": [
+    {
+      "name": "反相求和",
+      "expression": "Vo = −[(Rf/R1)·V1 + (Rf/R2)·V2]",
+      "note": "g1=Rf/R1=1，g2=Rf/R2=0.33"
+    },
+    {
+      "name": "本电路算式",
+      "expression": "Vo = −(1·V1 + 0.33·V2)",
+      "note": "V2=1V 固定，V1 在 1V/4V 之间切换，对应输出约 -1.33V/-4.33V"
+    },
+    {
+      "name": "输出验算",
+      "expression": "Vo1≈-1.33 V；Vo2≈-4.33 V",
+      "note": "由当前输入档位决定"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "SW1 使 V1=1V（V2=1V）",
+      "feedback": "Vo = −(1×1 + 0.33×1) ≈ -1.33V"
+    },
+    {
+      "trigger": "SW1 使 V1=4V（V2=1V）",
+      "feedback": "Vo = −(1×4 + 0.33×1) ≈ -4.33V"
+    },
+    {
+      "trigger": "运放反相端虚地",
+      "feedback": "两路输入电流独立经 Ri 汇入虚地节点、互不串扰，输出按权重线性叠加"
+    }
   ]
 }

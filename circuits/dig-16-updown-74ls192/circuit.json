@@ -1,7 +1,7 @@
 {
   "id": "dig-16-updown-74ls192",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "74LS192 十进制可逆（加/减）计数器",
   "subtitle": "数电倒计时/双向计数高频考题 · 单刀双掷切换加减方向",
   "category": "digital-logic",
@@ -32,6 +32,38 @@
     {
       "file": "01-74LS192加计数运行.png",
       "label": "74LS192 可逆计数器加计数运行状态"
+    }
+  ],
+  "logicAnalysis": "74LS192 是双时钟十进制同步可逆计数器：UP 端输入脉冲时递增、DN 端输入脉冲时递减，另一时钟端须保持高电平。SW1 将 3 Hz 时钟切换到 UP 或 DN 并配合双 4.7kΩ 上拉电阻保证无效端为高；TCU/TCD 输出进位/借位脉冲用于多片级联。",
+  "formulas": [
+    {
+      "name": "模值",
+      "expression": "M = 10（8421 BCD 0000~1001）",
+      "note": "十进制可逆计数"
+    },
+    {
+      "name": "状态转移",
+      "expression": "UP↑：Q+1（mod 10）；DN↑：Q−1（mod 10）",
+      "note": "另一时钟保持高电平"
+    },
+    {
+      "name": "级联条件",
+      "expression": "TCU/TCD 在终端状态输出低脉冲",
+      "note": "可扩展多位十进制"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "SW1 拨向 UP 侧",
+      "feedback": "3 Hz 脉冲进入 UP，数码管递增 0→9→0 循环"
+    },
+    {
+      "trigger": "SW1 拨向 DN 侧",
+      "feedback": "3 Hz 脉冲进入 DN，数码管递减 9→0→9 循环"
+    },
+    {
+      "trigger": "计数到 9（加）或 0（减）",
+      "feedback": "TCU 或 TCD 进位/借位探针产生低脉冲，指示级联点"
     }
   ]
 }

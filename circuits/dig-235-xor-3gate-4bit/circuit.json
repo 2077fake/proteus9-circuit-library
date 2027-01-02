@@ -28,5 +28,32 @@
       "file": "01-dig-235-xor-3gate-4bit.png",
       "label": "四位奇校验产生器（74LS86 异或树 A⊕B⊕C⊕D）"
     }
+  ],
+  "logicAnalysis": "两级异或树对 A、B、C、D 依次异或：中间节点得到 A⊕B 与 C⊕D，再异或合并为 Y=A⊕B⊕C⊕D。输出为 1 表示输入中含奇数个 1，可作为四位奇校验位。",
+  "formulas": [
+    {
+      "name": "奇校验输出",
+      "expression": "Y = A⊕B⊕C⊕D",
+      "note": "两级 74LS86 树"
+    },
+    {
+      "name": "奇偶性质",
+      "expression": "输入含奇数个 1 ⇒ Y=1；偶数个 1 ⇒ Y=0",
+      "note": "校验位生成"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "四路输入中 1 的个数为奇数",
+      "feedback": "输出探针 Y=1"
+    },
+    {
+      "trigger": "翻转任意一位输入",
+      "feedback": "Y 随奇偶性翻转"
+    },
+    {
+      "trigger": "1 的个数为偶数",
+      "feedback": "输出 Y=0"
+    }
   ]
 }

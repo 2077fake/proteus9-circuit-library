@@ -29,5 +29,41 @@
       "file": "01-dig-216-ls157-bus-1001-0111-1-1.png",
       "label": "74LS157 四路二选一总线选择器（默认禁止使能门控）"
     }
+  ],
+  "logicAnalysis": "74LS157 内含四路 2 选 1 数据选择器，四路共用选择端 SEL 和低有效使能端 ~E。本电路 A 总线默认 1001₂、B 总线默认 0111₂（每位也可独立拨动），当 ~E=0 时输出 Y = A（SEL=0）或 Y = B（SEL=1）；当 ~E=1 时四路输出被强制为 0，实现总线隔离。",
+  "formulas": [
+    {
+      "name": "选择方程",
+      "expression": "Yi = ~E·(SEL'·Ai + SEL·Bi)",
+      "note": "i = 0..3，四路共用 SEL/~E"
+    },
+    {
+      "name": "当前默认值",
+      "expression": "A=1001₂(9)，B=0111₂(7)，默认 SEL=1、~E=1",
+      "note": "初始开关状态"
+    },
+    {
+      "name": "禁止态",
+      "expression": "~E=1 ⇒ Y3Y2Y1Y0 = 0000₂",
+      "note": "输出与 A/B 无关"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "拨动 SEL 在 0 与 1 之间切换（~E=0）",
+      "feedback": "输出总线在 A=1001₂ 与 B=0111₂ 之间切换"
+    },
+    {
+      "trigger": "拨动 ~E 使能开关到 1",
+      "feedback": "四路输出全部被封锁为 0，探针/指示灯熄灭"
+    },
+    {
+      "trigger": "拨动某一路 Ai/Bi 开关",
+      "feedback": "仅当该路被选中且使能有效时，对应 Yi 跟随变化"
+    },
+    {
+      "trigger": "当前默认状态（SEL=1, ~E=1）",
+      "feedback": "输出 Y = 0000₂₂"
+    }
   ]
 }

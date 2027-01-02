@@ -1,7 +1,7 @@
 {
   "id": "dig-01-nand-to-xor",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-29",
+  "updated": "2027-01-02",
   "title": "74LS00 四与非门构建异或门",
   "subtitle": "纯硬件 TTL 数字逻辑变换 + LOGICSTATE 开关 + LOGICPROBE 探针",
   "category": "digital-logic",
@@ -33,6 +33,38 @@
     {
       "file": "02-异或门仿真(A=1,B=0→Y=1).png",
       "label": "实时逻辑仿真（A=1, B=0 → Y=1）"
+    }
+  ],
+  "logicAnalysis": "仅用一片 74LS00 的四个二输入与非门：前两个门分别把 A、B 与中间的 NAND(A,B) 再与非，最后一级与非合并，得到 (A·(AB)')' 与 (B·(AB)')' 的与非，逻辑化简后即 A⊕B。任何一个输入变化都会沿两级门传播到输出。",
+  "formulas": [
+    {
+      "name": "异或表达式",
+      "expression": "Y = A⊕B = A·B' + A'·B",
+      "note": "四与非门实现"
+    },
+    {
+      "name": "与非形式",
+      "expression": "Y = NAND( NAND(A, NAND(A,B)), NAND(B, NAND(A,B)) )",
+      "note": "74LS00 四级映射"
+    },
+    {
+      "name": "真值",
+      "expression": "A=B ⇒ Y=0；A≠B ⇒ Y=1",
+      "note": "全 4 组输入验证"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "拨动 A、B 为 00 或 11",
+      "feedback": "输出探针 Y=0"
+    },
+    {
+      "trigger": "拨动 A、B 为 01 或 10",
+      "feedback": "输出探针 Y=1"
+    },
+    {
+      "trigger": "同时翻转一位输入",
+      "feedback": "信号经级联与非门传播，输出立即按异或更新"
     }
   ]
 }

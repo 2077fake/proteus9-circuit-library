@@ -1,7 +1,7 @@
 {
   "id": "ana-11-rc-charge-discharge",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "一阶 RC 充放电动态响应电路（τ = RC = 1.0s）",
   "subtitle": "电路原理/考研一阶动态电路必考母题 · 零状态与零输入响应实测",
   "category": "analog-555",
@@ -31,6 +31,38 @@
     {
       "file": "01-RC充电过程.png",
       "label": "一阶 RC 充放电电压实时读数（τ=1.0s）"
+    }
+  ],
+  "logicAnalysis": "一阶 RC 动态电路：10V 直流源经 R=100kΩ、C=10µF 充放电，时间常数 τ=RC=1s。SW1 切到充电侧时电容从 0V 按指数规律趋向 10V（零状态响应）；切到接地侧时电容经 R 按指数衰减到 0V（零输入响应）。",
+  "formulas": [
+    {
+      "name": "时间常数",
+      "expression": "τ = R·C",
+      "note": "= 100kΩ×10µF = 1.00 s"
+    },
+    {
+      "name": "充电（零状态）",
+      "expression": "Vc(t) = 10·(1 − e^(−t/τ)) V",
+      "note": "1τ≈6.32V，2τ≈8.65V"
+    },
+    {
+      "name": "放电（零输入）",
+      "expression": "Vc(t) = V0·e^(−t/τ) V",
+      "note": "1τ 后剩 36.8%"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "SW1 切到 10V 充电侧",
+      "feedback": "电压表从 0V 按指数上升，1τ≈6.32V、2τ≈8.65V 后趋于 10V"
+    },
+    {
+      "trigger": "SW1 切到接地放电侧",
+      "feedback": "电压表按指数衰减回 0V，1τ 约剩初值 36.8%"
+    },
+    {
+      "trigger": "充电过程中途切换",
+      "feedback": "以当前电容电压为初值继续按同一 τ 响应"
     }
   ]
 }

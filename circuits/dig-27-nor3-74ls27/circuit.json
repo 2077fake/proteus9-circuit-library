@@ -1,7 +1,7 @@
 {
   "id": "dig-27-nor3-74ls27",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "74LS27 三输入或非门逻辑验证",
   "subtitle": "多输入基本门电路 · 全 0 出 1",
   "category": "digital-logic",
@@ -28,6 +28,29 @@
     {
       "file": "01-三输入或非门.png",
       "label": "74LS27 三输入或非门逻辑验证"
+    }
+  ],
+  "logicAnalysis": "74LS27 三输入或非门先对 A、B、C 做或，再取反，只有三路全为 0 时输出 Y=1（全零检测）。",
+  "formulas": [
+    {
+      "name": "或非逻辑",
+      "expression": "Y = ~(A+B+C)",
+      "note": "三输入或非门"
+    },
+    {
+      "name": "真值",
+      "expression": "仅 000 时 Y=1",
+      "note": "任一为 1 输出 0"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "A=B=C=0",
+      "feedback": "输出 Y=1"
+    },
+    {
+      "trigger": "任一输入置 1",
+      "feedback": "输出 Y=0"
     }
   ]
 }

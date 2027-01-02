@@ -1,7 +1,7 @@
 {
   "id": "ana-18-noninv-amp-g3",
   "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "title": "LM741 同相比例放大器（Av = +3）",
   "subtitle": "R1=10k, Rf=20k · 1V/3V 输入切换",
   "category": "analog-555",
@@ -30,6 +30,38 @@
     {
       "file": "01-ana-18-noninv-amp-g3.png",
       "label": "LM741 同相比例放大器（Av = +3）"
+    }
+  ],
+  "logicAnalysis": "LM741 构成同相比例放大器：输入信号直接加到同相端，输出经 Rf=20kΩ 与 R1=10kΩ 分压反馈到反相端。由于虚短，反相端电压≈Vin，反馈网络迫使输出按 1+Rf/R1 放大且与输入同相；高输入阻抗适合传感器等弱信号源。",
+  "formulas": [
+    {
+      "name": "闭环电压增益",
+      "expression": "Av = 1 + Rf / R1",
+      "note": "= 1 + 20k / 10k = 3"
+    },
+    {
+      "name": "输出关系",
+      "expression": "Vout = Av · Vin",
+      "note": "输入 1V / 3V ⇒ 输出 3V / 9V"
+    },
+    {
+      "name": "反馈系数",
+      "expression": "β = R1/(R1+Rf) = 1/Av",
+      "note": "深度电压串联负反馈"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "SW1 切换到输入 1V",
+      "feedback": "输出变为约 3V，与输入同相"
+    },
+    {
+      "trigger": "SW1 切换到输入 3V",
+      "feedback": "输出变为约 9V，按 Av=3 线性放大"
+    },
+    {
+      "trigger": "输入信号超过电源轨允许范围",
+      "feedback": "输出饱和到 ±12V 附近，失去线性关系（本电路输入均在范围内）"
     }
   ]
 }
