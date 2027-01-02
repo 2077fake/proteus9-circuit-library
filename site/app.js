@@ -1062,7 +1062,7 @@
   /* ---------------- 启动 ---------------- */
   initCustomSelect(els.familySelect);
   initCustomSelect(els.sortSelect);
-  fetch("data/circuits.json?v=e3a15ff1")
+  fetch("data/circuits.json?v=82a23b7a")
     .then((r) => {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
