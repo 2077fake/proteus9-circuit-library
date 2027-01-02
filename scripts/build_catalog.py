@@ -28,6 +28,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
 
+from catalog_contract import manifest_fingerprint
+
 ENGINE_ROOT = Path(
     os.environ.get("ATELIER51_ROOT", r"F:\相关项目\数字IC设计\keil-proteus-8051-lab")
 )
@@ -337,6 +339,7 @@ def build_catalog() -> dict:
         static_cover = images_meta[cover_offset + raw_cover_idx]["src"]
         entries.append({
             "id": cid,
+            "manifestFingerprint": manifest_fingerprint(meta),
             "title": meta["title"],
             "subtitle": meta.get("subtitle", ""),
             "category": meta["category"],
@@ -371,7 +374,7 @@ def build_catalog() -> dict:
         "categories": CATEGORIES,
         "circuits": entries,
     }
-    DATA_PATH.write_text(json.dumps(catalog, ensure_ascii=False, indent=2), encoding="utf-8")
+    DATA_PATH.write_text(json.dumps(catalog, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
 
     # Stamp content hashes onto styles.css, app.js, and circuits.json URLs so
     # GitHub Pages CDN and browsers always pick up the newest build immediately.
@@ -384,7 +387,7 @@ def build_catalog() -> dict:
         f'fetch("data/circuits.json?v={data_hash}")',
         app_text,
     )
-    app_path.write_text(app_text, encoding="utf-8")
+    app_path.write_text(app_text, encoding="utf-8", newline="\n")
     js_hash = hashlib.sha256(app_path.read_bytes()).hexdigest()[:8]
 
     index_path = SITE_DIR / "index.html"
@@ -399,7 +402,7 @@ def build_catalog() -> dict:
         f'src="app.js?v={js_hash}"',
         index_text,
     )
-    index_path.write_text(index_text, encoding="utf-8")
+    index_path.write_text(index_text, encoding="utf-8", newline="\n")
 
     print(f"Built catalog: {len(entries)} circuits -> {DATA_PATH} (v={data_hash})")
     return catalog

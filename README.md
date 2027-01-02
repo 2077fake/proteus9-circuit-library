@@ -6,6 +6,8 @@
 
 **在线浏览与下载站（GitHub Pages）：** https://2077fake.github.io/proteus9-circuit-library/
 
+站点内置 4 条**学习路径**（数电入门 / 模拟与定时 / 电源与驱动 / 51 单片机，共 24 个精选步骤）、按器件型号的全文搜索（支持空格多词、`/` 快捷键与命中高亮）、门类与器件系列二级筛选、LIVE 实操动画、详情弹窗与 ZIP / `.pdsprj` 直接下载。
+
 ## 收录门类（已收录 500 个实机仿真通过电路 · 452 个含 LIVE 实操动画）
 
 | 分类 | 数量 | 代表电路 |
@@ -75,6 +77,7 @@ python scripts/pipeline.py play dig-20-nand-to-or --actions --close-after 3
 
 - **隐私**：仓库内 500 个电路与站点静态资源不含本机用户名路径、个人邮箱或令牌；Proteus 仿真日志中的网表临时目录统一脱敏为 `%TEMP%\LISAxxxx.SDF`。站点为纯静态页面，无登录、无第三方统计。详见 [`PRIVACY.md`](PRIVACY.md)。
 - **门禁内置隐私扫描**：`python scripts/pipeline.py gate --with-site` 同时检查电路文本工件与站点数据/脚本；`python scripts/pipeline.py sanitize` 可一键幂等脱敏（改动日志后需重跑 `catalog` 再跑门禁）。
+- **门禁一致性与完整性**：每个站点条目带 `manifestFingerprint`（手动改 `circuit.json` 后未重建站点会直接报错），BOM 里的芯片型号必须真实出现在对应 SDF `*PARTLIST` 中；同时核对 `styles.css?v=` / `app.js?v=` / `circuits.json?v=` 与磁盘内容哈希。隐私规则版本 `RULES_VERSION = "1.0.0"` 与 atelier-51 共用（覆盖 Windows / Linux / WSL / UNC 路径）。
 - **提交前扫描**：`git config core.hooksPath .githooks` 启用 `.githooks/pre-commit`，暂存内容含本机用户目录、个人邮箱或令牌时直接拒绝提交。
 - **安全策略**：漏洞与隐私问题请走 GitHub Security Advisories 私密报告，见 [`SECURITY.md`](SECURITY.md)。
 - **维护与后续计划**：日常改动铁律、备份恢复、泄露应急与路线图见 [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md)、[`docs/ROADMAP.md`](docs/ROADMAP.md)。

@@ -151,6 +151,16 @@ code { font-family: var(--font-mono); font-size: 0.88em; background: var(--bg-so
 #searchInput { flex: 1; min-width: 0; border: none; background: transparent; color: var(--text); font-size: 1rem; outline: none; height: 44px; }
 #searchInput::placeholder { color: var(--text-dim); }
 #searchInput::-webkit-search-cancel-button { display: none; }
+.search-kbd {
+  flex-shrink: 0; min-width: 26px; height: 26px; padding: 0 7px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
+  color: var(--text-dim); background: var(--bg-soft);
+  border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 7px;
+  cursor: pointer; user-select: none;
+}
+.search-kbd:hover { color: var(--accent); border-color: var(--accent); }
+.q-mark { background: rgba(16, 185, 129, 0.22); color: inherit; border-radius: 3px; padding: 0 1px; }
 #clearSearch { display: none; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 9px; border: none; background: var(--bg-soft); color: var(--text-muted); flex-shrink: 0; }
 #clearSearch.show { display: inline-flex; }
 
@@ -229,6 +239,44 @@ code { font-family: var(--font-mono); font-size: 0.88em; background: var(--bg-so
 .step-card p { margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.75; }
 .mini-cmd { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--bg-terminal); padding: 8px 10px; border-radius: 9px; overflow: hidden; }
 .mini-cmd code { background: transparent; color: #d7e6f7; padding: 0; font-size: 0.72rem; white-space: nowrap; overflow-x: auto; }
+
+/* ---------- 学习路径导览 ---------- */
+.paths-section { padding: 34px 0 12px; }
+.paths-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.path-card {
+  --path-accent: #38bdf8;
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px 20px 16px; display: flex; flex-direction: column; gap: 10px;
+  position: relative; overflow: hidden; box-shadow: var(--shadow-soft);
+}
+.path-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--path-accent); }
+.path-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.path-index { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700; color: var(--path-accent); letter-spacing: 0.04em; }
+.path-badge { font-size: 0.74rem; font-weight: 600; color: var(--text-muted); background: var(--bg-soft); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.path-card h3 { margin: 0; font-size: 1.14rem; font-weight: 780; }
+.path-desc { margin: 0; color: var(--text-muted); font-size: 0.85rem; line-height: 1.65; }
+.path-steps { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+.path-step {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+  padding: 8px 10px; border-radius: 10px; border: 1px solid transparent;
+  background: var(--bg-soft); color: var(--text); cursor: pointer;
+  transition: border-color .15s, background .15s, transform .15s;
+}
+.path-step:hover { border-color: var(--path-accent); background: var(--bg-elev); }
+.path-step:focus-visible, .path-more:focus-visible { outline: 2px solid var(--path-accent); outline-offset: 2px; }
+.path-step-no { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 800; color: var(--path-accent); flex-shrink: 0; }
+.path-step-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.path-step-text strong { font-size: 0.86rem; font-weight: 700; line-height: 1.35; }
+.path-step-text small { font-size: 0.74rem; color: var(--text-muted); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.path-step .diff-pill { flex-shrink: 0; font-size: 0.68rem; padding: 2px 6px; }
+.path-step-arrow { width: 15px; height: 15px; color: var(--text-dim); flex-shrink: 0; }
+.path-more {
+  margin-top: 4px; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 4px 2px; border: none; background: transparent; color: var(--path-accent);
+  font-size: 0.83rem; font-weight: 700; cursor: pointer;
+}
+.path-more .icon { width: 15px; height: 15px; transition: transform .15s; }
+.path-more:hover .icon { transform: translateX(3px); }
 
 /* ---------- 五大类导览 ---------- */
 .cat-section { padding: 34px 0 16px; }
@@ -642,6 +690,16 @@ code { font-family: var(--font-mono); font-size: 0.88em; background: var(--bg-so
   .steps-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .step-card { padding: 18px; }
   .step-card p { font-size: 0.86rem; }
+  .search-kbd { display: none; }
+
+  .paths-section { padding: 22px 0 8px; }
+  .paths-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .path-card { padding: 16px 14px 12px; }
+  .path-desc { font-size: 0.82rem; }
+  .path-step { padding: 9px 10px; min-height: 44px; }
+  .path-step-text strong { font-size: 0.84rem; }
+  .path-step-text small { font-size: 0.72rem; }
+  .path-step .diff-pill { display: none; }
 
   .cat-section { padding: 22px 0 8px; }
   .cat-guide-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }

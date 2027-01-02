@@ -62,6 +62,7 @@ for _entry in (str(SCRIPTS_DIR),):
         sys.path.insert(0, _entry)
 
 import numpy as np
+import catalog_contract
 import privacy
 import repo_env
 from PIL import Image
@@ -236,10 +237,29 @@ class Gate:
         meta = self.check_manifest(folder, cid)
         self.check_project(folder, cid, ProjectContainer, Schematic)
         self.check_evidence(folder, cid)
+        self.check_consistency(folder, cid, meta)
         self.check_images(folder, cid, meta)
         self.check_animation(folder, cid)
         self.check_privacy(folder, cid)
         return meta
+
+    def check_consistency(self, folder: Path, cid: str, meta: dict | None) -> None:
+        """器件清单一致性：circuit.json 里列出的芯片型号必须出现在 SDF 网表里。"""
+        if not meta:
+            return
+        sdfs = sorted(folder.glob("*.sdf"))
+        if len(sdfs) != 1:
+            return
+        text = sdfs[0].read_text(encoding="utf-8", errors="replace")
+        mismatches = catalog_contract.component_mismatches(meta, text)
+        for comp, token in mismatches[:4]:
+            self.error(
+                cid,
+                "consistency",
+                f"components 里的 {comp!r}（型号 {token}）未出现在 {sdfs[0].name} 的 *PARTLIST",
+            )
+        if len(mismatches) > 4:
+            self.error(cid, "consistency", f"and {len(mismatches) - 4} more component mismatches")
 
     def check_privacy(self, folder: Path, cid: str) -> None:
         """隐私门禁：电路文本工件里不得出现本机用户名路径、个人邮箱或令牌。"""
@@ -478,19 +498,57 @@ class Gate:
             text = asset.read_text(encoding="utf-8", errors="replace")
             for kind, snippet in privacy.find_issues(text)[:3]:
                 self.error("(site)", "privacy", f"{rel}: {kind} ({snippet})")
+        self._check_site_versions()
         for cid in sorted(set(metas) - set(by_id)):
             self.error(cid, "site", "missing from site/data/circuits.json — run pipeline.py catalog")
         for cid in sorted(set(by_id) - set(metas)):
             self.error(cid, "site", "listed on the site but no longer in circuits/ — run pipeline.py catalog")
         for cid in sorted(set(metas) & set(by_id)):
-            self._check_site_entry(cid, by_id[cid])
+            self._check_site_entry(cid, by_id[cid], metas[cid])
+
+    def _check_site_versions(self) -> None:
+        """站点完整性问题：assets 的 ?v= 哈希必须与磁盘文件内容一致。"""
+        index_path = SITE_DIR / "index.html"
+        app_path = SITE_DIR / "app.js"
+        css_path = SITE_DIR / "styles.css"
+        data_path = SITE_DIR / "data" / "circuits.json"
+        if index_path.is_file() and css_path.is_file():
+            css_hash = _sha256(css_path)[:8]
+            index_text = index_path.read_text(encoding="utf-8", errors="replace")
+            m = re.search(r'href="styles\.css\?v=([0-9a-f]+)"', index_text)
+            if not m or m.group(1) != css_hash:
+                self.error("(site)", "site", "index.html styles.css?v= hash is stale — run pipeline.py catalog")
+        if index_path.is_file() and app_path.is_file():
+            app_hash = _sha256(app_path)[:8]
+            index_text = index_path.read_text(encoding="utf-8", errors="replace")
+            m = re.search(r'src="app\.js\?v=([0-9a-f]+)"', index_text)
+            if not m or m.group(1) != app_hash:
+                self.error("(site)", "site", "index.html app.js?v= hash is stale — run pipeline.py catalog")
+        if app_path.is_file() and data_path.is_file():
+            data_hash = _sha256(data_path)[:8]
+            app_text = app_path.read_text(encoding="utf-8", errors="replace")
+            m = re.search(r'fetch\("data/circuits\.json\?v=([0-9a-f]+)"\)', app_text)
+            if not m or m.group(1) != data_hash:
+                self.error("(site)", "site", "app.js circuits.json?v= hash is stale — run pipeline.py catalog")
 
     @staticmethod
     def _site_asset(rel: str) -> Path:
         return SITE_DIR / str(rel).split("?", 1)[0]
 
-    def _check_site_entry(self, cid: str, entry: dict) -> None:
+    def _check_site_entry(self, cid: str, entry: dict, meta: dict | None) -> None:
         folder = CIRCUITS_DIR / cid
+        if meta is not None:
+            if entry.get("manifestFingerprint") != catalog_contract.manifest_fingerprint(meta):
+                self.error(cid, "site", "manifestFingerprint is stale — run pipeline.py catalog")
+            for field in ("title", "category", "difficulty", "components", "tags", "summary", "highlights"):
+                if entry.get(field) != meta.get(field):
+                    self.error(cid, "site", f"site entry field {field!r} differs from circuit.json — run catalog")
+            has_fw_files = bool(
+                list(folder.glob("*.hex"))
+                or [p for p in folder.iterdir() if p.suffix.lower() in {".a51", ".asm", ".c", ".h"}]
+            )
+            if bool(entry.get("hasFirmware")) != has_fw_files:
+                self.error(cid, "site", "site entry hasFirmware flag disagrees with firmware files — run catalog")
         images = entry.get("images") or []
         if not images:
             self.error(cid, "site", "catalog entry has no images — run pipeline.py catalog")
