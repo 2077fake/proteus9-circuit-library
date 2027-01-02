@@ -18,6 +18,8 @@ import sys
 import time
 from pathlib import Path
 
+import privacy
+
 ENGINE_ROOT = Path(
     os.environ.get("ATELIER51_ROOT", r"F:\相关项目\数字IC设计\keil-proteus-8051-lab")
 )
@@ -482,7 +484,7 @@ def run_one(key: str) -> None:
             session.capture(shots / filename, crop_top=win32.PROTEUS_TITLEBAR_PX)
             print(f"[{key}] shot {filename} at sim {reached:.2f}s", flush=True)
 
-        (folder / "simulation.log").write_text(session.log(), encoding="utf-8")
+        (folder / "simulation.log").write_text(privacy.redact_text(session.log()), encoding="utf-8")
         session.export_netlist(folder / f"{spec['sheet']}.sdf")
         session.save()
     finally:

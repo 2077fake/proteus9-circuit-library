@@ -1,11 +1,53 @@
+# 敏感文件与本地环境：绝不入库
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*.token
+*.secret
+secrets/
+node_modules/
+.vscode/
+.idea/
+*.tmp
+*.bak
+pip-wheel-metadata/
+
+# Python / 构建缓存
 __pycache__/
 *.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Proteus / Keil 本机中间产物
 *.workspace
 *.pdsprj.HP.*
+*.pdsprj.lock
 Project Backups/
+*.obj
+*.lst
+*.m51
+*.lnp
+*.omn
+*.uvgui.*
+*.uvoptx
+*.uvguix.*
+*.scvd
+*.dbgconf
+*.uvproj.bak
+*.uvprojx.bak
+
+# 系统垃圾
 .DS_Store
 Thumbs.db
+desktop.ini
 
+# 本地缓存与输出（可重新生成）
 .cache/
 out/
-

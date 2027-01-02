@@ -71,6 +71,15 @@ python scripts/pipeline.py play dig-20-nand-to-or --actions --close-after 3
 
 推送 `main` 或提交 PR 时，`.github/workflows/pages.yml` 先在 `windows-latest` 上检出公开的 [`atelier-51`](https://github.com/2077fake/atelier-51) 引擎并运行 `gate --with-site`；只有门禁通过才会打包并部署 GitHub Pages。
 
+## 隐私、安全与维护
+
+- **隐私**：仓库内 500 个电路与站点静态资源不含本机用户名路径、个人邮箱或令牌；Proteus 仿真日志中的网表临时目录统一脱敏为 `%TEMP%\LISAxxxx.SDF`。站点为纯静态页面，无登录、无第三方统计。详见 [`PRIVACY.md`](PRIVACY.md)。
+- **门禁内置隐私扫描**：`python scripts/pipeline.py gate --with-site` 同时检查电路文本工件与站点数据/脚本；`python scripts/pipeline.py sanitize` 可一键幂等脱敏（改动日志后需重跑 `catalog` 再跑门禁）。
+- **提交前扫描**：`git config core.hooksPath .githooks` 启用 `.githooks/pre-commit`，暂存内容含本机用户目录、个人邮箱或令牌时直接拒绝提交。
+- **安全策略**：漏洞与隐私问题请走 GitHub Security Advisories 私密报告，见 [`SECURITY.md`](SECURITY.md)。
+- **维护与后续计划**：日常改动铁律、备份恢复、泄露应急与路线图见 [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md)、[`docs/ROADMAP.md`](docs/ROADMAP.md)。
+- **许可**：[`LICENSE`](LICENSE)（MIT；Proteus 为 Labcenter Electronics Ltd. 商标，本仓库不包含软件本体）。
+
 当前门禁基线（2027-01-02）：`circuits=500 components=4604 wires=9291 images=526 animated=452 static=48 sdf_nets=5746`，0 error / 0 warning。48 个没有 LIVE 动画的电路全部是纯直流稳态电路（43 个 78xx/79xx/LM317/稳压管直流稳压、5 个电阻分压/运放/三极管静态工作点），没有随时间变化的观测量，因此保留静态原理图。
 
 ## 后续持续扩展电路的流程

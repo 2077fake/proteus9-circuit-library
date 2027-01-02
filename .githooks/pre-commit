@@ -1,0 +1,11 @@
+#!/bin/sh
+# 预提交隐私扫描：只检查本次暂存的文本文件，不让本机用户名路径/个人邮箱/令牌进入提交。
+# 启用：git config core.hooksPath .githooks
+# 紧急绕过：git commit --no-verify（不推荐）
+set -e
+
+repo_root="$(git rev-parse --show-toplevel)"
+py="python"
+command -v python >/dev/null 2>&1 || py="python3"
+
+exec "$py" "$repo_root/scripts/check_staged_privacy.py"

@@ -11,7 +11,8 @@
     render     离线重建指定/全部原理图到临时目录，校验 0 斜线（不启动 Proteus，不改仓库文件）
     simulate   实机流水线：生成原理图 → 归一化 → 实机仿真 → 截图/LIVE 动画 → 日志/SDF/manifest
     evidence   不重建原理图，只对已有 .pdsprj 补录 simulation.log 与 .sdf 网表
-    gate       离线质检（CI 同款门禁）：manifest / 工程容器 / 0 斜线 / 证据 / 截图 / 动画 / 站点同步
+    gate       离线质检（CI 同款门禁）：manifest / 工程容器 / 0 斜线 / 证据 / 截图 / 动画 / 隐私扫描 / 站点同步
+    sanitize   隐私脱敏：把仿真日志里的本机用户目录替换为 %TEMP% / %USERPROFILE%（幂等）
     catalog    重建站点数据、预览资源与 ZIP 下载包（等价 build_catalog.py）
     all        gate → catalog → gate --with-site
 
@@ -61,6 +62,7 @@ for _entry in (str(SCRIPTS_DIR),):
         sys.path.insert(0, _entry)
 
 import numpy as np
+import privacy
 import repo_env
 from PIL import Image
 
@@ -236,7 +238,22 @@ class Gate:
         self.check_evidence(folder, cid)
         self.check_images(folder, cid, meta)
         self.check_animation(folder, cid)
+        self.check_privacy(folder, cid)
         return meta
+
+    def check_privacy(self, folder: Path, cid: str) -> None:
+        """隐私门禁：电路文本工件里不得出现本机用户名路径、个人邮箱或令牌。"""
+        for path in privacy.iter_text_files(folder):
+            try:
+                text = path.read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                continue
+            for kind, snippet in privacy.find_issues(text):
+                self.error(
+                    cid,
+                    "privacy",
+                    f"{path.relative_to(folder).as_posix()}: {kind} ({snippet}) — 运行 python scripts/pipeline.py sanitize",
+                )
 
     def check_manifest(self, folder: Path, cid: str) -> dict | None:
         path = folder / "circuit.json"
@@ -454,6 +471,13 @@ class Gate:
                 f"totalCircuits={catalog.get('totalCircuits')} but {len(entries)} entries present",
             )
         by_id = {e.get("id"): e for e in entries if isinstance(e, dict)}
+        for rel in ("site/data/circuits.json", "site/index.html", "site/app.js", "site/styles.css"):
+            asset = REPO_ROOT / rel
+            if not asset.is_file():
+                continue
+            text = asset.read_text(encoding="utf-8", errors="replace")
+            for kind, snippet in privacy.find_issues(text)[:3]:
+                self.error("(site)", "privacy", f"{rel}: {kind} ({snippet})")
         for cid in sorted(set(metas) - set(by_id)):
             self.error(cid, "site", "missing from site/data/circuits.json — run pipeline.py catalog")
         for cid in sorted(set(by_id) - set(metas)):
@@ -642,7 +666,7 @@ def _capture_evidence(folder: Path, *, sim_seconds: float = 1.0) -> None:
             time.sleep(0.4)
             now = mc51_run.sim_now(session)
             mc51_run.wait_sim(session, now + sim_seconds, timeout=30.0)
-            log_text = session.log()
+            log_text = privacy.redact_text(session.log())
             if log_text:
                 (folder / "simulation.log").write_text(log_text, encoding="utf-8")
                 if "Error " in log_text or "FATAL" in log_text:
@@ -773,6 +797,19 @@ def cmd_evidence(args: argparse.Namespace) -> int:
             print(f"[evidence] FAILED {folder.name}: {exc}", flush=True)
             rc = 1
     return rc
+
+
+def cmd_sanitize(args: argparse.Namespace) -> int:
+    """隐私脱敏：把 circuits/ 文本工件里的本机用户目录替换为 %TEMP% / %USERPROFILE%。"""
+    changed = privacy.fix_paths([CIRCUITS_DIR])
+    print(f"[sanitize] 已脱敏 {changed} 个文件")
+    findings = privacy.scan_paths(privacy.default_scan_roots(REPO_ROOT))
+    for path, kind, snippet in findings[:20]:
+        print(f"  REMAINING {path.relative_to(REPO_ROOT).as_posix()}: [{kind}] {snippet}")
+    print(f"[sanitize] 剩余敏感项: {len(findings)}")
+    if changed:
+        print("[sanitize] 提示：请运行 python scripts/pipeline.py catalog 重建站点 ZIP 与数据，再跑 gate --with-site")
+    return 1 if findings else 0
 
 
 def cmd_catalog(args: argparse.Namespace) -> int:
@@ -1293,6 +1330,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_ev.add_argument("ids", nargs="*", help="电路 id（默认配合 --all）")
     p_ev.add_argument("--all", action="store_true", help="处理全部电路")
     p_ev.set_defaults(func=cmd_evidence)
+
+    p_san = sub.add_parser("sanitize", help="隐私脱敏：把 circuits/ 文本工件里的本机用户目录替换为 %TEMP% / %USERPROFILE%")
+    p_san.set_defaults(func=cmd_sanitize)
 
     p_cat = sub.add_parser("catalog", help="重建站点数据、预览资源与 ZIP 下载包")
     p_cat.set_defaults(func=cmd_catalog)

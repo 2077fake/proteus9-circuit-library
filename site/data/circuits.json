@@ -613,7 +613,7 @@
       "pdsprjUrl": "downloads/ana-10-bjt-ce-bias.pdsprj",
       "pdsprjSize": "13.4 KB",
       "zipUrl": "downloads/ana-10-bjt-ce-bias.zip",
-      "zipSize": "141.7 KB",
+      "zipSize": "141.6 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -821,7 +821,7 @@
       "pdsprjUrl": "downloads/ana-103-555-astable-2p15hz.pdsprj",
       "pdsprjSize": "14.8 KB",
       "zipUrl": "downloads/ana-103-555-astable-2p15hz.zip",
-      "zipSize": "176.8 KB",
+      "zipSize": "176.7 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -873,7 +873,7 @@
       "pdsprjUrl": "downloads/ana-104-555-astable-1p64hz.pdsprj",
       "pdsprjSize": "14.8 KB",
       "zipUrl": "downloads/ana-104-555-astable-1p64hz.zip",
-      "zipSize": "177.7 KB",
+      "zipSize": "177.6 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -1383,7 +1383,7 @@
       "pdsprjUrl": "downloads/ana-19-noninv-amp-g5.pdsprj",
       "pdsprjSize": "14.2 KB",
       "zipUrl": "downloads/ana-19-noninv-amp-g5.zip",
-      "zipSize": "171.1 KB",
+      "zipSize": "171.0 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -1434,7 +1434,7 @@
       "pdsprjUrl": "downloads/ana-20-noninv-amp-g11.pdsprj",
       "pdsprjSize": "14.2 KB",
       "zipUrl": "downloads/ana-20-noninv-amp-g11.zip",
-      "zipSize": "171.8 KB",
+      "zipSize": "171.7 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -2360,7 +2360,7 @@
       "pdsprjUrl": "downloads/ana-38-555-mono-220s.pdsprj",
       "pdsprjSize": "15.1 KB",
       "zipUrl": "downloads/ana-38-555-mono-220s.zip",
-      "zipSize": "175.1 KB",
+      "zipSize": "175.0 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -2593,7 +2593,7 @@
       "pdsprjUrl": "downloads/ana-43-divider-3to1.pdsprj",
       "pdsprjSize": "12.5 KB",
       "zipUrl": "downloads/ana-43-divider-3to1.zip",
-      "zipSize": "134.0 KB",
+      "zipSize": "133.9 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -2744,7 +2744,7 @@
       "pdsprjUrl": "downloads/ana-46-inv-2p13-4p7k-10k.pdsprj",
       "pdsprjSize": "14.2 KB",
       "zipUrl": "downloads/ana-46-inv-2p13-4p7k-10k.zip",
-      "zipSize": "174.9 KB",
+      "zipSize": "174.8 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -3101,7 +3101,7 @@
       "pdsprjUrl": "downloads/ana-53-inv-6p8-10k-68k.pdsprj",
       "pdsprjSize": "14.2 KB",
       "zipUrl": "downloads/ana-53-inv-6p8-10k-68k.zip",
-      "zipSize": "172.2 KB",
+      "zipSize": "172.1 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -3254,7 +3254,7 @@
       "pdsprjUrl": "downloads/ana-56-inv-4p68-4p7k-22k.pdsprj",
       "pdsprjSize": "14.2 KB",
       "zipUrl": "downloads/ana-56-inv-4p68-4p7k-22k.zip",
-      "zipSize": "171.4 KB",
+      "zipSize": "171.3 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -3305,7 +3305,7 @@
       "pdsprjUrl": "downloads/ana-57-inv-5p1-1k-5p1k.pdsprj",
       "pdsprjSize": "14.2 KB",
       "zipUrl": "downloads/ana-57-inv-5p1-1k-5p1k.zip",
-      "zipSize": "172.3 KB",
+      "zipSize": "172.2 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -3555,7 +3555,7 @@
       "pdsprjUrl": "downloads/ana-62-noninv-03-5p55.pdsprj",
       "pdsprjSize": "14.2 KB",
       "zipUrl": "downloads/ana-62-noninv-03-5p55.zip",
-      "zipSize": "171.2 KB",
+      "zipSize": "171.1 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -3805,7 +3805,7 @@
       "pdsprjUrl": "downloads/ana-67-noninv-08-1p51.pdsprj",
       "pdsprjSize": "14.2 KB",
       "zipUrl": "downloads/ana-67-noninv-08-1p51.zip",
-      "zipSize": "171.6 KB",
+      "zipSize": "171.5 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -4003,7 +4003,7 @@
       "pdsprjUrl": "downloads/ana-71-noninv-12-1.pdsprj",
       "pdsprjSize": "14.0 KB",
       "zipUrl": "downloads/ana-71-noninv-12-1.zip",
-      "zipSize": "167.0 KB",
+      "zipSize": "166.9 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -4503,7 +4503,7 @@
       "pdsprjUrl": "downloads/ana-81-cmp-3v6-noninv.pdsprj",
       "pdsprjSize": "14.7 KB",
       "zipUrl": "downloads/ana-81-cmp-3v6-noninv.zip",
-      "zipSize": "174.0 KB",
+      "zipSize": "173.9 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -4703,7 +4703,7 @@
       "pdsprjUrl": "downloads/ana-85-adder-20k-20k-20k.pdsprj",
       "pdsprjSize": "14.2 KB",
       "zipUrl": "downloads/ana-85-adder-20k-20k-20k.zip",
-      "zipSize": "174.7 KB",
+      "zipSize": "174.6 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -4753,7 +4753,7 @@
       "pdsprjUrl": "downloads/ana-86-adder-10k-5p1k-5p1k.pdsprj",
       "pdsprjSize": "14.2 KB",
       "zipUrl": "downloads/ana-86-adder-10k-5p1k-5p1k.zip",
-      "zipSize": "174.0 KB",
+      "zipSize": "173.9 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -5153,7 +5153,7 @@
       "pdsprjUrl": "downloads/ana-94-sub-10k-30k.pdsprj",
       "pdsprjSize": "14.2 KB",
       "zipUrl": "downloads/ana-94-sub-10k-30k.zip",
-      "zipSize": "174.3 KB",
+      "zipSize": "174.2 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -5857,7 +5857,7 @@
       "pdsprjUrl": "downloads/dig-08-half-full-adder.pdsprj",
       "pdsprjSize": "13.7 KB",
       "zipUrl": "downloads/dig-08-half-full-adder.zip",
-      "zipSize": "199.3 KB",
+      "zipSize": "199.2 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -5961,7 +5961,7 @@
       "pdsprjUrl": "downloads/dig-10-comparator-74ls85.pdsprj",
       "pdsprjSize": "15.2 KB",
       "zipUrl": "downloads/dig-10-comparator-74ls85.zip",
-      "zipSize": "200.4 KB",
+      "zipSize": "200.3 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -6165,7 +6165,7 @@
       "pdsprjUrl": "downloads/dig-103-mux151-f-0-3-4.pdsprj",
       "pdsprjSize": "14.3 KB",
       "zipUrl": "downloads/dig-103-mux151-f-0-3-4.zip",
-      "zipSize": "191.7 KB",
+      "zipSize": "191.6 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -6267,7 +6267,7 @@
       "pdsprjUrl": "downloads/dig-105-mux151-f-0-3-7.pdsprj",
       "pdsprjSize": "14.3 KB",
       "zipUrl": "downloads/dig-105-mux151-f-0-3-7.zip",
-      "zipSize": "192.5 KB",
+      "zipSize": "192.4 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -6420,7 +6420,7 @@
       "pdsprjUrl": "downloads/dig-108-mux151-f-0-4-7.pdsprj",
       "pdsprjSize": "14.3 KB",
       "zipUrl": "downloads/dig-108-mux151-f-0-4-7.zip",
-      "zipSize": "199.6 KB",
+      "zipSize": "199.5 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -6629,7 +6629,7 @@
       "pdsprjUrl": "downloads/dig-111-mux151-f-1-2-3.pdsprj",
       "pdsprjSize": "14.3 KB",
       "zipUrl": "downloads/dig-111-mux151-f-1-2-3.zip",
-      "zipSize": "194.6 KB",
+      "zipSize": "194.5 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -6833,7 +6833,7 @@
       "pdsprjUrl": "downloads/dig-115-mux151-f-1-3-4.pdsprj",
       "pdsprjSize": "14.3 KB",
       "zipUrl": "downloads/dig-115-mux151-f-1-3-4.zip",
-      "zipSize": "201.3 KB",
+      "zipSize": "201.2 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -7189,7 +7189,7 @@
       "pdsprjUrl": "downloads/dig-121-74ls161-2to9-mod8.pdsprj",
       "pdsprjSize": "14.8 KB",
       "zipUrl": "downloads/dig-121-74ls161-2to9-mod8.zip",
-      "zipSize": "230.8 KB",
+      "zipSize": "230.7 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -7546,7 +7546,7 @@
       "pdsprjUrl": "downloads/dig-128-74ls161-5to13-mod9.pdsprj",
       "pdsprjSize": "14.8 KB",
       "zipUrl": "downloads/dig-128-74ls161-5to13-mod9.zip",
-      "zipSize": "233.2 KB",
+      "zipSize": "233.1 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -7597,7 +7597,7 @@
       "pdsprjUrl": "downloads/dig-129-74ls161-6to13-mod8.pdsprj",
       "pdsprjSize": "14.8 KB",
       "zipUrl": "downloads/dig-129-74ls161-6to13-mod8.zip",
-      "zipSize": "238.0 KB",
+      "zipSize": "237.9 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -7649,7 +7649,7 @@
       "pdsprjUrl": "downloads/dig-13-ring-counter-74ls74.pdsprj",
       "pdsprjSize": "14.4 KB",
       "zipUrl": "downloads/dig-13-ring-counter-74ls74.zip",
-      "zipSize": "215.2 KB",
+      "zipSize": "215.1 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -7904,7 +7904,7 @@
       "pdsprjUrl": "downloads/dig-134-74ls161-8to13-mod6.pdsprj",
       "pdsprjSize": "14.8 KB",
       "zipUrl": "downloads/dig-134-74ls161-8to13-mod6.zip",
-      "zipSize": "202.0 KB",
+      "zipSize": "201.9 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -8108,7 +8108,7 @@
       "pdsprjUrl": "downloads/dig-138-74ls161-10to13-mod4.pdsprj",
       "pdsprjSize": "14.8 KB",
       "zipUrl": "downloads/dig-138-74ls161-10to13-mod4.zip",
-      "zipSize": "207.4 KB",
+      "zipSize": "207.3 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -8464,7 +8464,7 @@
       "pdsprjUrl": "downloads/dig-144-74ls160-0to2-mod3.pdsprj",
       "pdsprjSize": "14.7 KB",
       "zipUrl": "downloads/dig-144-74ls160-0to2-mod3.zip",
-      "zipSize": "204.3 KB",
+      "zipSize": "204.2 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -8923,7 +8923,7 @@
       "pdsprjUrl": "downloads/dig-152-74ls163-1to8-mod8.pdsprj",
       "pdsprjSize": "14.7 KB",
       "zipUrl": "downloads/dig-152-74ls163-1to8-mod8.zip",
-      "zipSize": "218.5 KB",
+      "zipSize": "218.4 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -9025,7 +9025,7 @@
       "pdsprjUrl": "downloads/dig-154-74ls163-3to12-mod10.pdsprj",
       "pdsprjSize": "14.8 KB",
       "zipUrl": "downloads/dig-154-74ls163-3to12-mod10.zip",
-      "zipSize": "236.0 KB",
+      "zipSize": "235.9 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -9441,7 +9441,7 @@
       "pdsprjUrl": "downloads/dig-161-ls138-f-0-1-3-5.pdsprj",
       "pdsprjSize": "14.7 KB",
       "zipUrl": "downloads/dig-161-ls138-f-0-1-3-5.zip",
-      "zipSize": "193.7 KB",
+      "zipSize": "193.6 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -9493,7 +9493,7 @@
       "pdsprjUrl": "downloads/dig-162-ls138-f-0-1-3-6.pdsprj",
       "pdsprjSize": "14.7 KB",
       "zipUrl": "downloads/dig-162-ls138-f-0-1-3-6.zip",
-      "zipSize": "194.8 KB",
+      "zipSize": "194.7 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -9545,7 +9545,7 @@
       "pdsprjUrl": "downloads/dig-163-ls138-f-0-1-3-7.pdsprj",
       "pdsprjSize": "14.7 KB",
       "zipUrl": "downloads/dig-163-ls138-f-0-1-3-7.zip",
-      "zipSize": "195.1 KB",
+      "zipSize": "195.0 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -9649,7 +9649,7 @@
       "pdsprjUrl": "downloads/dig-165-ls138-f-0-1-4-7.pdsprj",
       "pdsprjSize": "14.7 KB",
       "zipUrl": "downloads/dig-165-ls138-f-0-1-4-7.zip",
-      "zipSize": "195.0 KB",
+      "zipSize": "194.9 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -10222,7 +10222,7 @@
       "pdsprjUrl": "downloads/dig-175-ls138-f-0-2-6-7.pdsprj",
       "pdsprjSize": "14.7 KB",
       "zipUrl": "downloads/dig-175-ls138-f-0-2-6-7.zip",
-      "zipSize": "195.0 KB",
+      "zipSize": "194.9 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -10430,7 +10430,7 @@
       "pdsprjUrl": "downloads/dig-179-ls138-f-0-3-5-7.pdsprj",
       "pdsprjSize": "14.7 KB",
       "zipUrl": "downloads/dig-179-ls138-f-0-3-5-7.zip",
-      "zipSize": "193.4 KB",
+      "zipSize": "193.3 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -10583,7 +10583,7 @@
       "pdsprjUrl": "downloads/dig-181-ls138-f-0-4-5-6.pdsprj",
       "pdsprjSize": "14.7 KB",
       "zipUrl": "downloads/dig-181-ls138-f-0-4-5-6.zip",
-      "zipSize": "196.7 KB",
+      "zipSize": "196.6 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -10635,7 +10635,7 @@
       "pdsprjUrl": "downloads/dig-182-ls138-f-0-4-5-7.pdsprj",
       "pdsprjSize": "14.7 KB",
       "zipUrl": "downloads/dig-182-ls138-f-0-4-5-7.zip",
-      "zipSize": "193.3 KB",
+      "zipSize": "193.2 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -10687,7 +10687,7 @@
       "pdsprjUrl": "downloads/dig-183-ls138-f-0-4-6-7.pdsprj",
       "pdsprjSize": "14.7 KB",
       "zipUrl": "downloads/dig-183-ls138-f-0-4-6-7.zip",
-      "zipSize": "195.1 KB",
+      "zipSize": "195.0 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -10895,7 +10895,7 @@
       "pdsprjUrl": "downloads/dig-187-ls138-f-0-1-4.pdsprj",
       "pdsprjSize": "14.7 KB",
       "zipUrl": "downloads/dig-187-ls138-f-0-1-4.zip",
-      "zipSize": "190.8 KB",
+      "zipSize": "190.7 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -11048,7 +11048,7 @@
       "pdsprjUrl": "downloads/dig-19-nand-to-and.pdsprj",
       "pdsprjSize": "12.9 KB",
       "zipUrl": "downloads/dig-19-nand-to-and.zip",
-      "zipSize": "149.6 KB",
+      "zipSize": "149.5 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -11702,7 +11702,7 @@
       "pdsprjUrl": "downloads/dig-201-ls85-threshold-12.pdsprj",
       "pdsprjSize": "15.3 KB",
       "zipUrl": "downloads/dig-201-ls85-threshold-12.zip",
-      "zipSize": "184.4 KB",
+      "zipSize": "184.3 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -11853,7 +11853,7 @@
       "pdsprjUrl": "downloads/dig-204-ls283-sa3.pdsprj",
       "pdsprjSize": "14.6 KB",
       "zipUrl": "downloads/dig-204-ls283-sa3.zip",
-      "zipSize": "176.3 KB",
+      "zipSize": "176.2 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -12152,7 +12152,7 @@
       "pdsprjUrl": "downloads/dig-21-nand-to-nor.pdsprj",
       "pdsprjSize": "13.2 KB",
       "zipUrl": "downloads/dig-21-nand-to-nor.zip",
-      "zipSize": "166.2 KB",
+      "zipSize": "166.1 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -12547,7 +12547,7 @@
       "pdsprjUrl": "downloads/dig-217-jk-t-div2-2hz.pdsprj",
       "pdsprjSize": "13.1 KB",
       "zipUrl": "downloads/dig-217-jk-t-div2-2hz.zip",
-      "zipSize": "161.0 KB",
+      "zipSize": "160.9 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -12645,7 +12645,7 @@
       "pdsprjUrl": "downloads/dig-219-jk-t-div2-10hz.pdsprj",
       "pdsprjSize": "13.1 KB",
       "zipUrl": "downloads/dig-219-jk-t-div2-10hz.zip",
-      "zipSize": "156.6 KB",
+      "zipSize": "156.5 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -13089,7 +13089,7 @@
       "pdsprjUrl": "downloads/dig-227-shift194-sr-hold-bidir.pdsprj",
       "pdsprjSize": "13.8 KB",
       "zipUrl": "downloads/dig-227-shift194-sr-hold-bidir.zip",
-      "zipSize": "168.5 KB",
+      "zipSize": "168.4 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -13139,7 +13139,7 @@
       "pdsprjUrl": "downloads/dig-228-shift194-sr-right-alt.pdsprj",
       "pdsprjSize": "13.8 KB",
       "zipUrl": "downloads/dig-228-shift194-sr-right-alt.zip",
-      "zipSize": "169.1 KB",
+      "zipSize": "169.0 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -13971,7 +13971,7 @@
       "pdsprjUrl": "downloads/dig-243-full-adder-1bit.pdsprj",
       "pdsprjSize": "13.7 KB",
       "zipUrl": "downloads/dig-243-full-adder-1bit.zip",
-      "zipSize": "174.6 KB",
+      "zipSize": "174.5 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -14021,7 +14021,7 @@
       "pdsprjUrl": "downloads/dig-244-bcd-invalid-detect.pdsprj",
       "pdsprjSize": "13.7 KB",
       "zipUrl": "downloads/dig-244-bcd-invalid-detect.zip",
-      "zipSize": "169.9 KB",
+      "zipSize": "169.8 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -14071,7 +14071,7 @@
       "pdsprjUrl": "downloads/dig-245-priority-enc-4to2.pdsprj",
       "pdsprjSize": "13.6 KB",
       "zipUrl": "downloads/dig-245-priority-enc-4to2.zip",
-      "zipSize": "167.8 KB",
+      "zipSize": "167.7 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -14524,7 +14524,7 @@
       "pdsprjUrl": "downloads/dig-33-mod10-74ls161.pdsprj",
       "pdsprjSize": "14.8 KB",
       "zipUrl": "downloads/dig-33-mod10-74ls161.zip",
-      "zipSize": "237.8 KB",
+      "zipSize": "237.7 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -14826,7 +14826,7 @@
       "pdsprjUrl": "downloads/dig-39-mod5-74ls160.pdsprj",
       "pdsprjSize": "14.7 KB",
       "zipUrl": "downloads/dig-39-mod5-74ls160.zip",
-      "zipSize": "209.8 KB",
+      "zipSize": "209.7 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -15081,7 +15081,7 @@
       "pdsprjUrl": "downloads/dig-44-offset-mod5-74ls161.pdsprj",
       "pdsprjSize": "14.8 KB",
       "zipUrl": "downloads/dig-44-offset-mod5-74ls161.zip",
-      "zipSize": "213.1 KB",
+      "zipSize": "213.0 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -15183,7 +15183,7 @@
       "pdsprjUrl": "downloads/dig-46-offset-mod7-74ls161.pdsprj",
       "pdsprjSize": "14.8 KB",
       "zipUrl": "downloads/dig-46-offset-mod7-74ls161.zip",
-      "zipSize": "215.7 KB",
+      "zipSize": "215.6 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -15234,7 +15234,7 @@
       "pdsprjUrl": "downloads/dig-47-offset-mod4-74ls161.pdsprj",
       "pdsprjSize": "14.8 KB",
       "zipUrl": "downloads/dig-47-offset-mod4-74ls161.zip",
-      "zipSize": "212.5 KB",
+      "zipSize": "212.4 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -15683,7 +15683,7 @@
       "pdsprjUrl": "downloads/dig-56-mux-odd-parity.pdsprj",
       "pdsprjSize": "14.3 KB",
       "zipUrl": "downloads/dig-56-mux-odd-parity.zip",
-      "zipSize": "201.7 KB",
+      "zipSize": "201.6 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -15734,7 +15734,7 @@
       "pdsprjUrl": "downloads/dig-57-mux-even-parity.pdsprj",
       "pdsprjSize": "14.3 KB",
       "zipUrl": "downloads/dig-57-mux-even-parity.zip",
-      "zipSize": "201.4 KB",
+      "zipSize": "201.3 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -16040,7 +16040,7 @@
       "pdsprjUrl": "downloads/dig-63-mux-range1to5.pdsprj",
       "pdsprjSize": "14.2 KB",
       "zipUrl": "downloads/dig-63-mux-range1to5.zip",
-      "zipSize": "198.7 KB",
+      "zipSize": "198.6 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -16341,7 +16341,7 @@
       "pdsprjUrl": "downloads/dig-69-gray-to-bin3.pdsprj",
       "pdsprjSize": "13.2 KB",
       "zipUrl": "downloads/dig-69-gray-to-bin3.zip",
-      "zipSize": "161.3 KB",
+      "zipSize": "161.2 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -16492,7 +16492,7 @@
       "pdsprjUrl": "downloads/dig-72-mux151-f-3-5-6-7.pdsprj",
       "pdsprjSize": "14.3 KB",
       "zipUrl": "downloads/dig-72-mux151-f-3-5-6-7.zip",
-      "zipSize": "196.5 KB",
+      "zipSize": "196.4 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -16594,7 +16594,7 @@
       "pdsprjUrl": "downloads/dig-74-mux151-f-1-4.pdsprj",
       "pdsprjSize": "14.3 KB",
       "zipUrl": "downloads/dig-74-mux151-f-1-4.zip",
-      "zipSize": "191.3 KB",
+      "zipSize": "191.2 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -17155,7 +17155,7 @@
       "pdsprjUrl": "downloads/dig-85-mux151-f-2-4.pdsprj",
       "pdsprjSize": "14.3 KB",
       "zipUrl": "downloads/dig-85-mux151-f-2-4.zip",
-      "zipSize": "198.0 KB",
+      "zipSize": "197.9 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -17308,7 +17308,7 @@
       "pdsprjUrl": "downloads/dig-88-mux151-f-3-5.pdsprj",
       "pdsprjSize": "14.3 KB",
       "zipUrl": "downloads/dig-88-mux151-f-3-5.zip",
-      "zipSize": "197.4 KB",
+      "zipSize": "197.3 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -17410,7 +17410,7 @@
       "pdsprjUrl": "downloads/dig-90-mux151-f-4-7.pdsprj",
       "pdsprjSize": "14.3 KB",
       "zipUrl": "downloads/dig-90-mux151-f-4-7.zip",
-      "zipSize": "198.2 KB",
+      "zipSize": "198.1 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -17767,7 +17767,7 @@
       "pdsprjUrl": "downloads/dig-97-mux151-f-0-1-7.pdsprj",
       "pdsprjSize": "14.3 KB",
       "zipUrl": "downloads/dig-97-mux151-f-0-1-7.zip",
-      "zipSize": "195.2 KB",
+      "zipSize": "195.1 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -17818,7 +17818,7 @@
       "pdsprjUrl": "downloads/dig-98-mux151-f-0-2-3.pdsprj",
       "pdsprjSize": "14.3 KB",
       "zipUrl": "downloads/dig-98-mux151-f-0-2-3.zip",
-      "zipSize": "194.4 KB",
+      "zipSize": "194.3 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -18282,7 +18282,7 @@
       "pdsprjUrl": "downloads/ifc-08-2n3904-relay.pdsprj",
       "pdsprjSize": "15.2 KB",
       "zipUrl": "downloads/ifc-08-2n3904-relay.zip",
-      "zipSize": "172.8 KB",
+      "zipSize": "172.7 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -18331,7 +18331,7 @@
       "pdsprjUrl": "downloads/ifc-09-tip122-motor.pdsprj",
       "pdsprjSize": "14.1 KB",
       "zipUrl": "downloads/ifc-09-tip122-motor.zip",
-      "zipSize": "169.9 KB",
+      "zipSize": "169.8 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -18622,7 +18622,7 @@
       "pdsprjUrl": "downloads/ifc-15-irlz44n-led-strip.pdsprj",
       "pdsprjSize": "14.4 KB",
       "zipUrl": "downloads/ifc-15-irlz44n-led-strip.zip",
-      "zipSize": "165.2 KB",
+      "zipSize": "165.1 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -18820,7 +18820,7 @@
       "pdsprjUrl": "downloads/ifc-19-pc817-npn-cascade.pdsprj",
       "pdsprjSize": "14.5 KB",
       "zipUrl": "downloads/ifc-19-pc817-npn-cascade.zip",
-      "zipSize": "161.2 KB",
+      "zipSize": "161.1 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -19065,7 +19065,7 @@
       "pdsprjUrl": "downloads/ifc-24-2n3904-rb1k-buzzer.pdsprj",
       "pdsprjSize": "13.5 KB",
       "zipUrl": "downloads/ifc-24-2n3904-rb1k-buzzer.zip",
-      "zipSize": "149.6 KB",
+      "zipSize": "149.5 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -19163,7 +19163,7 @@
       "pdsprjUrl": "downloads/ifc-26-2n3904-rb1k-motor.pdsprj",
       "pdsprjSize": "14.1 KB",
       "zipUrl": "downloads/ifc-26-2n3904-rb1k-motor.zip",
-      "zipSize": "174.8 KB",
+      "zipSize": "174.7 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -19408,7 +19408,7 @@
       "pdsprjUrl": "downloads/ifc-31-2n2222-rb2p2k-lamp.pdsprj",
       "pdsprjSize": "14.0 KB",
       "zipUrl": "downloads/ifc-31-2n2222-rb2p2k-lamp.zip",
-      "zipSize": "155.2 KB",
+      "zipSize": "155.1 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -19661,7 +19661,7 @@
       "pdsprjUrl": "downloads/ifc-36-relay-tip122-rb10k.pdsprj",
       "pdsprjSize": "15.2 KB",
       "zipUrl": "downloads/ifc-36-relay-tip122-rb10k.zip",
-      "zipSize": "175.5 KB",
+      "zipSize": "175.4 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -20227,7 +20227,7 @@
       "pdsprjUrl": "downloads/mcu-02-lcd1602.pdsprj",
       "pdsprjSize": "17.9 KB",
       "zipUrl": "downloads/mcu-02-lcd1602.zip",
-      "zipSize": "691.7 KB",
+      "zipSize": "691.6 KB",
       "hexFile": "lcd1602.hex",
       "sourceFile": "LCD1602.A51",
       "sourceCode": ";==============================================================================\n; 实例 02：LCD1602 字符液晶显示与双页切换（AT89C51 + LM016L）\n;   P0.0~P0.7 : LM016L 8 位数据总线 D0~D7（配 10k 排阻上拉）\n;   P2.0      : RS（0=指令，1=数据）\n;   P2.1      : RW（固定拉低，写模式）\n;   P2.2      : E （高脉冲锁存）\n;   P3.2      : 翻页按键 K1（低电平触发，切换第 1 页 / 第 2 页）\n;==============================================================================\n        RS      BIT P2.0\n        RW      BIT P2.1\n        EN      BIT P2.2\n        PG_IDX  EQU 30H\n\n        ORG     0000H\n        LJMP    MAIN\n\n        ORG     0100H\nMAIN:\n        MOV     SP, #60H\n        MOV     PG_IDX, #0\n        CLR     RW\n        CLR     EN\n        ACALL   DELAY_20MS\n        ACALL   LCD_INIT\n        ACALL   SHOW_PAGE\n\nLOOP:\n        JB      P3.2, LOOP\n        ACALL   DELAY_20MS\n        JB      P3.2, LOOP\n        MOV     A, PG_IDX\n        XRL     A, #01H\n        MOV     PG_IDX, A\n        ACALL   SHOW_PAGE\nWAIT_UP:\n        JNB     P3.2, WAIT_UP\n        ACALL   DELAY_20MS\n        SJMP    LOOP\n\n;------------------------------------------------------------------------------\n; HD44780 初始化：8 位总线、2 行、5x7 点阵、开显示无光标、清屏\n;------------------------------------------------------------------------------\nLCD_INIT:\n        MOV     A, #38H\n        ACALL   LCD_CMD\n        MOV     A, #0CH\n        ACALL   LCD_CMD\n        MOV     A, #06H\n        ACALL   LCD_CMD\n        MOV     A, #01H\n        ACALL   LCD_CMD\n        ACALL   DELAY_20MS\n        RET\n\nSHOW_PAGE:\n        MOV     A, PG_IDX\n        JNZ     SHOW_P2\n        MOV     A, #80H\n        ACALL   LCD_CMD\n        MOV     DPTR, #STR_P1_L1\n        ACALL   LCD_STR\n        MOV     A, #0C0H\n        ACALL   LCD_CMD\n        MOV     DPTR, #STR_P1_L2\n        ACALL   LCD_STR\n        RET\nSHOW_P2:\n        MOV     A, #80H\n        ACALL   LCD_CMD\n        MOV     DPTR, #STR_P2_L1\n        ACALL   LCD_STR\n        MOV     A, #0C0H\n        ACALL   LCD_CMD\n        MOV     DPTR, #STR_P2_L2\n        ACALL   LCD_STR\n        RET\n\nLCD_CMD:\n        CLR     RS\n        CLR     RW\n        MOV     P0, A\n        SETB    EN\n        ACALL   DELAY_1MS\n        CLR     EN\n        ACALL   DELAY_1MS\n        RET\n\nLCD_DATA:\n        SETB    RS\n        CLR     RW\n        MOV     P0, A\n        SETB    EN\n        ACALL   DELAY_1MS\n        CLR     EN\n        ACALL   DELAY_1MS\n        RET\n\nLCD_STR:\n        CLR     A\n        MOVC    A, @A+DPTR\n        JZ      STR_END\n        ACALL   LCD_DATA\n        INC     DPTR\n        SJMP    LCD_STR\nSTR_END:\n        RET\n\nDELAY_1MS:\n        MOV     R7, #230\nD1_L:   DJNZ    R7, D1_L\n        RET\n\nDELAY_20MS:\n        MOV     R6, #40\nD20_1:  MOV     R7, #230\nD20_2:  DJNZ    R7, D20_2\n        DJNZ    R6, D20_1\n        RET\n\nSTR_P1_L1: DB   'ATELIER 51 LAB  ', 0\nSTR_P1_L2: DB   'AT89C51 LCD1602 ', 0\nSTR_P2_L1: DB   'PROTEUS 9.1 SIM ', 0\nSTR_P2_L2: DB   'PAGE 2: READY!  ', 0\n\n        END\n"
@@ -20684,7 +20684,7 @@
       "pdsprjUrl": "downloads/mcu-10-ext-int-counter.pdsprj",
       "pdsprjSize": "18.9 KB",
       "zipUrl": "downloads/mcu-10-ext-int-counter.zip",
-      "zipSize": "271.3 KB",
+      "zipSize": "271.2 KB",
       "hexFile": "ext_int_counter.hex",
       "sourceFile": "ext_int_counter.A51",
       "sourceCode": "; =============================================================================\n; mcu-10-ext-int-counter : AT89C51 Dual External Interrupt (INT0/INT1) Counter\n; University 8051 Exam Classic (11.0592 MHz Crystal)\n;\n; Hardware Mapping:\n;   P3.2 (INT0) : Button K1 (falling edge -> Count +1, wraps 99 -> 00)\n;   P3.3 (INT1) : Button K2 (falling edge -> Count -1, wraps 00 -> 99)\n;   P0.0..P0.6  : 7SEG-MPX2-CA segments A..G (active LOW)\n;   P2.0, P2.1  : 7SEG-MPX2-CA digit 1 (tens) & digit 2 (ones) (active HIGH)\n;   P1.0, P1.1  : D1 (Green = last INC) & D2 (Red = last DEC), active LOW\n; =============================================================================\n\nCNT_VAL  EQU 30H\n\n         ORG 0000H\n         LJMP MAIN\n\n         ORG 0003H                ; External Interrupt 0 (INT0 -> INC)\n         LJMP EXT0_ISR\n\n         ORG 0013H                ; External Interrupt 1 (INT1 -> DEC)\n         LJMP EXT1_ISR\n\n         ORG 0030H\nMAIN:\n         MOV SP, #60H\n         MOV CNT_VAL, #05H        ; Start at 05 so both INC and DEC are clear\n         MOV P1, #0FEH            ; Green LED ON initially\n\n         SETB IT0                 ; INT0 falling-edge triggered\n         SETB IT1                 ; INT1 falling-edge triggered\n         SETB EX0                 ; Enable INT0\n         SETB EX1                 ; Enable INT1\n         SETB EA                  ; Global interrupt enable\n\nREFRESH:\n         MOV A, CNT_VAL\n         MOV B, #10\n         DIV AB                   ; A = tens, B = ones\n         MOV R2, A\n         MOV R3, B\n\n         ; Show tens digit (Digit 1)\n         CLR P2.1\n         MOV A, R2\n         MOV DPTR, #SEG_TAB\n         MOVC A, @A+DPTR\n         MOV P0, A\n         SETB P2.0\n         ACALL DELAY_2MS\n         CLR P2.0\n\n         ; Show ones digit (Digit 2)\n         MOV A, R3\n         MOV DPTR, #SEG_TAB\n         MOVC A, @A+DPTR\n         MOV P0, A\n         SETB P2.1\n         ACALL DELAY_2MS\n         CLR P2.1\n\n         SJMP REFRESH\n\nEXT0_ISR:\n         PUSH ACC\n         PUSH PSW\n         INC CNT_VAL\n         MOV A, CNT_VAL\n         CJNE A, #100, E0_OK\n         MOV CNT_VAL, #00H\nE0_OK:\n         MOV P1, #0FEH            ; Green LED ON (INC)\n         POP PSW\n         POP ACC\n         RETI\n\nEXT1_ISR:\n         PUSH ACC\n         PUSH PSW\n         MOV A, CNT_VAL\n         JNZ E1_DEC\n         MOV CNT_VAL, #99\n         SJMP E1_OK\nE1_DEC:\n         DEC CNT_VAL\nE1_OK:\n         MOV P1, #0FDH            ; Red LED ON (DEC)\n         POP PSW\n         POP ACC\n         RETI\n\nDELAY_2MS:\n         MOV R6, #8\nD2_O:    MOV R7, #115\nD2_I:    DJNZ R7, D2_I\n         DJNZ R6, D2_O\n         RET\n\nSEG_TAB:\n         DB 0C0H, 0F9H, 0A4H, 0B0H, 099H, 092H, 082H, 0F8H, 080H, 090H\n\n         END\n"
@@ -20737,7 +20737,7 @@
       "pdsprjUrl": "downloads/mcu-11-water-light-modes.pdsprj",
       "pdsprjSize": "19.9 KB",
       "zipUrl": "downloads/mcu-11-water-light-modes.zip",
-      "zipSize": "368.5 KB",
+      "zipSize": "368.4 KB",
       "hexFile": "water_light_modes.hex",
       "sourceFile": "water_light_modes.A51",
       "sourceCode": "; =============================================================================\n; mcu-11-water-light-modes : AT89C51 4-Mode Fancy LED Chaser + Mode Display\n; University 8051 Intro Lab & Exam Classic (11.0592 MHz Crystal)\n;\n; Hardware Mapping:\n;   P1.0..P1.7 : 8 Active-LOW LEDs (2x Green, 2x Yellow, 2x Red, 2x Blue)\n;   P0.0..P0.6 : Common-Anode 7-Segment Display showing Mode 1 / 2 / 3 / 4\n;   P3.2       : Button K1 (active LOW, cycles Mode 1 -> 2 -> 3 -> 4 -> 1)\n; =============================================================================\n\nMODE_ID  EQU 30H\nSTEP_ID  EQU 31H\n\n         ORG 0000H\n         LJMP MAIN\n\n         ORG 0030H\nMAIN:\n         MOV SP, #60H\n         MOV MODE_ID, #00H        ; Mode 1: Single-LED chaser\n         MOV STEP_ID, #00H\n         ACALL SHOW_MODE\n\nRUN_LOOP:\n         ; Fetch LED pattern for (MODE_ID * 8 + STEP_ID)\n         MOV A, MODE_ID\n         RL A\n         RL A\n         RL A                     ; A = MODE_ID * 8\n         ADD A, STEP_ID\n         MOV DPTR, #PAT_TAB\n         MOVC A, @A+DPTR\n         MOV P1, A\n\n         ; Advance step 0..7\n         INC STEP_ID\n         MOV A, STEP_ID\n         ANL A, #07H\n         MOV STEP_ID, A\n\n         ; Delay ~180 ms while polling K1 every ~10 ms for instant response\n         MOV R5, #18\nPOLL_W:\n         ACALL DELAY_10MS\n         JB P3.2, POLL_NEXT\n         ACALL DELAY_10MS\n         JB P3.2, POLL_NEXT\n         ; Advance Mode 0..3\n         INC MODE_ID\n         MOV A, MODE_ID\n         ANL A, #03H\n         MOV MODE_ID, A\n         MOV STEP_ID, #00H\n         ACALL SHOW_MODE\nWAIT_UP:\n         JNB P3.2, WAIT_UP\n         ACALL DELAY_10MS\n         SJMP RUN_LOOP\nPOLL_NEXT:\n         DJNZ R5, POLL_W\n         SJMP RUN_LOOP\n\nSHOW_MODE:\n         MOV A, MODE_ID\n         MOV DPTR, #MODE_SEG\n         MOVC A, @A+DPTR\n         MOV P0, A\n         RET\n\nDELAY_10MS:\n         MOV R6, #20\nD10_O:   MOV R7, #230\nD10_I:   DJNZ R7, D10_I\n         DJNZ R6, D10_O\n         RET\n\nMODE_SEG:\n         DB 0F9H, 0A4H, 0B0H, 099H ; '1', '2', '3', '4'\n\n; 4 modes x 8 active-LOW LED bytes\nPAT_TAB:\n         ; Mode 1: Single-LED chaser\n         DB 0FEH, 0FDH, 0FBH, 0F7H, 0EFH, 0DFH, 0BFH, 07FH\n         ; Mode 2: Dual converge & diverge\n         DB 07EH, 0BDH, 0DBH, 0E7H, 0DBH, 0BDH, 07EH, 0FFH\n         ; Mode 3: Odd / Even alternating blink\n         DB 0AAH, 055H, 0AAH, 055H, 0F0H, 00FH, 0F0H, 00FH\n         ; Mode 4: Progressive bar fill\n         DB 0FEH, 0FCH, 0F8H, 0F0H, 0E0H, 0C0H, 080H, 000H\n\n         END\n"
@@ -20977,7 +20977,7 @@
       "pdsprjUrl": "downloads/mcu-16-led-vu-bar.pdsprj",
       "pdsprjSize": "18.4 KB",
       "zipUrl": "downloads/mcu-16-led-vu-bar.zip",
-      "zipSize": "296.8 KB",
+      "zipSize": "296.7 KB",
       "hexFile": "led_vu_bar.hex",
       "sourceFile": "led_vu_bar.A51",
       "sourceCode": "; VU Bar - AT89C51 8-LED Pattern Demo (11.0592 MHz)\nIDX      EQU 30H\n         ORG 0000H\n         LJMP MAIN\n         ORG 0030H\nMAIN:    MOV SP, #60H\n         MOV IDX, #00H\nLOOP:    MOV A, IDX\n         MOV DPTR, #TAB\n         MOVC A, @A+DPTR\n         MOV P1, A\n         ACALL DELAY\n         INC IDX\n         MOV A, IDX\n         CJNE A, #16, LOOP\n         MOV IDX, #00H\n         SJMP LOOP\nDELAY:   MOV R5, #14\nD_L1:    MOV R6, #25\nD_L2:    MOV R7, #180\nD_L3:    DJNZ R7, D_L3\n         DJNZ R6, D_L2\n         DJNZ R5, D_L1\n         RET\nTAB:     DB 0FFH, 0FEH, 0FCH, 0F8H, 0F0H, 0E0H, 0C0H, 080H, 000H, 080H, 0C0H, 0E0H, 0F0H, 0F8H, 0FCH, 0FEH\n         END\n"
@@ -21073,7 +21073,7 @@
       "pdsprjUrl": "downloads/mcu-18-led-alt-4x4.pdsprj",
       "pdsprjSize": "18.4 KB",
       "zipUrl": "downloads/mcu-18-led-alt-4x4.zip",
-      "zipSize": "335.2 KB",
+      "zipSize": "335.1 KB",
       "hexFile": "led_alt_4x4.hex",
       "sourceFile": "led_alt_4x4.A51",
       "sourceCode": "; Alt4x4 - AT89C51 8-LED Pattern Demo (11.0592 MHz)\nIDX      EQU 30H\n         ORG 0000H\n         LJMP MAIN\n         ORG 0030H\nMAIN:    MOV SP, #60H\n         MOV IDX, #00H\nLOOP:    MOV A, IDX\n         MOV DPTR, #TAB\n         MOVC A, @A+DPTR\n         MOV P1, A\n         ACALL DELAY\n         INC IDX\n         MOV A, IDX\n         CJNE A, #8, LOOP\n         MOV IDX, #00H\n         SJMP LOOP\nDELAY:   MOV R5, #18\nD_L1:    MOV R6, #25\nD_L2:    MOV R7, #180\nD_L3:    DJNZ R7, D_L3\n         DJNZ R6, D_L2\n         DJNZ R5, D_L1\n         RET\nTAB:     DB 0F0H, 00FH, 0AAH, 055H, 033H, 0CCH, 0C3H, 03CH\n         END\n"
@@ -21997,7 +21997,7 @@
       "pdsprjUrl": "downloads/pwr-02-bridge-rectifier.pdsprj",
       "pdsprjSize": "14.9 KB",
       "zipUrl": "downloads/pwr-02-bridge-rectifier.zip",
-      "zipSize": "176.4 KB",
+      "zipSize": "176.3 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -22203,7 +22203,7 @@
       "pdsprjUrl": "downloads/pwr-06-halfwave-rectifier.pdsprj",
       "pdsprjSize": "14.7 KB",
       "zipUrl": "downloads/pwr-06-halfwave-rectifier.zip",
-      "zipSize": "174.0 KB",
+      "zipSize": "173.9 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -22347,7 +22347,7 @@
       "pdsprjUrl": "downloads/pwr-09-7808-regulator.pdsprj",
       "pdsprjSize": "14.7 KB",
       "zipUrl": "downloads/pwr-09-7808-regulator.zip",
-      "zipSize": "147.2 KB",
+      "zipSize": "147.1 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -23097,7 +23097,7 @@
       "pdsprjUrl": "downloads/pwr-25-zener-9v1.pdsprj",
       "pdsprjSize": "13.6 KB",
       "zipUrl": "downloads/pwr-25-zener-9v1.zip",
-      "zipSize": "161.9 KB",
+      "zipSize": "161.8 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -23491,7 +23491,7 @@
       "pdsprjUrl": "downloads/pwr-33-7805-15v-in.pdsprj",
       "pdsprjSize": "14.7 KB",
       "zipUrl": "downloads/pwr-33-7805-15v-in.zip",
-      "zipSize": "147.0 KB",
+      "zipSize": "146.9 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -24465,7 +24465,7 @@
       "pdsprjUrl": "downloads/pwr-55-dual-7805-7905.pdsprj",
       "pdsprjSize": "14.2 KB",
       "zipUrl": "downloads/pwr-55-dual-7805-7905.zip",
-      "zipSize": "153.8 KB",
+      "zipSize": "153.7 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -24510,7 +24510,7 @@
       "pdsprjUrl": "downloads/pwr-56-dual-7808-7908.pdsprj",
       "pdsprjSize": "14.2 KB",
       "zipUrl": "downloads/pwr-56-dual-7808-7908.zip",
-      "zipSize": "153.8 KB",
+      "zipSize": "153.7 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -24753,7 +24753,7 @@
       "pdsprjUrl": "downloads/pwr-61-zener-5v1-390.pdsprj",
       "pdsprjSize": "13.6 KB",
       "zipUrl": "downloads/pwr-61-zener-5v1-390.zip",
-      "zipSize": "161.7 KB",
+      "zipSize": "161.6 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null
@@ -24957,7 +24957,7 @@
       "pdsprjUrl": "downloads/pwr-65-lm317-2p50v-5p00v.pdsprj",
       "pdsprjSize": "14.6 KB",
       "zipUrl": "downloads/pwr-65-lm317-2p50v-5p00v.zip",
-      "zipSize": "170.5 KB",
+      "zipSize": "170.4 KB",
       "hexFile": null,
       "sourceFile": null,
       "sourceCode": null

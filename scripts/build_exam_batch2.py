@@ -19,6 +19,8 @@ import sys
 import time
 from pathlib import Path
 
+import privacy
+
 ENGINE_ROOT = Path(
     os.environ.get("ATELIER51_ROOT", r"F:\相关项目\数字IC设计\keil-proteus-8051-lab")
 )
@@ -965,7 +967,7 @@ def _normalize_and_simulate(spec: dict, *, master: Path) -> None:
             print(f"  captured {fname} @ t={mc51_run.sim_now(session):.2f}s", flush=True)
 
         # Save simulation log & SDF netlist
-        sim_log = session.log()
+        sim_log = privacy.redact_text(session.log())
         if sim_log:
             (folder / "simulation.log").write_text(sim_log, encoding="utf-8")
         try:

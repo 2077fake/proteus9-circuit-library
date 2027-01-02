@@ -17,6 +17,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
 
+import privacy
 import repo_env
 
 ENGINE_ROOT = repo_env.ensure_engine(fetch=False)
@@ -258,7 +259,7 @@ def run_spec(
                 frames = [_crop_frame_locked(img, bbox, bg_rgb) for img in raw_frames]
                 _save_webp(frames, durations, img_dir / "demo.webp", bg_rgb=bg_rgb)
 
-            sim_log = session.log()
+            sim_log = privacy.redact_text(session.log())
             if sim_log:
                 (folder / "simulation.log").write_text(sim_log, encoding="utf-8")
                 if "Error " in sim_log or "FATAL" in sim_log:

@@ -746,7 +746,7 @@
   });
 
   /* ---------------- 启动 ---------------- */
-  fetch("data/circuits.json?v=73339f60")
+  fetch("data/circuits.json?v=fa955057")
     .then((r) => {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
