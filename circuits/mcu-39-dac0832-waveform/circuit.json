@@ -1,0 +1,63 @@
+{
+  "id": "mcu-39-dac0832-waveform",
+  "title": "AT89C51 + DAC0832 数模转换阶梯波发生器",
+  "subtitle": "8 位电流型 DAC + LM741 I/V 转换 · 电压表直读",
+  "category": "mcu-8051",
+  "difficulty": "综合",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "summary": "AT89C51 通过 P1 口向 DAC0832 周期性输出递增 8 位数字量（步长 32），DAC0832 配合 LM741 电流-电压转换运放产生阶梯波模拟电压，由输出端直流电压表实时指示。",
+  "highlights": [
+    "附完整 Keil C51 汇编源码（.A51）与预编译 HEX，零警告通过",
+    "严格 90° 正交布线（0 斜线）与真实 Proteus 9.1 SP2 实机联合仿真"
+  ],
+  "components": [
+    "AT89C51",
+    "DAC0832",
+    "LM741",
+    "DC VOLTMETER"
+  ],
+  "tags": [
+    "AT89C51",
+    "DAC0832",
+    "DAC",
+    "LM741",
+    "波形发生"
+  ],
+  "usageNote": "运行后观察右侧电压表读数随 P1 输出数字量阶梯式跳变（直通单缓冲工作模式）。",
+  "images": [
+    {
+      "file": "01-DAC0832阶梯波.png",
+      "label": "实机运行效果"
+    }
+  ],
+  "coverIndex": 0,
+  "logicAnalysis": "AT89C51 通过 P1 口以步长 32（0x20）循环输出 8 位无符号数字量，DAC0832 接成直通单缓冲模式（CS/WR1/WR2/XFER 接地、ILE 接 VCC），将数字量转换为比例电流 IOUT1，再经 LM741 电流-电压转换级（内部反馈电阻 RFB）输出阶梯波负电压。",
+  "formulas": [
+    {
+      "name": "DAC 输出电压",
+      "expression": "V_out = −V_ref × (D / 256)",
+      "note": "单缓冲反相 I-V 转换，V_ref=+5V"
+    },
+    {
+      "name": "阶梯步长",
+      "expression": "ΔD = 32 ⇒ ΔV = −5 × 32 / 256 = −0.625 V",
+      "note": "共 8 级阶梯循环"
+    },
+    {
+      "name": "截帧典型值",
+      "expression": "D = 0xC0(192) ⇒ V_out ≈ −3.75 V",
+      "note": "与电压表实测接近"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "P1 输出每次 +32",
+      "feedback": "DAC 电流与 LM741 输出电压同步下跳一阶"
+    },
+    {
+      "trigger": "D 溢出回 0x00",
+      "feedback": "电压表立即回跳至 0V 附近，开始新一轮阶梯波"
+    }
+  ]
+}

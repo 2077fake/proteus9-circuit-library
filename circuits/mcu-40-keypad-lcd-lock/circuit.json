@@ -1,0 +1,64 @@
+{
+  "id": "mcu-40-keypad-lcd-lock",
+  "title": "AT89C51 + 4×4 矩阵键盘 + LCD1602 电子密码锁",
+  "subtitle": "综合课设 · 行列扫描 + 掩码显示 + 声光/LED 状态锁存",
+  "category": "mcu-8051",
+  "difficulty": "综合",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "summary": "经典 51 单片机综合课程设计：通过 4×4 矩阵键盘输入 4 位密码，LCD1602 实时回显 * 掩码并提示 ENTER PIN；核对通过后点亮绿灯显示 OPEN!，否则点亮红灯提示重试。",
+  "highlights": [
+    "附完整 Keil C51 汇编源码（.A51）与预编译 HEX，零警告通过",
+    "严格 90° 正交布线（0 斜线）与真实 Proteus 9.1 SP2 实机联合仿真"
+  ],
+  "components": [
+    "AT89C51",
+    "KEYPAD-SMALLCALC",
+    "LM016L (LCD1602)",
+    "RESPACK-8",
+    "LED-GREEN",
+    "LED-RED"
+  ],
+  "tags": [
+    "AT89C51",
+    "矩阵键盘",
+    "LCD1602",
+    "电子密码锁",
+    "综合课设"
+  ],
+  "usageNote": "运行后可依次点击键盘上的 4 个键观察 * 掩码回显与开锁/报错状态切换。",
+  "images": [
+    {
+      "file": "01-电子密码锁.png",
+      "label": "实机运行效果"
+    }
+  ],
+  "coverIndex": 0,
+  "logicAnalysis": "AT89C51 采用逐行拉低扫描法读取 4×4 矩阵键盘，LCD1602 实时提示 ENTER PIN 并以 * 号掩码回显已输入位数；满 4 位后与预设密码（1234）逐字节比对，正确时点亮绿灯并显示 OPEN! UNLOCKED，错误时维持红灯并提示重试。",
+  "formulas": [
+    {
+      "name": "行列扫描",
+      "expression": "行线 P1.0~P1.3 轮流置 0，读列线 P1.4~P1.7 低位定位键号",
+      "note": "16 键仅需 8 根 I/O"
+    },
+    {
+      "name": "状态指示",
+      "expression": "密码匹配 ⇒ P2.5=0（绿灯亮）、P2.6=1（红灯灭）",
+      "note": "反之红灯亮、提示错误"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "上电待机",
+      "feedback": "LCD1602 显示 ENTER PIN: / ____ (1234)，红灯处于锁定状态"
+    },
+    {
+      "trigger": "依次输入 4 个按键",
+      "feedback": "第二行逐位替换为 * 号掩码，第 4 位后立即触发密码比对"
+    },
+    {
+      "trigger": "核对完成并延时",
+      "feedback": "显示 OPEN! 或 ERR! 后自动清屏回到待机输入"
+    }
+  ]
+}

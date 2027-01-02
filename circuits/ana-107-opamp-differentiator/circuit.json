@@ -1,0 +1,58 @@
+{
+  "id": "ana-107-opamp-differentiator",
+  "title": "LM741 实用微分运算电路",
+  "subtitle": "输入串限流电阻抑制高频噪声 · 阶跃尖峰响应",
+  "category": "analog-555",
+  "difficulty": "进阶",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "summary": "LM741 配合输入 C1=10µF、限流 R1=10kΩ 与反馈 R2=100kΩ 组成实用微分电路。切换阶跃开关时，输出电压表立即产生与输入变化率成正比的暂态响应并随后回零。",
+  "highlights": [
+    "补齐经典模电核心拓扑（积分/微分/有源滤波/窗口比较/功放/556）",
+    "严格 90° 正交布线（0 斜线）与真实 Proteus 9.1 SP2 仿真验证"
+  ],
+  "components": [
+    "LM741",
+    "10µF 电容",
+    "10kΩ",
+    "100kΩ",
+    "DC VOLTMETER ×2"
+  ],
+  "tags": [
+    "LM741",
+    "微分器",
+    "运算放大器",
+    "暂态响应"
+  ],
+  "usageNote": "点击 SW1 切换输入 0V / 3V，观察 VOUT 瞬态跳变与指数衰减回 0V 过程。",
+  "images": [
+    {
+      "file": "01-LM741微分器.png",
+      "label": "实机仿真效果"
+    }
+  ],
+  "coverIndex": 0,
+  "logicAnalysis": "LM741 实用微分电路在理想输入电容 C1=10µF 前串联限流电阻 R1=10kΩ 以抑制高频噪声与振荡，配合反馈 R2=100kΩ；只有输入电压发生跳变时电容才有充放电电流，稳态直流时输出保持 0V。",
+  "formulas": [
+    {
+      "name": "理想微分关系",
+      "expression": "V_out(t) = −R2·C1 · dV_in/dt",
+      "note": "R2·C1 = 100k×10µ = 1.0 s"
+    },
+    {
+      "name": "限流转折频率",
+      "expression": "f_c = 1/(2π·R1·C1) ≈ 1.59 Hz",
+      "note": "高频增益被限制在 −R2/R1 = −10"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "SW1 保持稳态（0V 或 3V）",
+      "feedback": "电容隔直，无持续电流，VOUT 维持 0V"
+    },
+    {
+      "trigger": "SW1 瞬间由 0V 切至 3V",
+      "feedback": "产生明显负向尖峰脉冲，随后按 τ=R1·C1=0.1s 指数衰减回 0V"
+    }
+  ]
+}

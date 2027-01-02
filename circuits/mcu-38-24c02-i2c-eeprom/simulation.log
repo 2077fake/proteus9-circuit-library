@@ -1,0 +1,8 @@
+Interactive Simulation Log:
+PROSPICE 9.00.00 (Build 42422) (C) Labcenter Electronics 1993-2025.
+Loaded netlist '%TEMP%\LISA4999.SDF' for design 'eeprom_24c02.pdsprj'
+MCS8051 model version 8.05.01 (Build 39091). [U1]
+Loading HEX file 'EEPROM_24C02.hex'. [U1]
+Read total of 197 bytes from file 'EEPROM_24C02.hex'. [U1]
+I2CMEM model release 7.8 00. [U2]
+Loaded 256 bytes of persistent memory data. [U2]

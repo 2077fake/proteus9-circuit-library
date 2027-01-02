@@ -81,6 +81,9 @@ BATCH_MODULES = (
     "build_batch8_analog",
     "build_batch9_power",
     "build_batch10_interface",
+    "build_batch11_mcu",
+    "build_batch12_analog",
+    "build_batch13_digital",
 )
 
 CATEGORY_IDS = {"mcu-8051", "digital-logic", "analog-555", "power-supply", "motor-interface"}

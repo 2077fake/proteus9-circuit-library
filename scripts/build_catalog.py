@@ -122,7 +122,7 @@ CATEGORIES = [
         "id": "all",
         "name": "全部电路",
         "icon": "grid",
-        "desc": "全库 500 个实机仿真验证电路统一检索",
+        "desc": "全库实机仿真验证电路统一检索",
         "accent": "#38bdf8",
         "chips": ["74LS", "NE555", "LM741", "7805", "AT89C51"],
     },
@@ -399,8 +399,34 @@ def build_catalog() -> dict:
     return catalog
 
 
+def _sync_index_stats(index_text: str, catalog: dict) -> str:
+    """Keep static fallback KPI counts in index.html synchronized with circuits.json."""
+    entries = catalog.get("circuits", [])
+    total = len(entries)
+    anim = sum(1 for c in entries if c.get("hasAnimation"))
+    pure_hw = sum(1 for c in entries if not c.get("hasFirmware"))
+    cats = sum(1 for c in catalog.get("categories", []) if c.get("id") != "all")
+    updated = catalog.get("generatedAt", "")
+    replacements = (
+        (r'(id="statTotal">)\d+(</span>)', rf"\g<1>{total}\g<2>"),
+        (r'(id="statAnim">)\d+(</span>)', rf"\g<1>{anim}\g<2>"),
+        (r'(id="statPureHw">)\d+(</span>)', rf"\g<1>{pure_hw}\g<2>"),
+        (r'(id="statCategories">)\d+(</span>)', rf"\g<1>{cats}\g<2>"),
+        (r'(id="catSummaryTag">)[^<]*(</span>)', rf"\g<1>共 {total} 个电路 · {cats} 大门类\g<2>"),
+    )
+    for pattern, repl in replacements:
+        index_text = re.sub(pattern, repl, index_text)
+    if updated:
+        index_text = re.sub(
+            r'(id="statUpdated">)[^<]*(</span>)',
+            rf"\g<1>数据更新：{updated}\g<2>",
+            index_text,
+        )
+    return index_text
+
+
 def stamp_site_hashes() -> str:
-    """Stamp content hashes onto styles.css, app.js, and circuits.json URLs."""
+    """Stamp content hashes and live fallback counts onto site static files."""
     # GitHub Pages CDN and browsers always pick up the newest build immediately.
     data_hash = hashlib.sha256(DATA_PATH.read_bytes()).hexdigest()[:8]
     css_hash = hashlib.sha256((SITE_DIR / "styles.css").read_bytes()).hexdigest()[:8]
@@ -416,6 +442,8 @@ def stamp_site_hashes() -> str:
 
     index_path = SITE_DIR / "index.html"
     index_text = index_path.read_text(encoding="utf-8")
+    if DATA_PATH.is_file():
+        index_text = _sync_index_stats(index_text, json.loads(DATA_PATH.read_text(encoding="utf-8")))
     index_text = re.sub(
         r'href="styles\.css(?:\?v=[0-9a-f]+)?"',
         f'href="styles.css?v={css_hash}"',

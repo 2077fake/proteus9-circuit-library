@@ -1,0 +1,61 @@
+{
+  "id": "dig-252-4511-latch-7seg",
+  "title": "CMOS 4511 锁存 BCD-七段共阴译码",
+  "subtitle": "LE 锁存保持演示 · 驱动共阴数码管",
+  "category": "digital-logic",
+  "difficulty": "中级",
+  "proteusVersion": "Proteus 9.1 SP2 (Build 42460)",
+  "updated": "2027-01-02",
+  "summary": "CMOS 4511 集成了 4 位锁存器与高有效 BCD-七段译码驱动器，直接驱动共阴数码管 7SEG-COM-CATHODE；当 LE=0 时随输入更新，LE=1 时锁存当前显示值。",
+  "highlights": [
+    "补齐数电高频缺失芯片（74LS47/93/153/164/165、CMOS 4017/4511）",
+    "SafeBoard 电气防短路检验 + 严格 90° 正交布线（0 斜线）"
+  ],
+  "components": [
+    "4511",
+    "7SEG-COM-CATHODE",
+    "LOGICSTATE ×5"
+  ],
+  "tags": [
+    "4511",
+    "CD4511",
+    "CMOS",
+    "锁存",
+    "共阴数码管"
+  ],
+  "usageNote": "先将 LE 置 1 锁存当前数字 7，再随意改 A/B/C/D 开关可见数码管保持不变。",
+  "images": [
+    {
+      "file": "01-4511锁存译码.png",
+      "label": "实机仿真效果"
+    }
+  ],
+  "coverIndex": 0,
+  "logicAnalysis": "CMOS 4511 集成了 4 位数据锁存器、BCD-七段译码器与高有效拉电流驱动级，可直接驱动共阴极数码管 7SEG-COM-CATHODE。LE=0 时透明跟随输入变化，LE=1 时冻结锁存当前显示数字。",
+  "formulas": [
+    {
+      "name": "BCD 译码",
+      "expression": "N = 8D + 4C + 2B + A（0 ≤ N ≤ 9）",
+      "note": "初始 0111₂ = 7"
+    },
+    {
+      "name": "锁存控制",
+      "expression": "LE = 0 透明直通；LE = 1 锁存保持",
+      "note": "LT/BI 接高电平正常运行"
+    }
+  ],
+  "triggerFeedback": [
+    {
+      "trigger": "LE = 0 且 DCBA = 0111",
+      "feedback": "共阴数码管实时显示 7"
+    },
+    {
+      "trigger": "将 LE 切为 1 后拨动 A~D",
+      "feedback": "输入虽变化但数码管锁存保持 7 不变"
+    },
+    {
+      "trigger": "将 LE 切回 0",
+      "feedback": "数码管立即刷新为当前开关对应的数字"
+    }
+  ]
+}
