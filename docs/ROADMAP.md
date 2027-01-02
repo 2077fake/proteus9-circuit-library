@@ -8,7 +8,7 @@
 - [x] 站点移动端修复：顶栏单行、横滑分类条、徽标不折行、全屏详情弹窗、横滑缩略图、Lightbox 缩放与拖动
 - [x] 桌面端 UI 重构：Hero/KPI、两步器件系列分类、列表视图、组合筛选与深浅主题
 - [x] 全链路收敛到 `scripts/pipeline.py`（gate / catalog / doctor / play / adjust / sanitize）
-- [x] 隐私加固：498 份仿真日志脱敏为 `%TEMP%`、gate 内置隐私扫描、写入即脱敏、pre-commit 钩子、许可证（由 MIT 切换为 PolyForm Noncommercial 1.0.0 + No-AI 附加条款，禁止商业与 AI 训练）、SECURITY/PRIVACY/MAINTENANCE 文档、最小权限 CI、分支保护基线
+- [x] 隐私加固：498 份仿真日志脱敏为 `%TEMP%`、gate 内置隐私扫描、写入即脱敏、pre-commit 钩子、许可证（MIT No-Claude License：MIT 宽松条款 + 禁止 Claude 使用附加条款）、SECURITY/PRIVACY/MAINTENANCE 文档、最小权限 CI、分支保护基线
 - [x] 学习路径导览：新增「数字电路实验入门 / 模拟电路与定时 / 电源与驱动实战 / 51 单片机实训」4 条路径共 24 个精选步骤，逐步直达详情弹窗并可进入对应门类
 - [x] 站点全文搜索：按名称/型号/标签/ BOM 匹配，支持空格多词 AND、`/` 快捷键聚焦、`<mark>` 命中高亮与空结果引导
 - [x] `gate` 增加电路清单指纹（`manifestFingerprint`）与器件类型一致性检查：`circuit.json` 改动后未重建站点、BOM 芯片未出现在 SDF `*PARTLIST` 都会报错；顺带修正 `dig-04-quiz-buzzer` 清单里多余的 74LS04

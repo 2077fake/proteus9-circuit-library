@@ -83,7 +83,7 @@ python scripts/pipeline.py play dig-20-nand-to-or --actions --close-after 3
 - **提交前扫描**：`git config core.hooksPath .githooks` 启用 `.githooks/pre-commit`，暂存内容含本机用户目录、个人邮箱或令牌时直接拒绝提交。
 - **安全策略**：漏洞与隐私问题请走 GitHub Security Advisories 私密报告，见 [`SECURITY.md`](SECURITY.md)。
 - **维护与后续计划**：日常改动铁律、备份恢复、泄露应急与路线图见 [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md)、[`docs/ROADMAP.md`](docs/ROADMAP.md)。
-- **许可**：[`LICENSE`](LICENSE) 采用 **PolyForm Noncommercial 1.0.0 + No-AI 附加条款**（禁止商业用途；未经书面许可禁止用于 AI 训练/生成式 AI 服务），属于 source-available 项目而非 OSI 认证开源；旧提交的 MIT 授权不追溯撤销。Proteus 为 Labcenter Electronics Ltd. 商标，本仓库不包含软件本体。
+- **许可**：[`LICENSE`](LICENSE) 采用 **MIT No-Claude License（MIT 条款 + 禁止 Claude 使用附加条款）**：除禁止将本仓库内容用于 Anthropic Claude 的训练、评测、代码生成/补全、自动代理等用途外，其余仍按 MIT 宽松条款提供（允许商业使用、修改与再分发）；这是自定义许可，不是 OSI 标准 MIT。Proteus 为 Labcenter Electronics Ltd. 商标，本仓库不包含软件本体。
 
 当前门禁基线（2027-01-02）：`circuits=500 components=4604 wires=9291 images=526 animated=452 static=48 sdf_nets=5746`，0 error / 0 warning。48 个没有 LIVE 动画的电路全部是纯直流稳态电路（43 个 78xx/79xx/LM317/稳压管直流稳压、5 个电阻分压/运放/三极管静态工作点），没有随时间变化的观测量，因此保留静态原理图。
 
